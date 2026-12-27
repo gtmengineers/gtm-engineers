@@ -1,0 +1,97 @@
+/* Workspace › Connections · One calm list per group: logo, name, who/since/sync, the agents that use it, one action. */
+.conn { max-width: 880px; }
+.conn-gline { font-weight: 400; color: var(--dim); font-size: var(--t-sm); margin-left: 8px; }
+.conn-list { overflow: hidden; }
+.conn-row { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--n100); }
+.conn-row:first-child { border-top: 0; }
+.conn-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.conn-name { font-weight: 500; color: var(--ink); }
+.conn-meta { font-size: var(--t-sm); color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conn-row.off .conn-name { color: var(--ink2); }
+.conn-warn { color: var(--wn); }
+.conn-row.attention { background: var(--wn-bg); }
+.conn-agents { display: inline-flex; gap: 4px; }
+.conn-agent { display: grid; place-items: center; width: 22px; height: 22px; border-radius: var(--r-sm); background: var(--n50); box-shadow: var(--ring); }
+.conn-act { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 120px; }
+.conn-undo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 12px; margin-bottom: 16px; border-radius: var(--r-md); background: var(--n50); box-shadow: var(--ring); font-size: var(--t-sm); }
+.conn-foot { margin-top: 8px; }
+/* open a row to see what uses it; Disconnect shows what stops and when it's safe. */
+.conn-open, .conn-main { border: 0; background: none; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.conn-open { display: grid; place-items: center; border-radius: var(--r-md); }
+.conn-main:focus-visible, .conn-open:focus-visible { outline: none; box-shadow: var(--focus); border-radius: var(--r-sm); }
+.conn-name { display: inline-flex; align-items: center; gap: 8px; }
+.conn-name svg { color: var(--n400); transition: transform .15s; transform: rotate(0deg); }
+.conn-row.open .conn-name svg { transform: rotate(90deg); }
+.conn-need { color: var(--ink2); font-weight: 500; }
+.conn-detail, .conn-impact { padding: 12px 16px 12px 60px; border-top: 1px solid var(--n100); background: var(--n50); font-size: var(--t-sm); }
+.conn-detail { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; }
+.conn-dcol { display: flex; flex-direction: column; gap: 6px; min-width: 0; color: var(--ink2); }
+.conn-dhead { font-size: var(--t-xs); font-weight: 500; color: var(--dim); }
+.conn-use { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.conn-use b { font-weight: 500; color: var(--ink); white-space: nowrap; }
+.conn-use > span:last-child { min-width: 0; }
+.conn-impact { display: flex; flex-direction: column; gap: 6px; color: var(--ink2); }
+.conn-iact { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+@media (max-width: 760px) {
+  .conn-row { grid-template-columns: 32px minmax(0, 1fr) auto; }
+  .conn-agents { display: none; }
+  .conn-act { grid-column: 2 / -1; justify-content: flex-start; min-width: 0; flex-wrap: wrap; }
+  .conn-gline { display: block; margin: 2px 0 0; }
+  .conn-detail, .conn-impact { padding-left: 16px; }
+  .conn-detail { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
+.conn-meta { display: block; }
+
+/* linked straight to a tool (/connections#smartlead): leave room under the top bar and flash the row once */
+.conn-row { scroll-margin-top: 80px; }
+.conn-row:target { animation: conntarget 1.6s ease-out; }
+@keyframes conntarget { from { background: var(--acc-soft, var(--acc-bg)); } to { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .conn-row:target { animation: none; } }
+/*: actions in one fixed-width column so Connect and Connected rows line up; deep-link flash */
+.conn-act { min-width: 220px; justify-content: flex-end; }
+.conn-row.flash { animation: conntarget 1.6s ease-out; }
+@media (max-width: 640px) { .conn-act { min-width: 0; } }
+
+/* Your AI: one card per AI, in onboarding and Settings, and the banner when the writer signs out. */
+.aiconnect { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+.aicard { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: var(--r-lg); background: var(--n0); box-shadow: var(--ring); }
+.aicard.skel { height: 64px; background: var(--n100); box-shadow: none; }
+.aicard.connected { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 35%, transparent); }
+.aicard.disconnected { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wn) 45%, transparent); background: color-mix(in srgb, var(--wn-bg) 45%, var(--n0)); }
+.aihead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.aicode { font-family: var(--mono, ui-monospace, monospace); font-size: var(--t-md); padding: 2px 8px; border-radius: var(--r-sm); background: var(--n100); letter-spacing: .06em; }
+.aipref { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.aibanner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; margin-bottom: 16px; border-radius: var(--r-md); background: var(--wn-bg); color: var(--wn); }
+.aibanner b { color: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (max-width: 640px) { .aihead .btn { margin-left: auto; } }
+/* signing in, one step at a time. */
+.aistep { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; padding: 12px; border-radius: var(--r-md); background: var(--n50); }
+.aistep .input { flex: 1; min-width: 0; }
+.aierr { margin: 0 0 8px; }
+
+/* LinkedIn: who's connected and who posts. Sits under the LinkedIn row; also on LinkedIn settings. */
+.liwho { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 12px 16px 12px 60px; border-top: 1px solid var(--n100); font-size: var(--t-sm); color: var(--ink2); }
+.liwho.compact { padding: 12px 16px; border: 0; border-radius: var(--r-lg); box-shadow: var(--ring); background: var(--n0); }
+.liwho-me { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.liwho-photo { border-radius: 50%; object-fit: cover; flex: none; box-shadow: var(--ring); }
+.liwho-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.liwho-txt b { font-weight: 600; color: var(--ink); }
+.liwho-as { display: inline-flex; align-items: center; gap: 8px; color: var(--dim); white-space: nowrap; }
+.liwho-as select { width: auto; min-width: 180px; }
+@media (max-width: 640px) { .liwho { padding-left: 16px; } .liwho-as select { min-width: 0; } }
+/* several people on LinkedIn, each with their own connection; connect links on People. */
+.lippl { align-items: flex-start; }
+.lippl-list { display: flex; flex-direction: column; gap: 10px; flex: 1 1 360px; min-width: 0; }
+.lippl-list .liwho-me { justify-content: flex-start; }
+.lippl-list .liwho-txt { flex: 1; }
+.lippl-st { display: inline-flex; align-items: center; gap: 8px; flex: none; flex-wrap: wrap; justify-content: flex-end; }
+.lilink { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.lilink-url { width: 220px; font-size: var(--t-xs); }
+/* Connections: agents using a tool, as their icons */
+.conn-agicons { display: inline-flex; gap: 3px; align-items: center; }
+/* Website tag: Advanced and the visitor list fold away */
+.wtadv { margin: 0 0 24px; }
+.wtadv > summary { cursor: pointer; color: var(--n600); padding: 6px 0; font-weight: 500; }
+.wtadv[open] > summary { margin-bottom: 8px; }
+.conn-addall { margin: 4px 0 32px; }

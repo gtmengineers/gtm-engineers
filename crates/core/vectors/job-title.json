@@ -1,0 +1,1442 @@
+[
+  {
+    "input": "",
+    "output": ""
+  },
+  {
+    "input": "  ",
+    "output": ""
+  },
+  {
+    "input": "éÉ 🦀",
+    "output": "éÉ 🦀"
+  },
+  {
+    "input": "﻿cto﻿",
+    "output": "CTO"
+  },
+  {
+    "input": "salesandmarketing",
+    "output": "SalesandMarketing"
+  },
+  {
+    "input": "CEO and Founder",
+    "output": "CEO and Founder"
+  },
+  {
+    "input": "head OF operations",
+    "output": "Head of Operations"
+  },
+  {
+    "input": "McKinsey iOS SaaS",
+    "output": "McKinsey iOS SaaS"
+  },
+  {
+    "input": "vp of sales",
+    "output": "VP of Sales"
+  },
+  {
+    "input": "foo-bar & the CTO",
+    "output": "Foo-bar & the CTO"
+  },
+  {
+    "input": "sAles sAles & and",
+    "output": "sAles sAles & and"
+  },
+  {
+    "input": "the SALES and sAles 123",
+    "output": "The Sales and sAles 123"
+  },
+  {
+    "input": "& of and",
+    "output": "& of and"
+  },
+  {
+    "input": "and and revops the école AI 123",
+    "output": "And and RevOps the éCole AI 123"
+  },
+  {
+    "input": "SALES of and AI & the of",
+    "output": "Sales of and AI & the of"
+  },
+  {
+    "input": "\n CTO\t \n CTO\t SALES the sAles 123 AI sAles",
+    "output": "CTO CTO Sales the sAles 123 AI sAles"
+  },
+  {
+    "input": "revops sAles école",
+    "output": "RevOps sAles éCole"
+  },
+  {
+    "input": "of sAles école école revops and & SALES",
+    "output": "Of sAles éCole éCole RevOps and & Sales"
+  },
+  {
+    "input": "revops SALES \n CTO\t école sAles & école",
+    "output": "RevOps Sales CTO éCole sAles & éCole"
+  },
+  {
+    "input": "sAles of sAles",
+    "output": "sAles of sAles"
+  },
+  {
+    "input": "123",
+    "output": "123"
+  },
+  {
+    "input": "of 123 the of",
+    "output": "Of 123 the of"
+  },
+  {
+    "input": "sAles the of école 123",
+    "output": "sAles the of éCole 123"
+  },
+  {
+    "input": "AI & 123 the of SALES of école école",
+    "output": "AI & 123 the of Sales of éCole éCole"
+  },
+  {
+    "input": "revops 123 the 123 123 école the the SALES",
+    "output": "RevOps 123 the 123 123 éCole the the Sales"
+  },
+  {
+    "input": "sAles AI \n CTO\t and revops SALES revops école",
+    "output": "sAles AI CTO and RevOps Sales RevOps éCole"
+  },
+  {
+    "input": "sAles & sAles 123 the",
+    "output": "sAles & sAles 123 the"
+  },
+  {
+    "input": "revops sAles AI the école sAles",
+    "output": "RevOps sAles AI the éCole sAles"
+  },
+  {
+    "input": "and of & revops SALES the of",
+    "output": "And of & RevOps Sales the of"
+  },
+  {
+    "input": "AI \n CTO\t SALES sAles sAles",
+    "output": "AI CTO Sales sAles sAles"
+  },
+  {
+    "input": "of",
+    "output": "Of"
+  },
+  {
+    "input": "and SALES",
+    "output": "And Sales"
+  },
+  {
+    "input": "\n CTO\t AI of AI AI of sAles",
+    "output": "CTO AI of AI AI of sAles"
+  },
+  {
+    "input": "\n CTO\t école and revops",
+    "output": "CTO éCole and RevOps"
+  },
+  {
+    "input": "AI revops and the revops \n CTO\t",
+    "output": "AI RevOps and the RevOps CTO"
+  },
+  {
+    "input": "SALES \n CTO\t the revops of SALES",
+    "output": "Sales CTO the RevOps of Sales"
+  },
+  {
+    "input": "the and & 123 & and \n CTO\t revops",
+    "output": "The and & 123 & and CTO RevOps"
+  },
+  {
+    "input": "SALES sAles 123 of & revops the 123 &",
+    "output": "Sales sAles 123 of & RevOps the 123 &"
+  },
+  {
+    "input": "sAles revops",
+    "output": "sAles RevOps"
+  },
+  {
+    "input": "sAles \n CTO\t sAles the école the of",
+    "output": "sAles CTO sAles the éCole the of"
+  },
+  {
+    "input": "revops \n CTO\t",
+    "output": "RevOps CTO"
+  },
+  {
+    "input": "SALES sAles sAles & of",
+    "output": "Sales sAles sAles & of"
+  },
+  {
+    "input": "\n CTO\t revops of école the",
+    "output": "CTO RevOps of éCole the"
+  },
+  {
+    "input": "& école SALES sAles and \n CTO\t",
+    "output": "& éCole Sales sAles and CTO"
+  },
+  {
+    "input": "\n CTO\t sAles and",
+    "output": "CTO sAles and"
+  },
+  {
+    "input": "& & revops the \n CTO\t the AI sAles the",
+    "output": "& & RevOps the CTO the AI sAles the"
+  },
+  {
+    "input": "and",
+    "output": "And"
+  },
+  {
+    "input": "& école SALES 123",
+    "output": "& éCole Sales 123"
+  },
+  {
+    "input": "SALES revops and of",
+    "output": "Sales RevOps and of"
+  },
+  {
+    "input": "\n CTO\t école of sAles revops the SALES SALES",
+    "output": "CTO éCole of sAles RevOps the Sales Sales"
+  },
+  {
+    "input": "école \n CTO\t AI 123 revops SALES \n CTO\t of",
+    "output": "éCole CTO AI 123 RevOps Sales CTO of"
+  },
+  {
+    "input": "the 123 123 sAles",
+    "output": "The 123 123 sAles"
+  },
+  {
+    "input": "\n CTO\t & 123 the 123 école sAles \n CTO\t and",
+    "output": "CTO & 123 the 123 éCole sAles CTO and"
+  },
+  {
+    "input": "of revops école SALES \n CTO\t SALES 123",
+    "output": "Of RevOps éCole Sales CTO Sales 123"
+  },
+  {
+    "input": "SALES 123",
+    "output": "Sales 123"
+  },
+  {
+    "input": "revops 123",
+    "output": "RevOps 123"
+  },
+  {
+    "input": "revops \n CTO\t the",
+    "output": "RevOps CTO the"
+  },
+  {
+    "input": "école revops 123 \n CTO\t of école",
+    "output": "éCole RevOps 123 CTO of éCole"
+  },
+  {
+    "input": "\n CTO\t AI sAles école of AI \n CTO\t",
+    "output": "CTO AI sAles éCole of AI CTO"
+  },
+  {
+    "input": "revops AI & SALES of \n CTO\t 123 and SALES",
+    "output": "RevOps AI & Sales of CTO 123 and Sales"
+  },
+  {
+    "input": "AI of the and of",
+    "output": "AI of the and of"
+  },
+  {
+    "input": "& sAles 123 sAles école",
+    "output": "& sAles 123 sAles éCole"
+  },
+  {
+    "input": "123",
+    "output": "123"
+  },
+  {
+    "input": "& AI SALES",
+    "output": "& AI Sales"
+  },
+  {
+    "input": "école the SALES the of",
+    "output": "éCole the Sales the of"
+  },
+  {
+    "input": "revops & of and SALES école SALES",
+    "output": "RevOps & of and Sales éCole Sales"
+  },
+  {
+    "input": "& the \n CTO\t AI & SALES",
+    "output": "& the CTO AI & Sales"
+  },
+  {
+    "input": "and",
+    "output": "And"
+  },
+  {
+    "input": "sAles",
+    "output": "sAles"
+  },
+  {
+    "input": "& of \n CTO\t 123 & sAles & &",
+    "output": "& of CTO 123 & sAles & &"
+  },
+  {
+    "input": "of",
+    "output": "Of"
+  },
+  {
+    "input": "& & école SALES",
+    "output": "& & éCole Sales"
+  },
+  {
+    "input": "SALES & école 123 123",
+    "output": "Sales & éCole 123 123"
+  },
+  {
+    "input": "école école \n CTO\t and of sAles",
+    "output": "éCole éCole CTO and of sAles"
+  },
+  {
+    "input": "& and and revops \n CTO\t of \n CTO\t",
+    "output": "& and and RevOps CTO of CTO"
+  },
+  {
+    "input": "the and SALES revops revops école revops \n CTO\t 123",
+    "output": "The and Sales RevOps RevOps éCole RevOps CTO 123"
+  },
+  {
+    "input": "SALES \n CTO\t of revops 123 sAles AI the the",
+    "output": "Sales CTO of RevOps 123 sAles AI the the"
+  },
+  {
+    "input": "\n CTO\t and sAles revops \n CTO\t",
+    "output": "CTO and sAles RevOps CTO"
+  },
+  {
+    "input": "the 123 sAles école \n CTO\t the and",
+    "output": "The 123 sAles éCole CTO the and"
+  },
+  {
+    "input": "AI AI \n CTO\t & SALES",
+    "output": "AI AI CTO & Sales"
+  },
+  {
+    "input": "& sAles école the revops",
+    "output": "& sAles éCole the RevOps"
+  },
+  {
+    "input": "and and 123",
+    "output": "And and 123"
+  },
+  {
+    "input": "école the 123 of sAles of",
+    "output": "éCole the 123 of sAles of"
+  },
+  {
+    "input": "sAles \n CTO\t revops \n CTO\t \n CTO\t and",
+    "output": "sAles CTO RevOps CTO CTO and"
+  },
+  {
+    "input": "123 and the école and SALES",
+    "output": "123 And the éCole and Sales"
+  },
+  {
+    "input": "\n CTO\t SALES &",
+    "output": "CTO Sales &"
+  },
+  {
+    "input": "école and 123 of sAles 123 \n CTO\t AI AI",
+    "output": "éCole and 123 of sAles 123 CTO AI AI"
+  },
+  {
+    "input": "SALES the AI 123 école AI",
+    "output": "Sales the AI 123 éCole AI"
+  },
+  {
+    "input": "revops revops \n CTO\t sAles \n CTO\t sAles revops the 123",
+    "output": "RevOps RevOps CTO sAles CTO sAles RevOps the 123"
+  },
+  {
+    "input": "revops \n CTO\t SALES of & école",
+    "output": "RevOps CTO Sales of & éCole"
+  },
+  {
+    "input": "& and \n CTO\t revops",
+    "output": "& and CTO RevOps"
+  },
+  {
+    "input": "\n CTO\t 123 \n CTO\t",
+    "output": "CTO 123 CTO"
+  },
+  {
+    "input": "of revops \n CTO\t AI and \n CTO\t",
+    "output": "Of RevOps CTO AI and CTO"
+  },
+  {
+    "input": "and & AI SALES SALES SALES & SALES",
+    "output": "And & AI Sales Sales Sales & Sales"
+  },
+  {
+    "input": "SALES \n CTO\t revops école",
+    "output": "Sales CTO RevOps éCole"
+  },
+  {
+    "input": "& SALES the revops and &",
+    "output": "& Sales the RevOps and &"
+  },
+  {
+    "input": "of and and SALES revops",
+    "output": "Of and and Sales RevOps"
+  },
+  {
+    "input": "& \n CTO\t",
+    "output": "& CTO"
+  },
+  {
+    "input": "\n CTO\t \n CTO\t of of école revops école",
+    "output": "CTO CTO of of éCole RevOps éCole"
+  },
+  {
+    "input": "123 \n CTO\t \n CTO\t AI the & the sAles",
+    "output": "123 CTO CTO AI the & the sAles"
+  },
+  {
+    "input": "of AI SALES AI \n CTO\t and",
+    "output": "Of AI Sales AI CTO and"
+  },
+  {
+    "input": "AI",
+    "output": "AI"
+  },
+  {
+    "input": "AI",
+    "output": "AI"
+  },
+  {
+    "input": "the \n CTO\t école and 123 sAles & of école",
+    "output": "The CTO éCole and 123 sAles & of éCole"
+  },
+  {
+    "input": "revops the 123 the and SALES",
+    "output": "RevOps the 123 the and Sales"
+  },
+  {
+    "input": "of the and the",
+    "output": "Of the and the"
+  },
+  {
+    "input": "revops",
+    "output": "RevOps"
+  },
+  {
+    "input": "SALES revops of \n CTO\t revops",
+    "output": "Sales RevOps of CTO RevOps"
+  },
+  {
+    "input": "\n CTO\t",
+    "output": "CTO"
+  },
+  {
+    "input": "& 123",
+    "output": "& 123"
+  },
+  {
+    "input": "the sAles AI of 123 SALES école the of",
+    "output": "The sAles AI of 123 Sales éCole the of"
+  },
+  {
+    "input": "école & 123 \n CTO\t école of",
+    "output": "éCole & 123 CTO éCole of"
+  },
+  {
+    "input": "revops",
+    "output": "RevOps"
+  },
+  {
+    "input": "école of sAles école of of",
+    "output": "éCole of sAles éCole of of"
+  },
+  {
+    "input": "AI & sAles revops",
+    "output": "AI & sAles RevOps"
+  },
+  {
+    "input": "123 & and & the sAles revops revops",
+    "output": "123 & and & the sAles RevOps RevOps"
+  },
+  {
+    "input": "the SALES école sAles the & sAles",
+    "output": "The Sales éCole sAles the & sAles"
+  },
+  {
+    "input": "revops",
+    "output": "RevOps"
+  },
+  {
+    "input": "the the the the &",
+    "output": "The the the the &"
+  },
+  {
+    "input": "of \n CTO\t école and école and",
+    "output": "Of CTO éCole and éCole and"
+  },
+  {
+    "input": "sAles 123 \n CTO\t the AI \n CTO\t",
+    "output": "sAles 123 CTO the AI CTO"
+  },
+  {
+    "input": "the the SALES and the and 123 \n CTO\t the",
+    "output": "The the Sales and the and 123 CTO the"
+  },
+  {
+    "input": "123 123 123 the",
+    "output": "123 123 123 The"
+  },
+  {
+    "input": "the and SALES & the",
+    "output": "The and Sales & the"
+  },
+  {
+    "input": "\n CTO\t",
+    "output": "CTO"
+  },
+  {
+    "input": "and 123",
+    "output": "And 123"
+  },
+  {
+    "input": "123 \n CTO\t of AI & AI sAles AI \n CTO\t",
+    "output": "123 CTO of AI & AI sAles AI CTO"
+  },
+  {
+    "input": "SALES & of of 123",
+    "output": "Sales & of of 123"
+  },
+  {
+    "input": "123 SALES",
+    "output": "123 Sales"
+  },
+  {
+    "input": "école SALES and & of and",
+    "output": "éCole Sales and & of and"
+  },
+  {
+    "input": "and of & 123 of SALES",
+    "output": "And of & 123 of Sales"
+  },
+  {
+    "input": "\n CTO\t \n CTO\t of",
+    "output": "CTO CTO of"
+  },
+  {
+    "input": "the revops école sAles \n CTO\t revops",
+    "output": "The RevOps éCole sAles CTO RevOps"
+  },
+  {
+    "input": "the & revops and",
+    "output": "The & RevOps and"
+  },
+  {
+    "input": "& AI école sAles",
+    "output": "& AI éCole sAles"
+  },
+  {
+    "input": "SALES école \n CTO\t & sAles \n CTO\t 123",
+    "output": "Sales éCole CTO & sAles CTO 123"
+  },
+  {
+    "input": "of SALES revops SALES SALES",
+    "output": "Of Sales RevOps Sales Sales"
+  },
+  {
+    "input": "sAles école \n CTO\t 123 of \n CTO\t revops sAles",
+    "output": "sAles éCole CTO 123 of CTO RevOps sAles"
+  },
+  {
+    "input": "sAles AI 123",
+    "output": "sAles AI 123"
+  },
+  {
+    "input": "école the of revops AI SALES",
+    "output": "éCole the of RevOps AI Sales"
+  },
+  {
+    "input": "\n CTO\t 123 and revops the",
+    "output": "CTO 123 and RevOps the"
+  },
+  {
+    "input": "and",
+    "output": "And"
+  },
+  {
+    "input": "SALES \n CTO\t and & & of SALES and sAles",
+    "output": "Sales CTO and & & of Sales and sAles"
+  },
+  {
+    "input": "& & AI \n CTO\t the sAles \n CTO\t & \n CTO\t",
+    "output": "& & AI CTO the sAles CTO & CTO"
+  },
+  {
+    "input": "SALES 123 the of and and revops",
+    "output": "Sales 123 the of and and RevOps"
+  },
+  {
+    "input": "sAles SALES AI sAles",
+    "output": "sAles Sales AI sAles"
+  },
+  {
+    "input": "& école and \n CTO\t & école & SALES",
+    "output": "& éCole and CTO & éCole & Sales"
+  },
+  {
+    "input": "of \n CTO\t 123 revops and and",
+    "output": "Of CTO 123 RevOps and and"
+  },
+  {
+    "input": "& AI AI AI &",
+    "output": "& AI AI AI &"
+  },
+  {
+    "input": "\n CTO\t the \n CTO\t of sAles",
+    "output": "CTO the CTO of sAles"
+  },
+  {
+    "input": "revops AI of 123 & AI",
+    "output": "RevOps AI of 123 & AI"
+  },
+  {
+    "input": "of & the 123 & SALES of revops \n CTO\t",
+    "output": "Of & the 123 & Sales of RevOps CTO"
+  },
+  {
+    "input": "école and SALES sAles 123 &",
+    "output": "éCole and Sales sAles 123 &"
+  },
+  {
+    "input": "sAles 123 école and",
+    "output": "sAles 123 éCole and"
+  },
+  {
+    "input": "123 sAles revops the sAles SALES 123 sAles the",
+    "output": "123 sAles RevOps the sAles Sales 123 sAles the"
+  },
+  {
+    "input": "\n CTO\t revops the AI AI & sAles and the",
+    "output": "CTO RevOps the AI AI & sAles and the"
+  },
+  {
+    "input": "and & SALES école the revops & AI",
+    "output": "And & Sales éCole the RevOps & AI"
+  },
+  {
+    "input": "and 123 \n CTO\t SALES \n CTO\t",
+    "output": "And 123 CTO Sales CTO"
+  },
+  {
+    "input": "revops",
+    "output": "RevOps"
+  },
+  {
+    "input": "\n CTO\t SALES SALES AI SALES école of AI of",
+    "output": "CTO Sales Sales AI Sales éCole of AI of"
+  },
+  {
+    "input": "AI \n CTO\t 123 and and 123 école école",
+    "output": "AI CTO 123 and and 123 éCole éCole"
+  },
+  {
+    "input": "& sAles AI and \n CTO\t \n CTO\t AI 123 sAles",
+    "output": "& sAles AI and CTO CTO AI 123 sAles"
+  },
+  {
+    "input": "\n CTO\t revops SALES AI",
+    "output": "CTO RevOps Sales AI"
+  },
+  {
+    "input": "&",
+    "output": "&"
+  },
+  {
+    "input": "AI 123 \n CTO\t sAles SALES",
+    "output": "AI 123 CTO sAles Sales"
+  },
+  {
+    "input": "& 123 AI the",
+    "output": "& 123 AI the"
+  },
+  {
+    "input": "SALES 123 of",
+    "output": "Sales 123 of"
+  },
+  {
+    "input": "of sAles AI and the sAles sAles of and",
+    "output": "Of sAles AI and the sAles sAles of and"
+  },
+  {
+    "input": "revops",
+    "output": "RevOps"
+  },
+  {
+    "input": "SALES 123 123 école of",
+    "output": "Sales 123 123 éCole of"
+  },
+  {
+    "input": "revops and &",
+    "output": "RevOps and &"
+  },
+  {
+    "input": "\n CTO\t of and",
+    "output": "CTO of and"
+  },
+  {
+    "input": "the of",
+    "output": "The of"
+  },
+  {
+    "input": "revops revops",
+    "output": "RevOps RevOps"
+  },
+  {
+    "input": "123 école the revops the \n CTO\t AI \n CTO\t",
+    "output": "123 éCole the RevOps the CTO AI CTO"
+  },
+  {
+    "input": "123 of of SALES AI & SALES",
+    "output": "123 Of of Sales AI & Sales"
+  },
+  {
+    "input": "the",
+    "output": "The"
+  },
+  {
+    "input": "\n CTO\t",
+    "output": "CTO"
+  },
+  {
+    "input": "of AI & SALES revops the \n CTO\t & sAles",
+    "output": "Of AI & Sales RevOps the CTO & sAles"
+  },
+  {
+    "input": "\n CTO\t SALES the école",
+    "output": "CTO Sales the éCole"
+  },
+  {
+    "input": "AI école",
+    "output": "AI éCole"
+  },
+  {
+    "input": "and AI sAles & the sAles",
+    "output": "And AI sAles & the sAles"
+  },
+  {
+    "input": "école SALES AI 123",
+    "output": "éCole Sales AI 123"
+  },
+  {
+    "input": "of sAles the the & école",
+    "output": "Of sAles the the & éCole"
+  },
+  {
+    "input": "SALES the SALES sAles & and",
+    "output": "Sales the Sales sAles & and"
+  },
+  {
+    "input": "école and and sAles & and école",
+    "output": "éCole and and sAles & and éCole"
+  },
+  {
+    "input": "the 123 &",
+    "output": "The 123 &"
+  },
+  {
+    "input": "and SALES of and & of",
+    "output": "And Sales of and & of"
+  },
+  {
+    "input": "& and \n CTO\t école revops",
+    "output": "& and CTO éCole RevOps"
+  },
+  {
+    "input": "123 \n CTO\t",
+    "output": "123 CTO"
+  },
+  {
+    "input": "AI revops revops AI &",
+    "output": "AI RevOps RevOps AI &"
+  },
+  {
+    "input": "& the revops revops",
+    "output": "& the RevOps RevOps"
+  },
+  {
+    "input": "of the the sAles revops",
+    "output": "Of the the sAles RevOps"
+  },
+  {
+    "input": "AI revops & & &",
+    "output": "AI RevOps & & &"
+  },
+  {
+    "input": "123 SALES",
+    "output": "123 Sales"
+  },
+  {
+    "input": "the",
+    "output": "The"
+  },
+  {
+    "input": "& of the \n CTO\t and",
+    "output": "& of the CTO and"
+  },
+  {
+    "input": "revops & \n CTO\t",
+    "output": "RevOps & CTO"
+  },
+  {
+    "input": "of AI &",
+    "output": "Of AI &"
+  },
+  {
+    "input": "& revops of of \n CTO\t revops and école revops",
+    "output": "& RevOps of of CTO RevOps and éCole RevOps"
+  },
+  {
+    "input": "revops 123 SALES AI",
+    "output": "RevOps 123 Sales AI"
+  },
+  {
+    "input": "123 \n CTO\t & and AI &",
+    "output": "123 CTO & and AI &"
+  },
+  {
+    "input": "\n CTO\t & & 123 & of",
+    "output": "CTO & & 123 & of"
+  },
+  {
+    "input": "& SALES \n CTO\t AI",
+    "output": "& Sales CTO AI"
+  },
+  {
+    "input": "AI AI sAles 123",
+    "output": "AI AI sAles 123"
+  },
+  {
+    "input": "sAles sAles",
+    "output": "sAles sAles"
+  },
+  {
+    "input": "and SALES",
+    "output": "And Sales"
+  },
+  {
+    "input": "AI and sAles the and",
+    "output": "AI and sAles the and"
+  },
+  {
+    "input": "&",
+    "output": "&"
+  },
+  {
+    "input": "école and the \n CTO\t",
+    "output": "éCole and the CTO"
+  },
+  {
+    "input": "& AI the & revops sAles the the",
+    "output": "& AI the & RevOps sAles the the"
+  },
+  {
+    "input": "the SALES revops SALES the",
+    "output": "The Sales RevOps Sales the"
+  },
+  {
+    "input": "école \n CTO\t of the and \n CTO\t",
+    "output": "éCole CTO of the and CTO"
+  },
+  {
+    "input": "of \n CTO\t sAles sAles AI sAles and \n CTO\t",
+    "output": "Of CTO sAles sAles AI sAles and CTO"
+  },
+  {
+    "input": "of the \n CTO\t \n CTO\t revops AI revops 123 123",
+    "output": "Of the CTO CTO RevOps AI RevOps 123 123"
+  },
+  {
+    "input": "revops of 123 & 123 AI sAles",
+    "output": "RevOps of 123 & 123 AI sAles"
+  },
+  {
+    "input": "SALES and SALES and 123",
+    "output": "Sales and Sales and 123"
+  },
+  {
+    "input": "the 123 sAles and of & and \n CTO\t revops",
+    "output": "The 123 sAles and of & and CTO RevOps"
+  },
+  {
+    "input": "and 123 école",
+    "output": "And 123 éCole"
+  },
+  {
+    "input": "& 123 the & école",
+    "output": "& 123 the & éCole"
+  },
+  {
+    "input": "\n CTO\t revops AI",
+    "output": "CTO RevOps AI"
+  },
+  {
+    "input": "and 123 \n CTO\t",
+    "output": "And 123 CTO"
+  },
+  {
+    "input": "SALES \n CTO\t",
+    "output": "Sales CTO"
+  },
+  {
+    "input": "sAles sAles",
+    "output": "sAles sAles"
+  },
+  {
+    "input": "revops école & and of of 123 SALES 123",
+    "output": "RevOps éCole & and of of 123 Sales 123"
+  },
+  {
+    "input": "école sAles &",
+    "output": "éCole sAles &"
+  },
+  {
+    "input": "of 123 the \n CTO\t 123",
+    "output": "Of 123 the CTO 123"
+  },
+  {
+    "input": "AI & and SALES",
+    "output": "AI & and Sales"
+  },
+  {
+    "input": "the of revops \n CTO\t SALES",
+    "output": "The of RevOps CTO Sales"
+  },
+  {
+    "input": "123 of SALES",
+    "output": "123 Of Sales"
+  },
+  {
+    "input": "and revops 123 \n CTO\t and",
+    "output": "And RevOps 123 CTO and"
+  },
+  {
+    "input": "SALES 123 SALES \n CTO\t sAles",
+    "output": "Sales 123 Sales CTO sAles"
+  },
+  {
+    "input": "AI revops AI sAles sAles 123",
+    "output": "AI RevOps AI sAles sAles 123"
+  },
+  {
+    "input": "and sAles of the école",
+    "output": "And sAles of the éCole"
+  },
+  {
+    "input": "\n CTO\t école the SALES AI école & revops &",
+    "output": "CTO éCole the Sales AI éCole & RevOps &"
+  },
+  {
+    "input": "sAles école école",
+    "output": "sAles éCole éCole"
+  },
+  {
+    "input": "of 123 123 AI of and sAles 123",
+    "output": "Of 123 123 AI of and sAles 123"
+  },
+  {
+    "input": "revops 123 revops école revops of of sAles",
+    "output": "RevOps 123 RevOps éCole RevOps of of sAles"
+  },
+  {
+    "input": "revops and & revops and \n CTO\t revops école",
+    "output": "RevOps and & RevOps and CTO RevOps éCole"
+  },
+  {
+    "input": "école and and 123 of",
+    "output": "éCole and and 123 of"
+  },
+  {
+    "input": "of the 123 AI",
+    "output": "Of the 123 AI"
+  },
+  {
+    "input": "SALES",
+    "output": "Sales"
+  },
+  {
+    "input": "\n CTO\t 123 sAles SALES sAles",
+    "output": "CTO 123 sAles Sales sAles"
+  },
+  {
+    "input": "SALES 123 AI 123 of revops \n CTO\t",
+    "output": "Sales 123 AI 123 of RevOps CTO"
+  },
+  {
+    "input": "revops 123 & SALES \n CTO\t",
+    "output": "RevOps 123 & Sales CTO"
+  },
+  {
+    "input": "& SALES of AI école of the revops",
+    "output": "& Sales of AI éCole of the RevOps"
+  },
+  {
+    "input": "SALES & the 123 revops SALES the",
+    "output": "Sales & the 123 RevOps Sales the"
+  },
+  {
+    "input": "revops école",
+    "output": "RevOps éCole"
+  },
+  {
+    "input": "AI 123 école",
+    "output": "AI 123 éCole"
+  },
+  {
+    "input": "revops",
+    "output": "RevOps"
+  },
+  {
+    "input": "AI & 123 & \n CTO\t 123 the and",
+    "output": "AI & 123 & CTO 123 the and"
+  },
+  {
+    "input": "SALES and",
+    "output": "Sales and"
+  },
+  {
+    "input": "and the of AI école AI of SALES",
+    "output": "And the of AI éCole AI of Sales"
+  },
+  {
+    "input": "AI revops the the SALES AI SALES 123",
+    "output": "AI RevOps the the Sales AI Sales 123"
+  },
+  {
+    "input": "revops AI SALES and the and sAles &",
+    "output": "RevOps AI Sales and the and sAles &"
+  },
+  {
+    "input": "\n CTO\t the of revops sAles revops the of",
+    "output": "CTO the of RevOps sAles RevOps the of"
+  },
+  {
+    "input": "123 école the \n CTO\t the the and",
+    "output": "123 éCole the CTO the the and"
+  },
+  {
+    "input": "and of AI sAles",
+    "output": "And of AI sAles"
+  },
+  {
+    "input": "revops of école",
+    "output": "RevOps of éCole"
+  },
+  {
+    "input": "the AI SALES the SALES SALES SALES",
+    "output": "The AI Sales the Sales Sales Sales"
+  },
+  {
+    "input": "AI of and \n CTO\t of",
+    "output": "AI of and CTO of"
+  },
+  {
+    "input": "and & the \n CTO\t SALES and of &",
+    "output": "And & the CTO Sales and of &"
+  },
+  {
+    "input": "SALES SALES sAles revops AI",
+    "output": "Sales Sales sAles RevOps AI"
+  },
+  {
+    "input": "of école sAles",
+    "output": "Of éCole sAles"
+  },
+  {
+    "input": "revops SALES the \n CTO\t of &",
+    "output": "RevOps Sales the CTO of &"
+  },
+  {
+    "input": "sAles the sAles école école école AI and",
+    "output": "sAles the sAles éCole éCole éCole AI and"
+  },
+  {
+    "input": "the 123 & and SALES école",
+    "output": "The 123 & and Sales éCole"
+  },
+  {
+    "input": "\n CTO\t of école sAles",
+    "output": "CTO of éCole sAles"
+  },
+  {
+    "input": "the école of sAles of école sAles école AI",
+    "output": "The éCole of sAles of éCole sAles éCole AI"
+  },
+  {
+    "input": "sAles SALES",
+    "output": "sAles Sales"
+  },
+  {
+    "input": "123",
+    "output": "123"
+  },
+  {
+    "input": "of",
+    "output": "Of"
+  },
+  {
+    "input": "& & \n CTO\t of 123 & sAles 123 SALES",
+    "output": "& & CTO of 123 & sAles 123 Sales"
+  },
+  {
+    "input": "& sAles of sAles AI of SALES",
+    "output": "& sAles of sAles AI of Sales"
+  },
+  {
+    "input": "école \n CTO\t the revops 123 123 SALES",
+    "output": "éCole CTO the RevOps 123 123 Sales"
+  },
+  {
+    "input": "AI",
+    "output": "AI"
+  },
+  {
+    "input": "123 the of \n CTO\t of",
+    "output": "123 The of CTO of"
+  },
+  {
+    "input": "\n CTO\t \n CTO\t 123 revops",
+    "output": "CTO CTO 123 RevOps"
+  },
+  {
+    "input": "\n CTO\t \n CTO\t revops 123 \n CTO\t",
+    "output": "CTO CTO RevOps 123 CTO"
+  },
+  {
+    "input": "AI and",
+    "output": "AI and"
+  },
+  {
+    "input": "and and",
+    "output": "And and"
+  },
+  {
+    "input": "& 123",
+    "output": "& 123"
+  },
+  {
+    "input": "AI",
+    "output": "AI"
+  },
+  {
+    "input": "the and & SALES revops the SALES revops",
+    "output": "The and & Sales RevOps the Sales RevOps"
+  },
+  {
+    "input": "\n CTO\t of SALES \n CTO\t revops",
+    "output": "CTO of Sales CTO RevOps"
+  },
+  {
+    "input": "the of sAles revops sAles",
+    "output": "The of sAles RevOps sAles"
+  },
+  {
+    "input": "sAles of and",
+    "output": "sAles of and"
+  },
+  {
+    "input": "of the",
+    "output": "Of the"
+  },
+  {
+    "input": "the \n CTO\t \n CTO\t revops &",
+    "output": "The CTO CTO RevOps &"
+  },
+  {
+    "input": "and the école revops SALES & revops",
+    "output": "And the éCole RevOps Sales & RevOps"
+  },
+  {
+    "input": "AI",
+    "output": "AI"
+  },
+  {
+    "input": "123",
+    "output": "123"
+  },
+  {
+    "input": "and école of SALES SALES revops",
+    "output": "And éCole of Sales Sales RevOps"
+  },
+  {
+    "input": "\n CTO\t & AI and école revops",
+    "output": "CTO & AI and éCole RevOps"
+  },
+  {
+    "input": "the école \n CTO\t 123 & &",
+    "output": "The éCole CTO 123 & &"
+  },
+  {
+    "input": "école école sAles revops sAles of école",
+    "output": "éCole éCole sAles RevOps sAles of éCole"
+  },
+  {
+    "input": "123 sAles AI SALES sAles &",
+    "output": "123 sAles AI Sales sAles &"
+  },
+  {
+    "input": "revops",
+    "output": "RevOps"
+  },
+  {
+    "input": "sAles sAles revops SALES & the revops",
+    "output": "sAles sAles RevOps Sales & the RevOps"
+  },
+  {
+    "input": "123 the revops \n CTO\t of école and revops",
+    "output": "123 The RevOps CTO of éCole and RevOps"
+  },
+  {
+    "input": "AI revops \n CTO\t the sAles revops",
+    "output": "AI RevOps CTO the sAles RevOps"
+  },
+  {
+    "input": "sAles AI of revops",
+    "output": "sAles AI of RevOps"
+  },
+  {
+    "input": "SALES",
+    "output": "Sales"
+  },
+  {
+    "input": "école the",
+    "output": "éCole the"
+  },
+  {
+    "input": "123 & école the and SALES & the",
+    "output": "123 & éCole the and Sales & the"
+  },
+  {
+    "input": "& and 123 and",
+    "output": "& and 123 and"
+  },
+  {
+    "input": "école",
+    "output": "éCole"
+  },
+  {
+    "input": "\n CTO\t AI SALES AI of",
+    "output": "CTO AI Sales AI of"
+  },
+  {
+    "input": "the revops \n CTO\t \n CTO\t école \n CTO\t & the \n CTO\t",
+    "output": "The RevOps CTO CTO éCole CTO & the CTO"
+  },
+  {
+    "input": "sAles",
+    "output": "sAles"
+  },
+  {
+    "input": "123 SALES AI & AI of",
+    "output": "123 Sales AI & AI of"
+  },
+  {
+    "input": "the revops revops \n CTO\t \n CTO\t 123 SALES the of",
+    "output": "The RevOps RevOps CTO CTO 123 Sales the of"
+  },
+  {
+    "input": "the sAles AI & of",
+    "output": "The sAles AI & of"
+  },
+  {
+    "input": "and école and and of",
+    "output": "And éCole and and of"
+  },
+  {
+    "input": "SALES and sAles and AI",
+    "output": "Sales and sAles and AI"
+  },
+  {
+    "input": "& and AI AI SALES",
+    "output": "& and AI AI Sales"
+  },
+  {
+    "input": "sAles école and revops of and revops",
+    "output": "sAles éCole and RevOps of and RevOps"
+  },
+  {
+    "input": "and AI \n CTO\t 123",
+    "output": "And AI CTO 123"
+  },
+  {
+    "input": "SALES \n CTO\t AI école &",
+    "output": "Sales CTO AI éCole &"
+  },
+  {
+    "input": "the",
+    "output": "The"
+  },
+  {
+    "input": "\n CTO\t sAles",
+    "output": "CTO sAles"
+  },
+  {
+    "input": "AI of sAles \n CTO\t",
+    "output": "AI of sAles CTO"
+  },
+  {
+    "input": "\n CTO\t and sAles",
+    "output": "CTO and sAles"
+  },
+  {
+    "input": "école 123",
+    "output": "éCole 123"
+  },
+  {
+    "input": "\n CTO\t and SALES SALES & of SALES",
+    "output": "CTO and Sales Sales & of Sales"
+  },
+  {
+    "input": "and the revops 123 SALES",
+    "output": "And the RevOps 123 Sales"
+  },
+  {
+    "input": "of revops the of",
+    "output": "Of RevOps the of"
+  },
+  {
+    "input": "& SALES & revops",
+    "output": "& Sales & RevOps"
+  },
+  {
+    "input": "revops 123 sAles of 123 and",
+    "output": "RevOps 123 sAles of 123 and"
+  },
+  {
+    "input": "\n CTO\t 123 the of and revops of",
+    "output": "CTO 123 the of and RevOps of"
+  },
+  {
+    "input": "123 and AI the sAles sAles \n CTO\t &",
+    "output": "123 And AI the sAles sAles CTO &"
+  },
+  {
+    "input": "\n CTO\t of sAles sAles SALES and école",
+    "output": "CTO of sAles sAles Sales and éCole"
+  },
+  {
+    "input": "123 of 123 école the école sAles",
+    "output": "123 Of 123 éCole the éCole sAles"
+  },
+  {
+    "input": "the AI sAles revops revops revops & sAles école",
+    "output": "The AI sAles RevOps RevOps RevOps & sAles éCole"
+  },
+  {
+    "input": "123 SALES",
+    "output": "123 Sales"
+  },
+  {
+    "input": "of SALES \n CTO\t",
+    "output": "Of Sales CTO"
+  },
+  {
+    "input": "sAles of AI and",
+    "output": "sAles of AI and"
+  },
+  {
+    "input": "SALES of revops and",
+    "output": "Sales of RevOps and"
+  },
+  {
+    "input": "SALES SALES revops école",
+    "output": "Sales Sales RevOps éCole"
+  },
+  {
+    "input": "école & sAles",
+    "output": "éCole & sAles"
+  },
+  {
+    "input": "école and école and 123 \n CTO\t",
+    "output": "éCole and éCole and 123 CTO"
+  },
+  {
+    "input": "\n CTO\t sAles &",
+    "output": "CTO sAles &"
+  },
+  {
+    "input": "of",
+    "output": "Of"
+  },
+  {
+    "input": "&",
+    "output": "&"
+  },
+  {
+    "input": "of the & the SALES école",
+    "output": "Of the & the Sales éCole"
+  },
+  {
+    "input": "revops of",
+    "output": "RevOps of"
+  },
+  {
+    "input": "the \n CTO\t AI SALES & of",
+    "output": "The CTO AI Sales & of"
+  },
+  {
+    "input": "école revops AI 123 AI revops école revops",
+    "output": "éCole RevOps AI 123 AI RevOps éCole RevOps"
+  },
+  {
+    "input": "SALES and",
+    "output": "Sales and"
+  },
+  {
+    "input": "sAles SALES",
+    "output": "sAles Sales"
+  },
+  {
+    "input": "123 and \n CTO\t AI école &",
+    "output": "123 And CTO AI éCole &"
+  },
+  {
+    "input": "revops",
+    "output": "RevOps"
+  },
+  {
+    "input": "and AI revops the 123",
+    "output": "And AI RevOps the 123"
+  },
+  {
+    "input": "of & and sAles SALES SALES AI",
+    "output": "Of & and sAles Sales Sales AI"
+  },
+  {
+    "input": "123 \n CTO\t of revops 123 école",
+    "output": "123 CTO of RevOps 123 éCole"
+  },
+  {
+    "input": "AI of revops of & of",
+    "output": "AI of RevOps of & of"
+  },
+  {
+    "input": "the école revops sAles of",
+    "output": "The éCole RevOps sAles of"
+  },
+  {
+    "input": "the &",
+    "output": "The &"
+  },
+  {
+    "input": "sAles 123",
+    "output": "sAles 123"
+  },
+  {
+    "input": "of sAles école of & école \n CTO\t",
+    "output": "Of sAles éCole of & éCole CTO"
+  }
+]

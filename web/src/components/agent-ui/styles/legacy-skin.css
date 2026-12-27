@@ -1,0 +1,387 @@
+/* The app's own screens shown inside the agent frame (.legacy: the draft editor, publish blocks, repurpose, reading an
+ * article, publishing setup, schedules) in the kit's look.
+ * Their logic and markup stay as they are; this file only re-skins them, and only here: it loads with the agent CSS, so
+ * the app's own pages keep their look. The app's tokens are redefined from BoardUI's (which follow light and dark), then
+ * a few parts get the kit's shapes: buttons, inputs, tabs, tags, cards, the Content Score, and an Inter article body. */
+
+.agent-root .legacy,
+.agent-root .legacy-editor {
+  --n0: var(--color-background-primary-default);
+  --n25: var(--color-background-secondary-default);
+  --n50: var(--color-background-secondary-default);
+  --n100: var(--color-background-tertiary-default);
+  --n150: var(--color-separator-border);
+  --n200: var(--color-separator-border);
+  --n300: var(--color-border-button-default);
+  --n400: var(--color-text-tertiary);
+  --n450: var(--color-text-tertiary);
+  --n500: var(--color-text-tertiary);
+  --n600: var(--color-text-secondary);
+  --n800: var(--color-text-primary);
+  --n900: var(--color-text-primary);
+  --acc: var(--color-accent-500);
+  --acc-hover: var(--color-accent-600);
+  --acc-ink: var(--color-accent-600);
+  --acc-bg: color-mix(in srgb, var(--color-accent-500) 12%, transparent);
+  --acc-line: color-mix(in srgb, var(--color-accent-500) 30%, transparent);
+  --acc-soft: color-mix(in srgb, var(--color-accent-500) 18%, transparent);
+  --ok: var(--gtm-good-text);
+  --ok-bg: var(--gtm-good-bg);
+  --wn: var(--gtm-amber-text);
+  --wn-bg: var(--gtm-amber-bg);
+  --amber: var(--gtm-amber-text);
+  --info: var(--color-accent-600);
+  --info-bg: color-mix(in srgb, var(--color-accent-500) 12%, transparent);
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r: 16px;
+  --ring: 0 0 0 1px var(--color-separator-border);
+  --ring2: 0 0 0 1px var(--color-border-button-default);
+  --lift: 0 1px 2px rgb(0 0 0 / 0.04);
+  --focus: 0 0 0 2px var(--color-border-focus-ring);
+  --sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* the aliases, again here so they follow the tokens above */
+  --bg: var(--n0); --page: var(--n50); --border: var(--n200); --border2: var(--n300); --line: var(--n150);
+  --ink: var(--n900); --ink2: var(--n600); --dim: var(--n500);
+  --accent: var(--acc); --accent2: var(--acc); --accentBg: var(--acc-bg);
+  --good: var(--ok); --warn: var(--wn); --bad: var(--er);
+  --oat50: var(--n25); --oat100: var(--n50); --oat200: var(--n100); --oat300: var(--n200); --oat400: var(--n300);
+  --oat700: var(--n500); --oat800: var(--n600); --oat950: var(--n900);
+  --ube50: var(--acc-bg); --ube100: var(--acc-soft); --ube200: var(--acc-line); --ube500: var(--acc); --ube600: var(--acc); --ube700: var(--acc-ink);
+  --blue100: var(--acc-soft); --blue700: var(--acc-ink);
+  --up: var(--ring), var(--lift); --upS: var(--ring); --upXS: var(--ring); --in: var(--ring); --inS: var(--ring);
+  font-family: var(--sans);
+  letter-spacing: normal;
+  color: var(--color-text-primary);
+}
+
+/* Type: the kit's Inter 14/20 */
+.agent-root :is(.legacy, .legacy-editor) :is(.small, .sub) { font-size: 0.8125rem; line-height: 1.25rem; }
+.agent-root :is(.legacy, .legacy-editor) .tiny { font-size: 0.75rem; line-height: 1rem; }
+.agent-root :is(.legacy, .legacy-editor) .dim { color: var(--color-text-tertiary); }
+
+/* Buttons: the kit's Button (small) */
+.agent-root :is(.legacy, .legacy-editor) .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  height: 32px; padding: 0 10px; border-radius: 10px; font-size: 0.875rem; line-height: 1.25rem; font-weight: 500;
+  background: var(--color-background-primary-default); color: var(--color-text-primary);
+  box-shadow: inset 0 0 0 1px var(--color-border-button-default), 0 1px 2px rgb(0 0 0 / 0.04);
+}
+.agent-root :is(.legacy, .legacy-editor) .btn:hover { background: var(--color-background-primary-hover); box-shadow: inset 0 0 0 1px var(--color-border-button-hover), 0 1px 2px rgb(0 0 0 / 0.04); }
+.agent-root :is(.legacy, .legacy-editor) .btn.small { height: 28px; padding: 0 8px; font-size: 0.8125rem; border-radius: 8px; }
+.agent-root :is(.legacy, .legacy-editor) .btn.primary {
+  color: #fff; background: linear-gradient(180deg, var(--color-accent-500), var(--color-accent-600));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.24), 0 1px 2px rgb(4 80 226 / 0.16);
+}
+.agent-root :is(.legacy, .legacy-editor) .btn.primary:hover { background: var(--color-accent-600); }
+.agent-root :is(.legacy, .legacy-editor) .btn.primary:disabled,
+.agent-root :is(.legacy, .legacy-editor) .btn.primary:disabled:hover { background: var(--color-background-tertiary-default); color: var(--color-text-tertiary); box-shadow: none; }
+.agent-root :is(.legacy, .legacy-editor) .btn.ghost { background: transparent; box-shadow: none; color: var(--color-text-secondary); }
+.agent-root :is(.legacy, .legacy-editor) .btn.ghost:hover { background: var(--color-background-tertiary-default); color: var(--color-text-primary); }
+.agent-root :is(.legacy, .legacy-editor) .btn.on { background: var(--acc-bg); color: var(--color-accent-600); box-shadow: inset 0 0 0 1px var(--acc-line); }
+.agent-root :is(.legacy, .legacy-editor) .linkbtn { color: var(--color-accent-600); }
+.agent-root :is(.legacy, .legacy-editor) .crtag { color: var(--color-text-tertiary); font-variant-numeric: tabular-nums; }
+
+/* Inputs */
+.agent-root :is(.legacy, .legacy-editor) .input {
+  border-radius: 12px; background: var(--color-background-primary-default); color: var(--color-text-primary);
+  box-shadow: inset 0 0 0 1px var(--color-border-button-default), 0 1px 2px rgb(0 0 0 / 0.04); font-size: 0.875rem;
+}
+.agent-root :is(.legacy, .legacy-editor) .input:focus { box-shadow: 0 0 0 2px var(--color-border-focus-ring); }
+
+/* Cards and wells: the kit's white card, soft shadow, 16px radius */
+.agent-root :is(.legacy, .legacy-editor) :is(.card, .thread, .nextbox) { border-radius: 16px; box-shadow: 0 0 0 1px var(--color-separator-border), 0 1px 2px rgb(0 0 0 / 0.04); }
+.agent-root :is(.legacy, .legacy-editor) .well { border-radius: 12px; background: var(--color-background-secondary-default); box-shadow: none; }
+.agent-root :is(.legacy, .legacy-editor) .nudge { border-radius: 16px; background: var(--acc-bg); box-shadow: none; color: var(--color-text-primary); }
+
+/* Tabs and segmented choices: the kit's segmented control */
+.agent-root :is(.legacy, .legacy-editor) :is(.tabs, .cetabs) {
+  display: inline-flex; gap: 2px; padding: 3px; border: 0; border-radius: 12px; background: var(--color-background-tertiary-default);
+}
+.agent-root :is(.legacy, .legacy-editor) :is(.tabs, .cetabs) button {
+  margin: 0; padding: 4px 10px; border-radius: 9px; box-shadow: none; font-size: 0.8125rem; font-weight: 500; color: var(--color-text-secondary); background: transparent;
+}
+.agent-root :is(.legacy, .legacy-editor) :is(.tabs, .cetabs) button.on,
+.agent-root :is(.legacy, .legacy-editor) .tabs button[aria-selected="true"] {
+  background: var(--color-background-primary-default); color: var(--color-text-primary); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 0 0 1px rgb(0 0 0 / 0.04);
+}
+.agent-root :is(.legacy, .legacy-editor) .cetabs { display: flex; margin: 8px 12px; }
+.agent-root :is(.legacy, .legacy-editor) .cetabs button i { font-style: normal; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: var(--color-background-secondary-default); color: var(--color-text-secondary); font-size: 0.75rem; }
+.agent-root :is(.legacy, .legacy-editor) .cetabs button i.r { background: #fee2e2; color: #b91c1c; }
+.agent-root :is(.legacy, .legacy-editor) :is(.chips, .seg) { border-radius: 12px; background: var(--color-background-tertiary-default); box-shadow: none; padding: 3px; gap: 2px; }
+.agent-root :is(.legacy, .legacy-editor) :is(.chips, .seg) button { border-radius: 9px; background: transparent; box-shadow: none; color: var(--color-text-secondary); }
+.agent-root :is(.legacy, .legacy-editor) :is(.chips, .seg) button.on { background: var(--color-background-primary-default); color: var(--color-text-primary); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+
+/* Tags: the kit's Status chips */
+.agent-root :is(.legacy, .legacy-editor) :is(.tag, .tchip) { border-radius: 6px; font-size: 0.75rem; line-height: 1.25rem; font-weight: 500; font-variant-numeric: tabular-nums; box-shadow: none; }
+.agent-root :is(.legacy, .legacy-editor) .tchip { background: var(--color-background-tertiary-default); }
+
+/* Tables: tabular numbers, quiet lines */
+.agent-root :is(.legacy, .legacy-editor) :is(.dt, .table) { font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.agent-root :is(.legacy, .legacy-editor) :is(.dt, .table) th { color: var(--color-text-tertiary); border-bottom-color: var(--color-separator-border); background: transparent; }
+
+/* The article: an Inter page on a clean white card (no serif) */
+.agent-root :is(.legacy, .legacy-editor) .paper {
+  font-family: var(--sans); font-size: 1rem; line-height: 1.75rem; color: var(--color-text-primary);
+  background: var(--color-background-primary-default); border-radius: 16px; box-shadow: 0 0 0 1px var(--color-separator-border), 0 1px 2px rgb(0 0 0 / 0.04);
+}
+.agent-root :is(.legacy, .legacy-editor) .paper :is(h1, h2, h3) { color: var(--color-text-primary); letter-spacing: -0.01em; }
+.agent-root :is(.legacy, .legacy-editor) .paper h1 { font-size: 1.875rem; line-height: 2.25rem; font-weight: 600; }
+.agent-root :is(.legacy, .legacy-editor) .paper h2 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
+
+/* The editor's frame: the kit's grey ground, white panes, 16px radius */
+.agent-root .legacy-editor .ce { background: var(--color-background-full); }
+.agent-root .legacy-editor .ce .cetop { padding: 4px 4px 10px; }
+.agent-root .legacy-editor .cebody { margin: 0; border-radius: 20px; box-shadow: 0 0 0 1px var(--color-separator-border); background: var(--color-background-primary-default); }
+.agent-root .legacy-editor :is(.ceoutline, .ceside) { background: var(--color-background-secondary-default); }
+.agent-root .legacy-editor .cedoc { background: var(--color-background-primary-default); }
+.agent-root .legacy-editor .cetool { border-radius: 14px; box-shadow: 0 0 0 1px var(--color-separator-border), 0 1px 2px rgb(0 0 0 / 0.04); background: var(--color-background-primary-default); }
+.agent-root .legacy-editor .ceback { border-radius: 10px; }
+
+/* The Content Score: a kit stat card (the number, then the SEO and AI bars) instead of the old ring */
+.agent-root :is(.legacy, .legacy-editor) .cs { margin: 12px; padding: 14px 16px; border-radius: 16px; background: var(--color-background-primary-default); box-shadow: 0 0 0 1px var(--color-separator-border), 0 1px 2px rgb(0 0 0 / 0.04); }
+.agent-root :is(.legacy, .legacy-editor) .cs .ring { width: auto !important; height: auto !important; background: none !important; border-radius: 0; box-shadow: none; align-items: flex-start; justify-content: flex-start; min-width: 56px; }
+.agent-root :is(.legacy, .legacy-editor) .cs .ring::before, .agent-root :is(.legacy, .legacy-editor) .cs .ring::after { display: none; }
+.agent-root :is(.legacy, .legacy-editor) .cs .ring i { font-style: normal; font-size: 2rem !important; line-height: 2.5rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--color-text-primary); background: none; }
+.agent-root :is(.legacy, .legacy-editor) .cs-track { height: 6px; border-radius: 999px; background: var(--color-background-tertiary-default); }
+.agent-root :is(.legacy, .legacy-editor) .cs-track i { border-radius: 999px; }
+.agent-root :is(.legacy, .legacy-editor) .cs-track i.ok { background: var(--gtm-good-text); }
+.agent-root :is(.legacy, .legacy-editor) .cs-track i.wn { background: var(--gtm-amber-text); }
+.agent-root :is(.legacy, .legacy-editor) .cs-bar b { font-variant-numeric: tabular-nums; font-weight: 500; }
+.agent-root :is(.legacy, .legacy-editor) .cs-fix { border-radius: 10px; }
+
+/* Repurpose, schedules and other cards */
+.agent-root :is(.legacy, .legacy-editor) :is(.rpcard, .schedask, .cpplan, .covbar) { border-radius: 16px; }
+.agent-root :is(.legacy, .legacy-editor) :is(.cemenu, .notepop, .usedpop) { border-radius: 14px; box-shadow: 0 0 0 1px var(--color-separator-border), 0 12px 32px -12px rgb(0 0 0 / 0.2); background: var(--color-background-primary-default); }
+.agent-root :is(.legacy, .legacy-editor) .modal { border-radius: 20px; background: var(--color-background-primary-default); }
+.agent-root .legacy-editor .cereq { color: var(--gtm-amber-text); }
+.agent-root :is(.legacy, .legacy-editor) .cetabs { max-width: calc(100% - 24px); overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; }
+.agent-root :is(.legacy, .legacy-editor) .cetabs button { flex: none; padding: 4px 8px; }
+@media (max-width: 1023px) {
+  /* On a phone the panel's tab already names the page: the editor's own title would squeeze its buttons. */
+  .agent-root .legacy-editor .cet-title { display: none; }
+}
+@media (max-width: 1023px) {
+  .agent-root .legacy-editor .cebody { grid-template-columns: minmax(0, 1fr) !important; }
+  .agent-root .legacy-editor :is(.ceside, .cedoc, .cs, .cetabs) { min-width: 0; max-width: 100%; }
+  .agent-root .legacy-editor .ceside { width: auto; }
+}
+@media (max-width: 1023px) {
+  .agent-root :is(.legacy, .legacy-editor) .paper { padding: 20px 16px; }
+  .agent-root :is(.legacy, .legacy-editor) .paper h1 { font-size: 1.5rem; line-height: 2rem; }
+}
+/*: "2 to fix" is a chip that opens Checks; the side tabs fit; the outline rail and checks cards get kit spacing. */
+.agent-root .legacy-editor .cereq-chip {
+  flex: none; border: 0; cursor: pointer; height: 24px; padding: 0 8px; border-radius: 999px; font: 500 0.75rem/1.5rem var(--sans);
+  background: var(--gtm-amber-bg); color: var(--gtm-amber-text); white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.agent-root .legacy-editor .cereq-chip:hover { filter: brightness(0.97); }
+.agent-root :is(.legacy, .legacy-editor) .cetabs { display: flex; width: calc(100% - 24px); max-width: none; gap: 0; justify-content: space-between; overflow: visible; }
+.agent-root :is(.legacy, .legacy-editor) .cetabs button { flex: 1 1 auto; min-width: 0; padding: 4px 4px; font-size: 0.78rem; text-align: center; white-space: nowrap; }
+.agent-root :is(.legacy, .legacy-editor) .cetabs button i { margin-left: 3px; padding: 0 5px; font-size: 0.6875rem; }
+.agent-root .legacy-editor .ceoutline { padding: 14px 10px; }
+.agent-root .legacy-editor .ceoutline :is(a, button) { border-radius: 10px; min-height: 32px; }
+.agent-root :is(.legacy, .legacy-editor) .ceside .card,
+.agent-root :is(.legacy, .legacy-editor) .ceside .thread { padding: 14px 16px; border-radius: 16px; }
+@media (max-width: 1023px) {
+  .agent-root :is(.legacy, .legacy-editor) .cetabs { overflow-x: auto; scrollbar-width: none; justify-content: flex-start; gap: 2px; }
+  .agent-root :is(.legacy, .legacy-editor) .cetabs button { flex: none; padding: 6px 10px; }
+}
+/* Phone editor: one header row (back, status, to-fix chip, Approve, menu; Ask a teammate stays in the menu),
+ * the article gets most of the screen, the guidelines sit under it as a short scrolling sheet. */
+@media (max-width: 1023px) {
+  .agent-root .legacy-editor .ce .cetop { flex-wrap: nowrap; gap: 6px; padding: 6px 4px 8px; }
+  .agent-root .legacy-editor .ce .cetop > .row:first-child { flex: 1 1 auto; flex-basis: auto; min-width: 0; overflow: hidden; flex-wrap: nowrap; }
+  .agent-root .legacy-editor .ce .cetop > .row:last-child { flex-wrap: nowrap; margin-left: 0; flex: none; }
+  .agent-root .legacy-editor .ce-ask { display: none; }
+  .agent-root .legacy-editor .cebody { grid-template-rows: minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr) !important; }
+  .agent-root .legacy-editor .ceside { max-height: 30dvh; overflow-y: auto; border-top: 1px solid var(--color-separator-border); border-radius: 16px 16px 0 0; box-shadow: 0 -8px 24px -16px rgb(0 0 0 / 0.25); }
+  .agent-root .legacy-editor .ceside .cs { margin: 8px; }
+}
+/* QA minors: the LinkedIn preview avatar stays visible in dark; comment threads' status dot sits in line with its text;
+ * empty guidance text keeps its padding. */
+.agent-root :is(.legacy, .legacy-editor) .rp-av { background: var(--color-background-tertiary-default); color: var(--color-text-primary); }
+.agent-root :is(.legacy, .legacy-editor) .thread .row { align-items: center; }
+.agent-root .legacy-editor .ceside > .small.dim, .agent-root .legacy-editor .ceside > p { padding-left: 16px; padding-right: 16px; }
+/* Phone editor, (a test run re-walk): the header fits one row (status dot only, Approve without its count: the chip
+ * says it), the toolbar is one scrolling row, and the guidelines are a bottom sheet closed to one bar until opened. */
+.agent-root .legacy-editor .ce-sheetbar { display: none; }
+@media (max-width: 1023px) {
+  .agent-root .legacy-editor .ce .cetop .ce-status :is(.st, span) { font-size: 0; gap: 0; }
+  .agent-root .legacy-editor .ce .cetop .ce-status { flex: none; }
+  .agent-root .legacy-editor .ce .cetop .ce-fixn { display: none; }
+  .agent-root .legacy-editor .ce .cetop > .row:first-child { overflow: visible; }
+  .agent-root .legacy-editor .cetool { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  .agent-root .legacy-editor .cetool > * { flex: none; }
+  .agent-root .legacy-editor .ce-sheetbar {
+    display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 6px 16px 8px; border: 0; background: none;
+    position: relative; cursor: pointer; white-space: nowrap; font: 400 0.875rem/1.25rem var(--sans); color: var(--color-text-secondary); text-align: start;
+  }
+  .agent-root .legacy-editor .ce-sheetbar b { color: var(--color-text-primary); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .agent-root .legacy-editor .ce-sheetbar em { font-style: normal; color: var(--gtm-amber-text); }
+  .agent-root .legacy-editor .ce-sheetbar .dim { color: var(--color-text-tertiary); font-size: 0.8125rem; }
+  .agent-root .legacy-editor .ce-sheetgrip { position: absolute; top: 4px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--color-separator-border); }
+  .agent-root .legacy-editor .ceside { max-height: 55dvh; }
+  .agent-root .legacy-editor .ceside.ce-sheet-min { max-height: none; overflow: hidden; }
+  .agent-root .legacy-editor .ceside.ce-sheet-min > :not(.ce-sheetbar) { display: none !important; }
+}
+/* QA2: the editor header in the frame. The status dot sits in line with its words, the back button isn't clipped, the
+ * toolbar stays one scrolling row at any width, the SEO fields get room under the sticky toolbar. */
+.agent-root .legacy-editor .cetop .status { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.agent-root .legacy-editor .cetop .status i { flex: none; }
+.agent-root .legacy-editor .cetop { padding-left: 4px; }
+.agent-root .legacy-editor .cetop .ceback { flex: none; }
+.agent-root .legacy-editor .cetool { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.agent-root .legacy-editor .cetool > * { flex: none; }
+.agent-root .legacy-editor .ceseo-edit { margin-top: 12px; }
+/* The read-only (approved) view's guideline numbers keep their own cell. */
+.agent-root .legacy-editor .ceside-ro { min-width: 0; }
+.agent-root .legacy-editor .ceside-ro :is(.cs-stats, .csstats, .stats) { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+/* Old dialogs opened inside the frame (portalled into .agent-root): above everything, frame colours. */
+.agent-root .legacy-overlay { position: fixed; inset: 0; z-index: 80; pointer-events: none; }
+.agent-root .legacy-overlay > * { pointer-events: auto; }
+/* Phone editor: the guidelines bar sits on the bottom edge (QA2: an empty strip under it). */
+@media (max-width: 1023px) {
+  .agent-root div:has(> .legacy-editor) { padding-bottom: 0; }
+  .agent-root .legacy-editor .ce-sheetbar { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 1023px) {
+  .agent-root div:has(> .legacy-editor) { min-height: 100%; }
+  .agent-root .legacy-editor { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .agent-root .legacy-editor > .ce { flex: 1 1 auto; }
+}
+/* The content-structure cells keep their labels inside, wrapping to 2 columns when the side panel is narrow (QA2:
+ * "PARAGRAPHS" ran into the IMAGES cell in the read-only view); the side tabs get room between them. */
+.agent-root :is(.legacy, .legacy-editor) .cg-struct { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.agent-root :is(.legacy, .legacy-editor) .cg-cell { min-width: 0; }
+.agent-root :is(.legacy, .legacy-editor) .cg-cell .tiny:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent-root .legacy-editor .ceside-ro .cetabs { gap: 2px; }
+.agent-root .legacy-editor .ceside-ro .cetabs button { padding-inline: 6px; }
+
+/* ======================================================================================================================
+ * Ghost-style editor. Copied from Ghost's editor and post settings
+ * (ghost.org/help/post-settings/ screenshot; ghost.org/help/using-the-editor/ formatting GIF and card menu):
+ * a quiet top bar ("‹ Posts  Draft - Saved" left, actions right, a sidebar toggle), one white canvas with a centred
+ * ~720px column, a big plain title over the body, no boxes; a floating toolbar on selected text; a round "+"
+ * SPEC decision 8: the body is plain Inter, not a serif — one calm, clean, neat column.
+ * on the empty line opening a card menu ("PRIMARY" label, icon + name rows); a word count in the corner; a right-hand
+ * settings sidebar with a title, plain sections and divided rows with chevrons.
+ * ==================================================================================================================== */
+.agent-root .legacy-editor .gh { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--color-background-primary-default); border-radius: 16px; overflow: hidden; }
+.agent-root .legacy-editor .gh-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 8px 16px 8px 20px; flex: none; }
+.agent-root .legacy-editor .gh-left, .agent-root .legacy-editor .gh-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.agent-root .legacy-editor .gh-left { gap: 16px; }
+.agent-root .legacy-editor .gh-back { border: 0; background: none; cursor: pointer; font: 500 0.9375rem/1.25rem var(--sans); color: var(--color-text-primary); padding: 6px 4px; border-radius: 8px; white-space: nowrap; }
+.agent-root .legacy-editor .gh-back:hover { background: var(--color-background-secondary-default); }
+.agent-root .legacy-editor .gh-status { font: 400 0.9375rem/1.25rem var(--sans); color: var(--color-text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.agent-root .legacy-editor .gh-mode { display: inline-flex; padding: 2px; border-radius: 9px; background: var(--color-background-secondary-default); }
+.agent-root .legacy-editor .gh-mode button { border: 0; background: none; cursor: pointer; padding: 4px 10px; border-radius: 7px; font: 500 0.8125rem/1.25rem var(--sans); color: var(--color-text-tertiary); }
+.agent-root .legacy-editor .gh-mode button.on { background: var(--color-background-primary-default); color: var(--color-text-primary); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+.agent-root .legacy-editor .gh-icon { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 0; border-radius: 8px; background: none; cursor: pointer; color: var(--color-text-secondary); }
+.agent-root .legacy-editor .gh-icon:hover { background: var(--color-background-secondary-default); color: var(--color-text-primary); }
+.agent-root .legacy-editor .gh-fix { border: 0; cursor: pointer; height: 28px; padding: 0 10px; border-radius: 999px; font: 500 0.8125rem/1 var(--sans); background: var(--gtm-amber-bg); color: var(--gtm-amber-text); white-space: nowrap; }
+.agent-root .legacy-editor .gh-right .btn { height: 34px; border-radius: 9px; white-space: nowrap; }
+.agent-root .legacy-editor .gh-sidebtn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 8px; border: 0; border-radius: 9px; background: none; cursor: pointer; color: var(--color-text-secondary); }
+.agent-root .legacy-editor .gh-sidebtn:hover, .agent-root .legacy-editor .gh-sidebtn.on { background: var(--color-background-secondary-default); color: var(--color-text-primary); }
+.agent-root .legacy-editor .gh-sidebtn b { font: 600 0.75rem/1 var(--sans); padding: 3px 6px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+.agent-root .legacy-editor .gh-sidebtn b.ok { background: var(--gtm-good-bg); color: var(--gtm-good-text); }
+.agent-root .legacy-editor .gh-sidebtn b.wn { background: var(--gtm-amber-bg); color: var(--gtm-amber-text); }
+.agent-root .legacy-editor .gh-sidebtn b.er { background: color-mix(in srgb, var(--color-text-error-primary) 14%, transparent); color: var(--color-text-error-primary); }
+.agent-root .legacy-editor .gh-toc-wrap { position: relative; }
+.agent-root .legacy-editor .gh-toc { position: absolute; right: 0; top: 40px; z-index: 30; width: 300px; max-height: 60vh; overflow: auto; padding: 6px; border-radius: 12px; background: var(--color-background-primary-default); box-shadow: 0 0 0 1px var(--color-separator-border), 0 12px 32px -12px rgb(0 0 0 / 0.25); }
+.agent-root .legacy-editor .gh-toc button { display: flex; width: 100%; gap: 8px; justify-content: space-between; border: 0; background: none; cursor: pointer; padding: 8px 10px; border-radius: 8px; text-align: start; font: 400 0.875rem/1.25rem var(--sans); color: var(--color-text-secondary); }
+.agent-root .legacy-editor .gh-toc button:hover, .agent-root .legacy-editor .gh-toc button.on { background: var(--color-background-secondary-default); color: var(--color-text-primary); }
+.agent-root .legacy-editor .gh-toc .dim { color: var(--color-text-tertiary); font-variant-numeric: tabular-nums; }
+
+.agent-root .legacy-editor .gh-body { display: flex; flex: 1 1 auto; min-height: 0; }
+.agent-root .legacy-editor .gh-canvas { position: relative; flex: 1 1 auto; min-width: 0; overflow: auto; }
+.agent-root .legacy-editor .gh-col { max-width: 760px; margin: 0 auto; padding: 56px 72px 96px; }
+/* Inter throughout, including the body (SPEC decision 8). One column, Ghost's measure: ~68 characters at 18px. */
+.agent-root .legacy-editor .gh-paper { background: none; box-shadow: none; border-radius: 0; padding: 0; max-width: none; margin: 0; font-family: var(--sans); font-size: 1.125rem; line-height: 1.75; letter-spacing: -0.003em; color: var(--color-text-primary); }
+.agent-root .legacy-editor .gh-paper h1 { font-family: var(--sans); font-size: 2.75rem; line-height: 1.12; letter-spacing: -0.025em; font-weight: 700; margin: 0 0 28px; color: var(--color-text-primary); }
+.agent-root .legacy-editor .gh-paper h2 { font-family: var(--sans); font-size: 1.75rem; line-height: 1.25; letter-spacing: -0.015em; font-weight: 700; margin: 40px 0 12px; color: var(--color-text-primary); }
+.agent-root .legacy-editor .gh-paper .blk { position: relative; margin: 0 0 22px; padding: 0; border-radius: 0; background: none !important; outline: none !important; box-shadow: none !important; }
+.agent-root .legacy-editor .gh-paper .blk::after { content: none !important; }
+.agent-root .legacy-editor .gh-paper .blk.gh-red > :not(.gh-dot):not(.gh-plus-wrap):not(.chip) { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--color-text-error-primary) 55%, transparent); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.agent-root .legacy-editor .gh-paper .blk.gh-amber > :not(.gh-dot):not(.gh-plus-wrap):not(.chip) { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--gtm-amber-text) 45%, transparent); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.agent-root .legacy-editor .gh-paper .blk.gh-changed { box-shadow: -18px 0 0 -16px var(--gtm-good-text) !important; }
+.agent-root .legacy-editor .gh-paper .blk.c-on { box-shadow: -18px 0 0 -16px var(--color-accent-500, #2563eb) !important; }
+.agent-root .legacy-editor .gh-paper .pin { display: none; }
+.agent-root .legacy-editor .gh-dot { position: absolute; left: -40px; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; cursor: pointer; font: 600 0.6875rem/1 var(--sans); background: color-mix(in srgb, var(--color-text-error-primary) 14%, transparent); color: var(--color-text-error-primary); }
+.agent-root .legacy-editor .gh-dot.amber { background: var(--gtm-amber-bg); color: var(--gtm-amber-text); }
+.agent-root .legacy-editor .gh-dot.note { background: var(--color-background-secondary-default); color: var(--color-text-secondary); }
+.agent-root .legacy-editor .gh-hint, .agent-root .legacy-editor .gh-paper .ce-ph:empty::before { color: var(--color-text-tertiary); }
+.agent-root .legacy-editor .gh-paper .ce-ph:empty::before { content: attr(data-ph); pointer-events: none; }
+.agent-root .legacy-editor .gh-paper .ce-ph { border: 0 !important; background: none !important; min-height: 1.5em; padding: 0 !important; }
+.agent-root .legacy-editor .gh-plus-wrap { position: absolute; left: -52px; top: 0; z-index: 5; }
+.agent-root .legacy-editor .gh-plus { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; cursor: pointer; background: var(--color-background-primary-default); border: 1px solid var(--color-separator-border); color: var(--color-text-secondary); transition: transform .15s; }
+.agent-root .legacy-editor .gh-plus.on { transform: rotate(45deg); }
+.agent-root .legacy-editor .gh-cards { position: absolute; left: 44px; top: -6px; width: 240px; padding: 8px; border-radius: 10px; background: var(--color-background-primary-default); box-shadow: 0 0 0 1px var(--color-separator-border), 0 16px 40px -12px rgb(0 0 0 / 0.22); display: flex; flex-direction: column; font-family: var(--sans); }
+.agent-root .legacy-editor .gh-cards-h { padding: 6px 10px 4px; font: 600 0.6875rem/1rem var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-tertiary); }
+.agent-root .legacy-editor .gh-cards button { display: flex; align-items: center; gap: 12px; border: 0; background: none; cursor: pointer; padding: 8px 10px; border-radius: 8px; text-align: start; font: 400 0.9375rem/1.25rem var(--sans); color: var(--color-text-primary); }
+.agent-root .legacy-editor .gh-cards button:hover { background: var(--color-background-secondary-default); }
+.agent-root .legacy-editor .gh-cards button.del { color: var(--color-text-error-primary); margin-top: 4px; border-top: 1px solid var(--color-separator-border); border-radius: 0 0 8px 8px; }
+.agent-root .legacy-editor .gh-ci { display: inline-flex; color: var(--color-text-secondary); }
+.agent-root .legacy-editor .gh-facts { margin-top: 24px; font-family: var(--sans); }
+.agent-root .legacy-editor .gh-count { position: sticky; bottom: 14px; left: 20px; display: inline-flex; align-items: center; gap: 12px; margin: 0 0 14px 20px; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--color-background-primary-default) 88%, transparent); font: 400 0.8125rem/1.25rem var(--sans); color: var(--color-text-tertiary); font-variant-numeric: tabular-nums; }
+.agent-root .legacy-editor .gh-count button { border: 0; background: none; cursor: pointer; font: inherit; color: var(--color-text-secondary); text-decoration: underline; text-underline-offset: 3px; }
+
+.agent-root .legacy-editor .gh-side { flex: none; width: 360px; border-left: 1px solid var(--color-separator-border); display: flex; flex-direction: column; min-height: 0; background: var(--color-background-primary-default); }
+.agent-root .legacy-editor .gh-side-h { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 8px 12px 8px 20px; flex: none; }
+.agent-root .legacy-editor .gh-side-h b { font: 600 1.0625rem/1.5rem var(--sans); color: var(--color-text-primary); }
+.agent-root .legacy-editor .gh-sub { border: 0; background: none; cursor: pointer; padding: 6px 4px; font: 600 1rem/1.5rem var(--sans); color: var(--color-text-primary); }
+.agent-root .legacy-editor .gh-side-b { flex: 1 1 auto; overflow: auto; padding: 0 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+.agent-root .legacy-editor .gh-side-b .cs { box-shadow: none; border: 1px solid var(--color-separator-border); border-radius: 12px; margin: 0; }
+.agent-root .legacy-editor .gh-side-b .ctab { padding: 0; gap: 12px; }
+.agent-root .legacy-editor .gh-side-b .ctab .card, .agent-root .legacy-editor .gh-side-b .ctab .thread { box-shadow: none; border: 0; border-bottom: 1px solid var(--color-separator-border); border-radius: 0; padding: 12px 0; background: none; }
+.agent-root .legacy-editor .gh-rows { display: flex; flex-direction: column; margin: 0 -20px; border-top: 1px solid var(--color-separator-border); }
+.agent-root .legacy-editor .gh-row { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 20px; border: 0; border-bottom: 1px solid var(--color-separator-border); background: none; cursor: pointer; text-align: start; font: 500 0.9375rem/1.25rem var(--sans); color: var(--color-text-primary); }
+.agent-root .legacy-editor .gh-row:hover { background: var(--color-background-secondary-default); }
+.agent-root .legacy-editor .gh-row .grow { flex: 1 1 auto; }
+.agent-root .legacy-editor .gh-row .dim, .agent-root .legacy-editor .gh-n { color: var(--color-text-tertiary); font: 400 0.8125rem/1rem var(--sans); }
+.agent-root .legacy-editor .gh-n.r { color: var(--gtm-amber-text); font-weight: 500; }
+.agent-root .legacy-editor .gh-n.ok { color: var(--gtm-good-text); }
+.agent-root .legacy-editor .gh-side-b .ceseo-edit { margin: 0; padding: 0; border: 0; box-shadow: none; background: none; }
+
+.agent-root .legacy-editor .gh-bar { position: fixed; z-index: 60; transform: translate(-50%, -100%); display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 10px; background: var(--color-background-primary-default); box-shadow: 0 0 0 1px var(--color-separator-border), 0 8px 24px -8px rgb(0 0 0 / 0.25); font-family: var(--sans); }
+.agent-root .legacy-editor .gh-bar button { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px; padding: 0 8px; border: 0; border-radius: 7px; background: none; cursor: pointer; font: 500 0.8125rem/1 var(--sans); color: var(--color-text-secondary); }
+.agent-root .legacy-editor .gh-bar button:hover, .agent-root .legacy-editor .gh-bar button.on { background: var(--color-background-secondary-default); color: var(--color-text-primary); }
+.agent-root .legacy-editor .gh-bar i { width: 1px; height: 18px; margin: 0 4px; background: var(--color-separator-border); }
+
+@media (max-width: 1023px) {
+  .agent-root .legacy-editor .gh { border-radius: 0; }
+  .agent-root .legacy-editor .gh-top { padding: 6px 8px; gap: 6px; }
+  .agent-root .legacy-editor .gh-left { gap: 6px; }
+  .agent-root .legacy-editor :is(.gh-mode, .gh-ask, .gh-toc-wrap) { display: none; }
+  .agent-root .legacy-editor .gh-col { padding: 28px 20px 96px 32px; }
+  .agent-root .legacy-editor .gh-paper { font-size: 1.0625rem; }
+  .agent-root .legacy-editor .gh-paper h1 { font-size: 1.875rem; margin-bottom: 18px; }
+  .agent-root .legacy-editor .gh-paper h2 { font-size: 1.375rem; margin-top: 28px; }
+  .agent-root .legacy-editor .gh-dot { left: -28px; width: 20px; height: 20px; }
+  .agent-root .legacy-editor .gh-plus-wrap { left: -36px; }
+  .agent-root .legacy-editor .gh-plus { width: 28px; height: 28px; }
+  .agent-root .legacy-editor .gh-cards { left: 0; top: 34px; }
+  /* The settings become a bottom sheet. */
+  .agent-root .legacy-editor .gh-side { position: fixed; left: 0; right: 0; bottom: 0; width: auto; height: 72dvh; z-index: 50; border-left: 0; border-radius: 18px 18px 0 0; box-shadow: 0 -12px 40px -12px rgb(0 0 0 / 0.35); padding-bottom: env(safe-area-inset-bottom); }
+}
+.agent-root .legacy-editor .gh-count { position: absolute; bottom: 14px; left: 16px; margin: 0; pointer-events: none; }
+.agent-root .legacy-editor .gh-canvas { position: relative; }
+.agent-root .legacy-editor .gh-body { position: relative; }
+/* The word count pill sits in the canvas margin only when there is a margin; otherwise it's part of the status. */
+.agent-root .legacy-editor .gh { container-type: inline-size; }
+.agent-root .legacy-editor .gh-status-words { display: none; }
+@container (max-width: 1320px) {
+  .agent-root .legacy-editor .gh-count { display: none; }
+  .agent-root .legacy-editor .gh-status-words { display: inline; }
+}
+@media (max-width: 1023px) {
+  /*: the ⋯ menu stays on a phone or tablet (comment, ask a teammate, SEO title, versions, share); the outline
+     jump list doesn't fit there, so its menu item goes. */
+  .agent-root .legacy-editor .gh-status, .agent-root .legacy-editor .cemenu .gh-outline-item { display: none; }
+  .agent-root .legacy-editor .gh-right .cemenu { right: 0; left: auto; max-width: calc(100vw - 24px); }
+}
+.agent-root .legacy-editor .gh-right { position: relative; }
+.agent-root .legacy-editor .gh-toc-wrap { position: absolute; right: 0; top: 0; }
+.agent-root .legacy-editor .gh-commenting { background: color-mix(in srgb, var(--color-accent-500, #2563eb) 12%, transparent); color: var(--color-accent-600, #1d4ed8); }
+.agent-root .legacy-editor .gh-banner { margin: 8px 0 28px; padding: 12px 14px; border-radius: 14px; background: var(--color-background-secondary-default); font-family: var(--sans); }

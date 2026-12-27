@@ -1,0 +1,5012 @@
+{
+ "intents": [
+  {
+   "in": "Yes, sounds interesting. Can you send more info?",
+   "auto": false,
+   "out": {
+    "intent": "more_info",
+    "reason": "Asks for more"
+   }
+  },
+  {
+   "in": "Yes, sounds interesting. Can you send more info?",
+   "auto": true,
+   "out": {
+    "intent": "ooo",
+    "reason": "Automatic out-of-office reply"
+   }
+  },
+  {
+   "in": "Not interested, thanks.",
+   "auto": false,
+   "out": {
+    "intent": "no",
+    "reason": "Not interested"
+   }
+  },
+  {
+   "in": "Not interested, thanks.",
+   "auto": true,
+   "out": {
+    "intent": "ooo",
+    "reason": "Automatic out-of-office reply"
+   }
+  },
+  {
+   "in": "Please remove me from your list",
+   "auto": false,
+   "out": {
+    "intent": "opt_out",
+    "reason": "Asked to stop"
+   }
+  },
+  {
+   "in": "Please remove me from your list",
+   "auto": true,
+   "out": {
+    "intent": "ooo",
+    "reason": "Automatic out-of-office reply"
+   }
+  },
+  {
+   "in": "unsubscribe",
+   "auto": false,
+   "out": {
+    "intent": "opt_out",
+    "reason": "Asked to stop"
+   }
+  },
+  {
+   "in": "unsubscribe",
+   "auto": true,
+   "out": {
+    "intent": "ooo",
+    "reason": "Automatic out-of-office reply"
+   }
+  },
+  {
+   "in": "I'm out of the office until Monday. For urgent matters contact jane.doe@acme.com",
+   "auto": false,
+   "out": {
+    "intent": "ooo",
+    "reason": "Automatic out-of-office reply"
+   }
+  },
+  {
+   "in": "I'm out of the office until Monday. For urgent matters contact jane.doe@acme.com",
+   "auto": true,
+   "out": {
+    "intent": "ooo",
+    "reason": "Automatic out-of-office reply"
+   }
+  },
+  {
+   "in": "John no longer works here.",
+   "auto": false,
+   "out": {
+    "intent": "left",
+    "reason": "Left the company"
+   }
+  },
+  {
+   "in": "John no longer works here.",
+   "auto": true,
+   "out": {
+    "intent": "left",
+    "reason": "Left the company"
+   }
+  },
+  {
+   "in": "What does it cost?",
+   "auto": false,
+   "out": {
+    "intent": "price",
+    "reason": "Asks the price"
+   }
+  },
+  {
+   "in": "What does it cost?",
+   "auto": true,
+   "out": {
+    "intent": "ooo",
+    "reason": "Automatic out-of-office reply"
+   }
+  },
+  {
+   "in": "Let's book a call next Tuesday",
+   "auto": false,
+   "out": {
+    "intent": "meeting",
+    "reason": "Asks for a call or gives a time"
+   }
+  },
+  {
+   "in": "Let's book a call next Tuesday",
+   "auto": true,
+   "out": {
+    "intent": "ooo",
+    "reason": "Automatic out-of-office reply"
+   }
+  },
+  {
+   "in": "Not now, maybe in Q3",
+   "auto": false,
+   "out": {
+    "intent": "not_now",
+    "reason": "Maybe later"
+   }
+  },
+  {
+   "in": "Not now, maybe in Q3",
+   "auto": true,
+   "out": {
+    "intent": "ooo",
+    "reason": "Automatic out-of-office reply"
+   }
+  },
+  {
+   "in": "I'm not the right person, talk to Sarah Lee, our Head of Finance",
+   "auto": false,
+   "out": {
+    "intent": "wrong_person",
+    "reason": "Says someone else handles it"
+   }
+  },
+  {
+   "in": "I'm not the right person, talk to Sarah Lee, our Head of Finance",
+   "auto": true,
+   "out": {
+    "intent": "ooo",
+    "reason": "Automatic out-of-office reply"
+   }
+  },
+  {
+   "in": "pass",
+   "auto": false,
+   "out": {
+    "intent": "opt_out",
+    "reason": "Asked to stop"
+   }
+  },
+  {
+   "in": "pass",
+   "auto": true,
+   "out": {
+    "intent": "ooo",
+    "reason": "Automatic out-of-office reply"
+   }
+  },
+  {
+   "in": "Sure, happy to chat",
+   "auto": false,
+   "out": {
+    "intent": "meeting",
+    "reason": "Asks for a call or gives a time"
+   }
+  },
+  {
+   "in": "Sure, happy to chat",
+   "auto": true,
+   "out": {
+    "intent": "ooo",
+    "reason": "Automatic out-of-office reply"
+   }
+  },
+  {
+   "in": "Hmm.",
+   "auto": false,
+   "out": {
+    "intent": "other",
+    "reason": "Unclear, needs a look"
+   }
+  },
+  {
+   "in": "Hmm.",
+   "auto": true,
+   "out": {
+    "intent": "ooo",
+    "reason": "Automatic out-of-office reply"
+   }
+  },
+  {
+   "in": "",
+   "auto": false,
+   "out": {
+    "intent": "other",
+    "reason": "Unclear, needs a look"
+   }
+  },
+  {
+   "in": "",
+   "auto": true,
+   "out": {
+    "intent": "ooo",
+    "reason": "Automatic out-of-office reply"
+   }
+  },
+  {
+   "in": "Automatic reply: on leave",
+   "auto": false,
+   "out": {
+    "intent": "ooo",
+    "reason": "Automatic out-of-office reply"
+   }
+  },
+  {
+   "in": "Automatic reply: on leave",
+   "auto": true,
+   "out": {
+    "intent": "ooo",
+    "reason": "Automatic out-of-office reply"
+   }
+  },
+  {
+   "in": "Can you send the deck?",
+   "auto": false,
+   "out": {
+    "intent": "more_info",
+    "reason": "Asks for more"
+   }
+  },
+  {
+   "in": "Can you send the deck?",
+   "auto": true,
+   "out": {
+    "intent": "ooo",
+    "reason": "Automatic out-of-office reply"
+   }
+  },
+  {
+   "in": "Wrong person, try mike@acme.io",
+   "auto": false,
+   "out": {
+    "intent": "wrong_person",
+    "reason": "Named mike@acme.io"
+   }
+  },
+  {
+   "in": "Wrong person, try mike@acme.io",
+   "auto": true,
+   "out": {
+    "intent": "ooo",
+    "reason": "Automatic out-of-office reply"
+   }
+  }
+ ],
+ "slots": [
+  {
+   "t": {
+    "hours_from": "09:00",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "timezone": "America/New_York"
+   },
+   "from": "2026-12-18T10:00:00Z",
+   "out": [
+    "Mon, Dec 21 at 10 AM ET",
+    "Tue, Dec 22 at 2 PM ET"
+   ]
+  },
+  {
+   "t": {
+    "hours_from": "09:00",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "timezone": "America/New_York"
+   },
+   "from": "2026-12-19T23:30:00Z",
+   "out": [
+    "Mon, Dec 21 at 10 AM ET",
+    "Tue, Dec 22 at 2 PM ET"
+   ]
+  },
+  {
+   "t": {
+    "hours_from": "09:00",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "timezone": "America/New_York"
+   },
+   "from": "2026-03-31T12:00:00Z",
+   "out": [
+    "Wed, Apr 1 at 10 AM ET",
+    "Thu, Apr 2 at 2 PM ET"
+   ]
+  },
+  {
+   "t": {
+    "hours_from": "09:00",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "timezone": "America/New_York"
+   },
+   "from": "2026-11-30T00:00:00Z",
+   "out": [
+    "Tue, Dec 1 at 10 AM ET",
+    "Wed, Dec 2 at 2 PM ET"
+   ]
+  },
+  {
+   "t": {
+    "hours_from": "10:30",
+    "days": [
+     1,
+     3,
+     5
+    ],
+    "timezone": "Europe/London"
+   },
+   "from": "2026-12-18T10:00:00Z",
+   "out": [
+    "Mon, Dec 21 at 11 AM UK time",
+    "Wed, Dec 23 at 3 PM UK time"
+   ]
+  },
+  {
+   "t": {
+    "hours_from": "10:30",
+    "days": [
+     1,
+     3,
+     5
+    ],
+    "timezone": "Europe/London"
+   },
+   "from": "2026-12-19T23:30:00Z",
+   "out": [
+    "Mon, Dec 21 at 11 AM UK time",
+    "Wed, Dec 23 at 3 PM UK time"
+   ]
+  },
+  {
+   "t": {
+    "hours_from": "10:30",
+    "days": [
+     1,
+     3,
+     5
+    ],
+    "timezone": "Europe/London"
+   },
+   "from": "2026-03-31T12:00:00Z",
+   "out": [
+    "Wed, Apr 1 at 11 AM UK time",
+    "Fri, Apr 3 at 3 PM UK time"
+   ]
+  },
+  {
+   "t": {
+    "hours_from": "10:30",
+    "days": [
+     1,
+     3,
+     5
+    ],
+    "timezone": "Europe/London"
+   },
+   "from": "2026-11-30T00:00:00Z",
+   "out": [
+    "Wed, Dec 2 at 11 AM UK time",
+    "Fri, Dec 4 at 3 PM UK time"
+   ]
+  },
+  {
+   "t": {
+    "hours_from": "08:00",
+    "days": [
+     0,
+     6
+    ],
+    "timezone": "Asia/Kolkata"
+   },
+   "from": "2026-12-18T10:00:00Z",
+   "out": [
+    "Sat, Dec 19 at 9 AM Asia/Kolkata",
+    "Sun, Dec 20 at 1 PM Asia/Kolkata"
+   ]
+  },
+  {
+   "t": {
+    "hours_from": "08:00",
+    "days": [
+     0,
+     6
+    ],
+    "timezone": "Asia/Kolkata"
+   },
+   "from": "2026-12-19T23:30:00Z",
+   "out": [
+    "Sun, Dec 20 at 9 AM Asia/Kolkata",
+    "Sat, Dec 26 at 1 PM Asia/Kolkata"
+   ]
+  },
+  {
+   "t": {
+    "hours_from": "08:00",
+    "days": [
+     0,
+     6
+    ],
+    "timezone": "Asia/Kolkata"
+   },
+   "from": "2026-03-31T12:00:00Z",
+   "out": [
+    "Sat, Apr 4 at 9 AM Asia/Kolkata",
+    "Sun, Apr 5 at 1 PM Asia/Kolkata"
+   ]
+  },
+  {
+   "t": {
+    "hours_from": "08:00",
+    "days": [
+     0,
+     6
+    ],
+    "timezone": "Asia/Kolkata"
+   },
+   "from": "2026-11-30T00:00:00Z",
+   "out": [
+    "Sat, Dec 5 at 9 AM Asia/Kolkata",
+    "Sun, Dec 6 at 1 PM Asia/Kolkata"
+   ]
+  }
+ ],
+ "snooze": [
+  {
+   "in": "Try me in Q1",
+   "from": "2026-12-18T10:00:00Z",
+   "out": "2027-01-01"
+  },
+  {
+   "in": "Try me in Q1",
+   "from": "2026-12-19T23:30:00Z",
+   "out": "2027-01-01"
+  },
+  {
+   "in": "Try me in Q1",
+   "from": "2026-03-31T12:00:00Z",
+   "out": "2027-01-01"
+  },
+  {
+   "in": "Try me in Q1",
+   "from": "2026-11-30T00:00:00Z",
+   "out": "2027-01-01"
+  },
+  {
+   "in": "maybe q3",
+   "from": "2026-12-18T10:00:00Z",
+   "out": "2027-07-01"
+  },
+  {
+   "in": "maybe q3",
+   "from": "2026-12-19T23:30:00Z",
+   "out": "2027-07-01"
+  },
+  {
+   "in": "maybe q3",
+   "from": "2026-03-31T12:00:00Z",
+   "out": "2026-07-01"
+  },
+  {
+   "in": "maybe q3",
+   "from": "2026-11-30T00:00:00Z",
+   "out": "2027-07-01"
+  },
+  {
+   "in": "next month please",
+   "from": "2026-12-18T10:00:00Z",
+   "out": "2027-01-01"
+  },
+  {
+   "in": "next month please",
+   "from": "2026-12-19T23:30:00Z",
+   "out": "2027-01-01"
+  },
+  {
+   "in": "next month please",
+   "from": "2026-03-31T12:00:00Z",
+   "out": "2026-04-01"
+  },
+  {
+   "in": "next month please",
+   "from": "2026-11-30T00:00:00Z",
+   "out": "2026-12-01"
+  },
+  {
+   "in": "next year",
+   "from": "2026-12-18T10:00:00Z",
+   "out": "2027-01-15"
+  },
+  {
+   "in": "next year",
+   "from": "2026-12-19T23:30:00Z",
+   "out": "2027-01-15"
+  },
+  {
+   "in": "next year",
+   "from": "2026-03-31T12:00:00Z",
+   "out": "2027-01-15"
+  },
+  {
+   "in": "next year",
+   "from": "2026-11-30T00:00:00Z",
+   "out": "2027-01-15"
+  },
+  {
+   "in": "next quarter",
+   "from": "2026-12-18T10:00:00Z",
+   "out": "2027-03-01"
+  },
+  {
+   "in": "next quarter",
+   "from": "2026-12-19T23:30:00Z",
+   "out": "2027-03-01"
+  },
+  {
+   "in": "next quarter",
+   "from": "2026-03-31T12:00:00Z",
+   "out": "2026-06-01"
+  },
+  {
+   "in": "next quarter",
+   "from": "2026-11-30T00:00:00Z",
+   "out": "2027-02-01"
+  },
+  {
+   "in": "not now",
+   "from": "2026-12-18T10:00:00Z",
+   "out": "2027-03-18"
+  },
+  {
+   "in": "not now",
+   "from": "2026-12-19T23:30:00Z",
+   "out": "2027-03-19"
+  },
+  {
+   "in": "not now",
+   "from": "2026-03-31T12:00:00Z",
+   "out": "2026-06-29"
+  },
+  {
+   "in": "not now",
+   "from": "2026-11-30T00:00:00Z",
+   "out": "2027-02-28"
+  },
+  {
+   "in": "Q4 works",
+   "from": "2026-12-18T10:00:00Z",
+   "out": "2027-10-01"
+  },
+  {
+   "in": "Q4 works",
+   "from": "2026-12-19T23:30:00Z",
+   "out": "2027-10-01"
+  },
+  {
+   "in": "Q4 works",
+   "from": "2026-03-31T12:00:00Z",
+   "out": "2026-10-01"
+  },
+  {
+   "in": "Q4 works",
+   "from": "2026-11-30T00:00:00Z",
+   "out": "2027-10-01"
+  },
+  {
+   "in": "q5 nope",
+   "from": "2026-12-18T10:00:00Z",
+   "out": "2027-03-18"
+  },
+  {
+   "in": "q5 nope",
+   "from": "2026-12-19T23:30:00Z",
+   "out": "2027-03-19"
+  },
+  {
+   "in": "q5 nope",
+   "from": "2026-03-31T12:00:00Z",
+   "out": "2026-06-29"
+  },
+  {
+   "in": "q5 nope",
+   "from": "2026-11-30T00:00:00Z",
+   "out": "2027-02-28"
+  }
+ ],
+ "bookings": [
+  {
+   "in": {
+    "event": "invitee.created",
+    "payload": {
+     "email": "Ana@Acme.com",
+     "name": "Ana Diaz",
+     "uri": "https://cal/1",
+     "scheduled_event": {
+      "start_time": "2026-12-20T15:00:00Z"
+     },
+     "questions_and_answers": [
+      {
+       "question": "Company name",
+       "answer": " Acme Inc "
+      }
+     ]
+    }
+   },
+   "out": {
+    "source": "calendly",
+    "b": {
+     "externalId": "https://cal/1",
+     "email": "ana@acme.com",
+     "name": "Ana Diaz",
+     "startsAt": "2026-12-20T15:00:00Z",
+     "cancelled": false,
+     "company": "Acme Inc"
+    }
+   }
+  },
+  {
+   "in": {
+    "event": "invitee.canceled",
+    "payload": {
+     "email": "ana@acme.com",
+     "event": "ev-2",
+     "event_start_time": "2026-12-20T15:00:00Z"
+    }
+   },
+   "out": {
+    "source": "calendly",
+    "b": {
+     "externalId": "ev-2",
+     "email": "ana@acme.com",
+     "name": null,
+     "startsAt": "2026-12-20T15:00:00Z",
+     "cancelled": true,
+     "company": null
+    }
+   }
+  },
+  {
+   "in": {
+    "triggerEvent": "BOOKING_CREATED",
+    "payload": {
+     "uid": "u1",
+     "startTime": "2026-12-21T09:30:00Z",
+     "attendees": [
+      {
+       "email": "Bo@X.io",
+       "name": "Bo"
+      }
+     ],
+     "responses": {
+      "company": {
+       "label": "Your organisation",
+       "value": "X Labs"
+      }
+     }
+    }
+   },
+   "out": {
+    "source": "cal",
+    "b": {
+     "externalId": "u1",
+     "email": "bo@x.io",
+     "name": "Bo",
+     "startsAt": "2026-12-21T09:30:00Z",
+     "cancelled": false,
+     "company": "X Labs"
+    }
+   }
+  },
+  {
+   "in": {
+    "triggerEvent": "BOOKING_CANCELLED",
+    "payload": {
+     "bookingId": 42,
+     "startTime": "2026-12-21T09:30:00Z",
+     "attendees": [
+      {
+       "email": "bo@x.io"
+      }
+     ]
+    }
+   },
+   "out": {
+    "source": "cal",
+    "b": {
+     "externalId": "42",
+     "email": "bo@x.io",
+     "name": null,
+     "startsAt": "2026-12-21T09:30:00Z",
+     "cancelled": true,
+     "company": null
+    }
+   }
+  },
+  {
+   "in": {
+    "foo": 1
+   },
+   "out": null
+  },
+  {
+   "in": {
+    "event": "x"
+   },
+   "out": null
+  },
+  {
+   "in": {
+    "triggerEvent": "BOOKING_CREATED"
+   },
+   "out": null
+  }
+ ],
+ "reminders": [
+  {
+   "kind": "confirm",
+   "name": null,
+   "starts": "2026-12-20T15:00:00Z",
+   "video": "https://v/1",
+   "out": "you're booked for Sun, Dec 20, 3:00 PM UTC. Here's a 60-second intro before we talk: https://v/1"
+  },
+  {
+   "kind": "confirm",
+   "name": null,
+   "starts": "2026-12-21T00:05:00Z",
+   "video": null,
+   "out": "you're booked for Mon, Dec 21, 12:05 AM UTC. Looking forward to it."
+  },
+  {
+   "kind": "confirm",
+   "name": null,
+   "starts": "2026-07-04T12:30:00Z",
+   "video": null,
+   "out": "you're booked for Sat, Jul 4, 12:30 PM UTC. Looking forward to it."
+  },
+  {
+   "kind": "confirm",
+   "name": "Ana Diaz",
+   "starts": "2026-12-20T15:00:00Z",
+   "video": "https://v/1",
+   "out": "Hi Ana, you're booked for Sun, Dec 20, 3:00 PM UTC. Here's a 60-second intro before we talk: https://v/1"
+  },
+  {
+   "kind": "confirm",
+   "name": "Ana Diaz",
+   "starts": "2026-12-21T00:05:00Z",
+   "video": null,
+   "out": "Hi Ana, you're booked for Mon, Dec 21, 12:05 AM UTC. Looking forward to it."
+  },
+  {
+   "kind": "confirm",
+   "name": "Ana Diaz",
+   "starts": "2026-07-04T12:30:00Z",
+   "video": null,
+   "out": "Hi Ana, you're booked for Sat, Jul 4, 12:30 PM UTC. Looking forward to it."
+  },
+  {
+   "kind": "confirm",
+   "name": "  Bo",
+   "starts": "2026-12-20T15:00:00Z",
+   "video": "https://v/1",
+   "out": "you're booked for Sun, Dec 20, 3:00 PM UTC. Here's a 60-second intro before we talk: https://v/1"
+  },
+  {
+   "kind": "confirm",
+   "name": "  Bo",
+   "starts": "2026-12-21T00:05:00Z",
+   "video": null,
+   "out": "you're booked for Mon, Dec 21, 12:05 AM UTC. Looking forward to it."
+  },
+  {
+   "kind": "confirm",
+   "name": "  Bo",
+   "starts": "2026-07-04T12:30:00Z",
+   "video": null,
+   "out": "you're booked for Sat, Jul 4, 12:30 PM UTC. Looking forward to it."
+  },
+  {
+   "kind": "confirm",
+   "name": "Cy",
+   "starts": "2026-12-20T15:00:00Z",
+   "video": "https://v/1",
+   "out": "Hi Cy, you're booked for Sun, Dec 20, 3:00 PM UTC. Here's a 60-second intro before we talk: https://v/1"
+  },
+  {
+   "kind": "confirm",
+   "name": "Cy",
+   "starts": "2026-12-21T00:05:00Z",
+   "video": null,
+   "out": "Hi Cy, you're booked for Mon, Dec 21, 12:05 AM UTC. Looking forward to it."
+  },
+  {
+   "kind": "confirm",
+   "name": "Cy",
+   "starts": "2026-07-04T12:30:00Z",
+   "video": null,
+   "out": "Hi Cy, you're booked for Sat, Jul 4, 12:30 PM UTC. Looking forward to it."
+  },
+  {
+   "kind": "24h",
+   "name": null,
+   "starts": "2026-12-20T15:00:00Z",
+   "video": "https://v/1",
+   "out": "a reminder that we're meeting tomorrow, Sun, Dec 20, 3:00 PM UTC."
+  },
+  {
+   "kind": "24h",
+   "name": null,
+   "starts": "2026-12-21T00:05:00Z",
+   "video": null,
+   "out": "a reminder that we're meeting tomorrow, Mon, Dec 21, 12:05 AM UTC."
+  },
+  {
+   "kind": "24h",
+   "name": null,
+   "starts": "2026-07-04T12:30:00Z",
+   "video": null,
+   "out": "a reminder that we're meeting tomorrow, Sat, Jul 4, 12:30 PM UTC."
+  },
+  {
+   "kind": "24h",
+   "name": "Ana Diaz",
+   "starts": "2026-12-20T15:00:00Z",
+   "video": "https://v/1",
+   "out": "Hi Ana, a reminder that we're meeting tomorrow, Sun, Dec 20, 3:00 PM UTC."
+  },
+  {
+   "kind": "24h",
+   "name": "Ana Diaz",
+   "starts": "2026-12-21T00:05:00Z",
+   "video": null,
+   "out": "Hi Ana, a reminder that we're meeting tomorrow, Mon, Dec 21, 12:05 AM UTC."
+  },
+  {
+   "kind": "24h",
+   "name": "Ana Diaz",
+   "starts": "2026-07-04T12:30:00Z",
+   "video": null,
+   "out": "Hi Ana, a reminder that we're meeting tomorrow, Sat, Jul 4, 12:30 PM UTC."
+  },
+  {
+   "kind": "24h",
+   "name": "  Bo",
+   "starts": "2026-12-20T15:00:00Z",
+   "video": "https://v/1",
+   "out": "a reminder that we're meeting tomorrow, Sun, Dec 20, 3:00 PM UTC."
+  },
+  {
+   "kind": "24h",
+   "name": "  Bo",
+   "starts": "2026-12-21T00:05:00Z",
+   "video": null,
+   "out": "a reminder that we're meeting tomorrow, Mon, Dec 21, 12:05 AM UTC."
+  },
+  {
+   "kind": "24h",
+   "name": "  Bo",
+   "starts": "2026-07-04T12:30:00Z",
+   "video": null,
+   "out": "a reminder that we're meeting tomorrow, Sat, Jul 4, 12:30 PM UTC."
+  },
+  {
+   "kind": "24h",
+   "name": "Cy",
+   "starts": "2026-12-20T15:00:00Z",
+   "video": "https://v/1",
+   "out": "Hi Cy, a reminder that we're meeting tomorrow, Sun, Dec 20, 3:00 PM UTC."
+  },
+  {
+   "kind": "24h",
+   "name": "Cy",
+   "starts": "2026-12-21T00:05:00Z",
+   "video": null,
+   "out": "Hi Cy, a reminder that we're meeting tomorrow, Mon, Dec 21, 12:05 AM UTC."
+  },
+  {
+   "kind": "24h",
+   "name": "Cy",
+   "starts": "2026-07-04T12:30:00Z",
+   "video": null,
+   "out": "Hi Cy, a reminder that we're meeting tomorrow, Sat, Jul 4, 12:30 PM UTC."
+  },
+  {
+   "kind": "4h",
+   "name": null,
+   "starts": "2026-12-20T15:00:00Z",
+   "video": "https://v/1",
+   "out": "see you later today, Sun, Dec 20, 3:00 PM UTC."
+  },
+  {
+   "kind": "4h",
+   "name": null,
+   "starts": "2026-12-21T00:05:00Z",
+   "video": null,
+   "out": "see you later today, Mon, Dec 21, 12:05 AM UTC."
+  },
+  {
+   "kind": "4h",
+   "name": null,
+   "starts": "2026-07-04T12:30:00Z",
+   "video": null,
+   "out": "see you later today, Sat, Jul 4, 12:30 PM UTC."
+  },
+  {
+   "kind": "4h",
+   "name": "Ana Diaz",
+   "starts": "2026-12-20T15:00:00Z",
+   "video": "https://v/1",
+   "out": "Hi Ana, see you later today, Sun, Dec 20, 3:00 PM UTC."
+  },
+  {
+   "kind": "4h",
+   "name": "Ana Diaz",
+   "starts": "2026-12-21T00:05:00Z",
+   "video": null,
+   "out": "Hi Ana, see you later today, Mon, Dec 21, 12:05 AM UTC."
+  },
+  {
+   "kind": "4h",
+   "name": "Ana Diaz",
+   "starts": "2026-07-04T12:30:00Z",
+   "video": null,
+   "out": "Hi Ana, see you later today, Sat, Jul 4, 12:30 PM UTC."
+  },
+  {
+   "kind": "4h",
+   "name": "  Bo",
+   "starts": "2026-12-20T15:00:00Z",
+   "video": "https://v/1",
+   "out": "see you later today, Sun, Dec 20, 3:00 PM UTC."
+  },
+  {
+   "kind": "4h",
+   "name": "  Bo",
+   "starts": "2026-12-21T00:05:00Z",
+   "video": null,
+   "out": "see you later today, Mon, Dec 21, 12:05 AM UTC."
+  },
+  {
+   "kind": "4h",
+   "name": "  Bo",
+   "starts": "2026-07-04T12:30:00Z",
+   "video": null,
+   "out": "see you later today, Sat, Jul 4, 12:30 PM UTC."
+  },
+  {
+   "kind": "4h",
+   "name": "Cy",
+   "starts": "2026-12-20T15:00:00Z",
+   "video": "https://v/1",
+   "out": "Hi Cy, see you later today, Sun, Dec 20, 3:00 PM UTC."
+  },
+  {
+   "kind": "4h",
+   "name": "Cy",
+   "starts": "2026-12-21T00:05:00Z",
+   "video": null,
+   "out": "Hi Cy, see you later today, Mon, Dec 21, 12:05 AM UTC."
+  },
+  {
+   "kind": "4h",
+   "name": "Cy",
+   "starts": "2026-07-04T12:30:00Z",
+   "video": null,
+   "out": "Hi Cy, see you later today, Sat, Jul 4, 12:30 PM UTC."
+  },
+  {
+   "kind": "1h",
+   "name": null,
+   "starts": "2026-12-20T15:00:00Z",
+   "video": "https://v/1",
+   "out": "we're on in an hour."
+  },
+  {
+   "kind": "1h",
+   "name": null,
+   "starts": "2026-12-21T00:05:00Z",
+   "video": null,
+   "out": "we're on in an hour."
+  },
+  {
+   "kind": "1h",
+   "name": null,
+   "starts": "2026-07-04T12:30:00Z",
+   "video": null,
+   "out": "we're on in an hour."
+  },
+  {
+   "kind": "1h",
+   "name": "Ana Diaz",
+   "starts": "2026-12-20T15:00:00Z",
+   "video": "https://v/1",
+   "out": "Hi Ana, we're on in an hour."
+  },
+  {
+   "kind": "1h",
+   "name": "Ana Diaz",
+   "starts": "2026-12-21T00:05:00Z",
+   "video": null,
+   "out": "Hi Ana, we're on in an hour."
+  },
+  {
+   "kind": "1h",
+   "name": "Ana Diaz",
+   "starts": "2026-07-04T12:30:00Z",
+   "video": null,
+   "out": "Hi Ana, we're on in an hour."
+  },
+  {
+   "kind": "1h",
+   "name": "  Bo",
+   "starts": "2026-12-20T15:00:00Z",
+   "video": "https://v/1",
+   "out": "we're on in an hour."
+  },
+  {
+   "kind": "1h",
+   "name": "  Bo",
+   "starts": "2026-12-21T00:05:00Z",
+   "video": null,
+   "out": "we're on in an hour."
+  },
+  {
+   "kind": "1h",
+   "name": "  Bo",
+   "starts": "2026-07-04T12:30:00Z",
+   "video": null,
+   "out": "we're on in an hour."
+  },
+  {
+   "kind": "1h",
+   "name": "Cy",
+   "starts": "2026-12-20T15:00:00Z",
+   "video": "https://v/1",
+   "out": "Hi Cy, we're on in an hour."
+  },
+  {
+   "kind": "1h",
+   "name": "Cy",
+   "starts": "2026-12-21T00:05:00Z",
+   "video": null,
+   "out": "Hi Cy, we're on in an hour."
+  },
+  {
+   "kind": "1h",
+   "name": "Cy",
+   "starts": "2026-07-04T12:30:00Z",
+   "video": null,
+   "out": "Hi Cy, we're on in an hour."
+  },
+  {
+   "kind": "10m",
+   "name": null,
+   "starts": "2026-12-20T15:00:00Z",
+   "video": "https://v/1",
+   "out": "starting in 10 minutes. Same link as the invite."
+  },
+  {
+   "kind": "10m",
+   "name": null,
+   "starts": "2026-12-21T00:05:00Z",
+   "video": null,
+   "out": "starting in 10 minutes. Same link as the invite."
+  },
+  {
+   "kind": "10m",
+   "name": null,
+   "starts": "2026-07-04T12:30:00Z",
+   "video": null,
+   "out": "starting in 10 minutes. Same link as the invite."
+  },
+  {
+   "kind": "10m",
+   "name": "Ana Diaz",
+   "starts": "2026-12-20T15:00:00Z",
+   "video": "https://v/1",
+   "out": "Hi Ana, starting in 10 minutes. Same link as the invite."
+  },
+  {
+   "kind": "10m",
+   "name": "Ana Diaz",
+   "starts": "2026-12-21T00:05:00Z",
+   "video": null,
+   "out": "Hi Ana, starting in 10 minutes. Same link as the invite."
+  },
+  {
+   "kind": "10m",
+   "name": "Ana Diaz",
+   "starts": "2026-07-04T12:30:00Z",
+   "video": null,
+   "out": "Hi Ana, starting in 10 minutes. Same link as the invite."
+  },
+  {
+   "kind": "10m",
+   "name": "  Bo",
+   "starts": "2026-12-20T15:00:00Z",
+   "video": "https://v/1",
+   "out": "starting in 10 minutes. Same link as the invite."
+  },
+  {
+   "kind": "10m",
+   "name": "  Bo",
+   "starts": "2026-12-21T00:05:00Z",
+   "video": null,
+   "out": "starting in 10 minutes. Same link as the invite."
+  },
+  {
+   "kind": "10m",
+   "name": "  Bo",
+   "starts": "2026-07-04T12:30:00Z",
+   "video": null,
+   "out": "starting in 10 minutes. Same link as the invite."
+  },
+  {
+   "kind": "10m",
+   "name": "Cy",
+   "starts": "2026-12-20T15:00:00Z",
+   "video": "https://v/1",
+   "out": "Hi Cy, starting in 10 minutes. Same link as the invite."
+  },
+  {
+   "kind": "10m",
+   "name": "Cy",
+   "starts": "2026-12-21T00:05:00Z",
+   "video": null,
+   "out": "Hi Cy, starting in 10 minutes. Same link as the invite."
+  },
+  {
+   "kind": "10m",
+   "name": "Cy",
+   "starts": "2026-07-04T12:30:00Z",
+   "video": null,
+   "out": "Hi Cy, starting in 10 minutes. Same link as the invite."
+  }
+ ],
+ "plans": [
+  {
+   "in": {
+    "perDay": 200,
+    "mix": "google",
+    "reserve": false,
+    "prewarmed": true,
+    "start": "2026-12-18"
+   },
+   "out": {
+    "mailboxes": {
+     "google": 14,
+     "microsoft": 0,
+     "reserve": 0,
+     "total": 14
+    },
+    "domains": {
+     "google": 5,
+     "microsoft": 0,
+     "total": 5
+    },
+    "perMailbox": {
+     "google": 15,
+     "microsoft": 3
+    },
+    "cost": [
+     {
+      "path": "A",
+      "label": "Pre-warmed from Instantly",
+      "monthly": 140,
+      "yearly": 75,
+      "note": "Instantly's list prices; plus its sending plan (Hypergrowth $107 a month for 25,000 contacts and webhooks)"
+     },
+     {
+      "path": "B",
+      "label": "Separate domain and mailbox providers",
+      "monthly": 49,
+      "yearly": 55,
+      "note": "Cheapest; three accounts; 15 days of warm-up"
+     }
+    ],
+    "ready": "2026-12-29",
+    "ramp": [
+     {
+      "day": "2026-12-18",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-19",
+      "perDay": 70
+     },
+     {
+      "day": "2026-12-20",
+      "perDay": 84
+     },
+     {
+      "day": "2026-12-21",
+      "perDay": 98
+     },
+     {
+      "day": "2026-12-22",
+      "perDay": 112
+     },
+     {
+      "day": "2026-12-23",
+      "perDay": 126
+     },
+     {
+      "day": "2026-12-24",
+      "perDay": 140
+     },
+     {
+      "day": "2026-12-25",
+      "perDay": 154
+     },
+     {
+      "day": "2026-12-26",
+      "perDay": 168
+     },
+     {
+      "day": "2026-12-27",
+      "perDay": 182
+     },
+     {
+      "day": "2026-12-28",
+      "perDay": 196
+     },
+     {
+      "day": "2026-12-29",
+      "perDay": 210
+     },
+     {
+      "day": "2026-12-30",
+      "perDay": 210
+     },
+     {
+      "day": "2026-12-31",
+      "perDay": 210
+     },
+     {
+      "day": "2027-01-01",
+      "perDay": 210
+     }
+    ]
+   }
+  },
+  {
+   "in": {
+    "perDay": 1000,
+    "mix": "mixed",
+    "reserve": true,
+    "prewarmed": false,
+    "start": "2026-12-18"
+   },
+   "out": {
+    "mailboxes": {
+     "google": 34,
+     "microsoft": 167,
+     "reserve": 201,
+     "total": 402
+    },
+    "domains": {
+     "google": 23,
+     "microsoft": 7,
+     "total": 30
+    },
+    "perMailbox": {
+     "google": 15,
+     "microsoft": 3
+    },
+    "cost": [
+     {
+      "path": "A",
+      "label": "New from Instantly",
+      "monthly": 480,
+      "yearly": 345,
+      "note": "Instantly's list prices; plus its sending plan (Hypergrowth $107 a month for 25,000 contacts and webhooks)"
+     },
+     {
+      "path": "B",
+      "label": "Separate domain and mailbox providers",
+      "monthly": 1407,
+      "yearly": 330,
+      "note": "Cheapest; three accounts; 15 days of warm-up"
+     }
+    ],
+    "ready": "2027-01-12",
+    "ramp": [
+     {
+      "day": "2026-12-18",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-19",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-20",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-21",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-22",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-23",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-24",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-25",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-26",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-27",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-28",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-29",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-30",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-31",
+      "perDay": 0
+     },
+     {
+      "day": "2027-01-01",
+      "perDay": 0
+     },
+     {
+      "day": "2027-01-02",
+      "perDay": 337
+     },
+     {
+      "day": "2027-01-03",
+      "perDay": 538
+     },
+     {
+      "day": "2027-01-04",
+      "perDay": 739
+     },
+     {
+      "day": "2027-01-05",
+      "perDay": 773
+     },
+     {
+      "day": "2027-01-06",
+      "perDay": 807
+     },
+     {
+      "day": "2027-01-07",
+      "perDay": 841
+     },
+     {
+      "day": "2027-01-08",
+      "perDay": 875
+     },
+     {
+      "day": "2027-01-09",
+      "perDay": 909
+     },
+     {
+      "day": "2027-01-10",
+      "perDay": 943
+     },
+     {
+      "day": "2027-01-11",
+      "perDay": 977
+     },
+     {
+      "day": "2027-01-12",
+      "perDay": 1011
+     },
+     {
+      "day": "2027-01-13",
+      "perDay": 1011
+     },
+     {
+      "day": "2027-01-14",
+      "perDay": 1011
+     },
+     {
+      "day": "2027-01-15",
+      "perDay": 1011
+     }
+    ]
+   }
+  },
+  {
+   "in": {
+    "perDay": 5,
+    "mix": "google",
+    "reserve": true,
+    "prewarmed": true,
+    "start": "2026-01-30"
+   },
+   "out": {
+    "mailboxes": {
+     "google": 1,
+     "microsoft": 0,
+     "reserve": 1,
+     "total": 2
+    },
+    "domains": {
+     "google": 1,
+     "microsoft": 0,
+     "total": 1
+    },
+    "perMailbox": {
+     "google": 15,
+     "microsoft": 3
+    },
+    "cost": [
+     {
+      "path": "A",
+      "label": "Pre-warmed from Instantly",
+      "monthly": 20,
+      "yearly": 15,
+      "note": "Instantly's list prices; plus its sending plan (Hypergrowth $107 a month for 25,000 contacts and webhooks)"
+     },
+     {
+      "path": "B",
+      "label": "Separate domain and mailbox providers",
+      "monthly": 7,
+      "yearly": 11,
+      "note": "Cheapest; three accounts; 15 days of warm-up"
+     }
+    ],
+    "ready": "2026-02-05",
+    "ramp": [
+     {
+      "day": "2026-01-30",
+      "perDay": 0
+     },
+     {
+      "day": "2026-01-31",
+      "perDay": 5
+     },
+     {
+      "day": "2026-02-01",
+      "perDay": 6
+     },
+     {
+      "day": "2026-02-02",
+      "perDay": 7
+     },
+     {
+      "day": "2026-02-03",
+      "perDay": 8
+     },
+     {
+      "day": "2026-02-04",
+      "perDay": 9
+     },
+     {
+      "day": "2026-02-05",
+      "perDay": 10
+     },
+     {
+      "day": "2026-02-06",
+      "perDay": 11
+     },
+     {
+      "day": "2026-02-07",
+      "perDay": 12
+     },
+     {
+      "day": "2026-02-08",
+      "perDay": 13
+     },
+     {
+      "day": "2026-02-09",
+      "perDay": 14
+     },
+     {
+      "day": "2026-02-10",
+      "perDay": 15
+     },
+     {
+      "day": "2026-02-11",
+      "perDay": 15
+     },
+     {
+      "day": "2026-02-12",
+      "perDay": 15
+     },
+     {
+      "day": "2026-02-13",
+      "perDay": 15
+     }
+    ]
+   }
+  },
+  {
+   "in": {
+    "perDay": 50000,
+    "mix": "mixed",
+    "reserve": false,
+    "prewarmed": false,
+    "start": "2026-02-27"
+   },
+   "out": {
+    "mailboxes": {
+     "google": 667,
+     "microsoft": 3334,
+     "reserve": 0,
+     "total": 4001
+    },
+    "domains": {
+     "google": 223,
+     "microsoft": 67,
+     "total": 290
+    },
+    "perMailbox": {
+     "google": 15,
+     "microsoft": 3
+    },
+    "cost": [
+     {
+      "path": "A",
+      "label": "New from Instantly",
+      "monthly": 4675,
+      "yearly": 3345,
+      "note": "Instantly's list prices; plus its sending plan (Hypergrowth $107 a month for 25,000 contacts and webhooks)"
+     },
+     {
+      "path": "B",
+      "label": "Separate domain and mailbox providers",
+      "monthly": 14004,
+      "yearly": 3190,
+      "note": "Cheapest; three accounts; 15 days of warm-up"
+     }
+    ],
+    "ready": "2026-03-24",
+    "ramp": [
+     {
+      "day": "2026-02-27",
+      "perDay": 0
+     },
+     {
+      "day": "2026-02-28",
+      "perDay": 0
+     },
+     {
+      "day": "2026-03-01",
+      "perDay": 0
+     },
+     {
+      "day": "2026-03-02",
+      "perDay": 0
+     },
+     {
+      "day": "2026-03-03",
+      "perDay": 0
+     },
+     {
+      "day": "2026-03-04",
+      "perDay": 0
+     },
+     {
+      "day": "2026-03-05",
+      "perDay": 0
+     },
+     {
+      "day": "2026-03-06",
+      "perDay": 0
+     },
+     {
+      "day": "2026-03-07",
+      "perDay": 0
+     },
+     {
+      "day": "2026-03-08",
+      "perDay": 0
+     },
+     {
+      "day": "2026-03-09",
+      "perDay": 0
+     },
+     {
+      "day": "2026-03-10",
+      "perDay": 0
+     },
+     {
+      "day": "2026-03-11",
+      "perDay": 0
+     },
+     {
+      "day": "2026-03-12",
+      "perDay": 0
+     },
+     {
+      "day": "2026-03-13",
+      "perDay": 0
+     },
+     {
+      "day": "2026-03-14",
+      "perDay": 6669
+     },
+     {
+      "day": "2026-03-15",
+      "perDay": 10670
+     },
+     {
+      "day": "2026-03-16",
+      "perDay": 14671
+     },
+     {
+      "day": "2026-03-17",
+      "perDay": 15338
+     },
+     {
+      "day": "2026-03-18",
+      "perDay": 16005
+     },
+     {
+      "day": "2026-03-19",
+      "perDay": 16672
+     },
+     {
+      "day": "2026-03-20",
+      "perDay": 17339
+     },
+     {
+      "day": "2026-03-21",
+      "perDay": 18006
+     },
+     {
+      "day": "2026-03-22",
+      "perDay": 18673
+     },
+     {
+      "day": "2026-03-23",
+      "perDay": 19340
+     },
+     {
+      "day": "2026-03-24",
+      "perDay": 20007
+     },
+     {
+      "day": "2026-03-25",
+      "perDay": 20007
+     },
+     {
+      "day": "2026-03-26",
+      "perDay": 20007
+     },
+     {
+      "day": "2026-03-27",
+      "perDay": 20007
+     }
+    ]
+   }
+  },
+  {
+   "in": {
+    "perDay": "75",
+    "mix": "google",
+    "reserve": false,
+    "prewarmed": false,
+    "start": "2026-12-18"
+   },
+   "out": {
+    "mailboxes": {
+     "google": 5,
+     "microsoft": 0,
+     "reserve": 0,
+     "total": 5
+    },
+    "domains": {
+     "google": 2,
+     "microsoft": 0,
+     "total": 2
+    },
+    "perMailbox": {
+     "google": 15,
+     "microsoft": 3
+    },
+    "cost": [
+     {
+      "path": "A",
+      "label": "New from Instantly",
+      "monthly": 25,
+      "yearly": 30,
+      "note": "Instantly's list prices; plus its sending plan (Hypergrowth $107 a month for 25,000 contacts and webhooks)"
+     },
+     {
+      "path": "B",
+      "label": "Separate domain and mailbox providers",
+      "monthly": 18,
+      "yearly": 22,
+      "note": "Cheapest; three accounts; 15 days of warm-up"
+     }
+    ],
+    "ready": "2027-01-12",
+    "ramp": [
+     {
+      "day": "2026-12-18",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-19",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-20",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-21",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-22",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-23",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-24",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-25",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-26",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-27",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-28",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-29",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-30",
+      "perDay": 0
+     },
+     {
+      "day": "2026-12-31",
+      "perDay": 0
+     },
+     {
+      "day": "2027-01-01",
+      "perDay": 0
+     },
+     {
+      "day": "2027-01-02",
+      "perDay": 25
+     },
+     {
+      "day": "2027-01-03",
+      "perDay": 30
+     },
+     {
+      "day": "2027-01-04",
+      "perDay": 35
+     },
+     {
+      "day": "2027-01-05",
+      "perDay": 40
+     },
+     {
+      "day": "2027-01-06",
+      "perDay": 45
+     },
+     {
+      "day": "2027-01-07",
+      "perDay": 50
+     },
+     {
+      "day": "2027-01-08",
+      "perDay": 55
+     },
+     {
+      "day": "2027-01-09",
+      "perDay": 60
+     },
+     {
+      "day": "2027-01-10",
+      "perDay": 65
+     },
+     {
+      "day": "2027-01-11",
+      "perDay": 70
+     },
+     {
+      "day": "2027-01-12",
+      "perDay": 75
+     },
+     {
+      "day": "2027-01-13",
+      "perDay": 75
+     },
+     {
+      "day": "2027-01-14",
+      "perDay": 75
+     },
+     {
+      "day": "2027-01-15",
+      "perDay": 75
+     }
+    ]
+   }
+  }
+ ],
+ "caps": [
+  {
+   "r": {
+    "start_date": "2026-12-01",
+    "warmup_days": 15,
+    "start_cap": 5,
+    "step": 1,
+    "target": 15
+   },
+   "day": "2026-11-30",
+   "out": 0
+  },
+  {
+   "r": {
+    "start_date": "2026-12-01",
+    "warmup_days": 15,
+    "start_cap": 5,
+    "step": 1,
+    "target": 15
+   },
+   "day": "2026-12-01",
+   "out": 0
+  },
+  {
+   "r": {
+    "start_date": "2026-12-01",
+    "warmup_days": 15,
+    "start_cap": 5,
+    "step": 1,
+    "target": 15
+   },
+   "day": "2026-12-15",
+   "out": 0
+  },
+  {
+   "r": {
+    "start_date": "2026-12-01",
+    "warmup_days": 15,
+    "start_cap": 5,
+    "step": 1,
+    "target": 15
+   },
+   "day": "2026-12-16",
+   "out": 5
+  },
+  {
+   "r": {
+    "start_date": "2026-12-01",
+    "warmup_days": 15,
+    "start_cap": 5,
+    "step": 1,
+    "target": 15
+   },
+   "day": "2026-12-20",
+   "out": 9
+  },
+  {
+   "r": {
+    "start_date": "2026-12-01",
+    "warmup_days": 15,
+    "start_cap": 5,
+    "step": 1,
+    "target": 15
+   },
+   "day": "2027-01-30",
+   "out": 15
+  },
+  {
+   "r": {
+    "start_date": "2026-12-10",
+    "warmup_days": 0,
+    "start_cap": 3,
+    "step": 2,
+    "target": 30
+   },
+   "day": "2026-11-30",
+   "out": 0
+  },
+  {
+   "r": {
+    "start_date": "2026-12-10",
+    "warmup_days": 0,
+    "start_cap": 3,
+    "step": 2,
+    "target": 30
+   },
+   "day": "2026-12-01",
+   "out": 0
+  },
+  {
+   "r": {
+    "start_date": "2026-12-10",
+    "warmup_days": 0,
+    "start_cap": 3,
+    "step": 2,
+    "target": 30
+   },
+   "day": "2026-12-15",
+   "out": 13
+  },
+  {
+   "r": {
+    "start_date": "2026-12-10",
+    "warmup_days": 0,
+    "start_cap": 3,
+    "step": 2,
+    "target": 30
+   },
+   "day": "2026-12-16",
+   "out": 15
+  },
+  {
+   "r": {
+    "start_date": "2026-12-10",
+    "warmup_days": 0,
+    "start_cap": 3,
+    "step": 2,
+    "target": 30
+   },
+   "day": "2026-12-20",
+   "out": 23
+  },
+  {
+   "r": {
+    "start_date": "2026-12-10",
+    "warmup_days": 0,
+    "start_cap": 3,
+    "step": 2,
+    "target": 30
+   },
+   "day": "2027-01-30",
+   "out": 30
+  }
+ ],
+ "poisson": [
+  {
+   "k": 0,
+   "l": 0.5,
+   "out": 0.6065306597126334
+  },
+  {
+   "k": 3,
+   "l": 2,
+   "out": 0.8571234604985472
+  },
+  {
+   "k": 10,
+   "l": 3.3,
+   "out": 0.999362155433452
+  },
+  {
+   "k": -1,
+   "l": 1,
+   "out": 0
+  },
+  {
+   "k": 2.5,
+   "l": 4,
+   "out": 0.2381033055535443
+  },
+  {
+   "k": 50,
+   "l": 40,
+   "out": 0.9473719508932414
+  }
+ ],
+ "contacts": [
+  {
+   "text": "I'm not the right person. Please contact Sarah Lee at sarah.lee@acme.com, our Head of Finance.",
+   "from": "bob@acme.com",
+   "out": {
+    "name": "Sarah Lee",
+    "email": "sarah.lee@acme.com",
+    "title": "Head of Finance"
+   }
+  },
+  {
+   "text": "I've left the company. My successor is Tom Ford.",
+   "from": "x@acme.com",
+   "out": {
+    "name": "Tom Ford",
+    "email": null,
+    "title": null
+   }
+  },
+  {
+   "text": "Out of office. In my absence email ops-team@acme.com",
+   "from": "x@acme.com",
+   "out": {
+    "name": "Ops Team",
+    "email": "ops-team@acme.com",
+    "title": null
+   }
+  },
+  {
+   "text": "Maria handles this. She's our VP of Operations.",
+   "from": "",
+   "out": {
+    "name": "Maria",
+    "email": null,
+    "title": "VP of Operations"
+   }
+  },
+  {
+   "text": "Try jdoe@acme.com\n> On Mon, Bob wrote: talk to Someone Else",
+   "from": "bob@acme.com",
+   "out": {
+    "name": "Try",
+    "email": "jdoe@acme.com",
+    "title": null
+   }
+  },
+  {
+   "text": "Thanks, I'll pass.",
+   "from": "",
+   "out": null
+  },
+  {
+   "text": "Reach out to info@acme.com",
+   "from": "",
+   "out": {
+    "name": "Reach out to",
+    "email": "info@acme.com",
+    "title": null
+   }
+  },
+  {
+   "text": "Please loop in Dana Scully (dana@fbi.gov)",
+   "from": "",
+   "out": {
+    "name": "Dana Scully",
+    "email": "dana@fbi.gov",
+    "title": null
+   }
+  },
+  {
+   "text": "Wrong person — ask our CFO.",
+   "from": "",
+   "out": null
+  },
+  {
+   "text": "contact frank@acme.com.",
+   "from": "frank@acme.com",
+   "out": null
+  }
+ ],
+ "may_name": [
+  {
+   "intent": "wrong_person",
+   "text": "Out of office, back Monday.",
+   "out": true
+  },
+  {
+   "intent": "wrong_person",
+   "text": "Out of office, contact jim@acme.com",
+   "out": true
+  },
+  {
+   "intent": "wrong_person",
+   "text": "Away. In my absence speak to Pat.",
+   "out": true
+  },
+  {
+   "intent": "wrong_person",
+   "text": "hello",
+   "out": true
+  },
+  {
+   "intent": "left",
+   "text": "Out of office, back Monday.",
+   "out": true
+  },
+  {
+   "intent": "left",
+   "text": "Out of office, contact jim@acme.com",
+   "out": true
+  },
+  {
+   "intent": "left",
+   "text": "Away. In my absence speak to Pat.",
+   "out": true
+  },
+  {
+   "intent": "left",
+   "text": "hello",
+   "out": true
+  },
+  {
+   "intent": "ooo",
+   "text": "Out of office, back Monday.",
+   "out": false
+  },
+  {
+   "intent": "ooo",
+   "text": "Out of office, contact jim@acme.com",
+   "out": true
+  },
+  {
+   "intent": "ooo",
+   "text": "Away. In my absence speak to Pat.",
+   "out": true
+  },
+  {
+   "intent": "ooo",
+   "text": "hello",
+   "out": false
+  },
+  {
+   "intent": "interested",
+   "text": "Out of office, back Monday.",
+   "out": false
+  },
+  {
+   "intent": "interested",
+   "text": "Out of office, contact jim@acme.com",
+   "out": false
+  },
+  {
+   "intent": "interested",
+   "text": "Away. In my absence speak to Pat.",
+   "out": false
+  },
+  {
+   "intent": "interested",
+   "text": "hello",
+   "out": false
+  },
+  {
+   "intent": "no",
+   "text": "Out of office, back Monday.",
+   "out": false
+  },
+  {
+   "intent": "no",
+   "text": "Out of office, contact jim@acme.com",
+   "out": false
+  },
+  {
+   "intent": "no",
+   "text": "Away. In my absence speak to Pat.",
+   "out": false
+  },
+  {
+   "intent": "no",
+   "text": "hello",
+   "out": false
+  }
+ ],
+ "scale": [
+  {
+   "in": {
+    "live_spec": {
+     "source": {
+      "type": "search",
+      "limit": 25
+     }
+    }
+   },
+   "out": {
+    "field": "limit",
+    "from": 25,
+    "to": 50,
+    "label": "Scale it: 50 a run (now 25)"
+   }
+  },
+  {
+   "in": {
+    "live_spec": {
+     "source": {
+      "type": "search",
+      "limit": 5000
+     }
+    },
+    "live_trigger": {
+     "type": "schedule",
+     "every": "weekly"
+    }
+   },
+   "out": {
+    "field": "every",
+    "from": "weekly",
+    "to": "daily",
+    "label": "Scale it: run daily (now weekly)"
+   }
+  },
+  {
+   "in": {
+    "live_spec": {
+     "source": {
+      "type": "search"
+     }
+    }
+   },
+   "out": {
+    "field": "limit",
+    "from": 25,
+    "to": 50,
+    "label": "Scale it: 50 a run (now 25)"
+   }
+  },
+  {
+   "in": {
+    "live_trigger": {
+     "type": "segment",
+     "every": "monthly"
+    }
+   },
+   "out": {
+    "field": "every",
+    "from": "monthly",
+    "to": "weekly",
+    "label": "Scale it: run weekly (now monthly)"
+   }
+  },
+  {
+   "in": {
+    "live_trigger": {
+     "type": "schedule",
+     "every": "daily"
+    }
+   },
+   "out": null
+  },
+  {
+   "in": {},
+   "out": null
+  },
+  {
+   "in": {
+    "live_trigger": {
+     "type": "webhook",
+     "every": "weekly"
+    }
+   },
+   "out": null
+  }
+ ],
+ "frameworks": [
+  {
+   "offer": {
+    "id": "o1",
+    "type": "asset",
+    "promise": "We cut month-end close by 3 days.",
+    "asset_url": "https://x/deck",
+    "answers": {}
+   },
+   "proof": [],
+   "have": {
+    "pain": false,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 2,
+     "cta": "soft"
+    },
+    {
+     "framework": 2,
+     "cta": "hard"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o1",
+    "type": "asset",
+    "promise": "We cut month-end close by 3 days.",
+    "asset_url": "https://x/deck",
+    "answers": {}
+   },
+   "proof": [],
+   "have": {
+    "pain": true,
+    "signal": true
+   },
+   "out": [
+    {
+     "framework": 5,
+     "cta": "soft"
+    },
+    {
+     "framework": 6,
+     "cta": "soft"
+    },
+    {
+     "framework": 4,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o1",
+    "type": "asset",
+    "promise": "We cut month-end close by 3 days.",
+    "asset_url": "https://x/deck",
+    "answers": {}
+   },
+   "proof": [],
+   "have": {
+    "pain": true,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 4,
+     "cta": "soft"
+    },
+    {
+     "framework": 4,
+     "cta": "hard"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o1",
+    "type": "asset",
+    "promise": "We cut month-end close by 3 days.",
+    "asset_url": "https://x/deck",
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Acme",
+     "kind": "a fintech",
+     "result": "closed books 3 days faster.",
+     "timeframe": "in 2 months",
+     "ok_to_name": true
+    }
+   ],
+   "have": {
+    "pain": false,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 1,
+     "cta": "soft"
+    },
+    {
+     "framework": 1,
+     "cta": "hard"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o1",
+    "type": "asset",
+    "promise": "We cut month-end close by 3 days.",
+    "asset_url": "https://x/deck",
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Acme",
+     "kind": "a fintech",
+     "result": "closed books 3 days faster.",
+     "timeframe": "in 2 months",
+     "ok_to_name": true
+    }
+   ],
+   "have": {
+    "pain": true,
+    "signal": true
+   },
+   "out": [
+    {
+     "framework": 1,
+     "cta": "soft"
+    },
+    {
+     "framework": 5,
+     "cta": "soft"
+    },
+    {
+     "framework": 6,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o1",
+    "type": "asset",
+    "promise": "We cut month-end close by 3 days.",
+    "asset_url": "https://x/deck",
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Acme",
+     "kind": "a fintech",
+     "result": "closed books 3 days faster.",
+     "timeframe": "in 2 months",
+     "ok_to_name": true
+    }
+   ],
+   "have": {
+    "pain": true,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 1,
+     "cta": "soft"
+    },
+    {
+     "framework": 4,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o1",
+    "type": "asset",
+    "promise": "We cut month-end close by 3 days.",
+    "asset_url": "https://x/deck",
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Zed",
+     "kind": "the insurer",
+     "result": "saved $40k",
+     "timeframe": "",
+     "ok_to_name": false
+    }
+   ],
+   "have": {
+    "pain": false,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 1,
+     "cta": "soft"
+    },
+    {
+     "framework": 1,
+     "cta": "hard"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o1",
+    "type": "asset",
+    "promise": "We cut month-end close by 3 days.",
+    "asset_url": "https://x/deck",
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Zed",
+     "kind": "the insurer",
+     "result": "saved $40k",
+     "timeframe": "",
+     "ok_to_name": false
+    }
+   ],
+   "have": {
+    "pain": true,
+    "signal": true
+   },
+   "out": [
+    {
+     "framework": 1,
+     "cta": "soft"
+    },
+    {
+     "framework": 5,
+     "cta": "soft"
+    },
+    {
+     "framework": 6,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o1",
+    "type": "asset",
+    "promise": "We cut month-end close by 3 days.",
+    "asset_url": "https://x/deck",
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Zed",
+     "kind": "the insurer",
+     "result": "saved $40k",
+     "timeframe": "",
+     "ok_to_name": false
+    }
+   ],
+   "have": {
+    "pain": true,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 1,
+     "cta": "soft"
+    },
+    {
+     "framework": 4,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o1",
+    "type": "asset",
+    "promise": "We cut month-end close by 3 days.",
+    "asset_url": "https://x/deck",
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Q",
+     "kind": "",
+     "result": "cut churn",
+     "timeframe": "within a quarter",
+     "ok_to_name": false
+    }
+   ],
+   "have": {
+    "pain": false,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 1,
+     "cta": "soft"
+    },
+    {
+     "framework": 1,
+     "cta": "hard"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o1",
+    "type": "asset",
+    "promise": "We cut month-end close by 3 days.",
+    "asset_url": "https://x/deck",
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Q",
+     "kind": "",
+     "result": "cut churn",
+     "timeframe": "within a quarter",
+     "ok_to_name": false
+    }
+   ],
+   "have": {
+    "pain": true,
+    "signal": true
+   },
+   "out": [
+    {
+     "framework": 1,
+     "cta": "soft"
+    },
+    {
+     "framework": 5,
+     "cta": "soft"
+    },
+    {
+     "framework": 6,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o1",
+    "type": "asset",
+    "promise": "We cut month-end close by 3 days.",
+    "asset_url": "https://x/deck",
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Q",
+     "kind": "",
+     "result": "cut churn",
+     "timeframe": "within a quarter",
+     "ok_to_name": false
+    }
+   ],
+   "have": {
+    "pain": true,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 1,
+     "cta": "soft"
+    },
+    {
+     "framework": 4,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o2",
+    "type": "front_end",
+    "promise": "A free contract audit",
+    "asset_url": null,
+    "answers": {
+     "guarantee": "yes"
+    }
+   },
+   "proof": [],
+   "have": {
+    "pain": false,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 3,
+     "cta": "soft"
+    },
+    {
+     "framework": 2,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o2",
+    "type": "front_end",
+    "promise": "A free contract audit",
+    "asset_url": null,
+    "answers": {
+     "guarantee": "yes"
+    }
+   },
+   "proof": [],
+   "have": {
+    "pain": true,
+    "signal": true
+   },
+   "out": [
+    {
+     "framework": 3,
+     "cta": "soft"
+    },
+    {
+     "framework": 2,
+     "cta": "soft"
+    },
+    {
+     "framework": 5,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o2",
+    "type": "front_end",
+    "promise": "A free contract audit",
+    "asset_url": null,
+    "answers": {
+     "guarantee": "yes"
+    }
+   },
+   "proof": [],
+   "have": {
+    "pain": true,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 3,
+     "cta": "soft"
+    },
+    {
+     "framework": 2,
+     "cta": "soft"
+    },
+    {
+     "framework": 4,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o2",
+    "type": "front_end",
+    "promise": "A free contract audit",
+    "asset_url": null,
+    "answers": {
+     "guarantee": "yes"
+    }
+   },
+   "proof": [
+    {
+     "client": "Acme",
+     "kind": "a fintech",
+     "result": "closed books 3 days faster.",
+     "timeframe": "in 2 months",
+     "ok_to_name": true
+    }
+   ],
+   "have": {
+    "pain": false,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 3,
+     "cta": "soft"
+    },
+    {
+     "framework": 2,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o2",
+    "type": "front_end",
+    "promise": "A free contract audit",
+    "asset_url": null,
+    "answers": {
+     "guarantee": "yes"
+    }
+   },
+   "proof": [
+    {
+     "client": "Acme",
+     "kind": "a fintech",
+     "result": "closed books 3 days faster.",
+     "timeframe": "in 2 months",
+     "ok_to_name": true
+    }
+   ],
+   "have": {
+    "pain": true,
+    "signal": true
+   },
+   "out": [
+    {
+     "framework": 3,
+     "cta": "soft"
+    },
+    {
+     "framework": 2,
+     "cta": "soft"
+    },
+    {
+     "framework": 5,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o2",
+    "type": "front_end",
+    "promise": "A free contract audit",
+    "asset_url": null,
+    "answers": {
+     "guarantee": "yes"
+    }
+   },
+   "proof": [
+    {
+     "client": "Acme",
+     "kind": "a fintech",
+     "result": "closed books 3 days faster.",
+     "timeframe": "in 2 months",
+     "ok_to_name": true
+    }
+   ],
+   "have": {
+    "pain": true,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 3,
+     "cta": "soft"
+    },
+    {
+     "framework": 2,
+     "cta": "soft"
+    },
+    {
+     "framework": 4,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o2",
+    "type": "front_end",
+    "promise": "A free contract audit",
+    "asset_url": null,
+    "answers": {
+     "guarantee": "yes"
+    }
+   },
+   "proof": [
+    {
+     "client": "Zed",
+     "kind": "the insurer",
+     "result": "saved $40k",
+     "timeframe": "",
+     "ok_to_name": false
+    }
+   ],
+   "have": {
+    "pain": false,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 3,
+     "cta": "soft"
+    },
+    {
+     "framework": 2,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o2",
+    "type": "front_end",
+    "promise": "A free contract audit",
+    "asset_url": null,
+    "answers": {
+     "guarantee": "yes"
+    }
+   },
+   "proof": [
+    {
+     "client": "Zed",
+     "kind": "the insurer",
+     "result": "saved $40k",
+     "timeframe": "",
+     "ok_to_name": false
+    }
+   ],
+   "have": {
+    "pain": true,
+    "signal": true
+   },
+   "out": [
+    {
+     "framework": 3,
+     "cta": "soft"
+    },
+    {
+     "framework": 2,
+     "cta": "soft"
+    },
+    {
+     "framework": 5,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o2",
+    "type": "front_end",
+    "promise": "A free contract audit",
+    "asset_url": null,
+    "answers": {
+     "guarantee": "yes"
+    }
+   },
+   "proof": [
+    {
+     "client": "Zed",
+     "kind": "the insurer",
+     "result": "saved $40k",
+     "timeframe": "",
+     "ok_to_name": false
+    }
+   ],
+   "have": {
+    "pain": true,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 3,
+     "cta": "soft"
+    },
+    {
+     "framework": 2,
+     "cta": "soft"
+    },
+    {
+     "framework": 4,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o2",
+    "type": "front_end",
+    "promise": "A free contract audit",
+    "asset_url": null,
+    "answers": {
+     "guarantee": "yes"
+    }
+   },
+   "proof": [
+    {
+     "client": "Q",
+     "kind": "",
+     "result": "cut churn",
+     "timeframe": "within a quarter",
+     "ok_to_name": false
+    }
+   ],
+   "have": {
+    "pain": false,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 3,
+     "cta": "soft"
+    },
+    {
+     "framework": 2,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o2",
+    "type": "front_end",
+    "promise": "A free contract audit",
+    "asset_url": null,
+    "answers": {
+     "guarantee": "yes"
+    }
+   },
+   "proof": [
+    {
+     "client": "Q",
+     "kind": "",
+     "result": "cut churn",
+     "timeframe": "within a quarter",
+     "ok_to_name": false
+    }
+   ],
+   "have": {
+    "pain": true,
+    "signal": true
+   },
+   "out": [
+    {
+     "framework": 3,
+     "cta": "soft"
+    },
+    {
+     "framework": 2,
+     "cta": "soft"
+    },
+    {
+     "framework": 5,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o2",
+    "type": "front_end",
+    "promise": "A free contract audit",
+    "asset_url": null,
+    "answers": {
+     "guarantee": "yes"
+    }
+   },
+   "proof": [
+    {
+     "client": "Q",
+     "kind": "",
+     "result": "cut churn",
+     "timeframe": "within a quarter",
+     "ok_to_name": false
+    }
+   ],
+   "have": {
+    "pain": true,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 3,
+     "cta": "soft"
+    },
+    {
+     "framework": 2,
+     "cta": "soft"
+    },
+    {
+     "framework": 4,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o3",
+    "type": "free_sample",
+    "promise": "Faster renewals",
+    "asset_url": null,
+    "answers": {}
+   },
+   "proof": [],
+   "have": {
+    "pain": false,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 2,
+     "cta": "soft"
+    },
+    {
+     "framework": 2,
+     "cta": "hard"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o3",
+    "type": "free_sample",
+    "promise": "Faster renewals",
+    "asset_url": null,
+    "answers": {}
+   },
+   "proof": [],
+   "have": {
+    "pain": true,
+    "signal": true
+   },
+   "out": [
+    {
+     "framework": 2,
+     "cta": "soft"
+    },
+    {
+     "framework": 5,
+     "cta": "soft"
+    },
+    {
+     "framework": 4,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o3",
+    "type": "free_sample",
+    "promise": "Faster renewals",
+    "asset_url": null,
+    "answers": {}
+   },
+   "proof": [],
+   "have": {
+    "pain": true,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 2,
+     "cta": "soft"
+    },
+    {
+     "framework": 4,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o3",
+    "type": "free_sample",
+    "promise": "Faster renewals",
+    "asset_url": null,
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Acme",
+     "kind": "a fintech",
+     "result": "closed books 3 days faster.",
+     "timeframe": "in 2 months",
+     "ok_to_name": true
+    }
+   ],
+   "have": {
+    "pain": false,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 2,
+     "cta": "soft"
+    },
+    {
+     "framework": 2,
+     "cta": "hard"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o3",
+    "type": "free_sample",
+    "promise": "Faster renewals",
+    "asset_url": null,
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Acme",
+     "kind": "a fintech",
+     "result": "closed books 3 days faster.",
+     "timeframe": "in 2 months",
+     "ok_to_name": true
+    }
+   ],
+   "have": {
+    "pain": true,
+    "signal": true
+   },
+   "out": [
+    {
+     "framework": 2,
+     "cta": "soft"
+    },
+    {
+     "framework": 5,
+     "cta": "soft"
+    },
+    {
+     "framework": 4,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o3",
+    "type": "free_sample",
+    "promise": "Faster renewals",
+    "asset_url": null,
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Acme",
+     "kind": "a fintech",
+     "result": "closed books 3 days faster.",
+     "timeframe": "in 2 months",
+     "ok_to_name": true
+    }
+   ],
+   "have": {
+    "pain": true,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 2,
+     "cta": "soft"
+    },
+    {
+     "framework": 4,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o3",
+    "type": "free_sample",
+    "promise": "Faster renewals",
+    "asset_url": null,
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Zed",
+     "kind": "the insurer",
+     "result": "saved $40k",
+     "timeframe": "",
+     "ok_to_name": false
+    }
+   ],
+   "have": {
+    "pain": false,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 2,
+     "cta": "soft"
+    },
+    {
+     "framework": 2,
+     "cta": "hard"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o3",
+    "type": "free_sample",
+    "promise": "Faster renewals",
+    "asset_url": null,
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Zed",
+     "kind": "the insurer",
+     "result": "saved $40k",
+     "timeframe": "",
+     "ok_to_name": false
+    }
+   ],
+   "have": {
+    "pain": true,
+    "signal": true
+   },
+   "out": [
+    {
+     "framework": 2,
+     "cta": "soft"
+    },
+    {
+     "framework": 5,
+     "cta": "soft"
+    },
+    {
+     "framework": 4,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o3",
+    "type": "free_sample",
+    "promise": "Faster renewals",
+    "asset_url": null,
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Zed",
+     "kind": "the insurer",
+     "result": "saved $40k",
+     "timeframe": "",
+     "ok_to_name": false
+    }
+   ],
+   "have": {
+    "pain": true,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 2,
+     "cta": "soft"
+    },
+    {
+     "framework": 4,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o3",
+    "type": "free_sample",
+    "promise": "Faster renewals",
+    "asset_url": null,
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Q",
+     "kind": "",
+     "result": "cut churn",
+     "timeframe": "within a quarter",
+     "ok_to_name": false
+    }
+   ],
+   "have": {
+    "pain": false,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 2,
+     "cta": "soft"
+    },
+    {
+     "framework": 2,
+     "cta": "hard"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o3",
+    "type": "free_sample",
+    "promise": "Faster renewals",
+    "asset_url": null,
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Q",
+     "kind": "",
+     "result": "cut churn",
+     "timeframe": "within a quarter",
+     "ok_to_name": false
+    }
+   ],
+   "have": {
+    "pain": true,
+    "signal": true
+   },
+   "out": [
+    {
+     "framework": 2,
+     "cta": "soft"
+    },
+    {
+     "framework": 5,
+     "cta": "soft"
+    },
+    {
+     "framework": 4,
+     "cta": "soft"
+    }
+   ]
+  },
+  {
+   "offer": {
+    "id": "o3",
+    "type": "free_sample",
+    "promise": "Faster renewals",
+    "asset_url": null,
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Q",
+     "kind": "",
+     "result": "cut churn",
+     "timeframe": "within a quarter",
+     "ok_to_name": false
+    }
+   ],
+   "have": {
+    "pain": true,
+    "signal": false
+   },
+   "out": [
+    {
+     "framework": 2,
+     "cta": "soft"
+    },
+    {
+     "framework": 4,
+     "cta": "soft"
+    }
+   ]
+  }
+ ],
+ "mock_plans": [
+  {
+   "offer": {
+    "id": "o1",
+    "type": "asset",
+    "promise": "We cut month-end close by 3 days.",
+    "asset_url": "https://x/deck",
+    "answers": {}
+   },
+   "proof": [],
+   "out": {
+    "thesis": "Offer “We cut month-end close by 3 days” (sales asset) to finance leaders, proof in the PS, a soft ask first.",
+    "variants": [
+     {
+      "framework": 5,
+      "cta": "soft",
+      "sets": {
+       "subject": "{noticed this|quick note|saw this|a thought|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Want me to send it over?|Should I send the link?|Worth a look?|Want the link?|Open to a quick read?|Shall I share it?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 6,
+      "cta": "soft",
+      "sets": {
+       "subject": "{timing|next step|quick thought|after the news|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Want me to send it over?|Should I send the link?|Worth a look?|Want the link?|Open to a quick read?|Shall I share it?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 4,
+      "cta": "soft",
+      "sets": {
+       "subject": "{quick question|one question|a thought|still manual?|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Want me to send it over?|Should I send the link?|Worth a look?|Want the link?|Open to a quick read?|Shall I share it?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "offer": {
+    "id": "o1",
+    "type": "asset",
+    "promise": "We cut month-end close by 3 days.",
+    "asset_url": "https://x/deck",
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Acme",
+     "kind": "a fintech",
+     "result": "closed books 3 days faster.",
+     "timeframe": "in 2 months",
+     "ok_to_name": true
+    }
+   ],
+   "out": {
+    "thesis": "Offer “We cut month-end close by 3 days” (sales asset) to finance leaders, proof in the PS, a soft ask first.",
+    "variants": [
+     {
+      "framework": 1,
+      "cta": "soft",
+      "sets": {
+       "subject": "{case study|quick read|how they did it|the write-up|worth a skim|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Want me to send it over?|Should I send the link?|Worth a look?|Want the link?|Open to a quick read?|Shall I share it?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 5,
+      "cta": "soft",
+      "sets": {
+       "subject": "{noticed this|quick note|saw this|a thought|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Want me to send it over?|Should I send the link?|Worth a look?|Want the link?|Open to a quick read?|Shall I share it?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 6,
+      "cta": "soft",
+      "sets": {
+       "subject": "{timing|next step|quick thought|after the news|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Want me to send it over?|Should I send the link?|Worth a look?|Want the link?|Open to a quick read?|Shall I share it?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "offer": {
+    "id": "o1",
+    "type": "asset",
+    "promise": "We cut month-end close by 3 days.",
+    "asset_url": "https://x/deck",
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Zed",
+     "kind": "the insurer",
+     "result": "saved $40k",
+     "timeframe": "",
+     "ok_to_name": false
+    }
+   ],
+   "out": {
+    "thesis": "Offer “We cut month-end close by 3 days” (sales asset) to finance leaders, proof in the PS, a soft ask first.",
+    "variants": [
+     {
+      "framework": 1,
+      "cta": "soft",
+      "sets": {
+       "subject": "{case study|quick read|how they did it|the write-up|worth a skim|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Want me to send it over?|Should I send the link?|Worth a look?|Want the link?|Open to a quick read?|Shall I share it?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 5,
+      "cta": "soft",
+      "sets": {
+       "subject": "{noticed this|quick note|saw this|a thought|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Want me to send it over?|Should I send the link?|Worth a look?|Want the link?|Open to a quick read?|Shall I share it?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 6,
+      "cta": "soft",
+      "sets": {
+       "subject": "{timing|next step|quick thought|after the news|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Want me to send it over?|Should I send the link?|Worth a look?|Want the link?|Open to a quick read?|Shall I share it?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "offer": {
+    "id": "o1",
+    "type": "asset",
+    "promise": "We cut month-end close by 3 days.",
+    "asset_url": "https://x/deck",
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Q",
+     "kind": "",
+     "result": "cut churn",
+     "timeframe": "within a quarter",
+     "ok_to_name": false
+    }
+   ],
+   "out": {
+    "thesis": "Offer “We cut month-end close by 3 days” (sales asset) to finance leaders, proof in the PS, a soft ask first.",
+    "variants": [
+     {
+      "framework": 1,
+      "cta": "soft",
+      "sets": {
+       "subject": "{case study|quick read|how they did it|the write-up|worth a skim|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Want me to send it over?|Should I send the link?|Worth a look?|Want the link?|Open to a quick read?|Shall I share it?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 5,
+      "cta": "soft",
+      "sets": {
+       "subject": "{noticed this|quick note|saw this|a thought|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Want me to send it over?|Should I send the link?|Worth a look?|Want the link?|Open to a quick read?|Shall I share it?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 6,
+      "cta": "soft",
+      "sets": {
+       "subject": "{timing|next step|quick thought|after the news|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Want me to send it over?|Should I send the link?|Worth a look?|Want the link?|Open to a quick read?|Shall I share it?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "offer": {
+    "id": "o2",
+    "type": "front_end",
+    "promise": "A free contract audit",
+    "asset_url": null,
+    "answers": {
+     "guarantee": "yes"
+    }
+   },
+   "proof": [],
+   "out": {
+    "thesis": "Offer “A free contract audit” (front-end offer) to finance leaders, proof in the PS, a soft ask first.",
+    "variants": [
+     {
+      "framework": 3,
+      "cta": "soft",
+      "sets": {
+       "subject": "{a promise|quick idea|no risk|straight offer|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 2,
+      "cta": "soft",
+      "sets": {
+       "subject": "{quick idea|on us|a small offer|first step|for {{first_name}}|an idea}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 5,
+      "cta": "soft",
+      "sets": {
+       "subject": "{noticed this|quick note|saw this|a thought|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "offer": {
+    "id": "o2",
+    "type": "front_end",
+    "promise": "A free contract audit",
+    "asset_url": null,
+    "answers": {
+     "guarantee": "yes"
+    }
+   },
+   "proof": [
+    {
+     "client": "Acme",
+     "kind": "a fintech",
+     "result": "closed books 3 days faster.",
+     "timeframe": "in 2 months",
+     "ok_to_name": true
+    }
+   ],
+   "out": {
+    "thesis": "Offer “A free contract audit” (front-end offer) to finance leaders, proof in the PS, a soft ask first.",
+    "variants": [
+     {
+      "framework": 3,
+      "cta": "soft",
+      "sets": {
+       "subject": "{a promise|quick idea|no risk|straight offer|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 2,
+      "cta": "soft",
+      "sets": {
+       "subject": "{quick idea|on us|a small offer|first step|for {{first_name}}|an idea}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "{{We recently helped|Last quarter we helped|We just helped|This year we helped} Acme closed books 3 days faster {in|within|over} 2 months.|{In|Within} 2 months, Acme closed books 3 days faster {with our help|working with us}.|Acme closed books 3 days faster {in|within|over} 2 months {after working with us|with us|once we got involved}.}",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 5,
+      "cta": "soft",
+      "sets": {
+       "subject": "{noticed this|quick note|saw this|a thought|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "offer": {
+    "id": "o2",
+    "type": "front_end",
+    "promise": "A free contract audit",
+    "asset_url": null,
+    "answers": {
+     "guarantee": "yes"
+    }
+   },
+   "proof": [
+    {
+     "client": "Zed",
+     "kind": "the insurer",
+     "result": "saved $40k",
+     "timeframe": "",
+     "ok_to_name": false
+    }
+   ],
+   "out": {
+    "thesis": "Offer “A free contract audit” (front-end offer) to finance leaders, proof in the PS, a soft ask first.",
+    "variants": [
+     {
+      "framework": 3,
+      "cta": "soft",
+      "sets": {
+       "subject": "{a promise|quick idea|no risk|straight offer|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 2,
+      "cta": "soft",
+      "sets": {
+       "subject": "{quick idea|on us|a small offer|first step|for {{first_name}}|an idea}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "{{We recently helped|Last quarter we helped|We just helped|This year we helped} an insurer saved $40k.|an insurer saved $40k {with our help|working with us}.|An insurer saved $40k {after working with us|with us|once we got involved}.}",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 5,
+      "cta": "soft",
+      "sets": {
+       "subject": "{noticed this|quick note|saw this|a thought|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "offer": {
+    "id": "o2",
+    "type": "front_end",
+    "promise": "A free contract audit",
+    "asset_url": null,
+    "answers": {
+     "guarantee": "yes"
+    }
+   },
+   "proof": [
+    {
+     "client": "Q",
+     "kind": "",
+     "result": "cut churn",
+     "timeframe": "within a quarter",
+     "ok_to_name": false
+    }
+   ],
+   "out": {
+    "thesis": "Offer “A free contract audit” (front-end offer) to finance leaders, proof in the PS, a soft ask first.",
+    "variants": [
+     {
+      "framework": 3,
+      "cta": "soft",
+      "sets": {
+       "subject": "{a promise|quick idea|no risk|straight offer|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 2,
+      "cta": "soft",
+      "sets": {
+       "subject": "{quick idea|on us|a small offer|first step|for {{first_name}}|an idea}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "{{We recently helped|Last quarter we helped|We just helped|This year we helped} a client cut churn {in|within|over} a quarter.|{In|Within} a quarter, a client cut churn {with our help|working with us}.|A client cut churn {in|within|over} a quarter {after working with us|with us|once we got involved}.}",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 5,
+      "cta": "soft",
+      "sets": {
+       "subject": "{noticed this|quick note|saw this|a thought|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "offer": {
+    "id": "o3",
+    "type": "free_sample",
+    "promise": "Faster renewals",
+    "asset_url": null,
+    "answers": {}
+   },
+   "proof": [],
+   "out": {
+    "thesis": "Offer “Faster renewals” (free sample) to finance leaders, proof in the PS, a soft ask first.",
+    "variants": [
+     {
+      "framework": 2,
+      "cta": "soft",
+      "sets": {
+       "subject": "{quick idea|on us|a small offer|first step|for {{first_name}}|an idea}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 5,
+      "cta": "soft",
+      "sets": {
+       "subject": "{noticed this|quick note|saw this|a thought|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 4,
+      "cta": "soft",
+      "sets": {
+       "subject": "{quick question|one question|a thought|still manual?|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "offer": {
+    "id": "o3",
+    "type": "free_sample",
+    "promise": "Faster renewals",
+    "asset_url": null,
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Acme",
+     "kind": "a fintech",
+     "result": "closed books 3 days faster.",
+     "timeframe": "in 2 months",
+     "ok_to_name": true
+    }
+   ],
+   "out": {
+    "thesis": "Offer “Faster renewals” (free sample) to finance leaders, proof in the PS, a soft ask first.",
+    "variants": [
+     {
+      "framework": 2,
+      "cta": "soft",
+      "sets": {
+       "subject": "{quick idea|on us|a small offer|first step|for {{first_name}}|an idea}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "{{We recently helped|Last quarter we helped|We just helped|This year we helped} Acme closed books 3 days faster {in|within|over} 2 months.|{In|Within} 2 months, Acme closed books 3 days faster {with our help|working with us}.|Acme closed books 3 days faster {in|within|over} 2 months {after working with us|with us|once we got involved}.}",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 5,
+      "cta": "soft",
+      "sets": {
+       "subject": "{noticed this|quick note|saw this|a thought|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 4,
+      "cta": "soft",
+      "sets": {
+       "subject": "{quick question|one question|a thought|still manual?|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "{{We recently helped|Last quarter we helped|We just helped|This year we helped} Acme closed books 3 days faster {in|within|over} 2 months.|{In|Within} 2 months, Acme closed books 3 days faster {with our help|working with us}.|Acme closed books 3 days faster {in|within|over} 2 months {after working with us|with us|once we got involved}.}",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "offer": {
+    "id": "o3",
+    "type": "free_sample",
+    "promise": "Faster renewals",
+    "asset_url": null,
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Zed",
+     "kind": "the insurer",
+     "result": "saved $40k",
+     "timeframe": "",
+     "ok_to_name": false
+    }
+   ],
+   "out": {
+    "thesis": "Offer “Faster renewals” (free sample) to finance leaders, proof in the PS, a soft ask first.",
+    "variants": [
+     {
+      "framework": 2,
+      "cta": "soft",
+      "sets": {
+       "subject": "{quick idea|on us|a small offer|first step|for {{first_name}}|an idea}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "{{We recently helped|Last quarter we helped|We just helped|This year we helped} an insurer saved $40k.|an insurer saved $40k {with our help|working with us}.|An insurer saved $40k {after working with us|with us|once we got involved}.}",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 5,
+      "cta": "soft",
+      "sets": {
+       "subject": "{noticed this|quick note|saw this|a thought|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 4,
+      "cta": "soft",
+      "sets": {
+       "subject": "{quick question|one question|a thought|still manual?|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "{{We recently helped|Last quarter we helped|We just helped|This year we helped} an insurer saved $40k.|an insurer saved $40k {with our help|working with us}.|An insurer saved $40k {after working with us|with us|once we got involved}.}",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "offer": {
+    "id": "o3",
+    "type": "free_sample",
+    "promise": "Faster renewals",
+    "asset_url": null,
+    "answers": {}
+   },
+   "proof": [
+    {
+     "client": "Q",
+     "kind": "",
+     "result": "cut churn",
+     "timeframe": "within a quarter",
+     "ok_to_name": false
+    }
+   ],
+   "out": {
+    "thesis": "Offer “Faster renewals” (free sample) to finance leaders, proof in the PS, a soft ask first.",
+    "variants": [
+     {
+      "framework": 2,
+      "cta": "soft",
+      "sets": {
+       "subject": "{quick idea|on us|a small offer|first step|for {{first_name}}|an idea}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "{{We recently helped|Last quarter we helped|We just helped|This year we helped} a client cut churn {in|within|over} a quarter.|{In|Within} a quarter, a client cut churn {with our help|working with us}.|A client cut churn {in|within|over} a quarter {after working with us|with us|once we got involved}.}",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 5,
+      "cta": "soft",
+      "sets": {
+       "subject": "{noticed this|quick note|saw this|a thought|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     },
+     {
+      "framework": 4,
+      "cta": "soft",
+      "sets": {
+       "subject": "{quick question|one question|a thought|still manual?|for {{first_name}}}",
+       "greeting": "{Hi|Hey|Hello} {{first_name}},",
+       "cta": "{Worth a look?|Open to seeing it?|Want me to send it over?|Should I send the details?|Is this worth a reply?|Curious if this fits?}",
+       "signoff": "{Best|Thanks|Cheers}, {{sendingAccountFirstName}}",
+       "ps": "{{We recently helped|Last quarter we helped|We just helped|This year we helped} a client cut churn {in|within|over} a quarter.|{In|Within} a quarter, a client cut churn {with our help|working with us}.|A client cut churn {in|within|over} a quarter {after working with us|with us|once we got involved}.}",
+       "optout": "{Not relevant? Reply \"pass\" and I won't follow up.|If this isn't for you, just reply \"no thanks\".|Wrong person? Reply \"stop\" and I'll stop.|Not a fit? A quick \"pass\" works and I'll leave it there.|If it's not useful, reply \"no thanks\" and that's it.}",
+       "followup": "{{first_name}}, {circling back on this|following up here|bumping this up} in case it got buried. {One more thing|Worth adding|Small detail}: {we usually start within a week|the first step takes about an hour of your time|it works alongside what you use today}."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "passes": [
+  {
+   "values": {
+    "industry": "software",
+    "employees": "120",
+    "country": "US",
+    "name": "Acme Corp",
+    "domain": "acme.com"
+   },
+   "filters": [
+    {
+     "col": "industry",
+     "op": "is",
+     "value": "Software"
+    }
+   ],
+   "out": true
+  },
+  {
+   "values": {
+    "industry": "software",
+    "employees": "120",
+    "country": "US",
+    "name": "Acme Corp",
+    "domain": "acme.com"
+   },
+   "filters": [
+    {
+     "col": "employees",
+     "op": "gt",
+     "value": "50"
+    },
+    {
+     "col": "country",
+     "op": "is",
+     "value": "US"
+    }
+   ],
+   "out": true
+  },
+  {
+   "values": {
+    "industry": "software",
+    "employees": "120",
+    "country": "US",
+    "name": "Acme Corp",
+    "domain": "acme.com"
+   },
+   "filters": [
+    {
+     "col": "name",
+     "op": "contains",
+     "value": "acme"
+    },
+    {
+     "col": "domain",
+     "op": "filled"
+    }
+   ],
+   "out": true
+  },
+  {
+   "values": {
+    "industry": "software",
+    "employees": "120",
+    "country": "US",
+    "name": "Acme Corp",
+    "domain": "acme.com"
+   },
+   "filters": [
+    {
+     "col": "notes",
+     "op": "empty"
+    },
+    {
+     "col": "size",
+     "op": "lt",
+     "value": "1000"
+    }
+   ],
+   "out": false
+  },
+  {
+   "values": {
+    "industry": "software",
+    "employees": "120",
+    "country": "US",
+    "name": "Acme Corp",
+    "domain": "acme.com"
+   },
+   "filters": [
+    {
+     "col": "employees",
+     "op": "gt",
+     "value": ""
+    }
+   ],
+   "out": true
+  },
+  {
+   "values": {
+    "industry": "software",
+    "employees": "120",
+    "country": "US",
+    "name": "Acme Corp",
+    "domain": "acme.com"
+   },
+   "filters": [
+    {
+     "col": "city",
+     "op": "not",
+     "value": "Paris"
+    }
+   ],
+   "out": true
+  },
+  {
+   "values": {
+    "industry": "Retail",
+    "employees": "1,200",
+    "country": "us",
+    "city": "Paris"
+   },
+   "filters": [
+    {
+     "col": "industry",
+     "op": "is",
+     "value": "Software"
+    }
+   ],
+   "out": false
+  },
+  {
+   "values": {
+    "industry": "Retail",
+    "employees": "1,200",
+    "country": "us",
+    "city": "Paris"
+   },
+   "filters": [
+    {
+     "col": "employees",
+     "op": "gt",
+     "value": "50"
+    },
+    {
+     "col": "country",
+     "op": "is",
+     "value": "US"
+    }
+   ],
+   "out": true
+  },
+  {
+   "values": {
+    "industry": "Retail",
+    "employees": "1,200",
+    "country": "us",
+    "city": "Paris"
+   },
+   "filters": [
+    {
+     "col": "name",
+     "op": "contains",
+     "value": "acme"
+    },
+    {
+     "col": "domain",
+     "op": "filled"
+    }
+   ],
+   "out": false
+  },
+  {
+   "values": {
+    "industry": "Retail",
+    "employees": "1,200",
+    "country": "us",
+    "city": "Paris"
+   },
+   "filters": [
+    {
+     "col": "notes",
+     "op": "empty"
+    },
+    {
+     "col": "size",
+     "op": "lt",
+     "value": "1000"
+    }
+   ],
+   "out": false
+  },
+  {
+   "values": {
+    "industry": "Retail",
+    "employees": "1,200",
+    "country": "us",
+    "city": "Paris"
+   },
+   "filters": [
+    {
+     "col": "employees",
+     "op": "gt",
+     "value": ""
+    }
+   ],
+   "out": true
+  },
+  {
+   "values": {
+    "industry": "Retail",
+    "employees": "1,200",
+    "country": "us",
+    "city": "Paris"
+   },
+   "filters": [
+    {
+     "col": "city",
+     "op": "not",
+     "value": "Paris"
+    }
+   ],
+   "out": false
+  },
+  {
+   "values": {
+    "employees": "n/a",
+    "notes": ""
+   },
+   "filters": [
+    {
+     "col": "industry",
+     "op": "is",
+     "value": "Software"
+    }
+   ],
+   "out": false
+  },
+  {
+   "values": {
+    "employees": "n/a",
+    "notes": ""
+   },
+   "filters": [
+    {
+     "col": "employees",
+     "op": "gt",
+     "value": "50"
+    },
+    {
+     "col": "country",
+     "op": "is",
+     "value": "US"
+    }
+   ],
+   "out": false
+  },
+  {
+   "values": {
+    "employees": "n/a",
+    "notes": ""
+   },
+   "filters": [
+    {
+     "col": "name",
+     "op": "contains",
+     "value": "acme"
+    },
+    {
+     "col": "domain",
+     "op": "filled"
+    }
+   ],
+   "out": false
+  },
+  {
+   "values": {
+    "employees": "n/a",
+    "notes": ""
+   },
+   "filters": [
+    {
+     "col": "notes",
+     "op": "empty"
+    },
+    {
+     "col": "size",
+     "op": "lt",
+     "value": "1000"
+    }
+   ],
+   "out": false
+  },
+  {
+   "values": {
+    "employees": "n/a",
+    "notes": ""
+   },
+   "filters": [
+    {
+     "col": "employees",
+     "op": "gt",
+     "value": ""
+    }
+   ],
+   "out": true
+  },
+  {
+   "values": {
+    "employees": "n/a",
+    "notes": ""
+   },
+   "filters": [
+    {
+     "col": "city",
+     "op": "not",
+     "value": "Paris"
+    }
+   ],
+   "out": true
+  },
+  {
+   "values": {},
+   "filters": [
+    {
+     "col": "industry",
+     "op": "is",
+     "value": "Software"
+    }
+   ],
+   "out": false
+  },
+  {
+   "values": {},
+   "filters": [
+    {
+     "col": "employees",
+     "op": "gt",
+     "value": "50"
+    },
+    {
+     "col": "country",
+     "op": "is",
+     "value": "US"
+    }
+   ],
+   "out": false
+  },
+  {
+   "values": {},
+   "filters": [
+    {
+     "col": "name",
+     "op": "contains",
+     "value": "acme"
+    },
+    {
+     "col": "domain",
+     "op": "filled"
+    }
+   ],
+   "out": false
+  },
+  {
+   "values": {},
+   "filters": [
+    {
+     "col": "notes",
+     "op": "empty"
+    },
+    {
+     "col": "size",
+     "op": "lt",
+     "value": "1000"
+    }
+   ],
+   "out": false
+  },
+  {
+   "values": {},
+   "filters": [
+    {
+     "col": "employees",
+     "op": "gt",
+     "value": ""
+    }
+   ],
+   "out": true
+  },
+  {
+   "values": {},
+   "filters": [
+    {
+     "col": "city",
+     "op": "not",
+     "value": "Paris"
+    }
+   ],
+   "out": true
+  }
+ ],
+ "patch": [
+  {
+   "in": [
+    {
+     "col": "industry",
+     "op": "is",
+     "value": "Software"
+    }
+   ],
+   "out": {
+    "industries": [
+     "Software"
+    ]
+   }
+  },
+  {
+   "in": [
+    {
+     "col": "employees",
+     "op": "gt",
+     "value": "50"
+    },
+    {
+     "col": "country",
+     "op": "is",
+     "value": "US"
+    }
+   ],
+   "out": {
+    "size_min": 51,
+    "locations": [
+     "US"
+    ]
+   }
+  },
+  {
+   "in": [
+    {
+     "col": "name",
+     "op": "contains",
+     "value": "acme"
+    },
+    {
+     "col": "domain",
+     "op": "filled"
+    }
+   ],
+   "out": {}
+  },
+  {
+   "in": [
+    {
+     "col": "notes",
+     "op": "empty"
+    },
+    {
+     "col": "size",
+     "op": "lt",
+     "value": "1000"
+    }
+   ],
+   "out": {
+    "size_max": 999
+   }
+  },
+  {
+   "in": [
+    {
+     "col": "employees",
+     "op": "gt",
+     "value": ""
+    }
+   ],
+   "out": {}
+  },
+  {
+   "in": [
+    {
+     "col": "city",
+     "op": "not",
+     "value": "Paris"
+    }
+   ],
+   "out": {}
+  }
+ ],
+ "lines": [
+  {
+   "a": 0,
+   "b": 0,
+   "c": 0,
+   "out": "Nothing new found"
+  },
+  {
+   "a": 5,
+   "b": 2,
+   "c": 0,
+   "out": "Added 5 · 2 already on your list"
+  },
+  {
+   "a": 1200,
+   "b": 0,
+   "c": 3,
+   "out": "Added 1,200 · 3 on never-contact"
+  }
+ ],
+ "events": [
+  {
+   "in": {
+    "event_type": "email_sent",
+    "timestamp": "2026-12-18T10:00:00Z",
+    "campaign_id": "c1",
+    "lead_email": "Ana@Acme.com",
+    "email_account": "me@f.com",
+    "step": 1,
+    "variant": "0"
+   },
+   "out": {
+    "externalId": "77e99bc4aa880e4dd2f779f5",
+    "kind": "sent",
+    "campaignId": "c1",
+    "email": "ana@acme.com",
+    "mailbox": "me@f.com",
+    "step": 1,
+    "variant": 0,
+    "at": "2026-12-18T10:00:00Z",
+    "payload": {
+     "event_type": "email_sent",
+     "timestamp": "2026-12-18T10:00:00Z",
+     "campaign_id": "c1",
+     "lead_email": "Ana@Acme.com",
+     "email_account": "me@f.com",
+     "step": 1,
+     "variant": "0"
+    }
+   }
+  },
+  {
+   "in": {
+    "event_type": "reply_received",
+    "timestamp": "2026-12-18T11:00:00Z",
+    "campaign_id": "c1",
+    "email": "ana@acme.com",
+    "eaccount": "me@f.com",
+    "email_id": "e9"
+   },
+   "out": {
+    "externalId": "57ce9ec739b28cc49a5ca9d4",
+    "kind": "reply",
+    "campaignId": "c1",
+    "email": "ana@acme.com",
+    "mailbox": "me@f.com",
+    "step": null,
+    "variant": null,
+    "at": "2026-12-18T11:00:00Z",
+    "payload": {
+     "event_type": "reply_received",
+     "timestamp": "2026-12-18T11:00:00Z",
+     "campaign_id": "c1",
+     "email": "ana@acme.com",
+     "eaccount": "me@f.com",
+     "email_id": "e9"
+    }
+   }
+  },
+  {
+   "in": {
+    "event_type": "lead_meeting_booked",
+    "campaign_id": 7,
+    "lead_email": "x@y.z",
+    "step": "",
+    "variant": "abc",
+    "timestamp": "t"
+   },
+   "out": {
+    "externalId": "0c3496bde8c0820b95e4621e",
+    "kind": "interest",
+    "campaignId": "7",
+    "email": "x@y.z",
+    "mailbox": null,
+    "step": null,
+    "variant": null,
+    "at": "t",
+    "payload": {
+     "event_type": "lead_meeting_booked",
+     "campaign_id": 7,
+     "lead_email": "x@y.z",
+     "step": "",
+     "variant": "abc",
+     "timestamp": "t"
+    }
+   }
+  },
+  {
+   "in": {
+    "event_type": "weird",
+    "timestamp": "2026-01-01T00:00:00Z"
+   },
+   "out": {
+    "externalId": "8ae529ec0e2b2f06262a484d",
+    "kind": "other",
+    "campaignId": null,
+    "email": null,
+    "mailbox": null,
+    "step": null,
+    "variant": null,
+    "at": "2026-01-01T00:00:00Z",
+    "payload": {
+     "event_type": "weird",
+     "timestamp": "2026-01-01T00:00:00Z"
+    }
+   }
+  }
+ ],
+ "bodies": [
+  {
+   "in": {
+    "name": "Q1",
+    "mailboxes": [
+     "a@f.com",
+     "b@f.com"
+    ],
+    "timezone": "America/New_York",
+    "unsubscribeHeader": true
+   },
+   "out": {
+    "name": "Q1",
+    "campaign_schedule": {
+     "schedules": [
+      {
+       "name": "Weekdays",
+       "timing": {
+        "from": "08:00",
+        "to": "17:00"
+       },
+       "days": {
+        "0": false,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": false
+       },
+       "timezone": "America/Detroit"
+      }
+     ]
+    },
+    "sequences": [
+     {
+      "steps": [
+       {
+        "type": "email",
+        "delay": 3,
+        "delay_unit": "days",
+        "variants": [
+         {
+          "subject": "{{subject}}",
+          "body": "{{body}}"
+         }
+        ]
+       },
+       {
+        "type": "email",
+        "delay": 0,
+        "delay_unit": "days",
+        "variants": [
+         {
+          "subject": "",
+          "body": "{{followup}}"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "email_list": [
+     "a@f.com",
+     "b@f.com"
+    ],
+    "text_only": true,
+    "first_email_text_only": true,
+    "open_tracking": false,
+    "link_tracking": false,
+    "stop_on_reply": true,
+    "stop_for_company": true,
+    "stop_on_auto_reply": false,
+    "prioritize_new_leads": true,
+    "allow_risky_contacts": false,
+    "disable_bounce_protect": false,
+    "insert_unsubscribe_header": true,
+    "email_gap": 9,
+    "random_wait_max": 7
+   }
+  },
+  {
+   "in": {
+    "name": "EU",
+    "mailboxes": [],
+    "timezone": "Europe/London",
+    "hours": {
+     "from": "09:00",
+     "to": "16:00"
+    },
+    "days": [
+     1,
+     2,
+     3
+    ],
+    "startDate": "2026-12-20",
+    "dailyLimit": 30,
+    "steps": [
+     {
+      "subject": "s",
+      "body": "b",
+      "delayDays": 2
+     }
+    ]
+   },
+   "out": {
+    "name": "EU",
+    "campaign_schedule": {
+     "start_date": "2026-12-20",
+     "schedules": [
+      {
+       "name": "Weekdays",
+       "timing": {
+        "from": "09:00",
+        "to": "16:00"
+       },
+       "days": {
+        "0": false,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": false,
+        "5": false,
+        "6": false
+       },
+       "timezone": "Europe/Isle_of_Man"
+      }
+     ]
+    },
+    "sequences": [
+     {
+      "steps": [
+       {
+        "type": "email",
+        "delay": 2,
+        "delay_unit": "days",
+        "variants": [
+         {
+          "subject": "s",
+          "body": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "email_list": [],
+    "daily_limit": 30,
+    "text_only": true,
+    "first_email_text_only": true,
+    "open_tracking": false,
+    "link_tracking": false,
+    "stop_on_reply": true,
+    "stop_for_company": true,
+    "stop_on_auto_reply": false,
+    "prioritize_new_leads": true,
+    "allow_risky_contacts": false,
+    "disable_bounce_protect": false,
+    "insert_unsubscribe_header": false,
+    "email_gap": 9,
+    "random_wait_max": 7
+   }
+  }
+ ],
+ "html": [
+  {
+   "in": "a & b < c",
+   "out": "a &amp; b &lt; c"
+  },
+  {
+   "in": "line1\nline2\r\nline3",
+   "out": "line1<br/>line2<br/>line3"
+  },
+  {
+   "in": "\"quoted\" 'single'",
+   "out": "\"quoted\" 'single'"
+  }
+ ]
+}

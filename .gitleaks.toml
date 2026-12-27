@@ -1,0 +1,28 @@
+# Key scan settings (gitleaks). The default rules, minus test data that only looks like keys: test vectors, recorded
+# sample responses, and placeholder values in tests. Real keys never belong in this repo: they live in each person's
+# own settings or the keychain.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test vectors, recorded samples and placeholder test values"
+paths = [
+  '''^(\./)?crates/areas/vectors/''',
+  '''^(\./)?crates/auth/vectors/''',
+  '''^(\./)?tools-data/''',
+  '''^(\./)?contracts/parity/''',
+  '''^(\./)?crates/areas/src/b/pb/golden\.json$''',
+  '''^(\./)?crates/areas/data/toolkit/examples\.json$''',
+  '''^(\./)?web/src/pipeline/tools/examples\.json$''',
+]
+regexTarget = "match"
+regexes = [
+  '''(?i)test''',
+  '''0123456789''',
+  '''GOODKEY''',
+  '''abcdefghijklmn''',
+  '''ABCD''',
+  '''key1''',
+  '''LinkedIn[A-Za-z]+''',
+  '''Medi[A-Za-z]+''',
+]

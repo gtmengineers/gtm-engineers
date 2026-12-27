@@ -1,0 +1,602 @@
+[
+  [
+    "workspace.site_read",
+    "workspace",
+    "Read the company's website",
+    10,
+    "read",
+    0.03
+  ],
+  [
+    "search.keyword_research",
+    "search",
+    "Keyword research",
+    5,
+    "search",
+    0.02
+  ],
+  [
+    "search.serp_analyze",
+    "search",
+    "SERP analysis",
+    3,
+    "keyword",
+    0.012
+  ],
+  [
+    "search.page_audit",
+    "search",
+    "Audit a page",
+    3,
+    "page",
+    0.01
+  ],
+  [
+    "search.rank_check",
+    "search",
+    "Rank check",
+    1,
+    "keyword",
+    0.002
+  ],
+  [
+    "search.brief",
+    "search",
+    "Write a brief",
+    10,
+    "page",
+    0.04
+  ],
+  [
+    "search.content_audit",
+    "search",
+    "Content audit",
+    2,
+    "page",
+    0.007
+  ],
+  [
+    "search.ai_visibility",
+    "search",
+    "AI answers check",
+    5,
+    "prompt",
+    0.024
+  ],
+  [
+    "search.ai_probe",
+    "search",
+    "Ask the AIs one question",
+    1,
+    "answer",
+    0.008
+  ],
+  [
+    "search.competitor_read",
+    "search",
+    "Read a competitor",
+    5,
+    "competitor",
+    0.025
+  ],
+  [
+    "search.topical_map",
+    "search",
+    "Topical map",
+    10,
+    "map",
+    0.05
+  ],
+  [
+    "search.competitor_research",
+    "search",
+    "Competitor research",
+    25,
+    "site per market",
+    0.22
+  ],
+  [
+    "search.plan",
+    "search",
+    "Keyword plan",
+    30,
+    "plan",
+    0.2
+  ],
+  [
+    "search.publish_check",
+    "search",
+    "Check a published page",
+    0,
+    "page",
+    0.0002
+  ],
+  [
+    "search.read_page",
+    "search",
+    "Read your article from a link",
+    1,
+    "page",
+    0.003
+  ],
+  [
+    "search.writing",
+    "search",
+    "Writing (your AI)",
+    0,
+    "page",
+    0
+  ],
+  [
+    "ads.keyword_plan",
+    "ads",
+    "Google Ads keyword plan",
+    300,
+    "plan",
+    2.5
+  ],
+  [
+    "ads.brand_check",
+    "ads",
+    "Who bids on your name",
+    1,
+    "check",
+    0.01
+  ],
+  [
+    "social.viral_search",
+    "social",
+    "Trending posts (LinkedIn and X)",
+    1,
+    "topic",
+    0.003
+  ],
+  [
+    "social.watch_check",
+    "social",
+    "Watched profile check",
+    1,
+    "profile",
+    0.002
+  ],
+  [
+    "social.writing",
+    "social",
+    "Writing (your AI)",
+    0,
+    "post",
+    0
+  ],
+  [
+    "social.competitor_research",
+    "social",
+    "LinkedIn competitor read",
+    1,
+    "page",
+    0.004
+  ],
+  [
+    "newsletter.research",
+    "newsletter",
+    "Issue research",
+    3,
+    "issue",
+    0.015
+  ],
+  [
+    "newsletter.writing",
+    "newsletter",
+    "Writing (your AI)",
+    0,
+    "issue",
+    0
+  ],
+  [
+    "outbound.find_accounts",
+    "outbound",
+    "Find accounts",
+    1,
+    "company",
+    0.004
+  ],
+  [
+    "outbound.enrich_person",
+    "outbound",
+    "Find the right person",
+    3,
+    "row",
+    0.015
+  ],
+  [
+    "outbound.enrich_email",
+    "outbound",
+    "Find a work email",
+    2,
+    "row",
+    0.01
+  ],
+  [
+    "outbound.enrich_phone",
+    "outbound",
+    "Find a phone number",
+    5,
+    "row",
+    0.025
+  ],
+  [
+    "outbound.enrich_signal",
+    "outbound",
+    "Signal or research column",
+    1,
+    "row",
+    0.005
+  ],
+  [
+    "outbound.verify_email",
+    "outbound",
+    "Verify an email",
+    1,
+    "row",
+    0.002
+  ],
+  [
+    "outbound.data",
+    "outbound",
+    "Outbound data (metered)",
+    0,
+    "usd",
+    0
+  ],
+  [
+    "abm.data",
+    "abm",
+    "ABM data (metered)",
+    0,
+    "usd",
+    0
+  ],
+  [
+    "creatives.image",
+    "creatives",
+    "Image (your generator)",
+    0,
+    "image",
+    0
+  ],
+  [
+    "pr.request_scan",
+    "pr",
+    "Read a request digest",
+    1,
+    "digest",
+    0.004
+  ],
+  [
+    "pr.angle_scan",
+    "pr",
+    "News angles (daily)",
+    2,
+    "day",
+    0.01
+  ],
+  [
+    "pr.find_journalists",
+    "pr",
+    "Find journalists",
+    5,
+    "search",
+    0.03
+  ],
+  [
+    "pr.journalist_email",
+    "pr",
+    "Find a journalist's email",
+    2,
+    "email",
+    0.01
+  ],
+  [
+    "pr.find_podcasts",
+    "pr",
+    "Find podcasts",
+    3,
+    "search",
+    0.012
+  ],
+  [
+    "pr.find_guest_posts",
+    "pr",
+    "Find guest-post sites",
+    5,
+    "search",
+    0.05
+  ],
+  [
+    "pr.guest_link_check",
+    "pr",
+    "Check a guest post link",
+    1,
+    "check",
+    0.003
+  ],
+  [
+    "pr.guest_score",
+    "pr",
+    "Content Score for a guest post draft",
+    3,
+    "search",
+    0.06
+  ],
+  [
+    "pr.listings_check",
+    "pr",
+    "Read review profiles",
+    1,
+    "check",
+    0.006
+  ],
+  [
+    "pr.best_lists",
+    "pr",
+    "Find best-of lists",
+    4,
+    "run",
+    0.025
+  ],
+  [
+    "pr.coverage_scan",
+    "pr",
+    "Coverage check (weekly)",
+    3,
+    "week",
+    0.02
+  ],
+  [
+    "abm.signal_refresh",
+    "abm",
+    "Account signals (weekly)",
+    8,
+    "account",
+    0.04
+  ],
+  [
+    "abm.job_change",
+    "abm",
+    "Champion job-change check",
+    15,
+    "person",
+    0.075
+  ],
+  [
+    "abm.find_people",
+    "abm",
+    "Find people for a role",
+    2,
+    "search",
+    0.01
+  ],
+  [
+    "abm.engaged_read",
+    "abm",
+    "Who engaged with watched LinkedIn posts (daily)",
+    5,
+    "run",
+    0.05
+  ],
+  [
+    "abm.job_posts_read",
+    "abm",
+    "Job posts read for new teams (10 accounts)",
+    5,
+    "run",
+    0.25
+  ],
+  [
+    "abm.event_list",
+    "abm",
+    "Event exhibitor list read",
+    1,
+    "list",
+    0.02
+  ],
+  [
+    "abm.provider_sync",
+    "abm",
+    "Visitor provider sync",
+    0,
+    "sync",
+    0
+  ],
+  [
+    "abm.tag_check",
+    "abm",
+    "Check the tag is installed",
+    1,
+    "check",
+    0.002
+  ],
+  [
+    "chief.page_watch",
+    "workspace",
+    "Watch a page (paid reader)",
+    1,
+    "check",
+    0.01
+  ],
+  [
+    "abm.linkedin_resolve",
+    "abm",
+    "Find an account on LinkedIn",
+    1,
+    "account",
+    0.002
+  ],
+  [
+    "abm.ads_sync",
+    "abm",
+    "LinkedIn ad results sync",
+    0,
+    "sync",
+    0
+  ],
+  [
+    "abm.ad_picture",
+    "abm",
+    "1:1 ad picture",
+    1,
+    "picture",
+    0.01
+  ],
+  [
+    "creatives.ad_image",
+    "creatives",
+    "Ad picture",
+    1,
+    "version",
+    0.01
+  ],
+  [
+    "creatives.ad_research",
+    "creatives",
+    "Ad research",
+    3,
+    "brand",
+    0.02
+  ],
+  [
+    "creatives.presenter_video",
+    "creatives",
+    "Presenter video",
+    400,
+    "video",
+    4
+  ],
+  [
+    "creatives.ad_video",
+    "creatives",
+    "Ad video",
+    22,
+    "version",
+    0.22
+  ],
+  [
+    "creatives.video_hook_picture",
+    "creatives",
+    "AI picture hook",
+    1,
+    "picture",
+    0.01
+  ],
+  [
+    "social.infographic_image",
+    "social",
+    "Infographic picture",
+    2,
+    "picture",
+    0.02
+  ],
+  [
+    "competitors.monitor_check",
+    "competitors",
+    "Competitor monitoring",
+    2,
+    "check",
+    0.01
+  ],
+  [
+    "competitors.watch_daily",
+    "competitors",
+    "Daily competitor alerts",
+    1,
+    "competitor a check",
+    0.006
+  ],
+  [
+    "search.competitor_structure",
+    "search",
+    "Competitor site structure",
+    5,
+    "competitor",
+    0.024
+  ],
+  [
+    "competitors.ads_linkedin",
+    "competitors",
+    "LinkedIn ads check",
+    1,
+    "competitor a check",
+    0.002
+  ],
+  [
+    "competitors.ads_google",
+    "competitors",
+    "Google ads check",
+    1,
+    "competitor a check",
+    0.002
+  ],
+  [
+    "competitors.ads_meta",
+    "competitors",
+    "Meta ads check",
+    1,
+    "competitor a check",
+    0.002
+  ],
+  [
+    "competitors.ads_tiktok",
+    "competitors",
+    "TikTok ads check",
+    1,
+    "competitor a check",
+    0.011
+  ],
+  [
+    "competitors.ad_read",
+    "competitors",
+    "Read a competitor ad's picture",
+    0,
+    "picture",
+    0.0006
+  ],
+  [
+    "competitors.landing_shot",
+    "competitors",
+    "Screenshot of a page their ads send people to",
+    0,
+    "page",
+    0.002
+  ],
+  [
+    "competitors.paid_keywords",
+    "competitors",
+    "A competitor's Google Ads keywords",
+    60,
+    "competitor",
+    0.3
+  ],
+  [
+    "competitors.people_posts",
+    "competitors",
+    "Competitor people's LinkedIn posts",
+    1,
+    "person a check",
+    0.0015
+  ],
+  [
+    "swipe.x_import",
+    "swipe",
+    "X bookmarks import",
+    20,
+    "100 posts",
+    0.1
+  ],
+  [
+    "brain.reread",
+    "brain",
+    "Website re-read",
+    5,
+    "read",
+    0.03
+  ]
+]

@@ -1,0 +1,782 @@
+{
+ "fields": {
+  "nav": [
+   {
+    "key": "links",
+    "label": "Links (Label | #section)",
+    "list": true
+   },
+   {
+    "key": "button",
+    "label": "Button"
+   },
+   {
+    "key": "link",
+    "label": "Button link",
+    "link": true
+   },
+   {
+    "key": "notice",
+    "label": "Announcement bar"
+   }
+  ],
+  "hero": [
+   {
+    "key": "eyebrow",
+    "label": "Small line above"
+   },
+   {
+    "key": "headline",
+    "label": "Headline"
+   },
+   {
+    "key": "accent",
+    "label": "Colored end of the headline"
+   },
+   {
+    "key": "sub",
+    "label": "Line under it",
+    "long": true
+   },
+   {
+    "key": "button",
+    "label": "Button"
+   },
+   {
+    "key": "link",
+    "label": "Button link",
+    "link": true
+   },
+   {
+    "key": "button2",
+    "label": "Second button"
+   },
+   {
+    "key": "link2",
+    "label": "Second button link",
+    "link": true
+   },
+   {
+    "key": "note",
+    "label": "Under the buttons (Prepared for…)"
+   },
+   {
+    "key": "image",
+    "label": "Picture (link to an image)",
+    "link": true
+   },
+   {
+    "key": "illo",
+    "label": "Illustration (factory, bank, office, none)"
+   },
+   {
+    "key": "shot_title",
+    "label": "Product shot title"
+   },
+   {
+    "key": "kpis",
+    "label": "Product shot numbers (1,284 | Contracts read)",
+    "list": true
+   },
+   {
+    "key": "rows",
+    "label": "Product shot rows (Title | detail | Flag | ok/warn/risk)",
+    "list": true
+   },
+   {
+    "key": "points",
+    "label": "Checklist (one per line)",
+    "list": true
+   },
+   {
+    "key": "form_title",
+    "label": "Form title"
+   },
+   {
+    "key": "fields",
+    "label": "Form fields",
+    "list": true
+   },
+   {
+    "key": "stats",
+    "label": "Numbers (80% | Faster reviews)",
+    "list": true
+   },
+   {
+    "key": "logos",
+    "label": "Logos (names or logo links)",
+    "list": true
+   },
+   {
+    "key": "partner",
+    "label": "Their name (co-brand)"
+   },
+   {
+    "key": "video",
+    "label": "Video link",
+    "link": true
+   },
+   {
+    "key": "meta",
+    "label": "Under the cover title (2026 · 32 pages)"
+   },
+   {
+    "key": "mock",
+    "label": "Product picture (dashboard, analytics, pipeline, mobile, report, calendar, map, chat, table)"
+   },
+   {
+    "key": "look",
+    "label": "Page style (classic, warm, slate, soft, paper, dark)"
+   },
+   {
+    "key": "theme",
+    "label": "Design colors and type (a design palette)"
+   },
+   {
+    "key": "colors",
+    "label": "Colors (design, or brand for yours)"
+   }
+  ],
+  "logos": [
+   {
+    "key": "title",
+    "label": "Title"
+   },
+   {
+    "key": "names",
+    "label": "Company names or logo links",
+    "list": true
+   },
+   {
+    "key": "quote",
+    "label": "Quote",
+    "long": true
+   },
+   {
+    "key": "who",
+    "label": "Who said it (Name · Role, Company)"
+   },
+   {
+    "key": "image",
+    "label": "Their photo (link)",
+    "link": true
+   },
+   {
+    "key": "bg",
+    "label": "Background (white, soft, tint, dark)"
+   }
+  ],
+  "asset": [
+   {
+    "key": "edition",
+    "label": "Edition (on the cover)"
+   },
+   {
+    "key": "title",
+    "label": "Title"
+   },
+   {
+    "key": "items",
+    "label": "What’s inside",
+    "list": true
+   },
+   {
+    "key": "meta",
+    "label": "Under the cover title"
+   },
+   {
+    "key": "form_title",
+    "label": "Form title"
+   },
+   {
+    "key": "fields",
+    "label": "Form fields",
+    "list": true
+   },
+   {
+    "key": "button",
+    "label": "Button"
+   },
+   {
+    "key": "note",
+    "label": "Under the button"
+   }
+  ],
+  "problem": [
+   {
+    "key": "title",
+    "label": "Title"
+   },
+   {
+    "key": "body",
+    "label": "Text",
+    "long": true
+   },
+   {
+    "key": "bg",
+    "label": "Background (white, soft, tint, dark)"
+   }
+  ],
+  "benefits": [
+   {
+    "key": "title",
+    "label": "Title"
+   },
+   {
+    "key": "sub",
+    "label": "Line under the title"
+   },
+   {
+    "key": "items",
+    "label": "Benefits (Title | text | picture link | point; point)",
+    "list": true
+   },
+   {
+    "key": "bg",
+    "label": "Background (white, soft, tint, dark)"
+   }
+  ],
+  "steps": [
+   {
+    "key": "title",
+    "label": "Title"
+   },
+   {
+    "key": "items",
+    "label": "Steps (Title | text)",
+    "list": true
+   },
+   {
+    "key": "bg",
+    "label": "Background (white, soft, tint, dark)"
+   }
+  ],
+  "case": [
+   {
+    "key": "label",
+    "label": "Label"
+   },
+   {
+    "key": "title",
+    "label": "Title"
+   },
+   {
+    "key": "body",
+    "label": "Story",
+    "long": true
+   },
+   {
+    "key": "metric",
+    "label": "The number"
+   },
+   {
+    "key": "quote",
+    "label": "Quote",
+    "long": true
+   },
+   {
+    "key": "who",
+    "label": "Who said it (Name · Role)"
+   },
+   {
+    "key": "stats",
+    "label": "Numbers (4 days → 9 hrs | per NDA review)",
+    "list": true
+   },
+   {
+    "key": "before",
+    "label": "Before",
+    "long": true
+   },
+   {
+    "key": "after",
+    "label": "After",
+    "long": true
+   },
+   {
+    "key": "cases",
+    "label": "Mini cases (Company | 3x | what changed | picture link)",
+    "list": true
+   },
+   {
+    "key": "image",
+    "label": "Their photo (link)",
+    "link": true
+   },
+   {
+    "key": "bg",
+    "label": "Background (white, soft, tint, dark)"
+   }
+  ],
+  "quote": [
+   {
+    "key": "quote",
+    "label": "Quote",
+    "long": true
+   },
+   {
+    "key": "who",
+    "label": "Who said it"
+   },
+   {
+    "key": "image",
+    "label": "Portrait (link to a photo)",
+    "link": true
+   },
+   {
+    "key": "title",
+    "label": "Title"
+   },
+   {
+    "key": "items",
+    "label": "Quotes (Quote | Name · Role, Company | photo link)",
+    "list": true
+   },
+   {
+    "key": "bg",
+    "label": "Background (white, soft, tint, dark)"
+   }
+  ],
+  "compare": [
+   {
+    "key": "title",
+    "label": "Title"
+   },
+   {
+    "key": "them",
+    "label": "The other option"
+   },
+   {
+    "key": "rows",
+    "label": "Rows (Thing | Us | Them)",
+    "list": true
+   },
+   {
+    "key": "bg",
+    "label": "Background (white, soft, tint, dark)"
+   }
+  ],
+  "numbers": [
+   {
+    "key": "title",
+    "label": "Title"
+   },
+   {
+    "key": "items",
+    "label": "Numbers (40% | what it means)",
+    "list": true
+   }
+  ],
+  "speakers": [
+   {
+    "key": "title",
+    "label": "Title"
+   },
+   {
+    "key": "when",
+    "label": "Date and time"
+   },
+   {
+    "key": "items",
+    "label": "Speakers (Name | Role | photo link)",
+    "list": true
+   },
+   {
+    "key": "bg",
+    "label": "Background (white, soft, tint, dark)"
+   }
+  ],
+  "takeaways": [
+   {
+    "key": "title",
+    "label": "Title"
+   },
+   {
+    "key": "items",
+    "label": "Takeaways",
+    "list": true
+   }
+  ],
+  "form": [
+   {
+    "key": "title",
+    "label": "Title"
+   },
+   {
+    "key": "fields",
+    "label": "Form fields",
+    "list": true
+   },
+   {
+    "key": "button",
+    "label": "Button"
+   },
+   {
+    "key": "note",
+    "label": "Under the button"
+   }
+  ],
+  "calendar": [
+   {
+    "key": "title",
+    "label": "Title"
+   },
+   {
+    "key": "who",
+    "label": "Who they meet"
+   },
+   {
+    "key": "link",
+    "label": "Booking link",
+    "link": true
+   },
+   {
+    "key": "button",
+    "label": "Button"
+   }
+  ],
+  "tour": [
+   {
+    "key": "title",
+    "label": "Title"
+   },
+   {
+    "key": "link",
+    "label": "Tour link",
+    "link": true
+   },
+   {
+    "key": "button",
+    "label": "Button"
+   }
+  ],
+  "cta": [
+   {
+    "key": "title",
+    "label": "Title"
+   },
+   {
+    "key": "button",
+    "label": "Button"
+   },
+   {
+    "key": "link",
+    "label": "Button link",
+    "link": true
+   },
+   {
+    "key": "sub",
+    "label": "Line under the title"
+   },
+   {
+    "key": "button2",
+    "label": "Second button"
+   },
+   {
+    "key": "link2",
+    "label": "Second button link",
+    "link": true
+   },
+   {
+    "key": "fields",
+    "label": "Form fields",
+    "list": true
+   },
+   {
+    "key": "note",
+    "label": "Under the button"
+   }
+  ],
+  "faq": [
+   {
+    "key": "title",
+    "label": "Title"
+   },
+   {
+    "key": "items",
+    "label": "Questions (Question | answer)",
+    "list": true
+   },
+   {
+    "key": "bg",
+    "label": "Background (white, soft, tint, dark)"
+   }
+  ],
+  "pricing": [
+   {
+    "key": "title",
+    "label": "Title"
+   },
+   {
+    "key": "sub",
+    "label": "Line under the title"
+   },
+   {
+    "key": "plans",
+    "label": "Plans (Name | $49 | per month | Feature; Feature | Button | featured)",
+    "list": true
+   },
+   {
+    "key": "note",
+    "label": "Under the plans"
+   }
+  ],
+  "footer": [
+   {
+    "key": "tagline",
+    "label": "Line under the logo"
+   },
+   {
+    "key": "links",
+    "label": "Links (Column | Label | link)",
+    "list": true
+   },
+   {
+    "key": "legal",
+    "label": "Legal line (© 2026 Your company, Inc.)"
+   },
+   {
+    "key": "legal_links",
+    "label": "Legal links (Privacy | /privacy)",
+    "list": true
+   },
+   {
+    "key": "social",
+    "label": "Social links (one per line)",
+    "list": true
+   },
+   {
+    "key": "title",
+    "label": "Closing line"
+   },
+   {
+    "key": "button",
+    "label": "Button"
+   },
+   {
+    "key": "link",
+    "label": "Button link",
+    "link": true
+   }
+  ],
+  "video": [
+   {
+    "key": "title",
+    "label": "Title"
+   },
+   {
+    "key": "sub",
+    "label": "Line under the title"
+   },
+   {
+    "key": "link",
+    "label": "Video link (YouTube, Vimeo, Loom…)",
+    "link": true
+   },
+   {
+    "key": "image",
+    "label": "Cover picture (link to an image)",
+    "link": true
+   },
+   {
+    "key": "length",
+    "label": "Length (2:14)"
+   },
+   {
+    "key": "button",
+    "label": "Button"
+   },
+   {
+    "key": "bg",
+    "label": "Background (white, soft, tint, dark)"
+   }
+  ]
+ },
+ "kindLabel": {
+  "nav": "Top bar",
+  "asset": "Ebook and form",
+  "hero": "Top of the page",
+  "logos": "Logo bar",
+  "problem": "The problem",
+  "benefits": "Benefits",
+  "steps": "How it works",
+  "case": "Customer story",
+  "quote": "Testimonials",
+  "compare": "Comparison",
+  "numbers": "Numbers",
+  "speakers": "Speakers",
+  "takeaways": "What’s inside",
+  "form": "Form",
+  "calendar": "Book a time",
+  "tour": "Product tour",
+  "cta": "Closing button",
+  "faq": "Questions",
+  "video": "Video",
+  "pricing": "Pricing",
+  "footer": "Footer"
+ },
+ "markKind": {
+  "text": "Text",
+  "image": "Picture",
+  "link": "Link",
+  "block": "Section (show or hide)"
+ },
+ "templates": [
+  {
+   "key": "one",
+   "name": "1:1 account page",
+   "what": "Made for one company: their name with yours, their initiative, peers from their industry, how you’d work together.",
+   "stages": [
+    "sales",
+    "opportunity"
+   ],
+   "cta": "Book time with your rep",
+   "why": "Pattern from 1:1 ABM microsites",
+   "examples": [
+    {
+     "label": "B2B page swipe file",
+     "url": "https://tojupiter.com/b2b-saas-landing-page-swipe-file/"
+    }
+   ]
+  },
+  {
+   "key": "demo",
+   "name": "Demo request",
+   "what": "An outcome headline that names the buyer, what the demo covers in 3 lines, a short form with proof beside it.",
+   "stages": [
+    "interested",
+    "sales"
+   ],
+   "cta": "Book a demo · 3–4 fields",
+   "why": "Pattern from leading demo pages",
+   "examples": [
+    {
+     "label": "vanta.com/demo",
+     "url": "https://www.vanta.com/demo"
+    },
+    {
+     "label": "wiz.io/demo",
+     "url": "https://www.wiz.io/demo"
+    }
+   ]
+  },
+  {
+   "key": "report",
+   "name": "Report download",
+   "what": "An industry report or guide: cover, 3–5 takeaways, a 2–3 field form, who wrote it.",
+   "stages": [
+    "target",
+    "aware"
+   ],
+   "cta": "Get the report",
+   "why": "Pattern from report pages behind LinkedIn ads",
+   "examples": [
+    {
+     "label": "Report pages, teardown",
+     "url": "https://www.klientboost.com/landing-pages/b2b-landing-pages/"
+    }
+   ]
+  },
+  {
+   "key": "webinar",
+   "name": "Webinar or event",
+   "what": "Title and date, speakers, what they’ll learn, seats held for their team.",
+   "stages": [
+    "aware",
+    "interested"
+   ],
+   "cta": "Save my seat",
+   "why": "Pattern from large B2B webinar pages",
+   "examples": [
+    {
+     "label": "Webinar page examples",
+     "url": "https://blog.hubspot.com/marketing/webinar-landing-page"
+    }
+   ]
+  },
+  {
+   "key": "switch",
+   "name": "Switch from a competitor",
+   "what": "What holds them back, a side-by-side table, a switcher’s quote, a 3-step move.",
+   "stages": [
+    "interested"
+   ],
+   "cta": "Book a demo or try it",
+   "why": "Pattern from “vs” pages; naming a competitor needs your yes",
+   "examples": [
+    {
+     "label": "front.com vs Zendesk",
+     "url": "https://front.com/lp/vs-zendesk"
+    }
+   ]
+  },
+  {
+   "key": "roi",
+   "name": "Business case (ROI)",
+   "what": "Inputs filled from what we know about them, the result shown at once, the full case behind an email.",
+   "stages": [
+    "interested",
+    "opportunity"
+   ],
+   "cta": "Get the full business case",
+   "why": "Pattern from ROI-calculator pages",
+   "examples": [
+    {
+     "label": "ROI page examples",
+     "url": "https://www.vezadigital.com/post/best-b2b-landing-page-examples"
+    }
+   ]
+  },
+  {
+   "key": "story",
+   "name": "Customer story",
+   "what": "How a company like them got a result: 3 numbers, the story, a quote, then “see it for you”.",
+   "stages": [
+    "interested",
+    "sales"
+   ],
+   "cta": "See it for your team",
+   "why": "Pattern from industry customer-story pages",
+   "examples": [
+    {
+     "label": "Customer story examples",
+     "url": "https://www.vezadigital.com/post/best-b2b-landing-page-examples"
+    }
+   ]
+  },
+  {
+   "key": "qualify",
+   "name": "Qualifying steps",
+   "what": "Asks what they want to fix and how soon, then contact details, then a calendar.",
+   "stages": [
+    "aware",
+    "interested"
+   ],
+   "cta": "Book a time (after 2 questions)",
+   "why": "Pattern from multi-step pages on paid social",
+   "examples": [
+    {
+     "label": "Multi-step pages, swipe file",
+     "url": "https://tojupiter.com/b2b-saas-landing-page-swipe-file/"
+    }
+   ]
+  },
+  {
+   "key": "try",
+   "name": "Try it now",
+   "what": "The product itself, clickable, no form. One button after the tour, “no card needed” beside it.",
+   "stages": [
+    "aware",
+    "interested"
+   ],
+   "cta": "Start free",
+   "why": "Pattern from interactive-demo pages",
+   "examples": [
+    {
+     "label": "try.ramp.com",
+     "url": "https://try.ramp.com"
+    }
+   ]
+  }
+ ]
+}

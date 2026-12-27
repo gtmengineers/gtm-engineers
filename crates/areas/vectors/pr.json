@@ -1,0 +1,3089 @@
+{
+ "digests": [
+  {
+   "source": "HARO",
+   "text": "Today's Queries:\n\n****************************\nINDEX\n****************************\nBusiness and Finance\n 1) Summary: Founders who replaced spreadsheets with contract software (Forbes Contributor)\n 2) Summary: CFOs on cutting SaaS spend before renewals (Anonymous)\nLifestyle and Fitness\n 3) Summary: Best running shoes for flat feet (Healthline)\n****************************\n\n1) Summary: Founders who replaced spreadsheets with contract software\nName: Dana Whitfield Forbes Contributor\nCategory: Business and Finance\nEmail: query-d3f8a1@helpareporter.net\nMedia Outlet: Forbes Contributor\nDeadline: 5:00 PM EST - 6 November\nQuery:\nI'm writing about how growing B2B companies move contract management out of spreadsheets and shared drives.\nLooking for founders or heads of legal ops who made the switch in the last two years and can share what changed.\nRequirements:\nMust be a founder, COO or head of legal operations at a B2B company.\nMust have switched tools in the last 24 months.\n\nBack to Top Back to Category Index\n-----------------------------------\n2) Summary: CFOs on cutting SaaS spend before renewals\nName: Anonymous\nCategory: Business and Finance\nEmail: query-77b2c0@helpareporter.net\nMedia Outlet: Anonymous\nDeadline: 12:00 PM EST - 5 November\nQuery:\nHow are finance teams reviewing software contracts before they auto-renew? Please share survey data or numbers from your own team if you can.\nRequirements:\nCFOs or finance directors only. UK data preferred.\n\nBack to Top Back to Category Index\n-----------------------------------\n3) Summary: Best running shoes for flat feet\nName: Lena Ortiz Healthline\nCategory: Lifestyle and Fitness\nEmail: query-0c9e44@helpareporter.net\nMedia Outlet: Healthline\nDeadline: 3:00 PM EST - 5 November\nQuery:\nPodiatrists, which running shoes do you recommend for flat feet and why?\nRequirements:\nLicensed podiatrists only.\n\nBack to Top Back to Category Index\n-----------------------------------\n",
+   "out": [
+    {
+     "topic": "Founders who replaced spreadsheets with contract software",
+     "wants": "I'm writing about how growing B2B companies move contract management out of spreadsheets and shared drives. Looking for founders or heads of legal ops who made the switch in the last two years and can share what changed.",
+     "criteria": [
+      "Founder, COO or head of legal operations at a B2B company",
+      "Must have switched tools in the last 24 months"
+     ],
+     "format": "quote",
+     "outlet": "Forbes Contributor",
+     "journalist": "Dana Whitfield",
+     "deadline": "2026-11-06T22:00:00.000Z",
+     "replyTo": "query-d3f8a1@helpareporter.net"
+    },
+    {
+     "topic": "CFOs on cutting SaaS spend before renewals",
+     "wants": "How are finance teams reviewing software contracts before they auto-renew? Please share survey data or numbers from your own team if you can.",
+     "criteria": [
+      "CFOs or finance directors only",
+      "UK data preferred"
+     ],
+     "format": "data",
+     "outlet": "Anonymous",
+     "journalist": "",
+     "deadline": "2026-11-05T17:00:00.000Z",
+     "replyTo": "query-77b2c0@helpareporter.net"
+    },
+    {
+     "topic": "Best running shoes for flat feet",
+     "wants": "Podiatrists, which running shoes do you recommend for flat feet and why?",
+     "criteria": [
+      "Licensed podiatrists only"
+     ],
+     "format": "quote",
+     "outlet": "Healthline",
+     "journalist": "Lena Ortiz",
+     "deadline": "2026-11-05T20:00:00.000Z",
+     "replyTo": "query-0c9e44@helpareporter.net"
+    }
+   ]
+  },
+  {
+   "source": "Source of Sources",
+   "text": "Good morning, sources. Here are today's queries. Answer only what you know.\n\n=====\nQUERY: Legal ops leaders on AI contract review\nOUTLET: TechRadar Pro\nREPORTER: Priya Raman\nDEADLINE: November 6, 2026, 12:00 PM ET\nRESPOND TO: priya.raman@techradar.example\nDETAILS:\nI'm looking at how in-house teams use AI to review contracts. What worked, what didn't, and how much time it saved. Happy to do a 15-minute call.\nLOOKING FOR:\n- In-house counsel or legal ops leads at companies over 200 staff\n- Real numbers on time saved\n=====\nQUERY: Pet owners who travel with cats\nOUTLET: The Travel Desk\nREPORTER: Sam Cole\nDEADLINE: Nov 4, 5pm PT\nRESPOND TO: sam@traveldesk.example\nDETAILS:\nTell me your best tip for flying with a cat.\n=====\n\nThanks for being a source. Unsubscribe any time.\n",
+   "out": [
+    {
+     "topic": "Legal ops leaders on AI contract review",
+     "wants": "I'm looking at how in-house teams use AI to review contracts. What worked, what didn't, and how much time it saved. Happy to do a 15-minute call.",
+     "criteria": [
+      "In-house counsel or legal ops leads at companies over 200 staff",
+      "Real numbers on time saved"
+     ],
+     "format": "interview",
+     "outlet": "TechRadar Pro",
+     "journalist": "Priya Raman",
+     "deadline": "2026-11-06T17:00:00.000Z",
+     "replyTo": "priya.raman@techradar.example"
+    },
+    {
+     "topic": "Pet owners who travel with cats",
+     "wants": "Tell me your best tip for flying with a cat.",
+     "criteria": [],
+     "format": "quote",
+     "outlet": "The Travel Desk",
+     "journalist": "Sam Cole",
+     "deadline": "2026-11-05T01:00:00.000Z",
+     "replyTo": "sam@traveldesk.example"
+    }
+   ]
+  },
+  {
+   "source": "Help a B2B Writer",
+   "text": "Hi there, a writer is looking for a source like you.\n\nWriter: Marcus Lee\nPublication: The SaaS CFO\nTopic: How finance teams review SaaS contracts before renewal\nIdeal source: Finance leaders or procurement managers at B2B SaaS companies; UK-based preferred; must share real renewal data\nDeadline: 2026-11-05 17:00 GMT\nFormat: Email answers to the questions below\nHow to respond: Email marcus@thesaascfo.example with \"B2B Writer\" in the subject\n\nQuestions:\n1. What is the one clause you always check before a renewal?\n2. How far ahead of renewal do you start the review?\n\nPlease don't pitch your product. Writers flag promotional replies.\n",
+   "out": [
+    {
+     "topic": "How finance teams review SaaS contracts before renewal",
+     "wants": "1. What is the one clause you always check before a renewal? 2. How far ahead of renewal do you start the review? Please don't pitch your product. Writers flag promotional replies.",
+     "criteria": [
+      "Finance leaders or procurement managers at B2B SaaS companies",
+      "UK-based preferred",
+      "Must share real renewal data"
+     ],
+     "format": "data",
+     "outlet": "The SaaS CFO",
+     "journalist": "Marcus Lee",
+     "deadline": "2026-11-05T17:00:00.000Z",
+     "replyTo": "marcus@thesaascfo.example"
+    }
+   ]
+  },
+  {
+   "source": "HARO",
+   "text": "Thanks for signing up as a source. Confirm your email: https://www.helpareporter.com/confirm?t=sample-token\n",
+   "out": []
+  },
+  {
+   "source": "Help a B2B Writer",
+   "text": "Reporter: Ana Silva\nOutlet: Ops Today\nTopic: Procurement teams and contract renewals\nDeadline: Friday 5pm ET\nReply to: ana@opstoday.example\nLooking for: Procurement leads; B2B only\nDetails: Short quotes on how you track renewals.",
+   "out": [
+    {
+     "topic": "Procurement teams and contract renewals",
+     "wants": "Short quotes on how you track renewals.",
+     "criteria": [
+      "Procurement leads",
+      "B2B only"
+     ],
+     "format": "quote",
+     "outlet": "Ops Today",
+     "journalist": "Ana Silva",
+     "deadline": null,
+     "replyTo": "ana@opstoday.example"
+    }
+   ]
+  },
+  {
+   "source": "Source of Sources",
+   "text": "Good morning, sources. Here are today's queries. Answer only what you know.\n\n=====\nTOPIC: Legal ops leaders on AI contract review\nOUTLET: TechRadar Pro\nREPORTER: Priya Raman\nDEADLINE: November 6, 2026, 12:00 PM ET\nRESPOND TO: priya.raman@techradar.example\nDETAILS:\nI'm looking at how in-house teams use AI to review contracts. What worked, what didn't, and how much time it saved. Happy to do a 15-minute call.\nLOOKING FOR:\n- In-house counsel or legal ops leads at companies over 200 staff\n- Real numbers on time saved\n=====\nTOPIC: Pet owners who travel with cats\nOUTLET: The Travel Desk\nREPORTER: Sam Cole\nDEADLINE: Nov 4, 5pm PT\nRESPOND TO: sam@traveldesk.example\nDETAILS:\nTell me your best tip for flying with a cat.\n=====\n\nThanks for being a source. Unsubscribe any time.\n",
+   "out": [
+    {
+     "topic": "Legal ops leaders on AI contract review",
+     "wants": "I'm looking at how in-house teams use AI to review contracts. What worked, what didn't, and how much time it saved. Happy to do a 15-minute call.",
+     "criteria": [
+      "In-house counsel or legal ops leads at companies over 200 staff",
+      "Real numbers on time saved"
+     ],
+     "format": "interview",
+     "outlet": "TechRadar Pro",
+     "journalist": "Priya Raman",
+     "deadline": "2026-11-06T17:00:00.000Z",
+     "replyTo": "priya.raman@techradar.example"
+    },
+    {
+     "topic": "Pet owners who travel with cats",
+     "wants": "Tell me your best tip for flying with a cat.",
+     "criteria": [],
+     "format": "quote",
+     "outlet": "The Travel Desk",
+     "journalist": "Sam Cole",
+     "deadline": "2026-11-05T01:00:00.000Z",
+     "replyTo": "sam@traveldesk.example"
+    }
+   ]
+  },
+  {
+   "source": "HARO",
+   "text": "Today's Queries:\r\n\r\n****************************\r\nINDEX\r\n****************************\r\nBusiness and Finance\r\n 1) Summary: Founders who replaced spreadsheets with contract software (Forbes Contributor)\r\n 2) Summary: CFOs on cutting SaaS spend before renewals (Anonymous)\r\nLifestyle and Fitness\r\n 3) Summary: Best running shoes for flat feet (Healthline)\r\n****************************\r\n\r\n1) Summary: Founders who replaced spreadsheets with contract software\r\nName: Dana Whitfield Forbes Contributor\r\nCategory: Business and Finance\r\nEmail: query-d3f8a1@helpareporter.net\r\nMedia Outlet: Forbes Contributor\r\nDeadline: 5:00 PM EST - 6 November\r\nQuery:\r\nI'm writing about how growing B2B companies move contract management out of spreadsheets and shared drives.\r\nLooking for founders or heads of legal ops who made the switch in the last two years and can share what changed.\r\nRequirements:\r\nMust be a founder, COO or head of legal operations at a B2B company.\r\nMust have switched tools in the last 24 months.\r\n\r\nBack to Top Back to Category Index\r\n-----------------------------------\r\n2) Summary: CFOs on cutting SaaS spend before renewals\r\nName: Anonymous\r\nCategory: Business and Finance\r\nEmail: query-77b2c0@helpareporter.net\r\nMedia Outlet: Anonymous\r\nDeadline: 12:00 PM EST - 5 November\r\nQuery:\r\nHow are finance teams reviewing software contracts before they auto-renew? Please share survey data or numbers from your own team if you can.\r\nRequirements:\r\nCFOs or finance directors only. UK data preferred.\r\n\r\nBack to Top Back to Category Index\r\n-----------------------------------\r\n3) Summary: Best running shoes for flat feet\r\nName: Lena Ortiz Healthline\r\nCategory: Lifestyle and Fitness\r\nEmail: query-0c9e44@helpareporter.net\r\nMedia Outlet: Healthline\r\nDeadline: 3:00 PM EST - 5 November\r\nQuery:\r\nPodiatrists, which running shoes do you recommend for flat feet and why?\r\nRequirements:\r\nLicensed podiatrists only.\r\n\r\nBack to Top Back to Category Index\r\n-----------------------------------\r\n",
+   "out": [
+    {
+     "topic": "Founders who replaced spreadsheets with contract software",
+     "wants": "I'm writing about how growing B2B companies move contract management out of spreadsheets and shared drives. Looking for founders or heads of legal ops who made the switch in the last two years and can share what changed.",
+     "criteria": [
+      "Founder, COO or head of legal operations at a B2B company",
+      "Must have switched tools in the last 24 months"
+     ],
+     "format": "quote",
+     "outlet": "Forbes Contributor",
+     "journalist": "Dana Whitfield",
+     "deadline": "2026-11-06T22:00:00.000Z",
+     "replyTo": "query-d3f8a1@helpareporter.net"
+    },
+    {
+     "topic": "CFOs on cutting SaaS spend before renewals",
+     "wants": "How are finance teams reviewing software contracts before they auto-renew? Please share survey data or numbers from your own team if you can.",
+     "criteria": [
+      "CFOs or finance directors only",
+      "UK data preferred"
+     ],
+     "format": "data",
+     "outlet": "Anonymous",
+     "journalist": "",
+     "deadline": "2026-11-05T17:00:00.000Z",
+     "replyTo": "query-77b2c0@helpareporter.net"
+    },
+    {
+     "topic": "Best running shoes for flat feet",
+     "wants": "Podiatrists, which running shoes do you recommend for flat feet and why?",
+     "criteria": [
+      "Licensed podiatrists only"
+     ],
+     "format": "quote",
+     "outlet": "Healthline",
+     "journalist": "Lena Ortiz",
+     "deadline": "2026-11-05T20:00:00.000Z",
+     "replyTo": "query-0c9e44@helpareporter.net"
+    }
+   ]
+  },
+  {
+   "source": "HARO",
+   "text": "Today's Queries:\n\n****************************\nINDEX\n****************************\nBusiness and Finance\n 1) Summary: Founders who replaced spreadsheets with contract software (Forbes Contributor)\n 2) Summary: CFOs on cutting SaaS spend before renewals (Anonymous)\nLifestyle and Fitness\n 3) Summary: Best running shoes for flat feet (Healthline)\n****************************\n\n1) Summary: Founders who replaced spreadsheets with contract software\nName: Dana Whitfield Forbes Contributor\nCategory: Business and Finance\nEmail: query-d3f8a1@helpareporter.net\nMedia Outlet: Forbes Contributor\nDeadline: 5:00 PM EST - 6 November\nQuery:\nI'm writing about how growing B2B companies move contract management out of spreadsheets and shared drives.\nLooking for founders or heads of legal ops who made the switch in the last two years and can share what changed.\nRequirements:\nMust be a founder, COO or head of legal operations at a B2B company.\nMust have switched tools in the last 24 months.\n\nBack to Top Back to Category Index\n-----------------------------------\n2) Summary: CFOs on cutting SaaS spend before renewals\nName: Anonymous\nCategory: Business and Finance\nEmail: query-77b2c0@helpareporter.net\nMedia Outlet: Anonymous\nDeadline: 12:00 PM EST - 5 November\nQuery:\nHow are finance teams reviewing software contracts before they auto-renew? Please share survey data or numbers from your own team if you can.\nRequirements:\nCFOs or finance directors only. UK data preferred.\n\nBack to Top Back to Category Index\n-----------------------------------\n3) Summary: Best running shoes for flat feet\nName: Lena Ortiz Healthline\nCategory: Lifestyle and Fitness\nEmail: query-0c9e44@helpareporter.net\nMedia Outlet: Healthline\nDeadline: 3:00 PM EST - 5 November\nQuery:\nPodiatrists, which running shoes do you recommend for flat feet and why?\nRequirements:\nLicensed podiatrists only.\n\nBack to Top Back to Category Index\n-----------------------------------\n",
+   "out": [
+    {
+     "topic": "Founders who replaced spreadsheets with contract software",
+     "wants": "I'm writing about how growing B2B companies move contract management out of spreadsheets and shared drives. Looking for founders or heads of legal ops who made the switch in the last two years and can share what changed.",
+     "criteria": [
+      "Founder, COO or head of legal operations at a B2B company",
+      "Must have switched tools in the last 24 months"
+     ],
+     "format": "quote",
+     "outlet": "Forbes Contributor",
+     "journalist": "Dana Whitfield",
+     "deadline": "2026-11-06T22:00:00.000Z",
+     "replyTo": "query-d3f8a1@helpareporter.net"
+    },
+    {
+     "topic": "CFOs on cutting SaaS spend before renewals",
+     "wants": "How are finance teams reviewing software contracts before they auto-renew? Please share survey data or numbers from your own team if you can.",
+     "criteria": [
+      "CFOs or finance directors only",
+      "UK data preferred"
+     ],
+     "format": "data",
+     "outlet": "Anonymous",
+     "journalist": "",
+     "deadline": "2026-11-05T17:00:00.000Z",
+     "replyTo": "query-77b2c0@helpareporter.net"
+    },
+    {
+     "topic": "Best running shoes for flat feet",
+     "wants": "Podiatrists, which running shoes do you recommend for flat feet and why?",
+     "criteria": [
+      "Licensed podiatrists only"
+     ],
+     "format": "quote",
+     "outlet": "Healthline",
+     "journalist": "Lena Ortiz",
+     "deadline": "2026-11-05T20:00:00.000Z",
+     "replyTo": "query-0c9e44@helpareporter.net"
+    }
+   ]
+  },
+  {
+   "source": null,
+   "text": "Reporter: Ana Silva\nOutlet: Ops Today\nTopic: Procurement teams and contract renewals\nDeadline: Friday 5pm ET\nReply to: ana@opstoday.example\nLooking for: Procurement leads; B2B only\nDetails: Short quotes on how you track renewals.",
+   "out": [
+    {
+     "topic": "Procurement teams and contract renewals",
+     "wants": "Short quotes on how you track renewals.",
+     "criteria": [
+      "Procurement leads",
+      "B2B only"
+     ],
+     "format": "quote",
+     "outlet": "Ops Today",
+     "journalist": "Ana Silva",
+     "deadline": null,
+     "replyTo": "ana@opstoday.example"
+    }
+   ]
+  }
+ ],
+ "deadlines": [
+  {
+   "in": "5:00 PM EST - 6 November",
+   "out": "2026-11-06T22:00:00.000Z"
+  },
+  {
+   "in": "12:00 PM EST - 5 November",
+   "out": "2026-11-05T17:00:00.000Z"
+  },
+  {
+   "in": "November 6, 2026, 12:00 PM ET",
+   "out": "2026-11-06T17:00:00.000Z"
+  },
+  {
+   "in": "Nov 4, 5pm PT",
+   "out": "2026-11-05T01:00:00.000Z"
+  },
+  {
+   "in": "2026-11-05 17:00 GMT",
+   "out": "2026-11-05T17:00:00.000Z"
+  },
+  {
+   "in": "Friday 5pm ET",
+   "out": null
+  },
+  {
+   "in": "Tomorrow",
+   "out": null
+  },
+  {
+   "in": "ASAP",
+   "out": null
+  },
+  {
+   "in": "Nov 30",
+   "out": "2026-12-01T04:59:00.000Z"
+  },
+  {
+   "in": "December 2 at noon",
+   "out": "2026-12-03T04:59:00.000Z"
+  },
+  {
+   "in": "3pm EST Nov 9",
+   "out": "2026-11-09T20:00:00.000Z"
+  },
+  {
+   "in": "6 Nov 2026 09:30 BST",
+   "out": "2026-11-06T08:30:00.000Z"
+  },
+  {
+   "in": "1/12/2026",
+   "out": null
+  },
+  {
+   "in": "",
+   "out": null
+  },
+  {
+   "in": "Monday, November 9 at 11:59 PM PST",
+   "out": "2026-11-10T07:59:00.000Z"
+  },
+  {
+   "in": "Nov 4, 5pm PDT",
+   "out": "2026-11-05T00:00:00.000Z"
+  },
+  {
+   "in": "2026-11-07T10:00:00Z",
+   "out": null
+  },
+  {
+   "in": "10am CET 8 November",
+   "out": "2026-11-08T09:00:00.000Z"
+  },
+  {
+   "in": "Jan 5",
+   "out": "2027-01-06T04:59:00.000Z"
+  }
+ ],
+ "sources": [
+  {
+   "in": "HARO <haro@helpareporter.com>",
+   "source": "HARO",
+   "address": "haro@helpareporter.com"
+  },
+  {
+   "in": "Source of Sources <queries@sourceofsources.com>",
+   "source": "Source of Sources",
+   "address": "queries@sourceofsources.com"
+  },
+  {
+   "in": "Help a B2B Writer <requests@helpab2bwriter.com>",
+   "source": "Help a B2B Writer",
+   "address": "requests@helpab2bwriter.com"
+  },
+  {
+   "in": "x@mail.mentionmatch.com",
+   "source": "Help a B2B Writer",
+   "address": "x@mail.mentionmatch.com"
+  },
+  {
+   "in": "Dana <dana@gmail.com>",
+   "source": null,
+   "address": "dana@gmail.com"
+  },
+  {
+   "in": "HARO <haro@helpareporter.com.evil.example>",
+   "source": null,
+   "address": "haro@helpareporter.com.evil.example"
+  },
+  {
+   "in": "noreply@connectively.us",
+   "source": null,
+   "address": "noreply@connectively.us"
+  },
+  {
+   "in": "Reporter <reporter@helpareporter.net>",
+   "source": "HARO",
+   "address": "reporter@helpareporter.net"
+  },
+  {
+   "in": "",
+   "source": null,
+   "address": ""
+  },
+  {
+   "in": "plain text no address",
+   "source": null,
+   "address": ""
+  },
+  {
+   "in": "Weird <A.B@Mail.SourceOfSources.com>.",
+   "source": "Source of Sources",
+   "address": "a.b@mail.sourceofsources.com"
+  }
+ ],
+ "criteria": [
+  {
+   "req": null,
+   "wants": "Looking for founders. Must have switched tools.",
+   "out": [
+    "Looking for founders",
+    "Must have switched tools"
+   ]
+  },
+  {
+   "req": "CFOs or finance directors only. UK data preferred.",
+   "wants": "",
+   "out": [
+    "CFOs or finance directors only",
+    "UK data preferred"
+   ]
+  },
+  {
+   "req": "- In-house counsel\n- Real numbers",
+   "wants": "x",
+   "out": [
+    "In-house counsel",
+    "Real numbers"
+   ]
+  },
+  {
+   "req": "Finance leaders; UK-based preferred; must share real renewal data",
+   "wants": "",
+   "out": [
+    "Finance leaders",
+    "UK-based preferred",
+    "Must share real renewal data"
+   ]
+  },
+  {
+   "req": null,
+   "wants": "No vendors please. Experts only, e.g. lawyers.",
+   "out": [
+    "Experts only, e.g"
+   ]
+  },
+  {
+   "req": "",
+   "wants": "Please be a CMO at a SaaS company with 50+ staff.",
+   "out": []
+  }
+ ],
+ "formats": [
+  {
+   "fmt": null,
+   "text": "Please share survey data",
+   "out": "data"
+  },
+  {
+   "fmt": "Email answers",
+   "text": "",
+   "out": "quote"
+  },
+  {
+   "fmt": null,
+   "text": "Happy to do a 15-minute call",
+   "out": "interview"
+  },
+  {
+   "fmt": "Phone interview",
+   "text": "",
+   "out": "interview"
+  },
+  {
+   "fmt": null,
+   "text": "Quick quotes please",
+   "out": "quote"
+  },
+  {
+   "fmt": "",
+   "text": "numbers and stats",
+   "out": "data"
+  }
+ ],
+ "html": [
+  {
+   "in": "<p>Hello<br>World</p><script>x()</script><style>.a{}</style>",
+   "out": "Hello\nWorld\n"
+  },
+  {
+   "in": "<div>A &amp; B &lt;c&gt; &nbsp;d</div>\n\n\n\n<p>e</p>",
+   "out": "A & B <c>  d\n\n\n\n\ne\n"
+  },
+  {
+   "in": "plain",
+   "out": "plain"
+  }
+ ],
+ "links": [
+  {
+   "in": "see https://a.example/x and https://a.example/x, (https://b.example/y) <https://c.example/z> https://d.example",
+   "out": [
+    "https://a.example/x",
+    "https://a.example/x,",
+    "https://b.example/y"
+   ]
+  },
+  {
+   "in": "none",
+   "out": []
+  }
+ ],
+ "dates": [
+  {
+   "in": "2 hours ago",
+   "out": "2026-11-03T08:00:00.000Z"
+  },
+  {
+   "in": "3 days ago",
+   "out": "2026-10-31T10:00:00.000Z"
+  },
+  {
+   "in": "1 week ago",
+   "out": "2026-10-27T10:00:00.000Z"
+  },
+  {
+   "in": "5 min ago",
+   "out": "2026-11-03T09:55:00.000Z"
+  },
+  {
+   "in": "2 months ago",
+   "out": "2026-09-04T10:00:00.000Z"
+  },
+  {
+   "in": "Oct 30, 2026",
+   "out": "2026-10-30T00:00:00.000Z"
+  },
+  {
+   "in": "2026-10-29T08:00:00Z",
+   "out": "2026-10-29T08:00:00.000Z"
+  },
+  {
+   "in": "2026-10-29",
+   "out": "2026-10-29T00:00:00.000Z"
+  },
+  {
+   "in": "yesterday",
+   "out": "2026-11-02T10:00:00.000Z"
+  },
+  {
+   "in": "",
+   "out": null
+  },
+  {
+   "in": null,
+   "out": null
+  },
+  {
+   "in": 1730000000000,
+   "out": null
+  },
+  {
+   "in": "10 days ago",
+   "out": "2026-10-24T10:00:00.000Z"
+  }
+ ],
+ "news": [
+  {
+   "in": {
+    "title": "Auto-renewals are costing mid-size companies",
+    "url": "https://bizdaily.example/auto-renewals",
+    "date": "2 hours ago",
+    "publisher": "Biz Daily"
+   },
+   "out": {
+    "title": "Auto-renewals are costing mid-size companies",
+    "url": "https://bizdaily.example/auto-renewals",
+    "domain": "bizdaily.example",
+    "author": "",
+    "outlet": "Biz Daily",
+    "publishedAt": "2026-11-03T08:00:00.000Z",
+    "snippet": ""
+   }
+  },
+  {
+   "in": {
+    "title": "Quillbase raises",
+    "url": "https://www.techwire.example/q",
+    "publishedDate": "2026-11-02T10:00:00.000Z",
+    "author": "Sam Ortiz",
+    "snippet": "  lots   of   space "
+   },
+   "out": {
+    "title": "Quillbase raises",
+    "url": "https://www.techwire.example/q",
+    "domain": "techwire.example",
+    "author": "Sam Ortiz",
+    "outlet": "techwire.example",
+    "publishedAt": "2026-11-02T10:00:00.000Z",
+    "snippet": "lots of space"
+   }
+  },
+  {
+   "in": {
+    "title": "",
+    "url": "https://x.example"
+   },
+   "out": null
+  },
+  {
+   "in": {
+    "title": "No link"
+   },
+   "out": null
+  },
+  {
+   "in": {
+    "name": "Alt keys",
+    "link": "https://alt.example/a",
+    "source": {
+     "name": "Alt"
+    },
+    "authors": [
+     "Ann Lee",
+     "Bo"
+    ]
+   },
+   "out": null
+  },
+  {
+   "in": {
+    "title": "Obj author",
+    "url": "https://o.example/a",
+    "author": {
+     "name": "Jo Park"
+    },
+    "published_at": "Oct 30, 2026",
+    "description": "d"
+   },
+   "out": {
+    "title": "Obj author",
+    "url": "https://o.example/a",
+    "domain": "o.example",
+    "author": "",
+    "outlet": "o.example",
+    "publishedAt": "2026-10-30T00:00:00.000Z",
+    "snippet": "d"
+   }
+  }
+ ],
+ "bylines": [
+  {
+   "in": "# Renewal traps\nBy Priya Raman\n\nCompanies miss...",
+   "out": "Priya Raman"
+  },
+  {
+   "in": "Title\nBy The Editorial Team\n",
+   "out": ""
+  },
+  {
+   "in": "x\nWritten by Ana de Souza\n",
+   "out": "Ana de Souza"
+  },
+  {
+   "in": "Author: Marco Bell | Oct 3",
+   "out": "Marco Bell"
+  },
+  {
+   "in": "by staff",
+   "out": ""
+  },
+  {
+   "in": "BY JOHN SMITH\n",
+   "out": ""
+  },
+  {
+   "in": "No author here.",
+   "out": ""
+  },
+  {
+   "in": "Posted by Admin",
+   "out": ""
+  },
+  {
+   "in": "By Dr. Lena Ortiz, MD\n",
+   "out": "Dr. Lena Ortiz"
+  }
+ ],
+ "names": [
+  {
+   "in": "Priya Raman",
+   "out": true
+  },
+  {
+   "in": "Ana de Souza",
+   "out": true
+  },
+  {
+   "in": "The Editorial Team",
+   "out": false
+  },
+  {
+   "in": "Admin",
+   "out": false
+  },
+  {
+   "in": "J",
+   "out": false
+  },
+  {
+   "in": "Mary-Kate O'Neil",
+   "out": true
+  },
+  {
+   "in": "John Smith Jr Esq Extra Long Name Here",
+   "out": false
+  },
+  {
+   "in": "staff writer",
+   "out": false
+  },
+  {
+   "in": "Lena Ortiz",
+   "out": true
+  }
+ ],
+ "reviews": [
+  {
+   "in": "Fernway Reviews\n4.7 out of 5\n8 reviews\n...",
+   "out": {
+    "count": 8,
+    "rating": 4.7
+   }
+  },
+  {
+   "in": "Rated 4.5/5 from 1,204 reviews",
+   "out": {
+    "count": 1204,
+    "rating": 4.5
+   }
+  },
+  {
+   "in": "No reviews yet",
+   "out": {
+    "count": null,
+    "rating": null
+   }
+  },
+  {
+   "in": "4.9 stars (312 ratings)",
+   "out": {
+    "count": null,
+    "rating": 4.9
+   }
+  },
+  {
+   "in": "1 review",
+   "out": {
+    "count": 1,
+    "rating": null
+   }
+  }
+ ],
+ "shows": [
+  {
+   "in": {
+    "podcasts": {
+     "items": [
+      {
+       "uri": "spotify:show:4rOoJ6Egrf8K2IrywzwOMk",
+       "name": "Legal Ops Weekly",
+       "publisher": "Jamie Lee",
+       "description": "Weekly talk on legal operations. More at legalopsweekly.com"
+      },
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/show/abc123"
+       },
+       "name": "Second",
+       "publisher": "P",
+       "type": "show"
+      }
+     ]
+    }
+   },
+   "out": [
+    {
+     "id": "4rOoJ6Egrf8K2IrywzwOMk",
+     "name": "Legal Ops Weekly",
+     "publisher": "Jamie Lee",
+     "about": "Weekly talk on legal operations. More at legalopsweekly.com",
+     "url": "https://open.spotify.com/show/4rOoJ6Egrf8K2IrywzwOMk"
+    }
+   ]
+  },
+  {
+   "in": {},
+   "out": []
+  },
+  {
+   "in": {
+    "data": [
+     {
+      "uri": "spotify:show:4rOoJ6Egrf8K2IrywzwOMk",
+      "name": "Legal Ops Weekly",
+      "publisher": "Jamie Lee",
+      "description": "Weekly talk on legal operations. More at legalopsweekly.com"
+     }
+    ]
+   },
+   "out": [
+    {
+     "id": "4rOoJ6Egrf8K2IrywzwOMk",
+     "name": "Legal Ops Weekly",
+     "publisher": "Jamie Lee",
+     "about": "Weekly talk on legal operations. More at legalopsweekly.com",
+     "url": "https://open.spotify.com/show/4rOoJ6Egrf8K2IrywzwOMk"
+    }
+   ]
+  }
+ ],
+ "episodes": [
+  {
+   "in": {
+    "episodes": [
+     {
+      "uri": "spotify:episode:aaa111",
+      "name": "Contract renewals without spreadsheets",
+      "release_date": "2026-10-28"
+     },
+     {
+      "uri": "spotify:episode:bbb222",
+      "name": "Hiring your first legal ops lead",
+      "release_date": "2026-10-21"
+     },
+     {
+      "type": "episode",
+      "name": "No uri",
+      "releaseDate": {
+       "isoString": "2026-10-30T00:00:00Z"
+      }
+     }
+    ]
+   },
+   "out": [
+    {
+     "title": "No uri",
+     "date": "2026-10-30T00:00:00.000Z",
+     "url": ""
+    },
+    {
+     "title": "Contract renewals without spreadsheets",
+     "date": "2026-10-28T00:00:00.000Z",
+     "url": "https://open.spotify.com/episode/aaa111"
+    },
+    {
+     "title": "Hiring your first legal ops lead",
+     "date": "2026-10-21T00:00:00.000Z",
+     "url": "https://open.spotify.com/episode/bbb222"
+    }
+   ]
+  },
+  {
+   "in": {},
+   "out": []
+  }
+ ],
+ "siteOf": [
+  {
+   "in": "Weekly talk on legal operations. More at legalopsweekly.com",
+   "out": "legalopsweekly.com"
+  },
+  {
+   "in": "Visit https://www.show.example/about for more",
+   "out": "show.example"
+  },
+  {
+   "in": "no site",
+   "out": ""
+  },
+  {
+   "in": "email me@host.example",
+   "out": ""
+  }
+ ],
+ "sites": [
+  {
+   "in": [
+    {
+     "url": "https://legalopsjournal.example/write-for-us",
+     "title": "Write for us | Legal Ops Journal"
+    },
+    {
+     "url": "https://www.medium.com/tag/legal-ops",
+     "title": "Legal ops on Medium"
+    },
+    {
+     "url": "https://guestpostlists.example/blogs",
+     "title": "300+ sites that accept guest posts"
+    },
+    {
+     "url": "https://contractcorner.example/contribute",
+     "title": "Contribute – Contract Corner"
+    },
+    {
+     "url": "https://legalopsjournal.example/guest-post-guidelines",
+     "title": "Guest post guidelines"
+    },
+    {
+     "link": "https://alt.example/contribute",
+     "title": "Alt"
+    },
+    {
+     "url": "not a url"
+    }
+   ],
+   "out": [
+    {
+     "domain": "legalopsjournal.example",
+     "url": "https://legalopsjournal.example/write-for-us",
+     "title": "Write for us | Legal Ops Journal"
+    },
+    {
+     "domain": "contractcorner.example",
+     "url": "https://contractcorner.example/contribute",
+     "title": "Contribute – Contract Corner"
+    },
+    {
+     "domain": "alt.example",
+     "url": "https://alt.example/contribute",
+     "title": "Alt"
+    }
+   ]
+  }
+ ],
+ "maxWords": [
+  {
+   "in": "Posts between 800 and 1,200 words.",
+   "out": 1200
+  },
+  {
+   "in": "Max 1500 words",
+   "out": 1500
+  },
+  {
+   "in": "up to 2,000 words please",
+   "out": 2000
+  },
+  {
+   "in": "no limit mentioned",
+   "out": null
+  },
+  {
+   "in": "1000-1500 words",
+   "out": 1500
+  },
+  {
+   "in": "Under 900 words.",
+   "out": 900
+  },
+  {
+   "in": "minimum 600 words",
+   "out": null
+  }
+ ],
+ "checkDraft": [
+  {
+   "text": "## Renewals nobody owns\n\nSmall legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. \n\nWe wrote up the checklist at [Fernway](https://fernway.io/guides/renewals).\n\nDana Cole is COO at Fernway.",
+   "site": "fernway.io",
+   "max": 1200,
+   "out": {
+    "words": 768,
+    "links_to_us": 1,
+    "em_dashes": 0,
+    "max_words": 1200
+   }
+  },
+  {
+   "text": "## Renewals nobody owns\n\nSmall legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. Small legal teams lose renewals. \n\nWe wrote up the checklist at [Fernway](https://fernway.io/guides/renewals).\n\nDana Cole is COO at Fernway. https://fernway.io/a https://www.fernway.io/b",
+   "site": "fernway.io",
+   "max": 500,
+   "out": {
+    "words": 770,
+    "links_to_us": 3,
+    "em_dashes": 0,
+    "max_words": 500
+   }
+  },
+  {
+   "text": "short — with a dash",
+   "site": "fernway.io",
+   "max": null,
+   "out": {
+    "words": 5,
+    "links_to_us": 0,
+    "em_dashes": 1,
+    "max_words": null
+   }
+  },
+  {
+   "text": "",
+   "site": "x.example",
+   "max": null,
+   "out": {
+    "words": 0,
+    "links_to_us": 0,
+    "em_dashes": 0,
+    "max_words": null
+   }
+  }
+ ],
+ "guidelines": [
+  {
+   "in": "Write for us\n\nWe publish guides for legal ops teams. Posts between 800 and 1,200 words. Pitch editor@legalopsjournal.example first.\nhttps://legalopsjournal.example/blog/x",
+   "out": "Write for us\n\nWe publish guides for legal ops teams. Posts between 800 and 1,200 words. Pitch editor@legalopsjournal.example first.\nhttps://legalopsjournal.example/blog/x"
+  },
+  {
+   "in": "",
+   "out": ""
+  },
+  {
+   "in": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "out": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  }
+ ],
+ "profiles": [
+  {
+   "company": "Fernway",
+   "site": "fernway.io",
+   "offerings": [
+    "Contract management software"
+   ],
+   "buyers": "Legal ops",
+   "sellerType": "saas",
+   "facts": [
+    "Founded in 2019",
+    "Used by 400 B2B teams"
+   ],
+   "proof": [
+    {
+     "id": "p1",
+     "fact": "Northwind cut contract review from 5 days to 2 days",
+     "type": "case study"
+    }
+   ],
+   "topics": [
+    "contract renewals"
+   ],
+   "spokesperson": {
+    "name": "Dana Cole",
+    "title": "COO",
+    "email": "dana@fernway.io",
+    "bio": "Dana runs operations at Fernway."
+   },
+   "competitors": [
+    {
+     "domain": "quillbase.com",
+     "name": "quillbase"
+    }
+   ]
+  },
+  {
+   "company": "",
+   "site": "",
+   "offerings": [
+    "Contract management software"
+   ],
+   "buyers": "Legal ops",
+   "sellerType": "saas",
+   "facts": [
+    "Founded in 2019",
+    "Used by 400 B2B teams"
+   ],
+   "proof": [],
+   "topics": [
+    "contract renewals"
+   ],
+   "spokesperson": {
+    "name": "",
+    "title": "",
+    "email": "",
+    "bio": ""
+   },
+   "competitors": [
+    {
+     "domain": "quillbase.com",
+     "name": "quillbase"
+    }
+   ]
+  },
+  {
+   "company": "Fernway",
+   "site": "fernway.io",
+   "offerings": [
+    "Contract management software"
+   ],
+   "buyers": "Legal ops",
+   "sellerType": "saas",
+   "facts": [
+    "Founded in 2019",
+    "Used by 400 B2B teams"
+   ],
+   "proof": [
+    {
+     "id": "n",
+     "fact": "73% faster",
+     "type": "number"
+    }
+   ],
+   "topics": [
+    "contract renewals"
+   ],
+   "spokesperson": {
+    "name": "Dana Cole",
+    "title": "COO",
+    "email": "dana@fernway.io",
+    "bio": "Dana runs operations at Fernway."
+   },
+   "competitors": [
+    {
+     "domain": "quillbase.com",
+     "name": "quillbase"
+    }
+   ]
+  }
+ ],
+ "answers": [
+  {
+   "answer": "We moved 400 contracts out of shared drives in six weeks. Northwind cut contract review from 5 days to 2 days.",
+   "profile": 0,
+   "replyTo": null,
+   "out": []
+  },
+  {
+   "answer": "We moved 400 contracts out of shared drives in six weeks. Northwind cut contract review from 5 days to 2 days.",
+   "profile": 0,
+   "replyTo": "",
+   "out": [
+    {
+     "level": "red",
+     "text": "The request has no reply address"
+    }
+   ]
+  },
+  {
+   "answer": "We moved 400 contracts out of shared drives in six weeks. Northwind cut contract review from 5 days to 2 days.",
+   "profile": 0,
+   "replyTo": "x@y.example",
+   "out": []
+  },
+  {
+   "answer": "We moved 400 contracts out of shared drives in six weeks. Northwind cut contract review from 5 days to 2 days.",
+   "profile": 1,
+   "replyTo": null,
+   "out": [
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    },
+    {
+     "level": "amber",
+     "text": "5 isn't in your Brain · check it"
+    }
+   ]
+  },
+  {
+   "answer": "We moved 400 contracts out of shared drives in six weeks. Northwind cut contract review from 5 days to 2 days.",
+   "profile": 1,
+   "replyTo": "",
+   "out": [
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    },
+    {
+     "level": "red",
+     "text": "The request has no reply address"
+    },
+    {
+     "level": "amber",
+     "text": "5 isn't in your Brain · check it"
+    }
+   ]
+  },
+  {
+   "answer": "We moved 400 contracts out of shared drives in six weeks. Northwind cut contract review from 5 days to 2 days.",
+   "profile": 1,
+   "replyTo": "x@y.example",
+   "out": [
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    },
+    {
+     "level": "amber",
+     "text": "5 isn't in your Brain · check it"
+    }
+   ]
+  },
+  {
+   "answer": "We moved 400 contracts out of shared drives in six weeks. Northwind cut contract review from 5 days to 2 days.",
+   "profile": 2,
+   "replyTo": null,
+   "out": [
+    {
+     "level": "amber",
+     "text": "5 isn't in your Brain · check it"
+    }
+   ]
+  },
+  {
+   "answer": "We moved 400 contracts out of shared drives in six weeks. Northwind cut contract review from 5 days to 2 days.",
+   "profile": 2,
+   "replyTo": "",
+   "out": [
+    {
+     "level": "red",
+     "text": "The request has no reply address"
+    },
+    {
+     "level": "amber",
+     "text": "5 isn't in your Brain · check it"
+    }
+   ]
+  },
+  {
+   "answer": "We moved 400 contracts out of shared drives in six weeks. Northwind cut contract review from 5 days to 2 days.",
+   "profile": 2,
+   "replyTo": "x@y.example",
+   "out": [
+    {
+     "level": "amber",
+     "text": "5 isn't in your Brain · check it"
+    }
+   ]
+  },
+  {
+   "answer": "We grew 73% — fast.",
+   "profile": 0,
+   "replyTo": null,
+   "out": [
+    {
+     "level": "amber",
+     "text": "73% isn't in your Brain · check it"
+    },
+    {
+     "level": "amber",
+     "text": "Has a long dash"
+    }
+   ]
+  },
+  {
+   "answer": "We grew 73% — fast.",
+   "profile": 0,
+   "replyTo": "",
+   "out": [
+    {
+     "level": "red",
+     "text": "The request has no reply address"
+    },
+    {
+     "level": "amber",
+     "text": "73% isn't in your Brain · check it"
+    },
+    {
+     "level": "amber",
+     "text": "Has a long dash"
+    }
+   ]
+  },
+  {
+   "answer": "We grew 73% — fast.",
+   "profile": 0,
+   "replyTo": "x@y.example",
+   "out": [
+    {
+     "level": "amber",
+     "text": "73% isn't in your Brain · check it"
+    },
+    {
+     "level": "amber",
+     "text": "Has a long dash"
+    }
+   ]
+  },
+  {
+   "answer": "We grew 73% — fast.",
+   "profile": 1,
+   "replyTo": null,
+   "out": [
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    },
+    {
+     "level": "amber",
+     "text": "73% isn't in your Brain · check it"
+    },
+    {
+     "level": "amber",
+     "text": "Has a long dash"
+    }
+   ]
+  },
+  {
+   "answer": "We grew 73% — fast.",
+   "profile": 1,
+   "replyTo": "",
+   "out": [
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    },
+    {
+     "level": "red",
+     "text": "The request has no reply address"
+    },
+    {
+     "level": "amber",
+     "text": "73% isn't in your Brain · check it"
+    },
+    {
+     "level": "amber",
+     "text": "Has a long dash"
+    }
+   ]
+  },
+  {
+   "answer": "We grew 73% — fast.",
+   "profile": 1,
+   "replyTo": "x@y.example",
+   "out": [
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    },
+    {
+     "level": "amber",
+     "text": "73% isn't in your Brain · check it"
+    },
+    {
+     "level": "amber",
+     "text": "Has a long dash"
+    }
+   ]
+  },
+  {
+   "answer": "We grew 73% — fast.",
+   "profile": 2,
+   "replyTo": null,
+   "out": [
+    {
+     "level": "amber",
+     "text": "Has a long dash"
+    }
+   ]
+  },
+  {
+   "answer": "We grew 73% — fast.",
+   "profile": 2,
+   "replyTo": "",
+   "out": [
+    {
+     "level": "red",
+     "text": "The request has no reply address"
+    },
+    {
+     "level": "amber",
+     "text": "Has a long dash"
+    }
+   ]
+  },
+  {
+   "answer": "We grew 73% — fast.",
+   "profile": 2,
+   "replyTo": "x@y.example",
+   "out": [
+    {
+     "level": "amber",
+     "text": "Has a long dash"
+    }
+   ]
+  },
+  {
+   "answer": "",
+   "profile": 0,
+   "replyTo": null,
+   "out": [
+    {
+     "level": "red",
+     "text": "Empty answer"
+    }
+   ]
+  },
+  {
+   "answer": "",
+   "profile": 0,
+   "replyTo": "",
+   "out": [
+    {
+     "level": "red",
+     "text": "Empty answer"
+    },
+    {
+     "level": "red",
+     "text": "The request has no reply address"
+    }
+   ]
+  },
+  {
+   "answer": "",
+   "profile": 0,
+   "replyTo": "x@y.example",
+   "out": [
+    {
+     "level": "red",
+     "text": "Empty answer"
+    }
+   ]
+  },
+  {
+   "answer": "",
+   "profile": 1,
+   "replyTo": null,
+   "out": [
+    {
+     "level": "red",
+     "text": "Empty answer"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    }
+   ]
+  },
+  {
+   "answer": "",
+   "profile": 1,
+   "replyTo": "",
+   "out": [
+    {
+     "level": "red",
+     "text": "Empty answer"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    },
+    {
+     "level": "red",
+     "text": "The request has no reply address"
+    }
+   ]
+  },
+  {
+   "answer": "",
+   "profile": 1,
+   "replyTo": "x@y.example",
+   "out": [
+    {
+     "level": "red",
+     "text": "Empty answer"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    }
+   ]
+  },
+  {
+   "answer": "",
+   "profile": 2,
+   "replyTo": null,
+   "out": [
+    {
+     "level": "red",
+     "text": "Empty answer"
+    }
+   ]
+  },
+  {
+   "answer": "",
+   "profile": 2,
+   "replyTo": "",
+   "out": [
+    {
+     "level": "red",
+     "text": "Empty answer"
+    },
+    {
+     "level": "red",
+     "text": "The request has no reply address"
+    }
+   ]
+  },
+  {
+   "answer": "",
+   "profile": 2,
+   "replyTo": "x@y.example",
+   "out": [
+    {
+     "level": "red",
+     "text": "Empty answer"
+    }
+   ]
+  },
+  {
+   "answer": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "profile": 0,
+   "replyTo": null,
+   "out": [
+    {
+     "level": "red",
+     "text": "160 words · keep it under 150"
+    }
+   ]
+  },
+  {
+   "answer": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "profile": 0,
+   "replyTo": "",
+   "out": [
+    {
+     "level": "red",
+     "text": "160 words · keep it under 150"
+    },
+    {
+     "level": "red",
+     "text": "The request has no reply address"
+    }
+   ]
+  },
+  {
+   "answer": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "profile": 0,
+   "replyTo": "x@y.example",
+   "out": [
+    {
+     "level": "red",
+     "text": "160 words · keep it under 150"
+    }
+   ]
+  },
+  {
+   "answer": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "profile": 1,
+   "replyTo": null,
+   "out": [
+    {
+     "level": "red",
+     "text": "160 words · keep it under 150"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    }
+   ]
+  },
+  {
+   "answer": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "profile": 1,
+   "replyTo": "",
+   "out": [
+    {
+     "level": "red",
+     "text": "160 words · keep it under 150"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    },
+    {
+     "level": "red",
+     "text": "The request has no reply address"
+    }
+   ]
+  },
+  {
+   "answer": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "profile": 1,
+   "replyTo": "x@y.example",
+   "out": [
+    {
+     "level": "red",
+     "text": "160 words · keep it under 150"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    }
+   ]
+  },
+  {
+   "answer": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "profile": 2,
+   "replyTo": null,
+   "out": [
+    {
+     "level": "red",
+     "text": "160 words · keep it under 150"
+    }
+   ]
+  },
+  {
+   "answer": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "profile": 2,
+   "replyTo": "",
+   "out": [
+    {
+     "level": "red",
+     "text": "160 words · keep it under 150"
+    },
+    {
+     "level": "red",
+     "text": "The request has no reply address"
+    }
+   ]
+  },
+  {
+   "answer": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "profile": 2,
+   "replyTo": "x@y.example",
+   "out": [
+    {
+     "level": "red",
+     "text": "160 words · keep it under 150"
+    }
+   ]
+  },
+  {
+   "answer": "[Add a customer result here]",
+   "profile": 0,
+   "replyTo": null,
+   "out": [
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain or edit it out"
+    }
+   ]
+  },
+  {
+   "answer": "[Add a customer result here]",
+   "profile": 0,
+   "replyTo": "",
+   "out": [
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain or edit it out"
+    },
+    {
+     "level": "red",
+     "text": "The request has no reply address"
+    }
+   ]
+  },
+  {
+   "answer": "[Add a customer result here]",
+   "profile": 0,
+   "replyTo": "x@y.example",
+   "out": [
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain or edit it out"
+    }
+   ]
+  },
+  {
+   "answer": "[Add a customer result here]",
+   "profile": 1,
+   "replyTo": null,
+   "out": [
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain or edit it out"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    }
+   ]
+  },
+  {
+   "answer": "[Add a customer result here]",
+   "profile": 1,
+   "replyTo": "",
+   "out": [
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain or edit it out"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    },
+    {
+     "level": "red",
+     "text": "The request has no reply address"
+    }
+   ]
+  },
+  {
+   "answer": "[Add a customer result here]",
+   "profile": 1,
+   "replyTo": "x@y.example",
+   "out": [
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain or edit it out"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    }
+   ]
+  },
+  {
+   "answer": "[Add a customer result here]",
+   "profile": 2,
+   "replyTo": null,
+   "out": [
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain or edit it out"
+    }
+   ]
+  },
+  {
+   "answer": "[Add a customer result here]",
+   "profile": 2,
+   "replyTo": "",
+   "out": [
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain or edit it out"
+    },
+    {
+     "level": "red",
+     "text": "The request has no reply address"
+    }
+   ]
+  },
+  {
+   "answer": "[Add a customer result here]",
+   "profile": 2,
+   "replyTo": "x@y.example",
+   "out": [
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain or edit it out"
+    }
+   ]
+  },
+  {
+   "answer": "Prices rose 3.5%, then 12,000 users.",
+   "profile": 0,
+   "replyTo": null,
+   "out": [
+    {
+     "level": "amber",
+     "text": "3.5% isn't in your Brain · check it"
+    },
+    {
+     "level": "amber",
+     "text": "12,000 isn't in your Brain · check it"
+    }
+   ]
+  },
+  {
+   "answer": "Prices rose 3.5%, then 12,000 users.",
+   "profile": 0,
+   "replyTo": "",
+   "out": [
+    {
+     "level": "red",
+     "text": "The request has no reply address"
+    },
+    {
+     "level": "amber",
+     "text": "3.5% isn't in your Brain · check it"
+    },
+    {
+     "level": "amber",
+     "text": "12,000 isn't in your Brain · check it"
+    }
+   ]
+  },
+  {
+   "answer": "Prices rose 3.5%, then 12,000 users.",
+   "profile": 0,
+   "replyTo": "x@y.example",
+   "out": [
+    {
+     "level": "amber",
+     "text": "3.5% isn't in your Brain · check it"
+    },
+    {
+     "level": "amber",
+     "text": "12,000 isn't in your Brain · check it"
+    }
+   ]
+  },
+  {
+   "answer": "Prices rose 3.5%, then 12,000 users.",
+   "profile": 1,
+   "replyTo": null,
+   "out": [
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    },
+    {
+     "level": "amber",
+     "text": "3.5% isn't in your Brain · check it"
+    },
+    {
+     "level": "amber",
+     "text": "12,000 isn't in your Brain · check it"
+    }
+   ]
+  },
+  {
+   "answer": "Prices rose 3.5%, then 12,000 users.",
+   "profile": 1,
+   "replyTo": "",
+   "out": [
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    },
+    {
+     "level": "red",
+     "text": "The request has no reply address"
+    },
+    {
+     "level": "amber",
+     "text": "3.5% isn't in your Brain · check it"
+    },
+    {
+     "level": "amber",
+     "text": "12,000 isn't in your Brain · check it"
+    }
+   ]
+  },
+  {
+   "answer": "Prices rose 3.5%, then 12,000 users.",
+   "profile": 1,
+   "replyTo": "x@y.example",
+   "out": [
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    },
+    {
+     "level": "amber",
+     "text": "3.5% isn't in your Brain · check it"
+    },
+    {
+     "level": "amber",
+     "text": "12,000 isn't in your Brain · check it"
+    }
+   ]
+  },
+  {
+   "answer": "Prices rose 3.5%, then 12,000 users.",
+   "profile": 2,
+   "replyTo": null,
+   "out": [
+    {
+     "level": "amber",
+     "text": "3.5% isn't in your Brain · check it"
+    },
+    {
+     "level": "amber",
+     "text": "12,000 isn't in your Brain · check it"
+    }
+   ]
+  },
+  {
+   "answer": "Prices rose 3.5%, then 12,000 users.",
+   "profile": 2,
+   "replyTo": "",
+   "out": [
+    {
+     "level": "red",
+     "text": "The request has no reply address"
+    },
+    {
+     "level": "amber",
+     "text": "3.5% isn't in your Brain · check it"
+    },
+    {
+     "level": "amber",
+     "text": "12,000 isn't in your Brain · check it"
+    }
+   ]
+  },
+  {
+   "answer": "Prices rose 3.5%, then 12,000 users.",
+   "profile": 2,
+   "replyTo": "x@y.example",
+   "out": [
+    {
+     "level": "amber",
+     "text": "3.5% isn't in your Brain · check it"
+    },
+    {
+     "level": "amber",
+     "text": "12,000 isn't in your Brain · check it"
+    }
+   ]
+  }
+ ],
+ "composeAnswer": [
+  {
+   "answer": "  Hello there.  ",
+   "profile": 0,
+   "name": "Dana Whitfield",
+   "out": "Hi Dana,\n\nHello there.\n\nDana Cole\nCOO, Fernway\nfernway.io\n\nNot the right fit? Reply \"no more\" and I won't email you again.\n"
+  },
+  {
+   "answer": "x",
+   "profile": 1,
+   "name": "",
+   "out": "Hi,\n\nx\n\n\n\nNot the right fit? Reply \"no more\" and I won't email you again.\n"
+  },
+  {
+   "answer": "y",
+   "profile": 0,
+   "name": " Lead space",
+   "out": "Hi,\n\ny\n\nDana Cole\nCOO, Fernway\nfernway.io\n\nNot the right fit? Reply \"no more\" and I won't email you again.\n"
+  }
+ ],
+ "tied": [
+  {
+   "opening": "Your piece \"Renewal traps in contract software\" made a point.",
+   "out": {
+    "title": "Renewal traps in contract software",
+    "url": "u1"
+   }
+  },
+  {
+   "opening": "Loved your recent work.",
+   "out": null
+  },
+  {
+   "opening": "Your procurement renewals checklist was spot on.",
+   "out": {
+    "title": "Procurement renewals checklist for finance",
+    "url": "u2"
+   }
+  },
+  {
+   "opening": "renewal traps",
+   "out": {
+    "title": "Renewal traps in contract software",
+    "url": "u1"
+   }
+  },
+  {
+   "opening": "Fourth article about renewal traps contract",
+   "out": {
+    "title": "Renewal traps in contract software",
+    "url": "u1"
+   }
+  }
+ ],
+ "articles": [
+  {
+   "title": "Renewal traps in contract software",
+   "url": "u1"
+  },
+  {
+   "title": "Procurement renewals checklist for finance",
+   "url": "u2"
+  },
+  {
+   "title": "Something else entirely here",
+   "url": "u3"
+  },
+  {
+   "title": "Fourth article about renewal traps contract",
+   "url": "u4"
+  }
+ ],
+ "pitches": [
+  {
+   "subject": "A view",
+   "body": "Small teams miss renewals.\n\n{proof}",
+   "exclusive": "",
+   "embargo": null,
+   "competitor_ok": false
+  },
+  {
+   "subject": "Quillbase news",
+   "body": "Unlike Quillbase, we cut review time by 73% in 2025 with 3 people.",
+   "exclusive": "exclusive",
+   "embargo": null,
+   "competitor_ok": false
+  },
+  {
+   "subject": "x",
+   "body": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "exclusive": "embargo",
+   "embargo": "2026-11-20T00:00:00.000Z",
+   "competitor_ok": true
+  },
+  {
+   "subject": "y",
+   "body": "Needs [add a customer result] — here",
+   "exclusive": "",
+   "embargo": null,
+   "competitor_ok": true
+  }
+ ],
+ "msgs": [
+  {
+   "opening": "Your piece \"Renewal traps in contract software\" made a point.",
+   "to_email": "p@x.example",
+   "email_status": "verified"
+  },
+  {
+   "opening": "",
+   "to_email": null,
+   "email_status": null
+  },
+  {
+   "opening": "Loved your recent work.",
+   "to_email": "a@b.example",
+   "email_status": "unverified"
+  },
+  {
+   "opening": "Your procurement renewals checklist was spot on.",
+   "to_email": "a@b.example",
+   "email_status": "catch_all"
+  }
+ ],
+ "checks": [
+  {
+   "pitch": 0,
+   "msg": 0,
+   "profile": 0,
+   "body": "Small teams miss renewals.\n\nNorthwind cut contract review from 5 days to 2 days",
+   "out": []
+  },
+  {
+   "pitch": 0,
+   "msg": 0,
+   "profile": 1,
+   "body": "Small teams miss renewals.\n\n[Add a customer result here: a real number or story from one of your customers.]",
+   "out": [
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    }
+   ]
+  },
+  {
+   "pitch": 0,
+   "msg": 0,
+   "profile": 2,
+   "body": "Small teams miss renewals.\n\n73% faster",
+   "out": []
+  },
+  {
+   "pitch": 0,
+   "msg": 1,
+   "profile": 0,
+   "body": "Small teams miss renewals.\n\nNorthwind cut contract review from 5 days to 2 days",
+   "out": [
+    {
+     "level": "red",
+     "text": "Add a personal line about their recent article"
+    },
+    {
+     "level": "red",
+     "text": "Find their email first",
+     "fix": "email"
+    }
+   ]
+  },
+  {
+   "pitch": 0,
+   "msg": 1,
+   "profile": 1,
+   "body": "Small teams miss renewals.\n\n[Add a customer result here: a real number or story from one of your customers.]",
+   "out": [
+    {
+     "level": "red",
+     "text": "Add a personal line about their recent article"
+    },
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    },
+    {
+     "level": "red",
+     "text": "Find their email first",
+     "fix": "email"
+    }
+   ]
+  },
+  {
+   "pitch": 0,
+   "msg": 1,
+   "profile": 2,
+   "body": "Small teams miss renewals.\n\n73% faster",
+   "out": [
+    {
+     "level": "red",
+     "text": "Add a personal line about their recent article"
+    },
+    {
+     "level": "red",
+     "text": "Find their email first",
+     "fix": "email"
+    }
+   ]
+  },
+  {
+   "pitch": 0,
+   "msg": 2,
+   "profile": 0,
+   "body": "Small teams miss renewals.\n\nNorthwind cut contract review from 5 days to 2 days",
+   "out": [
+    {
+     "level": "red",
+     "text": "The personal line doesn't mention one of their last three articles"
+    },
+    {
+     "level": "red",
+     "text": "Their email isn't verified",
+     "fix": "email"
+    }
+   ]
+  },
+  {
+   "pitch": 0,
+   "msg": 2,
+   "profile": 1,
+   "body": "Small teams miss renewals.\n\n[Add a customer result here: a real number or story from one of your customers.]",
+   "out": [
+    {
+     "level": "red",
+     "text": "The personal line doesn't mention one of their last three articles"
+    },
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    },
+    {
+     "level": "red",
+     "text": "Their email isn't verified",
+     "fix": "email"
+    }
+   ]
+  },
+  {
+   "pitch": 0,
+   "msg": 2,
+   "profile": 2,
+   "body": "Small teams miss renewals.\n\n73% faster",
+   "out": [
+    {
+     "level": "red",
+     "text": "The personal line doesn't mention one of their last three articles"
+    },
+    {
+     "level": "red",
+     "text": "Their email isn't verified",
+     "fix": "email"
+    }
+   ]
+  },
+  {
+   "pitch": 0,
+   "msg": 3,
+   "profile": 0,
+   "body": "Small teams miss renewals.\n\nNorthwind cut contract review from 5 days to 2 days",
+   "out": []
+  },
+  {
+   "pitch": 0,
+   "msg": 3,
+   "profile": 1,
+   "body": "Small teams miss renewals.\n\n[Add a customer result here: a real number or story from one of your customers.]",
+   "out": [
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    }
+   ]
+  },
+  {
+   "pitch": 0,
+   "msg": 3,
+   "profile": 2,
+   "body": "Small teams miss renewals.\n\n73% faster",
+   "out": []
+  },
+  {
+   "pitch": 1,
+   "msg": 0,
+   "profile": 0,
+   "body": "Offering this to you first, as an exclusive.\n\nUnlike Quillbase, we cut review time by 73% in 2025 with 3 people.",
+   "out": [
+    {
+     "level": "red",
+     "text": "73% isn't in your Brain · use a real number or take it out"
+    },
+    {
+     "level": "amber",
+     "text": "Names Quillbase · needs your yes",
+     "fix": "competitor"
+    }
+   ]
+  },
+  {
+   "pitch": 1,
+   "msg": 0,
+   "profile": 1,
+   "body": "Offering this to you first, as an exclusive.\n\nUnlike Quillbase, we cut review time by 73% in 2025 with 3 people.",
+   "out": [
+    {
+     "level": "red",
+     "text": "73% isn't in your Brain · use a real number or take it out"
+    },
+    {
+     "level": "amber",
+     "text": "Names Quillbase · needs your yes",
+     "fix": "competitor"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    }
+   ]
+  },
+  {
+   "pitch": 1,
+   "msg": 0,
+   "profile": 2,
+   "body": "Offering this to you first, as an exclusive.\n\nUnlike Quillbase, we cut review time by 73% in 2025 with 3 people.",
+   "out": [
+    {
+     "level": "amber",
+     "text": "Names Quillbase · needs your yes",
+     "fix": "competitor"
+    }
+   ]
+  },
+  {
+   "pitch": 1,
+   "msg": 1,
+   "profile": 0,
+   "body": "Offering this to you first, as an exclusive.\n\nUnlike Quillbase, we cut review time by 73% in 2025 with 3 people.",
+   "out": [
+    {
+     "level": "red",
+     "text": "Add a personal line about their recent article"
+    },
+    {
+     "level": "red",
+     "text": "73% isn't in your Brain · use a real number or take it out"
+    },
+    {
+     "level": "amber",
+     "text": "Names Quillbase · needs your yes",
+     "fix": "competitor"
+    },
+    {
+     "level": "red",
+     "text": "Find their email first",
+     "fix": "email"
+    }
+   ]
+  },
+  {
+   "pitch": 1,
+   "msg": 1,
+   "profile": 1,
+   "body": "Offering this to you first, as an exclusive.\n\nUnlike Quillbase, we cut review time by 73% in 2025 with 3 people.",
+   "out": [
+    {
+     "level": "red",
+     "text": "Add a personal line about their recent article"
+    },
+    {
+     "level": "red",
+     "text": "73% isn't in your Brain · use a real number or take it out"
+    },
+    {
+     "level": "amber",
+     "text": "Names Quillbase · needs your yes",
+     "fix": "competitor"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    },
+    {
+     "level": "red",
+     "text": "Find their email first",
+     "fix": "email"
+    }
+   ]
+  },
+  {
+   "pitch": 1,
+   "msg": 1,
+   "profile": 2,
+   "body": "Offering this to you first, as an exclusive.\n\nUnlike Quillbase, we cut review time by 73% in 2025 with 3 people.",
+   "out": [
+    {
+     "level": "red",
+     "text": "Add a personal line about their recent article"
+    },
+    {
+     "level": "amber",
+     "text": "Names Quillbase · needs your yes",
+     "fix": "competitor"
+    },
+    {
+     "level": "red",
+     "text": "Find their email first",
+     "fix": "email"
+    }
+   ]
+  },
+  {
+   "pitch": 1,
+   "msg": 2,
+   "profile": 0,
+   "body": "Offering this to you first, as an exclusive.\n\nUnlike Quillbase, we cut review time by 73% in 2025 with 3 people.",
+   "out": [
+    {
+     "level": "red",
+     "text": "The personal line doesn't mention one of their last three articles"
+    },
+    {
+     "level": "red",
+     "text": "73% isn't in your Brain · use a real number or take it out"
+    },
+    {
+     "level": "amber",
+     "text": "Names Quillbase · needs your yes",
+     "fix": "competitor"
+    },
+    {
+     "level": "red",
+     "text": "Their email isn't verified",
+     "fix": "email"
+    }
+   ]
+  },
+  {
+   "pitch": 1,
+   "msg": 2,
+   "profile": 1,
+   "body": "Offering this to you first, as an exclusive.\n\nUnlike Quillbase, we cut review time by 73% in 2025 with 3 people.",
+   "out": [
+    {
+     "level": "red",
+     "text": "The personal line doesn't mention one of their last three articles"
+    },
+    {
+     "level": "red",
+     "text": "73% isn't in your Brain · use a real number or take it out"
+    },
+    {
+     "level": "amber",
+     "text": "Names Quillbase · needs your yes",
+     "fix": "competitor"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    },
+    {
+     "level": "red",
+     "text": "Their email isn't verified",
+     "fix": "email"
+    }
+   ]
+  },
+  {
+   "pitch": 1,
+   "msg": 2,
+   "profile": 2,
+   "body": "Offering this to you first, as an exclusive.\n\nUnlike Quillbase, we cut review time by 73% in 2025 with 3 people.",
+   "out": [
+    {
+     "level": "red",
+     "text": "The personal line doesn't mention one of their last three articles"
+    },
+    {
+     "level": "amber",
+     "text": "Names Quillbase · needs your yes",
+     "fix": "competitor"
+    },
+    {
+     "level": "red",
+     "text": "Their email isn't verified",
+     "fix": "email"
+    }
+   ]
+  },
+  {
+   "pitch": 1,
+   "msg": 3,
+   "profile": 0,
+   "body": "Offering this to you first, as an exclusive.\n\nUnlike Quillbase, we cut review time by 73% in 2025 with 3 people.",
+   "out": [
+    {
+     "level": "red",
+     "text": "73% isn't in your Brain · use a real number or take it out"
+    },
+    {
+     "level": "amber",
+     "text": "Names Quillbase · needs your yes",
+     "fix": "competitor"
+    }
+   ]
+  },
+  {
+   "pitch": 1,
+   "msg": 3,
+   "profile": 1,
+   "body": "Offering this to you first, as an exclusive.\n\nUnlike Quillbase, we cut review time by 73% in 2025 with 3 people.",
+   "out": [
+    {
+     "level": "red",
+     "text": "73% isn't in your Brain · use a real number or take it out"
+    },
+    {
+     "level": "amber",
+     "text": "Names Quillbase · needs your yes",
+     "fix": "competitor"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    }
+   ]
+  },
+  {
+   "pitch": 1,
+   "msg": 3,
+   "profile": 2,
+   "body": "Offering this to you first, as an exclusive.\n\nUnlike Quillbase, we cut review time by 73% in 2025 with 3 people.",
+   "out": [
+    {
+     "level": "amber",
+     "text": "Names Quillbase · needs your yes",
+     "fix": "competitor"
+    }
+   ]
+  },
+  {
+   "pitch": 2,
+   "msg": 0,
+   "profile": 0,
+   "body": "Under embargo until 2026-11-20.\n\nword word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "out": [
+    {
+     "level": "red",
+     "text": "214 words · keep it under 200"
+    },
+    {
+     "level": "red",
+     "text": "11 isn't in your Brain · use a real number or take it out"
+    }
+   ]
+  },
+  {
+   "pitch": 2,
+   "msg": 0,
+   "profile": 1,
+   "body": "Under embargo until 2026-11-20.\n\nword word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "out": [
+    {
+     "level": "red",
+     "text": "214 words · keep it under 200"
+    },
+    {
+     "level": "red",
+     "text": "11 isn't in your Brain · use a real number or take it out"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    }
+   ]
+  },
+  {
+   "pitch": 2,
+   "msg": 0,
+   "profile": 2,
+   "body": "Under embargo until 2026-11-20.\n\nword word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "out": [
+    {
+     "level": "red",
+     "text": "214 words · keep it under 200"
+    },
+    {
+     "level": "red",
+     "text": "11 isn't in your Brain · use a real number or take it out"
+    }
+   ]
+  },
+  {
+   "pitch": 2,
+   "msg": 1,
+   "profile": 0,
+   "body": "Under embargo until 2026-11-20.\n\nword word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "out": [
+    {
+     "level": "red",
+     "text": "204 words · keep it under 200"
+    },
+    {
+     "level": "red",
+     "text": "Add a personal line about their recent article"
+    },
+    {
+     "level": "red",
+     "text": "11 isn't in your Brain · use a real number or take it out"
+    },
+    {
+     "level": "red",
+     "text": "Find their email first",
+     "fix": "email"
+    }
+   ]
+  },
+  {
+   "pitch": 2,
+   "msg": 1,
+   "profile": 1,
+   "body": "Under embargo until 2026-11-20.\n\nword word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "out": [
+    {
+     "level": "red",
+     "text": "204 words · keep it under 200"
+    },
+    {
+     "level": "red",
+     "text": "Add a personal line about their recent article"
+    },
+    {
+     "level": "red",
+     "text": "11 isn't in your Brain · use a real number or take it out"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    },
+    {
+     "level": "red",
+     "text": "Find their email first",
+     "fix": "email"
+    }
+   ]
+  },
+  {
+   "pitch": 2,
+   "msg": 1,
+   "profile": 2,
+   "body": "Under embargo until 2026-11-20.\n\nword word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "out": [
+    {
+     "level": "red",
+     "text": "204 words · keep it under 200"
+    },
+    {
+     "level": "red",
+     "text": "Add a personal line about their recent article"
+    },
+    {
+     "level": "red",
+     "text": "11 isn't in your Brain · use a real number or take it out"
+    },
+    {
+     "level": "red",
+     "text": "Find their email first",
+     "fix": "email"
+    }
+   ]
+  },
+  {
+   "pitch": 2,
+   "msg": 2,
+   "profile": 0,
+   "body": "Under embargo until 2026-11-20.\n\nword word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "out": [
+    {
+     "level": "red",
+     "text": "208 words · keep it under 200"
+    },
+    {
+     "level": "red",
+     "text": "The personal line doesn't mention one of their last three articles"
+    },
+    {
+     "level": "red",
+     "text": "11 isn't in your Brain · use a real number or take it out"
+    },
+    {
+     "level": "red",
+     "text": "Their email isn't verified",
+     "fix": "email"
+    }
+   ]
+  },
+  {
+   "pitch": 2,
+   "msg": 2,
+   "profile": 1,
+   "body": "Under embargo until 2026-11-20.\n\nword word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "out": [
+    {
+     "level": "red",
+     "text": "208 words · keep it under 200"
+    },
+    {
+     "level": "red",
+     "text": "The personal line doesn't mention one of their last three articles"
+    },
+    {
+     "level": "red",
+     "text": "11 isn't in your Brain · use a real number or take it out"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    },
+    {
+     "level": "red",
+     "text": "Their email isn't verified",
+     "fix": "email"
+    }
+   ]
+  },
+  {
+   "pitch": 2,
+   "msg": 2,
+   "profile": 2,
+   "body": "Under embargo until 2026-11-20.\n\nword word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "out": [
+    {
+     "level": "red",
+     "text": "208 words · keep it under 200"
+    },
+    {
+     "level": "red",
+     "text": "The personal line doesn't mention one of their last three articles"
+    },
+    {
+     "level": "red",
+     "text": "11 isn't in your Brain · use a real number or take it out"
+    },
+    {
+     "level": "red",
+     "text": "Their email isn't verified",
+     "fix": "email"
+    }
+   ]
+  },
+  {
+   "pitch": 2,
+   "msg": 3,
+   "profile": 0,
+   "body": "Under embargo until 2026-11-20.\n\nword word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "out": [
+    {
+     "level": "red",
+     "text": "211 words · keep it under 200"
+    },
+    {
+     "level": "red",
+     "text": "11 isn't in your Brain · use a real number or take it out"
+    }
+   ]
+  },
+  {
+   "pitch": 2,
+   "msg": 3,
+   "profile": 1,
+   "body": "Under embargo until 2026-11-20.\n\nword word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "out": [
+    {
+     "level": "red",
+     "text": "211 words · keep it under 200"
+    },
+    {
+     "level": "red",
+     "text": "11 isn't in your Brain · use a real number or take it out"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    }
+   ]
+  },
+  {
+   "pitch": 2,
+   "msg": 3,
+   "profile": 2,
+   "body": "Under embargo until 2026-11-20.\n\nword word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "out": [
+    {
+     "level": "red",
+     "text": "211 words · keep it under 200"
+    },
+    {
+     "level": "red",
+     "text": "11 isn't in your Brain · use a real number or take it out"
+    }
+   ]
+  },
+  {
+   "pitch": 3,
+   "msg": 0,
+   "profile": 0,
+   "body": "Needs [add a customer result] — here",
+   "out": [
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain"
+    },
+    {
+     "level": "amber",
+     "text": "Has a long dash"
+    }
+   ]
+  },
+  {
+   "pitch": 3,
+   "msg": 0,
+   "profile": 1,
+   "body": "Needs [add a customer result] — here",
+   "out": [
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    },
+    {
+     "level": "amber",
+     "text": "Has a long dash"
+    }
+   ]
+  },
+  {
+   "pitch": 3,
+   "msg": 0,
+   "profile": 2,
+   "body": "Needs [add a customer result] — here",
+   "out": [
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain"
+    },
+    {
+     "level": "amber",
+     "text": "Has a long dash"
+    }
+   ]
+  },
+  {
+   "pitch": 3,
+   "msg": 1,
+   "profile": 0,
+   "body": "Needs [add a customer result] — here",
+   "out": [
+    {
+     "level": "red",
+     "text": "Add a personal line about their recent article"
+    },
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain"
+    },
+    {
+     "level": "red",
+     "text": "Find their email first",
+     "fix": "email"
+    },
+    {
+     "level": "amber",
+     "text": "Has a long dash"
+    }
+   ]
+  },
+  {
+   "pitch": 3,
+   "msg": 1,
+   "profile": 1,
+   "body": "Needs [add a customer result] — here",
+   "out": [
+    {
+     "level": "red",
+     "text": "Add a personal line about their recent article"
+    },
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    },
+    {
+     "level": "red",
+     "text": "Find their email first",
+     "fix": "email"
+    },
+    {
+     "level": "amber",
+     "text": "Has a long dash"
+    }
+   ]
+  },
+  {
+   "pitch": 3,
+   "msg": 1,
+   "profile": 2,
+   "body": "Needs [add a customer result] — here",
+   "out": [
+    {
+     "level": "red",
+     "text": "Add a personal line about their recent article"
+    },
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain"
+    },
+    {
+     "level": "red",
+     "text": "Find their email first",
+     "fix": "email"
+    },
+    {
+     "level": "amber",
+     "text": "Has a long dash"
+    }
+   ]
+  },
+  {
+   "pitch": 3,
+   "msg": 2,
+   "profile": 0,
+   "body": "Needs [add a customer result] — here",
+   "out": [
+    {
+     "level": "red",
+     "text": "The personal line doesn't mention one of their last three articles"
+    },
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain"
+    },
+    {
+     "level": "red",
+     "text": "Their email isn't verified",
+     "fix": "email"
+    },
+    {
+     "level": "amber",
+     "text": "Has a long dash"
+    }
+   ]
+  },
+  {
+   "pitch": 3,
+   "msg": 2,
+   "profile": 1,
+   "body": "Needs [add a customer result] — here",
+   "out": [
+    {
+     "level": "red",
+     "text": "The personal line doesn't mention one of their last three articles"
+    },
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    },
+    {
+     "level": "red",
+     "text": "Their email isn't verified",
+     "fix": "email"
+    },
+    {
+     "level": "amber",
+     "text": "Has a long dash"
+    }
+   ]
+  },
+  {
+   "pitch": 3,
+   "msg": 2,
+   "profile": 2,
+   "body": "Needs [add a customer result] — here",
+   "out": [
+    {
+     "level": "red",
+     "text": "The personal line doesn't mention one of their last three articles"
+    },
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain"
+    },
+    {
+     "level": "red",
+     "text": "Their email isn't verified",
+     "fix": "email"
+    },
+    {
+     "level": "amber",
+     "text": "Has a long dash"
+    }
+   ]
+  },
+  {
+   "pitch": 3,
+   "msg": 3,
+   "profile": 0,
+   "body": "Needs [add a customer result] — here",
+   "out": [
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain"
+    },
+    {
+     "level": "amber",
+     "text": "Has a long dash"
+    }
+   ]
+  },
+  {
+   "pitch": 3,
+   "msg": 3,
+   "profile": 1,
+   "body": "Needs [add a customer result] — here",
+   "out": [
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain"
+    },
+    {
+     "level": "red",
+     "text": "Add the spokesperson's email in Settings · replies go there"
+    },
+    {
+     "level": "amber",
+     "text": "Has a long dash"
+    }
+   ]
+  },
+  {
+   "pitch": 3,
+   "msg": 3,
+   "profile": 2,
+   "body": "Needs [add a customer result] — here",
+   "out": [
+    {
+     "level": "red",
+     "text": "Needs a real customer result · add one in Brain"
+    },
+    {
+     "level": "amber",
+     "text": "Has a long dash"
+    }
+   ]
+  }
+ ],
+ "composePitch": [
+  {
+   "opening": "Opening.",
+   "body": "Body.",
+   "name": "Priya Raman",
+   "profile": 0,
+   "out": "Hi Priya,\n\nOpening.\n\nBody.\n\nDana Cole\nCOO, Fernway\nfernway.io\n\nNot the right fit? Reply \"no more\" and I won't email you again.\n"
+  },
+  {
+   "opening": "  o ",
+   "body": " b ",
+   "name": "",
+   "profile": 1,
+   "out": "Hi,\n\no\n\nb\n\n\n\nNot the right fit? Reply \"no more\" and I won't email you again.\n"
+  }
+ ],
+ "workingDays": [
+  {
+   "from": "2026-11-03T10:00:00.000Z",
+   "n": 4,
+   "out": "2026-11-09T10:00:00.000Z"
+  },
+  {
+   "from": "2026-11-06T10:00:00.000Z",
+   "n": 1,
+   "out": "2026-11-09T10:00:00.000Z"
+  },
+  {
+   "from": "2026-11-07T10:00:00.000Z",
+   "n": 1,
+   "out": "2026-11-09T10:00:00.000Z"
+  },
+  {
+   "from": "2026-11-03T10:00:00.000Z",
+   "n": 0,
+   "out": "2026-11-03T10:00:00.000Z"
+  },
+  {
+   "from": "2026-12-31T23:00:00.000Z",
+   "n": 3,
+   "out": "2027-01-05T23:00:00.000Z"
+  }
+ ],
+ "keywords": [
+  {
+   "profile": 0,
+   "category": "contract management",
+   "out": "best contract management software"
+  },
+  {
+   "profile": 0,
+   "category": "",
+   "out": "best contract management software"
+  },
+  {
+   "profile": 1,
+   "category": "CRM Software",
+   "out": "best crm software"
+  },
+  {
+   "profile": 0,
+   "category": "  ",
+   "out": ""
+  },
+  {
+   "profile": -1,
+   "category": "",
+   "out": ""
+  }
+ ],
+ "constants": {
+  "OPT_OUT": "Not the right fit? Reply \"no more\" and I won't email you again.",
+  "ANSWER_MAX_WORDS": 150,
+  "PITCH_MAX_WORDS": 200,
+  "COOL_DOWN_DAYS": 30,
+  "REVIEW_BAR": 10,
+  "SOURCES": [
+   {
+    "source": "HARO",
+    "domains": [
+     "helpareporter.com",
+     "helpareporter.net",
+     "featured.com"
+    ],
+    "signup": "https://www.helpareporter.com/"
+   },
+   {
+    "source": "Source of Sources",
+    "domains": [
+     "sourceofsources.com",
+     "sosrcs.com"
+    ],
+    "signup": "https://sourceofsources.com/"
+   },
+   {
+    "source": "Help a B2B Writer",
+    "domains": [
+     "helpab2bwriter.com",
+     "mentionmatch.com"
+    ],
+    "signup": "https://mentionmatch.com/register"
+   }
+  ]
+ }
+}

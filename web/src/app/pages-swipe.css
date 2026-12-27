@@ -1,0 +1,249 @@
+/* Swipe files: tabs by what the site does with it, folder chips, a dense grid. Calm: neutral tiles, one accent for "on". */
+.swl { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; align-items: start; }
+.swfolders { display: flex; flex-direction: column; gap: 1px; position: sticky; top: 16px; }
+.swfolders > button, .swfmain, .swnew { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: none; padding: 6px 8px; border-radius: var(--r-md); font: inherit; font-size: var(--t-md); color: var(--ink2); cursor: pointer; text-align: left; }
+.swfolders > button:hover, .swfmain:hover, .swnew:hover { background: var(--n100); color: var(--ink); }
+.swfolders > button.on, .swf.on .swfmain { background: var(--n100); color: var(--ink); font-weight: 500; }
+.swfolders .grow { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.swfolders .dim { font-size: var(--t-sm); font-variant-numeric: tabular-nums; }
+.swfhead { font-size: var(--t-sm); color: var(--dim); padding: 12px 8px 4px; }
+.swf { position: relative; }
+.swfacts { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); display: none; gap: 2px; background: var(--n100); border-radius: var(--r-sm); }
+.swf:hover .swfacts, .swf:focus-within .swfacts { display: flex; }
+.swf:hover .swfmain .dim { visibility: hidden; }
+.swfacts button { border: 0; background: none; padding: 4px; border-radius: var(--r-sm); color: var(--n500); cursor: pointer; display: grid; place-items: center; }
+.swfacts button:hover { color: var(--ink); background: var(--n200); }
+.swnew { color: var(--acc-ink); margin-top: 4px; font-weight: 500; }
+/* + next to "Boards" */
+.swfhead.spread { display: flex; align-items: center; justify-content: space-between; }
+.swfplus { border: 0; background: none; padding: 2px; border-radius: var(--r-sm); color: var(--dim); cursor: pointer; display: inline-grid; place-items: center; min-height: 0 !important; }
+.swfplus:hover { background: var(--n100); color: var(--ink); }
+.swfedit { padding: 2px 0; } .swfedit .input { padding: 4px 8px; font-size: var(--t-md); }
+
+.swmain { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.swbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.swsearch { display: flex; align-items: center; gap: 6px; flex: 0 1 300px; min-width: 180px; background: var(--n0); box-shadow: var(--ring2); border-radius: var(--r-md); padding: 6px 8px; color: var(--n400); }
+.swsearch input { border: 0; outline: none; background: none; font: inherit; font-size: var(--t-md); color: var(--ink); flex: 1; min-width: 0; }
+.swsearch:focus-within { box-shadow: var(--focus); }
+.swbar .chips button { display: grid; place-items: center; }
+.swundo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: var(--r-md); background: var(--n50); box-shadow: var(--ring); }
+.swtitle { font-size: var(--t-md); font-weight: 500; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding: 0 2px; }
+.swtitle1 { font-size: var(--t-md); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* The drawn previews: one neutral tile per kind. */
+.swbrowser { display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-bottom: 1px solid var(--n150); font-size: var(--t-xs); color: var(--dim); }
+.swbrowser i { width: 6px; height: 6px; border-radius: 50%; background: var(--n200); }
+.swbrowser span { margin-left: 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.swthumb { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-md); background: var(--n50); box-shadow: inset 0 0 0 1px var(--n150); color: var(--n500); }
+
+/* Item drawer */
+.swdtitle { font-size: var(--t-lg); font-weight: 600; margin: 0; line-height: 1.35; }
+.swlink { display: inline-flex; align-items: center; gap: 6px; color: var(--acc-ink); width: fit-content; }
+.swquote { margin: 0; padding: 8px 12px; border-radius: var(--r-md); background: var(--n50); white-space: pre-line; color: var(--ink2); }
+
+/* Extension page and the save hand-off */
+.swext { display: flex; flex-direction: column; gap: 2px; background: var(--n0); border-radius: var(--r-lg); box-shadow: var(--ring); padding: 6px; }
+.swstep { display: flex; gap: 12px; align-items: flex-start; padding: 8px; }
+.swnum { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--n100); font-size: var(--t-sm); font-weight: 600; color: var(--ink2); }
+.swsaved { display: flex; align-items: center; gap: 12px; }
+
+@media (max-width: 760px) {
+  .swl { grid-template-columns: 1fr; gap: 16px; }
+  .swfolders { position: static; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: 4px; padding-bottom: 4px; }
+  .swfolders > button, .swfmain, .swnew { width: auto; white-space: nowrap; }
+  .swfhead, .swfacts { display: none !important; }
+  .swf .swfmain .dim { visibility: visible; }
+  .swsearch { flex: 1 1 100%; }
+}
+.swsavecard { gap: 8px; }
+.swaddr { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 8px 12px; background: var(--n0); border-radius: var(--r-lg); box-shadow: var(--ring); }
+.swaddr code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Tabs across the top: one per agent the saved things feed */
+.swtabs::-webkit-scrollbar { display: none; }
+
+/* Folders as chips inside a tab */
+.swbar { margin-bottom: 16px; }
+.swbar .swsearch { flex: 0 1 240px; min-width: 160px; }
+.swfchips::-webkit-scrollbar { display: none; }
+.swbar { flex-wrap: nowrap; }
+
+/* Import dialogs */
+.swimpmenu { width: 300px; }
+.swsteps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; color: var(--ink2); }
+.swdrop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px; border-radius: var(--r-lg); background: var(--n50); box-shadow: inset 0 0 0 1px var(--n200); color: var(--ink2); cursor: pointer; text-align: center; }
+.swdrop:hover { box-shadow: inset 0 0 0 1px var(--n300); }
+.swdrop.busy { opacity: .6; pointer-events: none; }
+.swdrop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+@media (max-width: 760px) {
+  .swbar { flex-wrap: wrap; }
+}
+.swbar > .chips { flex: none; }
+
+/* Drawer: one-line read, one main step, the rest as links; details folded */
+.swwhy { display: flex; gap: 8px; align-items: flex-start; padding: 8px 12px; border-radius: var(--r-md); background: var(--acc-bg); color: var(--ink); font-size: var(--t-sm); }
+.swwhy svg { color: var(--acc); flex: none; margin-top: 2px; }
+.swmainbtn { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; width: 100%; }
+.swalt { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.swalt .linklike { border: 0; background: none; padding: 0; font: inherit; font-size: var(--t-sm); color: var(--acc-ink); cursor: pointer; }
+.swalt .linklike:hover { text-decoration: underline; }
+.swdetails { display: flex; flex-direction: column; gap: 12px; }
+.swdetails[open] { gap: 12px; }
+.swdetails > summary { cursor: pointer; list-style: none; padding: 4px 0; }
+.swdetails[open] > summary { margin-bottom: 8px; }
+.swdetails > label + label { margin-top: 12px; }
+/* Analyse these: one line + 3 points, with the daily allowance shown quietly */
+.swanalyse { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 12px; margin-bottom: 12px; border-radius: var(--r-md); box-shadow: var(--ring); background: var(--n0); }
+.swanalyse ul { margin: 4px 0 0; padding-left: 16px; }
+.swanalyse svg { color: var(--acc); vertical-align: -2px; }
+/*: labelled fields, a disclosure that looks like one, light video tiles, favicon for image cards, chips scroll on phone */
+.swfield { display: flex; flex-direction: column; gap: 4px; }
+.swdetails > summary { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; color: var(--ink2); font-weight: 500; padding: 4px 0; }
+.swdetails > summary::-webkit-details-marker { display: none; }
+.swdetails > summary svg { transition: transform .15s; }
+.swdetails[open] > summary svg { transform: rotate(90deg); }
+.swdetails[open] { display: flex; flex-direction: column; gap: 12px; }
+@media (max-width: 640px) { .swanalyse { flex-wrap: wrap; } }
+/* the folder row never hides a chip's count behind the search box: tools wrap to the next line */
+.swbar { flex-wrap: wrap; row-gap: 8px; }
+
+/* Rail on the left, filters on top, a wall of real pictures, a full-screen view per item. */
+.swl { grid-template-columns: 210px minmax(0, 1fr); gap: 24px; }
+.swfolders { top: 72px; max-height: calc(100vh - 96px); overflow-y: auto; }
+.swfolders svg { color: var(--n500); flex: none; }
+.swmain { gap: 12px; }
+.swbar { margin-bottom: 4px; gap: 8px; }
+.swbar .swsearch { flex: 0 1 280px; }
+.swbar select.swsel { width: auto; padding: 6px 28px 6px 10px; font-size: var(--t-md); flex: none; }
+.swhint { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; }
+.swdropping .swmain { outline: 2px dashed var(--acc); outline-offset: 6px; border-radius: var(--r-lg); }
+
+/* The wall: columns, each card at its own height */
+.swmason { columns: 4 230px; column-gap: 14px; }
+.swm { break-inside: avoid; margin: 0 0 14px; display: flex; flex-direction: column; background: var(--n0); border-radius: var(--r-lg); box-shadow: var(--ring); overflow: hidden; transition: box-shadow .12s; }
+.swm:hover { box-shadow: var(--ring2), 0 6px 18px -8px rgba(16, 16, 22, .18); }
+.swmhit { display: flex; flex-direction: column; border: 0; padding: 0; margin: 0; background: none; text-align: left; font: inherit; color: var(--ink); cursor: zoom-in; width: 100%; }
+.swmhit:focus-visible { outline: none; box-shadow: var(--focus); border-radius: var(--r-lg); }
+.swmimg { display: block; width: 100%; background: var(--n100); overflow: hidden; max-height: 460px; }
+.swmimg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.swmbody { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px 4px; }
+.swmsrc { display: flex; align-items: center; gap: 6px; font-size: var(--t-xs); color: var(--n500); min-width: 0; }
+.swmsrc .grow { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.swm .swtitle { padding: 0; font-size: var(--t-md); }
+.swtags { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 12px 12px; }
+.swtags button { border: 0; background: var(--n100); color: var(--ink2); border-radius: 999px; padding: 2px 8px; font: inherit; font-size: var(--t-xs); cursor: pointer; }
+.swtags button:hover { background: var(--acc-bg); color: var(--acc-ink); }
+
+/* Drawn cards for things without a picture */
+.swtc { display: flex; flex-direction: column; gap: 8px; padding: 14px 14px 12px; background: var(--n25); border-bottom: 1px solid var(--n150); font-size: var(--t-sm); color: var(--ink2); line-height: 1.5; }
+.swtc b { color: var(--ink); font-weight: 600; font-size: var(--t-md); line-height: 1.35; }
+.swtch { display: flex; align-items: center; gap: 6px; font-size: var(--t-xs); color: var(--n500); }
+.swtcx { white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; color: var(--ink); }
+.swtc.t-ad { background: var(--acc-bg); }
+.swtc.page { padding: 10px; gap: 6px; }
+.swtc.page .swbrowser { margin: -10px -10px 4px; background: var(--n0); }
+.swtc.page b, .swtc.page .dim { padding: 0 2px; }
+.swtc.video { height: 150px; display: grid; place-items: center; background: var(--n800); color: var(--n0); }
+.swtc.email > span:last-child { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Full-screen view */
+.swlb { position: fixed; inset: 0; z-index: 80; display: grid; grid-template-columns: minmax(0, 1fr) 380px; background: rgba(12, 12, 16, .92); animation: swfade .12s ease-out; }
+@keyframes swfade { from { opacity: 0; } to { opacity: 1; } }
+.swlbstage { position: relative; overflow: auto; display: flex; align-items: flex-start; justify-content: center; padding: 40px 72px; }
+.swlbstage > img { max-width: 100%; height: auto; border-radius: var(--r-md); box-shadow: 0 20px 60px -20px rgba(0, 0, 0, .6); background: var(--n0); }
+.swlbtext { width: min(560px, 100%); background: var(--n0); border-radius: var(--r-lg); overflow: hidden; margin: auto 0; }
+.swlbtext p { margin: 0; padding: 14px; white-space: pre-line; font-size: var(--t-md); line-height: 1.55; }
+.swlbtext .swtcx { -webkit-line-clamp: unset; }
+.swlbnav { position: fixed; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .14); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.swlbnav:hover { background: rgba(255, 255, 255, .26); }
+.swlbnav.prev { left: 16px; } .swlbnav.prev svg { transform: rotate(180deg); }
+.swlbnav.next { right: 396px; }
+.swlbside { background: var(--n0); overflow-y: auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+.swlbtags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.swchip { display: inline-flex; align-items: center; gap: 4px; background: var(--n100); color: var(--ink); border-radius: 999px; padding: 3px 6px 3px 10px; font-size: var(--t-sm); border: 0; font: inherit; font-size: var(--t-sm); }
+.swchip button { border: 0; background: none; padding: 2px; color: var(--n500); cursor: pointer; display: grid; place-items: center; border-radius: 50%; }
+.swchip button:hover { color: var(--ink); background: var(--n200); }
+.swchip.add { padding: 3px 10px; color: var(--n500); cursor: pointer; background: none; box-shadow: inset 0 0 0 1px var(--n200); }
+.swchip.add:hover { color: var(--ink); }
+.swtagin { width: 120px; padding: 3px 10px; font-size: var(--t-sm); border-radius: 999px; }
+
+@media (max-width: 900px) {
+  .swlb { grid-template-columns: 1fr; grid-template-rows: minmax(0, 55vh) auto; overflow-y: auto; }
+  .swlbstage { padding: 16px; }
+  .swlbnav.next { right: 16px; } .swlbnav { top: 28vh; }
+  .swlbside { overflow: visible; }
+}
+@media (max-width: 760px) {
+  .swmason { columns: 2 150px; column-gap: 10px; }
+  .swm { margin-bottom: 10px; }
+  .swl { grid-template-columns: 1fr; gap: 12px; }
+  .swfolders { top: 0; max-height: none; overflow-x: auto; overflow-y: hidden; }
+  .swfolders > .swf { flex: none; }
+  .swbar .swsearch { flex: 1 1 100%; }
+  .swbar select.swsel { flex: 1 1 28%; min-width: 0; }
+  .swhint { display: none; }
+}
+
+/* Ad library: the swipe wall with our flavour on top: Proven (rerun 10+ times), a play mark on videos. */
+.adlimg { position: relative; max-height: 520px; }
+.adlimg img { object-position: center; }
+.adlnopic img { width: auto !important; height: auto !important; }
+.adlnopic { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; }
+.adlplay { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 50%; background: rgba(16, 16, 22, .62); color: #fff; display: flex; align-items: center; justify-content: center; }
+.adlproven { position: absolute; right: 8px; top: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px; background: rgba(16, 16, 22, .72); color: #fff; font-size: var(--t-xs, 11px); font-weight: 500; }
+.adlproven.inline { position: static; background: var(--n100); color: var(--ink); margin-left: 6px; }
+.adltag { font-size: var(--t-xs, 11px); color: var(--ink3, var(--n500)); padding: 2px 6px; }
+.adlfacts { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--t-sm); color: var(--ink2); }
+.adlfacts b { color: var(--ink); font-weight: 600; }
+.swbar .btn.on { background: var(--n100); box-shadow: var(--ring2); }
+
+/* Make an ad: the form on the left, the versions on the right. */
+.mkad { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 24px; align-items: start; }
+.mkform { display: flex; flex-direction: column; gap: 14px; padding: 16px; position: sticky; top: 72px; }
+.mkfield { display: flex; flex-direction: column; gap: 6px; }
+.mkref { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: var(--r-md); box-shadow: var(--ring); }
+.mkref > img { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; flex: none; background: var(--n100); }
+.mkclamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mkout { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.mkgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.mkgrid.small { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+.mkver { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.mkpic { position: relative; width: 100%; border-radius: var(--r-lg); overflow: hidden; background: var(--n100); box-shadow: var(--ring); display: grid; place-items: center; }
+.mkpic img, .mkpic video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mktag { position: absolute; left: 8px; bottom: 8px; display: inline-flex; gap: 6px; align-items: center; padding: 3px 8px; border-radius: 999px; background: rgba(16, 16, 22, .72); color: #fff; font-size: var(--t-xs, 11px); }
+@media (max-width: 860px) { .mkad { grid-template-columns: 1fr; } .mkform { position: static; } }
+.mkform .chips button svg, .apchips button svg { margin-right: 5px; vertical-align: -2px; }
+.adlimg video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.adlimg:hover .adlplay { opacity: 0; }
+.adlplay { transition: opacity .15s; pointer-events: none; }
+.swlbstage video.adlvideo { max-width: 100%; max-height: 100%; border-radius: var(--r-lg); background: #000; }
+/* The wall laid out in JS: neighbours on screen are neighbours in the mixed list. */
+.adlmason { display: flex; gap: 14px; align-items: flex-start; }
+.adlcol { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+.adlcol .swm { margin: 0 0 14px; }
+/* Funnel stage: a dot in the rail, a tinted chip on cards */
+.adlstage { width: 9px; height: 9px; border-radius: 50%; flex: none; margin: 0 2px; }
+.s-awareness { --st: #6d5dfc; } .s-consideration { --st: #e08a1e; } .s-conversion { --st: #1f9d6a; }
+.adlstage { background: var(--st); }
+.adlst { color: var(--st) !important; background: color-mix(in srgb, var(--st) 12%, transparent) !important; border-radius: 999px; font-weight: 500; }
+.swbar .swsel.set { box-shadow: var(--ring2); color: var(--ink); font-weight: 500; }
+.swtags button.on { background: var(--ink); color: var(--n0); }
+
+/* Links in the swipe rail (plan, 14 Nov): PR examples, and where to find more (Ad library, Viral posts). */
+.swfolders > a.swflink { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px; border-radius: var(--r-md); font-size: var(--t-md); color: var(--ink2); text-decoration: none; min-height: 32px; }
+.swfolders > a.swflink:hover { background: var(--n100); color: var(--ink); }
+.swfolders > a.swflink.on { background: var(--n100); color: var(--ink); font-weight: 500; }
+@media (max-width: 760px) { .swfolders > a.swflink { width: auto; white-space: nowrap; } }
+
+/* Make an ad (plan T02, 14 Nov): the form scrolls inside its column and the Make button stays pinned at its bottom. */
+.mkform { max-height: calc(100vh - 96px); overflow-y: auto; padding-bottom: 0; }
+.mkrow2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mkpin { position: sticky; bottom: 0; margin: 0 -16px; padding: 12px 16px 14px; background: var(--n0); border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 860px) { .mkform { max-height: none; overflow: visible; } }
+
+/* Creatives Overview and Make: smaller previews so a row fits on the first screen (plan creatives-01). */
+.cgrid.crsmall { grid-template-columns: repeat(auto-fill, minmax(160px, 184px)); gap: 12px; }
+
+/* Talking-head video › Look (plan creatives-12): smaller look cards so Your videos shows on the first screen. */
+.vh .vk .vk-cards .vk-art { height: 112px; } .vh .vk .vk-cards .vk-art img { height: 96px; }

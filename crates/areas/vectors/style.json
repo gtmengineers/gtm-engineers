@@ -1,0 +1,471 @@
+{
+ "families": [
+  {
+   "in": "__Inter_d65c78",
+   "out": "Inter"
+  },
+  {
+   "in": "__Inter_Fallback_d65c78",
+   "out": ""
+  },
+  {
+   "in": "-apple-system",
+   "out": ""
+  },
+  {
+   "in": "'Font Awesome 6 Pro'",
+   "out": ""
+  },
+  {
+   "in": "Material Symbols Outlined",
+   "out": ""
+  },
+  {
+   "in": "proxima-nova",
+   "out": "Proxima Nova"
+  },
+  {
+   "in": "'Graphik Web'",
+   "out": "Graphik"
+  },
+  {
+   "in": "'Playfair Display'",
+   "out": "Playfair Display"
+  },
+  {
+   "in": "interDisplay",
+   "out": "Inter"
+  },
+  {
+   "in": "GeistSans",
+   "out": "Geist Sans"
+  },
+  {
+   "in": "RoobertVF",
+   "out": "Roobert"
+  },
+  {
+   "in": "Bold Sans",
+   "out": "Bold Sans"
+  },
+  {
+   "in": "gt_walsheim",
+   "out": "Gt Walsheim"
+  },
+  {
+   "in": "\"Inter var\"",
+   "out": "Inter"
+  },
+  {
+   "in": "var(--x)",
+   "out": ""
+  },
+  {
+   "in": "Adjusted Arial Fallback",
+   "out": ""
+  },
+  {
+   "in": "TT Norms Pro",
+   "out": "TT Norms"
+  },
+  {
+   "in": "Söhne Breit",
+   "out": "Söhne Breit"
+  },
+  {
+   "in": "Display",
+   "out": "Display"
+  },
+  {
+   "in": "AcmeSans",
+   "out": "Acme Sans"
+  },
+  {
+   "in": "Helvetica Neue",
+   "out": ""
+  }
+ ],
+ "google": [
+  {
+   "in": [
+    "Plus Jakarta Sans",
+    null,
+    ""
+   ],
+   "out": {
+    "family": "Plus Jakarta Sans"
+   }
+  },
+  {
+   "in": [
+    "Graphik",
+    null,
+    ""
+   ],
+   "out": {
+    "family": "Inter",
+    "from": "Graphik"
+   }
+  },
+  {
+   "in": [
+    "Tiempos Headline",
+    "serif",
+    ""
+   ],
+   "out": {
+    "family": "Playfair Display",
+    "from": "Tiempos Headline"
+   }
+  },
+  {
+   "in": [
+    "Acme Serif Co",
+    "serif",
+    ""
+   ],
+   "out": {
+    "family": "Source Serif 4",
+    "from": "Acme Serif Co"
+   }
+  },
+  {
+   "in": [
+    "NotionInter",
+    null,
+    "notion"
+   ],
+   "out": {
+    "family": "Inter",
+    "from": "NotionInter"
+   }
+  },
+  {
+   "in": [
+    "Notion Inter",
+    null,
+    "notion"
+   ],
+   "out": {
+    "family": "Inter"
+   }
+  },
+  {
+   "in": [
+    "Geist Sans",
+    null,
+    ""
+   ],
+   "out": {
+    "family": "Geist"
+   }
+  },
+  {
+   "in": [
+    "Inter Display",
+    null,
+    ""
+   ],
+   "out": {
+    "family": "Inter"
+   }
+  },
+  {
+   "in": [
+    "PP Mori",
+    null,
+    ""
+   ],
+   "out": {
+    "family": "Inter",
+    "from": "PP Mori"
+   }
+  },
+  {
+   "in": [
+    "Inter Var",
+    null,
+    ""
+   ],
+   "out": {
+    "family": "Inter"
+   }
+  },
+  {
+   "in": [
+    "Berkeley Mono",
+    null,
+    ""
+   ],
+   "out": {
+    "family": "JetBrains Mono",
+    "from": "Berkeley Mono"
+   }
+  },
+  {
+   "in": [
+    "Weird Code Font",
+    null,
+    ""
+   ],
+   "out": {
+    "family": "JetBrains Mono",
+    "from": "Weird Code Font"
+   }
+  },
+  {
+   "in": [
+    "Circular Std",
+    null,
+    ""
+   ],
+   "out": {
+    "family": "DM Sans",
+    "from": "Circular Std"
+   }
+  },
+  {
+   "in": [
+    "Unknown Face",
+    null,
+    ""
+   ],
+   "out": {
+    "family": "Inter",
+    "from": "Unknown Face"
+   }
+  },
+  {
+   "in": [
+    "ff din round",
+    "sans-serif",
+    ""
+   ],
+   "out": {
+    "family": "Barlow",
+    "from": "ff din round"
+   }
+  }
+ ],
+ "fonts": [
+  {
+   "html": "<html><head><style>\n  body{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,sans-serif}\n  body{font-family:\"Source Sans 3\",-apple-system,sans-serif}\n  h1,h2{font-family:'Sora',sans-serif;font-weight:700}\n  .fa{font-family:\"Font Awesome 6 Free\"}\n</style></head><body><h1>Hi</h1></body></html>",
+   "css": [],
+   "brand": "",
+   "out": {
+    "head": "Sora",
+    "body": "Source Sans 3"
+   }
+  },
+  {
+   "html": "<style>:root{--font-heading:\"Manrope\",system-ui;--font-body:var(--base)}:root{--base:'Lato', Arial}</style>",
+   "css": [
+    "h1{font-family:var(--font-heading)}body{font:16px/1.5 var(--font-body)}"
+   ],
+   "brand": "",
+   "out": {
+    "head": "Manrope",
+    "body": "Lato"
+   }
+  },
+  {
+   "html": "<html class=\"__variable_abc\"><body class=\"__className_123 antialiased\"><h1 class=\"font-display text-5xl\">x</h1></body></html>",
+   "css": [
+    ".__className_123{font-family:'__Inter_d65c78','__Inter_Fallback_d65c78';font-style:normal}.font-display{font-family:\"Sora\",sans-serif}"
+   ],
+   "brand": "",
+   "out": {
+    "head": "Sora",
+    "body": "Inter"
+   }
+  },
+  {
+   "html": "<style>@font-face{font-family:\"Circular\";src:url(c.woff2)}body{font-family:Circular,Helvetica,Arial,sans-serif}</style>",
+   "css": [],
+   "brand": "",
+   "out": {
+    "head": "DM Sans",
+    "body": "DM Sans",
+    "from": {
+     "head": "Circular",
+     "body": "Circular"
+    }
+   }
+  },
+  {
+   "html": "<style>body{font-family:-apple-system,\"Segoe UI\",Helvetica,Arial,sans-serif}</style>",
+   "css": [],
+   "brand": "",
+   "out": null
+  },
+  {
+   "html": "<style>body{font-family:Roboto,Arial,sans-serif}</style>",
+   "css": [],
+   "brand": "",
+   "out": {
+    "head": "Roboto",
+    "body": "Roboto"
+   }
+  },
+  {
+   "html": "<link rel=\"preload\" as=\"font\" href=\"/f/InterVariable.woff2?v=4\"><p>x</p>",
+   "css": [],
+   "brand": "",
+   "out": {
+    "head": "Inter",
+    "body": "Inter"
+   }
+  },
+  {
+   "html": "<link href=\"https://fonts.googleapis.com/css2?family=Sora:wght@400;700&amp;family=DM+Sans&display=swap\" rel=\"stylesheet\"><style>/* c */ .hero-title{font-family:\"Tiempos Headline\",serif} html[lang=ja] body{font-family:\"Noto Sans JP\"} @media (min-width:1px){p{font-family:\"DM Sans\",sans-serif}}</style>",
+   "css": [],
+   "brand": "",
+   "out": {
+    "head": "Playfair Display",
+    "body": "DM Sans",
+    "from": {
+     "head": "Tiempos Headline"
+    }
+   }
+  },
+  {
+   "html": "<body style=\"font-family: 'Gilroy', sans-serif\"><h1 style=\"font-family:Recoleta\">x</h1></body>",
+   "css": [],
+   "brand": "acme",
+   "out": {
+    "head": "Playfair Display",
+    "body": "Plus Jakarta Sans",
+    "from": {
+     "head": "Recoleta",
+     "body": "Gilroy"
+    }
+   }
+  },
+  {
+   "html": "<style>.title{font:700 2rem/1.2 'Space Grotesk', sans-serif} body{font-family:var(--missing, \"Nunito\"), sans-serif}</style>",
+   "css": [],
+   "brand": "",
+   "out": {
+    "head": "Space Grotesk",
+    "body": "Nunito"
+   }
+  }
+ ],
+ "files": [
+  {
+   "in": "/f/InterVariable.woff2?v=4",
+   "out": "Inter"
+  },
+  {
+   "in": "/f/a1b2c3d4e5f6a7b8.woff2",
+   "out": ""
+  },
+  {
+   "in": "/x/Manrope-Bold.woff2",
+   "out": "Manrope"
+  },
+  {
+   "in": "/x/s.p.woff2",
+   "out": ""
+  },
+  {
+   "in": "/x/GT-Walsheim-Regular.woff",
+   "out": ""
+  },
+  {
+   "in": "/x/roboto-latin-400.woff2",
+   "out": "Roboto"
+  }
+ ],
+ "googleFams": [
+  {
+   "in": "<link href=\"https://fonts.googleapis.com/css?family=Open+Sans:400,700|Lato\">",
+   "out": [
+    "Open Sans",
+    "Lato"
+   ]
+  },
+  {
+   "in": "@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter%20Tight');",
+   "out": [
+    "Space Grotesk",
+    "Inter Tight"
+   ]
+  }
+ ],
+ "logos": [
+  {
+   "in": "<header><a href=\"/\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"/img/logo-white.svg\"><img src=\"/img/logo.svg\" alt=\"Acme\"></picture></a></header>",
+   "out": {
+    "light": "https://acme.com/img/logo.svg",
+    "dark": "https://acme.com/img/logo-white.svg"
+   }
+  },
+  {
+   "in": "<nav><img class=\"block dark:hidden h-8\" src=\"/a/mark.svg\" alt=\"Acme logo\"><img class=\"hidden dark:block h-8\" src=\"/a/mark-2.svg\" alt=\"Acme logo\"></nav>",
+   "out": {
+    "light": "https://acme.com/a/mark.svg",
+    "dark": "https://acme.com/a/mark-2.svg"
+   }
+  },
+  {
+   "in": "<header><img src=\"https://cdn.acme.com/logo-color.png\" alt=\"Acme\"><img src=\"https://cdn.acme.com/logo-white.png\" class=\"sticky-only\" alt=\"Acme\"></header>",
+   "out": {
+    "light": "https://cdn.acme.com/logo-color.png",
+    "dark": "https://cdn.acme.com/logo-white.png"
+   }
+  },
+  {
+   "in": "<header><img src=\"/logo.svg\" alt=\"Acme\"></header><main><img src=\"/logos/customer-logo.svg\"></main><footer class=\"footer bg-gray-900\"><img src=\"/logo-footer.svg\" alt=\"Acme\"></footer>",
+   "out": {
+    "light": "https://acme.com/logo.svg",
+    "dark": "https://acme.com/logo-footer.svg"
+   }
+  },
+  {
+   "in": "<header><img src=\"/logo.svg\" alt=\"Acme\"></header><footer><img src=\"/logo.svg\" alt=\"Acme\"></footer>",
+   "out": {
+    "light": "https://acme.com/logo.svg"
+   }
+  },
+  {
+   "in": "<div><a href=\"https://acme.com/\"><img src=\"/brand/acme.svg\"></a></div><script>var x='<header><img src=\"/logo-bad.svg\"></header>'</script><p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>",
+   "out": {
+    "light": "https://acme.com/brand/acme.svg"
+   }
+  },
+  {
+   "in": "<header><a href=\"/en-us/\"><img data-src=\"/i/wordmark_lt.png\" src=\"data:image/gif;base64,AAAA\"></a><img src=\"/i/logo-dark.png\" alt=\"logo\"></header>",
+   "out": {
+    "light": "https://acme.com/i/logo-dark.png",
+    "dark": "https://acme.com/i/wordmark_lt.png"
+   }
+  },
+  {
+   "in": "<noscript><header><img src=\"/n/logo.svg\" alt=\"Acme\"></header></noscript>",
+   "out": {
+    "light": "https://acme.com/n/logo.svg"
+   }
+  },
+  {
+   "in": "<header><img srcset=\"/s/logo@2x.png 2x, /s/logo.png 1x\" alt=\"Acme logo\" id=\"site-logo\"></header><footer class=\"site-footer\"><img src=\"/s/logo_white.png\" alt=\"logo\"></footer>",
+   "out": {
+    "light": "https://acme.com/s/logo@2x.png",
+    "dark": "https://acme.com/s/logo_white.png"
+   }
+  },
+  {
+   "in": "<p>no logo here</p>",
+   "out": {}
+  }
+ ],
+ "hrefs": [
+  {
+   "in": "<link rel=\"stylesheet\" href=\"/a.css\"><link rel=\"preload\" as=\"style\" href=\"https://cdn.x.com/b.css\"><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter\"><link rel=\"icon\" href=\"/f.ico\"><link rel=\"stylesheet alternate\" href=\"/a.css\">",
+   "out": [
+    "https://acme.com/a.css",
+    "https://cdn.x.com/b.css"
+   ]
+  }
+ ]
+}

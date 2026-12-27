@@ -1,0 +1,149 @@
+[[differences]]
+route = "/api/outbound/summary"
+method = "GET"
+path = "$.connections.instantly"
+reason = "Node bug, not copied: outbound settings are saved read-merge-write with a per-process cache, so a worker write can put back an old copy and a disconnected tool shows connected again"
+approved_by = "owner (parked, look again after the move)"
+approved_on = "2026-12-18"
+
+[[differences]]
+route = "/api/outbound/summary"
+method = "GET"
+path = "$.needs.length"
+reason = "Node bug, not copied: outbound settings are saved read-merge-write with a per-process cache, so a worker write can put back an old copy and a disconnected tool shows connected again"
+approved_by = "owner (parked, look again after the move)"
+approved_on = "2026-12-18"
+
+[[differences]]
+route = "/api/outbound/setup"
+method = "GET"
+path = "$.connections.instantly"
+reason = "Node bug, not copied: outbound settings are saved read-merge-write with a per-process cache, so a worker write can put back an old copy and a disconnected tool shows connected again"
+approved_by = "owner (parked, look again after the move)"
+approved_on = "2026-12-18"
+
+
+# 19 Dec 2026: eight routes switched anyway.
+
+[[differences]]
+route = "/api/abm/lp/ebooks/[id]/pdf"
+method = "GET"
+path = "$"
+reason = "Rust draws the e-book PDF with its own renderer: same pages, different bytes"
+approved_by = "owner"
+approved_on = "2026-12-19"
+
+[[differences]]
+route = "/api/abm/lp/pages/[id]/share"
+method = "GET"
+path = "$"
+reason = "Rust draws the share picture (PNG) with its own renderer: same picture, different bytes"
+approved_by = "owner"
+approved_on = "2026-12-19"
+
+[[differences]]
+route = "/api/abm/oneads/[id]/preview"
+method = "GET"
+path = "$"
+reason = "Rust draws the ad preview (JPEG) with its own renderer: same picture, different bytes"
+approved_by = "owner"
+approved_on = "2026-12-19"
+
+[[differences]]
+route = "/api/abm/p"
+method = "GET"
+kind = "status"
+path = "$"
+reason = "Node bug, not copied: a zero byte in the address makes the database refuse the lookup and Node answers 503; Rust answers 200 with no swaps"
+approved_by = "owner"
+approved_on = "2026-12-19"
+
+[[differences]]
+route = "/api/abm/p"
+method = "GET"
+kind = "header"
+path = "cache-control"
+reason = "Same Node 503 as above: Rust's normal answer carries the usual cache header"
+approved_by = "owner"
+approved_on = "2026-12-19"
+
+[[differences]]
+route = "/api/abm/p"
+method = "GET"
+path = "$.marks"
+reason = "Same Node 503 as above: Rust's normal answer includes the (empty) marks list"
+approved_by = "owner"
+approved_on = "2026-12-19"
+
+[[differences]]
+route = "/api/outbound/find-accounts"
+method = "POST"
+path = "$.error"
+reason = "Node shows the raw database message 'Expected a row, got none' for a missing table; Rust says 'Not found'"
+approved_by = "owner"
+approved_on = "2026-12-19"
+
+[[differences]]
+route = "/api/outbound/rows"
+method = "DELETE"
+path = "$.error"
+reason = "Node shows the raw database message 'Expected a row, got none' for a missing table; Rust says 'Table not found in this workspace'"
+approved_by = "owner"
+approved_on = "2026-12-19"
+
+[[differences]]
+route = "/api/outbound/runs"
+method = "POST"
+path = "$.error"
+reason = "Node shows the raw database message 'Expected a row, got none' for a missing table; Rust says 'Table not found in this workspace'"
+approved_by = "owner"
+approved_on = "2026-12-19"
+
+[[differences]]
+route = "/api/outbound/tables/[id]"
+method = "GET"
+path = "$*"
+cases = [418, 419]
+reason = "Timing only, these two recorded reads come straight after starting a run: Rust answers before Node's worker has moved the cells on (queued/running vs running/error); checked by hand that the cells reach the same error a moment later"
+approved_by = "owner"
+approved_on = "2026-12-19"
+
+# 19 Dec 2026: start a run and cancel it straight away (cases 411-412). Approved by the owner ("Yes, proceed").
+
+[[differences]]
+route = "/api/outbound/plays/[id]/trace"
+method = "GET"
+path = "$*"
+cases = [415]
+reason = "Race, both answers correct: a run cancelled straight after it starts; in the recording Node's worker had already taken the cell (Running), Rust's hadn't, so the cancel stopped it (Not run yet)"
+approved_by = "owner"
+approved_on = "2026-12-19"
+
+[[differences]]
+route = "/api/outbound/hooks/table/[token]"
+method = "GET"
+path = "$*"
+cases = [449]
+reason = "Same race as case 415: the cancelled cell never ran on Rust, so its value (company_label) is absent instead of filled in"
+approved_by = "owner"
+approved_on = "2026-12-19"
+
+# 21 Dec 2026, (step 4 part 2): the chat-first app's own sign-in.
+
+[[differences]]
+route = "/api/auth/companies"
+method = "POST"
+path = "$"
+reason = "App bug, not copied: a companyId that isn't a uuid crashed the app (500 'Couldn't check your sign-in'); Rust answers 403 'You don't have access to that company'"
+approved_by = "owner"
+approved_on = "2026-12-21"
+
+# 21 Dec 2026, (step 4 part 3b-1): the same switch through the chat-first app's action.
+
+[[differences]]
+route = "/api/a/frame.switchCompany"
+method = "POST"
+path = "$"
+reason = "Same as /api/auth/companies above (one switch, two doors): a companyId that isn't a uuid crashed the app (500 'That didn't work · try again'); Rust answers 403 'You don't have access to that company'"
+approved_by = "owner"
+approved_on = "2026-12-21"

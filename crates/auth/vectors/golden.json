@@ -1,0 +1,397 @@
+{
+  "seals": [
+    {
+      "name": "abm",
+      "plaintext": "{\"state\":\"é雪😀\",\"companyId\":\"ws\",\"at\":1700000000123}",
+      "sealed": "AAECAwQFBgcICQoL.lNmpV6PPY--eXhMsOmt7zQ.x6x8pWEXxtmNTtrnqnNZhc1ROmRK-UmZ4BZv0HJCYG-2sMyB5G8vNpH86cdUIbyjbssW5uGVpuxI"
+    },
+    {
+      "name": "x",
+      "plaintext": "{\"state\":\"é雪😀\",\"companyId\":\"ws\",\"at\":1700000000123}",
+      "sealed": "AAECAwQFBgcICQoL.lNmpV6PPY--eXhMsOmt7zQ.x6x8pWEXxtmNTtrnqnNZhc1ROmRK-UmZ4BZv0HJCYG-2sMyB5G8vNpH86cdUIbyjbssW5uGVpuxI"
+    },
+    {
+      "name": "gen",
+      "plaintext": "raw é雪😀 . secret",
+      "sealed": "AAECAwQFBgcICQoL.JrtATb4ZVXPgOwVWNs51_A.hbyUuQ0FiYksuvIWQXln-kjQEywXQg"
+    },
+    {
+      "name": "meta",
+      "plaintext": "raw é雪😀 . secret",
+      "sealed": "AAECAwQFBgcICQoL.8oMxBEcjsjOrbrSESdPrdg.4y8j14z4oH5B9pRWWa-QEVyw20aC4A"
+    },
+    {
+      "name": "gen",
+      "plaintext": "",
+      "sealed": "AAECAwQFBgcICQoL.F0ia_dtVdIMeaIAYAkDNSw."
+    },
+    {
+      "name": "abm",
+      "plaintext": "null",
+      "sealed": "AAECAwQFBgcICQoL.1XiSY9Bqfo7WBBWLi-PCjg.0vtjvQ"
+    }
+  ],
+  "assets": [
+    {
+      "key": "assets/ws/image.png",
+      "url": "https://vector-account.r2.cloudflarestorage.com/vector-bucket/assets/ws/image.png?X-Amz-Expires=7200&X-Amz-Date=20231114T220000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=TESTACCESS%2F20231114%2Fauto%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=33c024ff6af31655eeecee3dd63c3a281dafe1ce268c952a5b6b6bdc734db4d2"
+    },
+    {
+      "key": "assets/é雪/a b+!()*~.png",
+      "url": "https://vector-account.r2.cloudflarestorage.com/vector-bucket/assets/%C3%A9%E9%9B%AA/a%20b%2B!()*~.png?X-Amz-Expires=7200&X-Amz-Date=20231114T220000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=TESTACCESS%2F20231114%2Fauto%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=0201b02accc8fef1db74788e730e3ff4293e88dfebc6080e3fb9a76cb5702b71"
+    },
+    {
+      "key": "assets/a%2Fb.pdf",
+      "url": "https://vector-account.r2.cloudflarestorage.com/vector-bucket/assets/a%252Fb.pdf?X-Amz-Expires=7200&X-Amz-Date=20231114T220000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=TESTACCESS%2F20231114%2Fauto%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=f0e4bf101c459026f2eea0bde6fab2e1de91961d1e003ec126ca192a87030d4d"
+    }
+  ],
+  "content": [
+    {
+      "format": "warehouse_hash",
+      "input": "{\"z\":\" É雪😀 \",\"a\":1,\"nested\":{\"b\":2,\"a\":3}}",
+      "expected": "bdf8e10ed10bb48012cdf53593a6563cfb12a213"
+    },
+    {
+      "format": "dimensions_key",
+      "input": "{}",
+      "expected": ""
+    },
+    {
+      "format": "dimensions_key",
+      "input": "{\"b\":false,\"c\":0,\"nested\":{\"z\":2,\"a\":1},\"é\":\"雪\"}",
+      "expected": "525076b825df8da8861f"
+    },
+    {
+      "format": "provider_cache_key",
+      "input": "{\"a\":1,\"nested\":{\"a\":3,\"b\":2},\"z\":\"é雪😀\"}",
+      "expected": "8e3fa2ab8fc3600a0c096d35748a96f0f96cf09f564dd11a888c69b02150a52d"
+    },
+    {
+      "format": "short_hash",
+      "input": "{\"z\":\" É雪😀 \",\"a\":1,\"nested\":{\"b\":2,\"a\":3}}",
+      "expected": "5f9dec434d7c3209"
+    },
+    {
+      "format": "share_hash",
+      "input": "[2,{\"z\":\" É雪😀 \",\"a\":1,\"nested\":{\"b\":2,\"a\":3}}]",
+      "expected": "9c0ae74b21cf89c8b793"
+    },
+    {
+      "format": "job_revision",
+      "input": "[\"running\",[{\"a\":1}],\"é雪😀\"]",
+      "expected": "6bOOacQfOR"
+    },
+    {
+      "format": "edge_token_key",
+      "input": "",
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4"
+    },
+    {
+      "format": "edge_version_file",
+      "input": "",
+      "expected": "ve3b0c44298fc1c149afbf4c8"
+    },
+    {
+      "format": "edge_held_file",
+      "input": "",
+      "expected": "he3b0c44298fc1c149afbf4c8"
+    },
+    {
+      "format": "page_hash",
+      "input": "",
+      "expected": "e3b0c44298fc1c149afbf4c8996fb924"
+    },
+    {
+      "format": "keyword_id",
+      "input": "",
+      "expected": "e3b0c44298"
+    },
+    {
+      "format": "research_id",
+      "input": "",
+      "expected": "e3b0c44298fc"
+    },
+    {
+      "format": "plan_source_id",
+      "input": "",
+      "expected": "da39a3ee5e"
+    },
+    {
+      "format": "plan_step_id",
+      "input": "",
+      "expected": "da39a3ee"
+    },
+    {
+      "format": "normalized_contact_hash",
+      "input": "",
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "format": "edge_token_key",
+      "input": "é雪😀",
+      "expected": "ff78ce33e2445ef53ac8355ff04bffed4e5ff937"
+    },
+    {
+      "format": "edge_version_file",
+      "input": "é雪😀",
+      "expected": "vff78ce33e2445ef53ac8355f"
+    },
+    {
+      "format": "edge_held_file",
+      "input": "é雪😀",
+      "expected": "hff78ce33e2445ef53ac8355f"
+    },
+    {
+      "format": "page_hash",
+      "input": "é雪😀",
+      "expected": "ff78ce33e2445ef53ac8355ff04bffed"
+    },
+    {
+      "format": "keyword_id",
+      "input": "é雪😀",
+      "expected": "ff78ce33e2"
+    },
+    {
+      "format": "research_id",
+      "input": "é雪😀",
+      "expected": "ff78ce33e244"
+    },
+    {
+      "format": "plan_source_id",
+      "input": "é雪😀",
+      "expected": "cd99b6a6a6"
+    },
+    {
+      "format": "plan_step_id",
+      "input": "é雪😀",
+      "expected": "cd99b6a6"
+    },
+    {
+      "format": "normalized_contact_hash",
+      "input": "é雪😀",
+      "expected": "ff78ce33e2445ef53ac8355ff04bffed4e5ff937cf578bb3489a962e13d29f2d"
+    },
+    {
+      "format": "edge_token_key",
+      "input": "a.b|c",
+      "expected": "65a973ec86031058c35c15cb35eb5b525ac5ef76"
+    },
+    {
+      "format": "edge_version_file",
+      "input": "a.b|c",
+      "expected": "v65a973ec86031058c35c15cb"
+    },
+    {
+      "format": "edge_held_file",
+      "input": "a.b|c",
+      "expected": "h65a973ec86031058c35c15cb"
+    },
+    {
+      "format": "page_hash",
+      "input": "a.b|c",
+      "expected": "65a973ec86031058c35c15cb35eb5b52"
+    },
+    {
+      "format": "keyword_id",
+      "input": "a.b|c",
+      "expected": "65a973ec86"
+    },
+    {
+      "format": "research_id",
+      "input": "a.b|c",
+      "expected": "65a973ec8603"
+    },
+    {
+      "format": "plan_source_id",
+      "input": "a.b|c",
+      "expected": "ccbc0ebf09"
+    },
+    {
+      "format": "plan_step_id",
+      "input": "a.b|c",
+      "expected": "ccbc0ebf"
+    },
+    {
+      "format": "normalized_contact_hash",
+      "input": "a.b|c",
+      "expected": "65a973ec86031058c35c15cb35eb5b525ac5ef76eb3b5152fea615d2192bc8a7"
+    },
+    {
+      "format": "edge_token_key",
+      "input": " ﻿USER@EXAMPLE.COM﻿ ",
+      "expected": "49aa924b0d5dc7003bcbde093fadc1b0a6094a1b"
+    },
+    {
+      "format": "edge_version_file",
+      "input": " ﻿USER@EXAMPLE.COM﻿ ",
+      "expected": "v49aa924b0d5dc7003bcbde09"
+    },
+    {
+      "format": "edge_held_file",
+      "input": " ﻿USER@EXAMPLE.COM﻿ ",
+      "expected": "h49aa924b0d5dc7003bcbde09"
+    },
+    {
+      "format": "page_hash",
+      "input": " ﻿USER@EXAMPLE.COM﻿ ",
+      "expected": "49aa924b0d5dc7003bcbde093fadc1b0"
+    },
+    {
+      "format": "keyword_id",
+      "input": " ﻿USER@EXAMPLE.COM﻿ ",
+      "expected": "49aa924b0d"
+    },
+    {
+      "format": "research_id",
+      "input": " ﻿USER@EXAMPLE.COM﻿ ",
+      "expected": "49aa924b0d5d"
+    },
+    {
+      "format": "plan_source_id",
+      "input": " ﻿USER@EXAMPLE.COM﻿ ",
+      "expected": "73f88bb2ec"
+    },
+    {
+      "format": "plan_step_id",
+      "input": " ﻿USER@EXAMPLE.COM﻿ ",
+      "expected": "73f88bb2"
+    },
+    {
+      "format": "normalized_contact_hash",
+      "input": " ﻿USER@EXAMPLE.COM﻿ ",
+      "expected": "b4c9a289323b21a01c3e940f150eb9b8c542587f1abfd8f0e1cc1ffc5e475514"
+    },
+    {
+      "format": "snapshot_stamp",
+      "input": "{\"z\":\" É雪😀 \",\"a\":1,\"nested\":{\"b\":2,\"a\":3}}",
+      "expected": "X53sQ018MglVt9_m"
+    },
+    {
+      "format": "ebook_stamp",
+      "input": "{\"blocks\":[],\"t\":\"é雪\",\"s\":null,\"m\":{},\"n\":\"base\",\"c\":\"#fff\",\"b\":{},\"pdf\":1}",
+      "expected": "AzFeak6P7QdH"
+    },
+    {
+      "format": "ebook_stamp",
+      "input": "first.second",
+      "expected": "4sIH3u3xUigR"
+    },
+    {
+      "format": "migration_checksum",
+      "input": "-- vector only\nselect 1;",
+      "expected": "c222713d6a83b00a91a37c9c7b9b5fdbe2ea9adfea643f9e813701445624dcbf"
+    },
+    {
+      "format": "file_hash",
+      "input": "00ff800d0a",
+      "expected": "6171db06a1c89b1ff8ab77e479d5df976ccd88a7b63567b4b18f413649e12ff3"
+    },
+    {
+      "format": "sender_event_key",
+      "input": "|||||",
+      "expected": "0515e985da6b3bfe224c61f5"
+    },
+    {
+      "format": "sender_event_key",
+      "input": "sent|1700000000|é雪|A@B||0",
+      "expected": "7411f8441e7c879c7fa93e6d"
+    }
+  ],
+  "keys": {
+    "abm": "54c0e01a34c8c7e1a6bc57ddc3f01e5e7577b606f400bbe1569ed11dd7ca930f",
+    "gen": "b9093d71f3c5b32ed2fa14921b64f9f5f8360908db69be06d38888e7bdceea0c",
+    "meta": "ca7382fd0ab1bbc6196557c0782cad30116db014dc10cde6ffef5c952624a020",
+    "x": "54c0e01a34c8c7e1a6bc57ddc3f01e5e7577b606f400bbe1569ed11dd7ca930f"
+  },
+  "secret": "test-salt-0001-long",
+  "entropy": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+  "hashes": [
+    {
+      "input": "",
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "oauth": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "api": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "linkedin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pkce": "47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU"
+    },
+    {
+      "input": "test-salt-0001",
+      "hash": "54c0e01a34c8c7e1a6bc57ddc3f01e5e7577b606f400bbe1569ed11dd7ca930f",
+      "oauth": "54c0e01a34c8c7e1a6bc57ddc3f01e5e7577b606f400bbe1569ed11dd7ca930f",
+      "api": "54c0e01a34c8c7e1a6bc57ddc3f01e5e7577b606f400bbe1569ed11dd7ca930f",
+      "linkedin": "54c0e01a34c8c7e1a6bc57ddc3f01e5e7577b606f400bbe1569ed11dd7ca930f",
+      "pkce": "VMDgGjTIx-GmvFfdw_AeXnV3tgb0ALvhVp7RHdfKkw8"
+    },
+    {
+      "input": "é雪😀",
+      "hash": "ff78ce33e2445ef53ac8355ff04bffed4e5ff937cf578bb3489a962e13d29f2d",
+      "oauth": "ff78ce33e2445ef53ac8355ff04bffed4e5ff937cf578bb3489a962e13d29f2d",
+      "api": "ff78ce33e2445ef53ac8355ff04bffed4e5ff937cf578bb3489a962e13d29f2d",
+      "linkedin": "ff78ce33e2445ef53ac8355ff04bffed4e5ff937cf578bb3489a962e13d29f2d",
+      "pkce": "_3jOM-JEXvU6yDVf8Ev_7U5f-TfPV4uzSJqWLhPSny0"
+    },
+    {
+      "input": "a.b|c",
+      "hash": "65a973ec86031058c35c15cb35eb5b525ac5ef76eb3b5152fea615d2192bc8a7",
+      "oauth": "65a973ec86031058c35c15cb35eb5b525ac5ef76eb3b5152fea615d2192bc8a7",
+      "api": "65a973ec86031058c35c15cb35eb5b525ac5ef76eb3b5152fea615d2192bc8a7",
+      "linkedin": "65a973ec86031058c35c15cb35eb5b525ac5ef76eb3b5152fea615d2192bc8a7",
+      "pkce": "Zalz7IYDEFjDXBXLNetbUlrF73brO1FS_qYV0hkryKc"
+    },
+    {
+      "input": " x\n",
+      "hash": "f41a06967e9098400c8010e8aa2eec6b1e8f8bb7c78d120d5de4720871912774",
+      "oauth": "f41a06967e9098400c8010e8aa2eec6b1e8f8bb7c78d120d5de4720871912774",
+      "api": "f41a06967e9098400c8010e8aa2eec6b1e8f8bb7c78d120d5de4720871912774",
+      "linkedin": "f41a06967e9098400c8010e8aa2eec6b1e8f8bb7c78d120d5de4720871912774",
+      "pkce": "9BoGln6QmEAMgBDoqi7sax6Pi7fHjRINXeRyCHGRJ3Q"
+    }
+  ],
+  "apiKey": {
+    "id": "test-id",
+    "token": "gtm_AAECAwQFBgcICQoLDA0ODxAREhMUFRYX"
+  },
+  "inserted": [
+    {
+      "sql": "insert into api_keys (workspace_id, name, role, prefix, hash, expires_at, created_by, scopes) values ($1,$2,$3,$4,$5,$6,$7,$8) returning id",
+      "params": [
+        "ws",
+        "test",
+        "edit",
+        "gtm_AAECAw",
+        "4c8f9bad2124034f673361c60659b7f5d88d067abd2053a5d424f7592518a806",
+        null,
+        "tester",
+        [
+          "read",
+          "draft"
+        ]
+      ]
+    }
+  ],
+  "tokens": {
+    "invite": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYX",
+    "code": "gtmk_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+    "access": "gtmo_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+    "refresh": "gtmr_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+  },
+  "shared": "8f880084214bd701060a57358eed6827",
+  "ip": "BoTOYgSIvHNv4WdhOVVATx",
+  "account": "id12345678901.dJPr02rv7lHj_0QV",
+  "accountVerified": "id12345678901",
+  "reader": "/a/pub/base?t=_5-DA8U5IRk1ftIv",
+  "edit": "d3MucGFnZS4xNzAwMDA3MjAw.g6Gg_Kpt8yaMRD-M2CCO2S",
+  "editVerified": {
+    "companyId": "ws",
+    "pageId": "page"
+  },
+  "editExpired": null,
+  "seal": {
+    "payload": {
+      "state": "é雪😀",
+      "companyId": "ws",
+      "at": 1700000000123
+    },
+    "sealed": "AAECAwQFBgcICQoL.lNmpV6PPY--eXhMsOmt7zQ.x6x8pWEXxtmNTtrnqnNZhc1ROmRK-UmZ4BZv0HJCYG-2sMyB5G8vNpH86cdUIbyjbssW5uGVpuxI"
+  }
+}

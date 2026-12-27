@@ -1,0 +1,2980 @@
+{
+ "homes": [
+  {
+   "in": "# Close your books 3x faster\nThe close software for finance teams that hate spreadsheets.\n[Start free trial](https://x.com/signup)\n",
+   "out": {
+    "headline": "Close your books 3x faster",
+    "subhead": "The close software for finance teams that hate spreadsheets.",
+    "cta": "Start free trial"
+   }
+  },
+  {
+   "in": "Skip to content\n![logo](x.png)\n## Welcome to Acme — the platform for **modern** teams\nWe use cookies to improve your experience.\nAcme helps you ship faster, with fewer bugs, since 2019.\n[Book a demo](/demo) [Log in](/login)",
+   "out": {
+    "headline": "Welcome to Acme — the platform for modern teams",
+    "subhead": "Acme helps you ship faster, with fewer bugs, since 2019.",
+    "cta": "Book a demo"
+   }
+  },
+  {
+   "in": "",
+   "out": {
+    "headline": "",
+    "subhead": "",
+    "cta": ""
+   }
+  },
+  {
+   "in": "# Close your books 3× faster\nThe close software for finance teams that hate spreadsheets!\n[Get started](https://x.com/signup)",
+   "out": {
+    "headline": "Close your books 3× faster",
+    "subhead": "The close software for finance teams that hate spreadsheets!",
+    "cta": "Get started"
+   }
+  },
+  {
+   "in": "# Brand new: AI close agents\nAutomate reconciliations end to end. Updated December 12, 2026.\n[Talk to sales](/sales)",
+   "out": {
+    "headline": "Brand new: AI close agents",
+    "subhead": "Automate reconciliations end to end. Updated December 12, 2026.",
+    "cta": "Talk to sales"
+   }
+  },
+  {
+   "in": "<h1>Html heading</h1>\n# Real heading here\nsub line that is long enough to count as a subhead for sure\n",
+   "out": {
+    "headline": "Real heading here",
+    "subhead": "sub line that is long enough to count as a subhead for sure",
+    "cta": ""
+   }
+  }
+ ],
+ "diffHome": [
+  {
+   "a": {
+    "headline": "Close your books 3x faster",
+    "subhead": "The close software for finance teams that hate spreadsheets.",
+    "cta": "Start free trial"
+   },
+   "b": {
+    "headline": "Close your books 3x faster",
+    "subhead": "The close software for finance teams that hate spreadsheets.",
+    "cta": "Start free trial"
+   },
+   "out": []
+  },
+  {
+   "a": {
+    "headline": "Close your books 3x faster",
+    "subhead": "The close software for finance teams that hate spreadsheets.",
+    "cta": "Start free trial"
+   },
+   "b": {
+    "headline": "Welcome to Acme — the platform for modern teams",
+    "subhead": "Acme helps you ship faster, with fewer bugs, since 2019.",
+    "cta": "Book a demo"
+   },
+   "out": [
+    {
+     "kind": "home",
+     "text": "Homepage headline changed",
+     "before": "Close your books 3x faster",
+     "after": "Welcome to Acme — the platform for modern teams"
+    },
+    {
+     "kind": "home",
+     "text": "Homepage subhead changed",
+     "before": "The close software for finance teams that hate spreadsheets.",
+     "after": "Acme helps you ship faster, with fewer bugs, since 2019."
+    },
+    {
+     "kind": "home",
+     "text": "Homepage button changed: “Start free trial” → “Book a demo”",
+     "before": "Start free trial",
+     "after": "Book a demo"
+    }
+   ]
+  },
+  {
+   "a": {
+    "headline": "Close your books 3x faster",
+    "subhead": "The close software for finance teams that hate spreadsheets.",
+    "cta": "Start free trial"
+   },
+   "b": {
+    "headline": "",
+    "subhead": "",
+    "cta": ""
+   },
+   "out": []
+  },
+  {
+   "a": {
+    "headline": "Close your books 3x faster",
+    "subhead": "The close software for finance teams that hate spreadsheets.",
+    "cta": "Start free trial"
+   },
+   "b": {
+    "headline": "Close your books 3× faster",
+    "subhead": "The close software for finance teams that hate spreadsheets!",
+    "cta": "Get started"
+   },
+   "out": [
+    {
+     "kind": "home",
+     "text": "Homepage headline changed",
+     "before": "Close your books 3x faster",
+     "after": "Close your books 3× faster"
+    },
+    {
+     "kind": "home",
+     "text": "Homepage button changed: “Start free trial” → “Get started”",
+     "before": "Start free trial",
+     "after": "Get started"
+    }
+   ]
+  },
+  {
+   "a": {
+    "headline": "Close your books 3x faster",
+    "subhead": "The close software for finance teams that hate spreadsheets.",
+    "cta": "Start free trial"
+   },
+   "b": {
+    "headline": "Brand new: AI close agents",
+    "subhead": "Automate reconciliations end to end. Updated December 12, 2026.",
+    "cta": "Talk to sales"
+   },
+   "out": [
+    {
+     "kind": "home",
+     "text": "Homepage headline changed",
+     "before": "Close your books 3x faster",
+     "after": "Brand new: AI close agents"
+    },
+    {
+     "kind": "home",
+     "text": "Homepage subhead changed",
+     "before": "The close software for finance teams that hate spreadsheets.",
+     "after": "Automate reconciliations end to end. Updated December 12, 2026."
+    },
+    {
+     "kind": "home",
+     "text": "Homepage button changed: “Start free trial” → “Talk to sales”",
+     "before": "Start free trial",
+     "after": "Talk to sales"
+    }
+   ]
+  },
+  {
+   "a": {
+    "headline": "Close your books 3x faster",
+    "subhead": "The close software for finance teams that hate spreadsheets.",
+    "cta": "Start free trial"
+   },
+   "b": {
+    "headline": "Real heading here",
+    "subhead": "sub line that is long enough to count as a subhead for sure",
+    "cta": ""
+   },
+   "out": [
+    {
+     "kind": "home",
+     "text": "Homepage headline changed",
+     "before": "Close your books 3x faster",
+     "after": "Real heading here"
+    },
+    {
+     "kind": "home",
+     "text": "Homepage subhead changed",
+     "before": "The close software for finance teams that hate spreadsheets.",
+     "after": "sub line that is long enough to count as a subhead for sure"
+    }
+   ]
+  },
+  {
+   "a": {
+    "headline": "Welcome to Acme — the platform for modern teams",
+    "subhead": "Acme helps you ship faster, with fewer bugs, since 2019.",
+    "cta": "Book a demo"
+   },
+   "b": {
+    "headline": "Close your books 3x faster",
+    "subhead": "The close software for finance teams that hate spreadsheets.",
+    "cta": "Start free trial"
+   },
+   "out": [
+    {
+     "kind": "home",
+     "text": "Homepage headline changed",
+     "before": "Welcome to Acme — the platform for modern teams",
+     "after": "Close your books 3x faster"
+    },
+    {
+     "kind": "home",
+     "text": "Homepage subhead changed",
+     "before": "Acme helps you ship faster, with fewer bugs, since 2019.",
+     "after": "The close software for finance teams that hate spreadsheets."
+    },
+    {
+     "kind": "home",
+     "text": "Homepage button changed: “Book a demo” → “Start free trial”",
+     "before": "Book a demo",
+     "after": "Start free trial"
+    }
+   ]
+  },
+  {
+   "a": {
+    "headline": "Welcome to Acme — the platform for modern teams",
+    "subhead": "Acme helps you ship faster, with fewer bugs, since 2019.",
+    "cta": "Book a demo"
+   },
+   "b": {
+    "headline": "Welcome to Acme — the platform for modern teams",
+    "subhead": "Acme helps you ship faster, with fewer bugs, since 2019.",
+    "cta": "Book a demo"
+   },
+   "out": []
+  },
+  {
+   "a": {
+    "headline": "Welcome to Acme — the platform for modern teams",
+    "subhead": "Acme helps you ship faster, with fewer bugs, since 2019.",
+    "cta": "Book a demo"
+   },
+   "b": {
+    "headline": "",
+    "subhead": "",
+    "cta": ""
+   },
+   "out": []
+  },
+  {
+   "a": {
+    "headline": "Welcome to Acme — the platform for modern teams",
+    "subhead": "Acme helps you ship faster, with fewer bugs, since 2019.",
+    "cta": "Book a demo"
+   },
+   "b": {
+    "headline": "Close your books 3× faster",
+    "subhead": "The close software for finance teams that hate spreadsheets!",
+    "cta": "Get started"
+   },
+   "out": [
+    {
+     "kind": "home",
+     "text": "Homepage headline changed",
+     "before": "Welcome to Acme — the platform for modern teams",
+     "after": "Close your books 3× faster"
+    },
+    {
+     "kind": "home",
+     "text": "Homepage subhead changed",
+     "before": "Acme helps you ship faster, with fewer bugs, since 2019.",
+     "after": "The close software for finance teams that hate spreadsheets!"
+    },
+    {
+     "kind": "home",
+     "text": "Homepage button changed: “Book a demo” → “Get started”",
+     "before": "Book a demo",
+     "after": "Get started"
+    }
+   ]
+  },
+  {
+   "a": {
+    "headline": "Welcome to Acme — the platform for modern teams",
+    "subhead": "Acme helps you ship faster, with fewer bugs, since 2019.",
+    "cta": "Book a demo"
+   },
+   "b": {
+    "headline": "Brand new: AI close agents",
+    "subhead": "Automate reconciliations end to end. Updated December 12, 2026.",
+    "cta": "Talk to sales"
+   },
+   "out": [
+    {
+     "kind": "home",
+     "text": "Homepage headline changed",
+     "before": "Welcome to Acme — the platform for modern teams",
+     "after": "Brand new: AI close agents"
+    },
+    {
+     "kind": "home",
+     "text": "Homepage subhead changed",
+     "before": "Acme helps you ship faster, with fewer bugs, since 2019.",
+     "after": "Automate reconciliations end to end. Updated December 12, 2026."
+    },
+    {
+     "kind": "home",
+     "text": "Homepage button changed: “Book a demo” → “Talk to sales”",
+     "before": "Book a demo",
+     "after": "Talk to sales"
+    }
+   ]
+  },
+  {
+   "a": {
+    "headline": "Welcome to Acme — the platform for modern teams",
+    "subhead": "Acme helps you ship faster, with fewer bugs, since 2019.",
+    "cta": "Book a demo"
+   },
+   "b": {
+    "headline": "Real heading here",
+    "subhead": "sub line that is long enough to count as a subhead for sure",
+    "cta": ""
+   },
+   "out": [
+    {
+     "kind": "home",
+     "text": "Homepage headline changed",
+     "before": "Welcome to Acme — the platform for modern teams",
+     "after": "Real heading here"
+    },
+    {
+     "kind": "home",
+     "text": "Homepage subhead changed",
+     "before": "Acme helps you ship faster, with fewer bugs, since 2019.",
+     "after": "sub line that is long enough to count as a subhead for sure"
+    }
+   ]
+  },
+  {
+   "a": null,
+   "b": {
+    "headline": "Close your books 3x faster",
+    "subhead": "The close software for finance teams that hate spreadsheets.",
+    "cta": "Start free trial"
+   },
+   "out": []
+  },
+  {
+   "a": null,
+   "b": {
+    "headline": "Welcome to Acme — the platform for modern teams",
+    "subhead": "Acme helps you ship faster, with fewer bugs, since 2019.",
+    "cta": "Book a demo"
+   },
+   "out": []
+  },
+  {
+   "a": null,
+   "b": {
+    "headline": "",
+    "subhead": "",
+    "cta": ""
+   },
+   "out": []
+  },
+  {
+   "a": null,
+   "b": {
+    "headline": "Close your books 3× faster",
+    "subhead": "The close software for finance teams that hate spreadsheets!",
+    "cta": "Get started"
+   },
+   "out": []
+  },
+  {
+   "a": null,
+   "b": {
+    "headline": "Brand new: AI close agents",
+    "subhead": "Automate reconciliations end to end. Updated December 12, 2026.",
+    "cta": "Talk to sales"
+   },
+   "out": []
+  },
+  {
+   "a": null,
+   "b": {
+    "headline": "Real heading here",
+    "subhead": "sub line that is long enough to count as a subhead for sure",
+    "cta": ""
+   },
+   "out": []
+  },
+  {
+   "a": {
+    "headline": "Close your books 3× faster",
+    "subhead": "The close software for finance teams that hate spreadsheets!",
+    "cta": "Get started"
+   },
+   "b": {
+    "headline": "Close your books 3x faster",
+    "subhead": "The close software for finance teams that hate spreadsheets.",
+    "cta": "Start free trial"
+   },
+   "out": [
+    {
+     "kind": "home",
+     "text": "Homepage headline changed",
+     "before": "Close your books 3× faster",
+     "after": "Close your books 3x faster"
+    },
+    {
+     "kind": "home",
+     "text": "Homepage button changed: “Get started” → “Start free trial”",
+     "before": "Get started",
+     "after": "Start free trial"
+    }
+   ]
+  },
+  {
+   "a": {
+    "headline": "Close your books 3× faster",
+    "subhead": "The close software for finance teams that hate spreadsheets!",
+    "cta": "Get started"
+   },
+   "b": {
+    "headline": "Welcome to Acme — the platform for modern teams",
+    "subhead": "Acme helps you ship faster, with fewer bugs, since 2019.",
+    "cta": "Book a demo"
+   },
+   "out": [
+    {
+     "kind": "home",
+     "text": "Homepage headline changed",
+     "before": "Close your books 3× faster",
+     "after": "Welcome to Acme — the platform for modern teams"
+    },
+    {
+     "kind": "home",
+     "text": "Homepage subhead changed",
+     "before": "The close software for finance teams that hate spreadsheets!",
+     "after": "Acme helps you ship faster, with fewer bugs, since 2019."
+    },
+    {
+     "kind": "home",
+     "text": "Homepage button changed: “Get started” → “Book a demo”",
+     "before": "Get started",
+     "after": "Book a demo"
+    }
+   ]
+  },
+  {
+   "a": {
+    "headline": "Close your books 3× faster",
+    "subhead": "The close software for finance teams that hate spreadsheets!",
+    "cta": "Get started"
+   },
+   "b": {
+    "headline": "",
+    "subhead": "",
+    "cta": ""
+   },
+   "out": []
+  },
+  {
+   "a": {
+    "headline": "Close your books 3× faster",
+    "subhead": "The close software for finance teams that hate spreadsheets!",
+    "cta": "Get started"
+   },
+   "b": {
+    "headline": "Close your books 3× faster",
+    "subhead": "The close software for finance teams that hate spreadsheets!",
+    "cta": "Get started"
+   },
+   "out": []
+  },
+  {
+   "a": {
+    "headline": "Close your books 3× faster",
+    "subhead": "The close software for finance teams that hate spreadsheets!",
+    "cta": "Get started"
+   },
+   "b": {
+    "headline": "Brand new: AI close agents",
+    "subhead": "Automate reconciliations end to end. Updated December 12, 2026.",
+    "cta": "Talk to sales"
+   },
+   "out": [
+    {
+     "kind": "home",
+     "text": "Homepage headline changed",
+     "before": "Close your books 3× faster",
+     "after": "Brand new: AI close agents"
+    },
+    {
+     "kind": "home",
+     "text": "Homepage subhead changed",
+     "before": "The close software for finance teams that hate spreadsheets!",
+     "after": "Automate reconciliations end to end. Updated December 12, 2026."
+    },
+    {
+     "kind": "home",
+     "text": "Homepage button changed: “Get started” → “Talk to sales”",
+     "before": "Get started",
+     "after": "Talk to sales"
+    }
+   ]
+  },
+  {
+   "a": {
+    "headline": "Close your books 3× faster",
+    "subhead": "The close software for finance teams that hate spreadsheets!",
+    "cta": "Get started"
+   },
+   "b": {
+    "headline": "Real heading here",
+    "subhead": "sub line that is long enough to count as a subhead for sure",
+    "cta": ""
+   },
+   "out": [
+    {
+     "kind": "home",
+     "text": "Homepage headline changed",
+     "before": "Close your books 3× faster",
+     "after": "Real heading here"
+    },
+    {
+     "kind": "home",
+     "text": "Homepage subhead changed",
+     "before": "The close software for finance teams that hate spreadsheets!",
+     "after": "sub line that is long enough to count as a subhead for sure"
+    }
+   ]
+  },
+  {
+   "a": {
+    "headline": "Brand new: AI close agents",
+    "subhead": "Automate reconciliations end to end. Updated December 12, 2026.",
+    "cta": "Talk to sales"
+   },
+   "b": {
+    "headline": "Close your books 3x faster",
+    "subhead": "The close software for finance teams that hate spreadsheets.",
+    "cta": "Start free trial"
+   },
+   "out": [
+    {
+     "kind": "home",
+     "text": "Homepage headline changed",
+     "before": "Brand new: AI close agents",
+     "after": "Close your books 3x faster"
+    },
+    {
+     "kind": "home",
+     "text": "Homepage subhead changed",
+     "before": "Automate reconciliations end to end. Updated December 12, 2026.",
+     "after": "The close software for finance teams that hate spreadsheets."
+    },
+    {
+     "kind": "home",
+     "text": "Homepage button changed: “Talk to sales” → “Start free trial”",
+     "before": "Talk to sales",
+     "after": "Start free trial"
+    }
+   ]
+  },
+  {
+   "a": {
+    "headline": "Brand new: AI close agents",
+    "subhead": "Automate reconciliations end to end. Updated December 12, 2026.",
+    "cta": "Talk to sales"
+   },
+   "b": {
+    "headline": "Welcome to Acme — the platform for modern teams",
+    "subhead": "Acme helps you ship faster, with fewer bugs, since 2019.",
+    "cta": "Book a demo"
+   },
+   "out": [
+    {
+     "kind": "home",
+     "text": "Homepage headline changed",
+     "before": "Brand new: AI close agents",
+     "after": "Welcome to Acme — the platform for modern teams"
+    },
+    {
+     "kind": "home",
+     "text": "Homepage subhead changed",
+     "before": "Automate reconciliations end to end. Updated December 12, 2026.",
+     "after": "Acme helps you ship faster, with fewer bugs, since 2019."
+    },
+    {
+     "kind": "home",
+     "text": "Homepage button changed: “Talk to sales” → “Book a demo”",
+     "before": "Talk to sales",
+     "after": "Book a demo"
+    }
+   ]
+  },
+  {
+   "a": {
+    "headline": "Brand new: AI close agents",
+    "subhead": "Automate reconciliations end to end. Updated December 12, 2026.",
+    "cta": "Talk to sales"
+   },
+   "b": {
+    "headline": "",
+    "subhead": "",
+    "cta": ""
+   },
+   "out": []
+  },
+  {
+   "a": {
+    "headline": "Brand new: AI close agents",
+    "subhead": "Automate reconciliations end to end. Updated December 12, 2026.",
+    "cta": "Talk to sales"
+   },
+   "b": {
+    "headline": "Close your books 3× faster",
+    "subhead": "The close software for finance teams that hate spreadsheets!",
+    "cta": "Get started"
+   },
+   "out": [
+    {
+     "kind": "home",
+     "text": "Homepage headline changed",
+     "before": "Brand new: AI close agents",
+     "after": "Close your books 3× faster"
+    },
+    {
+     "kind": "home",
+     "text": "Homepage subhead changed",
+     "before": "Automate reconciliations end to end. Updated December 12, 2026.",
+     "after": "The close software for finance teams that hate spreadsheets!"
+    },
+    {
+     "kind": "home",
+     "text": "Homepage button changed: “Talk to sales” → “Get started”",
+     "before": "Talk to sales",
+     "after": "Get started"
+    }
+   ]
+  },
+  {
+   "a": {
+    "headline": "Brand new: AI close agents",
+    "subhead": "Automate reconciliations end to end. Updated December 12, 2026.",
+    "cta": "Talk to sales"
+   },
+   "b": {
+    "headline": "Brand new: AI close agents",
+    "subhead": "Automate reconciliations end to end. Updated December 12, 2026.",
+    "cta": "Talk to sales"
+   },
+   "out": []
+  },
+  {
+   "a": {
+    "headline": "Brand new: AI close agents",
+    "subhead": "Automate reconciliations end to end. Updated December 12, 2026.",
+    "cta": "Talk to sales"
+   },
+   "b": {
+    "headline": "Real heading here",
+    "subhead": "sub line that is long enough to count as a subhead for sure",
+    "cta": ""
+   },
+   "out": [
+    {
+     "kind": "home",
+     "text": "Homepage headline changed",
+     "before": "Brand new: AI close agents",
+     "after": "Real heading here"
+    },
+    {
+     "kind": "home",
+     "text": "Homepage subhead changed",
+     "before": "Automate reconciliations end to end. Updated December 12, 2026.",
+     "after": "sub line that is long enough to count as a subhead for sure"
+    }
+   ]
+  },
+  {
+   "a": {
+    "headline": "Real heading here",
+    "subhead": "sub line that is long enough to count as a subhead for sure",
+    "cta": ""
+   },
+   "b": {
+    "headline": "Close your books 3x faster",
+    "subhead": "The close software for finance teams that hate spreadsheets.",
+    "cta": "Start free trial"
+   },
+   "out": [
+    {
+     "kind": "home",
+     "text": "Homepage headline changed",
+     "before": "Real heading here",
+     "after": "Close your books 3x faster"
+    },
+    {
+     "kind": "home",
+     "text": "Homepage subhead changed",
+     "before": "sub line that is long enough to count as a subhead for sure",
+     "after": "The close software for finance teams that hate spreadsheets."
+    }
+   ]
+  },
+  {
+   "a": {
+    "headline": "Real heading here",
+    "subhead": "sub line that is long enough to count as a subhead for sure",
+    "cta": ""
+   },
+   "b": {
+    "headline": "Welcome to Acme — the platform for modern teams",
+    "subhead": "Acme helps you ship faster, with fewer bugs, since 2019.",
+    "cta": "Book a demo"
+   },
+   "out": [
+    {
+     "kind": "home",
+     "text": "Homepage headline changed",
+     "before": "Real heading here",
+     "after": "Welcome to Acme — the platform for modern teams"
+    },
+    {
+     "kind": "home",
+     "text": "Homepage subhead changed",
+     "before": "sub line that is long enough to count as a subhead for sure",
+     "after": "Acme helps you ship faster, with fewer bugs, since 2019."
+    }
+   ]
+  },
+  {
+   "a": {
+    "headline": "Real heading here",
+    "subhead": "sub line that is long enough to count as a subhead for sure",
+    "cta": ""
+   },
+   "b": {
+    "headline": "",
+    "subhead": "",
+    "cta": ""
+   },
+   "out": []
+  },
+  {
+   "a": {
+    "headline": "Real heading here",
+    "subhead": "sub line that is long enough to count as a subhead for sure",
+    "cta": ""
+   },
+   "b": {
+    "headline": "Close your books 3× faster",
+    "subhead": "The close software for finance teams that hate spreadsheets!",
+    "cta": "Get started"
+   },
+   "out": [
+    {
+     "kind": "home",
+     "text": "Homepage headline changed",
+     "before": "Real heading here",
+     "after": "Close your books 3× faster"
+    },
+    {
+     "kind": "home",
+     "text": "Homepage subhead changed",
+     "before": "sub line that is long enough to count as a subhead for sure",
+     "after": "The close software for finance teams that hate spreadsheets!"
+    }
+   ]
+  },
+  {
+   "a": {
+    "headline": "Real heading here",
+    "subhead": "sub line that is long enough to count as a subhead for sure",
+    "cta": ""
+   },
+   "b": {
+    "headline": "Brand new: AI close agents",
+    "subhead": "Automate reconciliations end to end. Updated December 12, 2026.",
+    "cta": "Talk to sales"
+   },
+   "out": [
+    {
+     "kind": "home",
+     "text": "Homepage headline changed",
+     "before": "Real heading here",
+     "after": "Brand new: AI close agents"
+    },
+    {
+     "kind": "home",
+     "text": "Homepage subhead changed",
+     "before": "sub line that is long enough to count as a subhead for sure",
+     "after": "Automate reconciliations end to end. Updated December 12, 2026."
+    }
+   ]
+  },
+  {
+   "a": {
+    "headline": "Real heading here",
+    "subhead": "sub line that is long enough to count as a subhead for sure",
+    "cta": ""
+   },
+   "b": {
+    "headline": "Real heading here",
+    "subhead": "sub line that is long enough to count as a subhead for sure",
+    "cta": ""
+   },
+   "out": []
+  }
+ ],
+ "pricings": [
+  {
+   "in": "# Pricing\n## Starter\n$49 /month\n- 3 users\n- Basic reports\n## Pro\n$99 /month\n- 10 users\n- Advanced reports\n- API access\n## Enterprise\nContact sales\n- SSO\n",
+   "out": {
+    "plans": [
+     {
+      "name": "Starter",
+      "price": "$49",
+      "features": [
+       "3 users",
+       "Basic reports"
+      ]
+     },
+     {
+      "name": "Pro",
+      "price": "$99",
+      "features": [
+       "10 users",
+       "Advanced reports",
+       "API access"
+      ]
+     },
+     {
+      "name": "Enterprise",
+      "price": "Contact sales",
+      "features": [
+       "SSO"
+      ]
+     }
+    ],
+    "prices": [
+     "$49",
+     "$99"
+    ],
+    "text": "pricing starter $49 /month - 3 users - basic reports pro $99 /month - 10 users - advanced reports - api access enterprise contact sales - sso"
+   }
+  },
+  {
+   "in": "# Pricing\n## Starter\n$59 /month\n- 3 users\n- Basic reports\n## Pro\n$99 /month\n- 10 users\n- Advanced reports\n## Scale\n$299/mo\n- Unlimited\n",
+   "out": {
+    "plans": [
+     {
+      "name": "Starter",
+      "price": "$59",
+      "features": [
+       "3 users",
+       "Basic reports"
+      ]
+     },
+     {
+      "name": "Pro",
+      "price": "$99",
+      "features": [
+       "10 users",
+       "Advanced reports"
+      ]
+     },
+     {
+      "name": "Scale",
+      "price": "$299",
+      "features": [
+       "Unlimited"
+      ]
+     }
+    ],
+    "prices": [
+     "$59",
+     "$99",
+     "$299"
+    ],
+    "text": "pricing starter $59 /month - 3 users - basic reports pro $99 /month - 10 users - advanced reports scale $299/mo - unlimited"
+   }
+  },
+  {
+   "in": "Plans start at €29 per user per month, billed yearly. Free for 14 days.",
+   "out": {
+    "plans": [],
+    "prices": [
+     "€29"
+    ],
+    "text": "plans start at €29 per user per month, billed yearly. free for 14 days"
+   }
+  },
+  {
+   "in": "",
+   "out": {
+    "plans": [],
+    "prices": [],
+    "text": ""
+   }
+  },
+  {
+   "in": "| Plan | Price |\n|---|---|\n| Basic | $10 |\n| Team | $25/user/mo |",
+   "out": {
+    "plans": [],
+    "prices": [
+     "$10",
+     "$25"
+    ],
+    "text": "plan price --- --- basic $10 team $25/user/mo"
+   }
+  }
+ ],
+ "diffPricing": [
+  {
+   "a": {
+    "plans": [
+     {
+      "name": "Starter",
+      "price": "$49",
+      "features": [
+       "3 users",
+       "Basic reports"
+      ]
+     },
+     {
+      "name": "Pro",
+      "price": "$99",
+      "features": [
+       "10 users",
+       "Advanced reports",
+       "API access"
+      ]
+     },
+     {
+      "name": "Enterprise",
+      "price": "Contact sales",
+      "features": [
+       "SSO"
+      ]
+     }
+    ],
+    "prices": [
+     "$49",
+     "$99"
+    ],
+    "text": "pricing starter $49 /month - 3 users - basic reports pro $99 /month - 10 users - advanced reports - api access enterprise contact sales - sso"
+   },
+   "b": {
+    "plans": [
+     {
+      "name": "Starter",
+      "price": "$49",
+      "features": [
+       "3 users",
+       "Basic reports"
+      ]
+     },
+     {
+      "name": "Pro",
+      "price": "$99",
+      "features": [
+       "10 users",
+       "Advanced reports",
+       "API access"
+      ]
+     },
+     {
+      "name": "Enterprise",
+      "price": "Contact sales",
+      "features": [
+       "SSO"
+      ]
+     }
+    ],
+    "prices": [
+     "$49",
+     "$99"
+    ],
+    "text": "pricing starter $49 /month - 3 users - basic reports pro $99 /month - 10 users - advanced reports - api access enterprise contact sales - sso"
+   },
+   "out": []
+  },
+  {
+   "a": {
+    "plans": [
+     {
+      "name": "Starter",
+      "price": "$49",
+      "features": [
+       "3 users",
+       "Basic reports"
+      ]
+     },
+     {
+      "name": "Pro",
+      "price": "$99",
+      "features": [
+       "10 users",
+       "Advanced reports",
+       "API access"
+      ]
+     },
+     {
+      "name": "Enterprise",
+      "price": "Contact sales",
+      "features": [
+       "SSO"
+      ]
+     }
+    ],
+    "prices": [
+     "$49",
+     "$99"
+    ],
+    "text": "pricing starter $49 /month - 3 users - basic reports pro $99 /month - 10 users - advanced reports - api access enterprise contact sales - sso"
+   },
+   "b": {
+    "plans": [
+     {
+      "name": "Starter",
+      "price": "$59",
+      "features": [
+       "3 users",
+       "Basic reports"
+      ]
+     },
+     {
+      "name": "Pro",
+      "price": "$99",
+      "features": [
+       "10 users",
+       "Advanced reports"
+      ]
+     },
+     {
+      "name": "Scale",
+      "price": "$299",
+      "features": [
+       "Unlimited"
+      ]
+     }
+    ],
+    "prices": [
+     "$59",
+     "$99",
+     "$299"
+    ],
+    "text": "pricing starter $59 /month - 3 users - basic reports pro $99 /month - 10 users - advanced reports scale $299/mo - unlimited"
+   },
+   "out": [
+    {
+     "kind": "pricing",
+     "text": "Pricing: Starter went from $49 to $59",
+     "before": "$49",
+     "after": "$59"
+    },
+    {
+     "kind": "pricing",
+     "text": "Pricing: Pro 1 removed",
+     "before": "API access"
+    },
+    {
+     "kind": "pricing",
+     "text": "Pricing: new plan Scale ($299)",
+     "after": "$299"
+    },
+    {
+     "kind": "pricing",
+     "text": "Pricing: Enterprise plan removed",
+     "before": "Contact sales"
+    }
+   ]
+  },
+  {
+   "a": {
+    "plans": [
+     {
+      "name": "Starter",
+      "price": "$49",
+      "features": [
+       "3 users",
+       "Basic reports"
+      ]
+     },
+     {
+      "name": "Pro",
+      "price": "$99",
+      "features": [
+       "10 users",
+       "Advanced reports",
+       "API access"
+      ]
+     },
+     {
+      "name": "Enterprise",
+      "price": "Contact sales",
+      "features": [
+       "SSO"
+      ]
+     }
+    ],
+    "prices": [
+     "$49",
+     "$99"
+    ],
+    "text": "pricing starter $49 /month - 3 users - basic reports pro $99 /month - 10 users - advanced reports - api access enterprise contact sales - sso"
+   },
+   "b": {
+    "plans": [],
+    "prices": [
+     "€29"
+    ],
+    "text": "plans start at €29 per user per month, billed yearly. free for 14 days"
+   },
+   "out": [
+    {
+     "kind": "pricing",
+     "text": "Pricing: prices on the page changed",
+     "before": "$49, $99",
+     "after": "€29"
+    }
+   ]
+  },
+  {
+   "a": {
+    "plans": [
+     {
+      "name": "Starter",
+      "price": "$49",
+      "features": [
+       "3 users",
+       "Basic reports"
+      ]
+     },
+     {
+      "name": "Pro",
+      "price": "$99",
+      "features": [
+       "10 users",
+       "Advanced reports",
+       "API access"
+      ]
+     },
+     {
+      "name": "Enterprise",
+      "price": "Contact sales",
+      "features": [
+       "SSO"
+      ]
+     }
+    ],
+    "prices": [
+     "$49",
+     "$99"
+    ],
+    "text": "pricing starter $49 /month - 3 users - basic reports pro $99 /month - 10 users - advanced reports - api access enterprise contact sales - sso"
+   },
+   "b": {
+    "plans": [],
+    "prices": [],
+    "text": ""
+   },
+   "out": []
+  },
+  {
+   "a": {
+    "plans": [
+     {
+      "name": "Starter",
+      "price": "$49",
+      "features": [
+       "3 users",
+       "Basic reports"
+      ]
+     },
+     {
+      "name": "Pro",
+      "price": "$99",
+      "features": [
+       "10 users",
+       "Advanced reports",
+       "API access"
+      ]
+     },
+     {
+      "name": "Enterprise",
+      "price": "Contact sales",
+      "features": [
+       "SSO"
+      ]
+     }
+    ],
+    "prices": [
+     "$49",
+     "$99"
+    ],
+    "text": "pricing starter $49 /month - 3 users - basic reports pro $99 /month - 10 users - advanced reports - api access enterprise contact sales - sso"
+   },
+   "b": {
+    "plans": [],
+    "prices": [
+     "$10",
+     "$25"
+    ],
+    "text": "plan price --- --- basic $10 team $25/user/mo"
+   },
+   "out": [
+    {
+     "kind": "pricing",
+     "text": "Pricing: prices on the page changed",
+     "before": "$49, $99",
+     "after": "$10, $25"
+    }
+   ]
+  },
+  {
+   "a": {
+    "plans": [
+     {
+      "name": "Starter",
+      "price": "$59",
+      "features": [
+       "3 users",
+       "Basic reports"
+      ]
+     },
+     {
+      "name": "Pro",
+      "price": "$99",
+      "features": [
+       "10 users",
+       "Advanced reports"
+      ]
+     },
+     {
+      "name": "Scale",
+      "price": "$299",
+      "features": [
+       "Unlimited"
+      ]
+     }
+    ],
+    "prices": [
+     "$59",
+     "$99",
+     "$299"
+    ],
+    "text": "pricing starter $59 /month - 3 users - basic reports pro $99 /month - 10 users - advanced reports scale $299/mo - unlimited"
+   },
+   "b": {
+    "plans": [
+     {
+      "name": "Starter",
+      "price": "$49",
+      "features": [
+       "3 users",
+       "Basic reports"
+      ]
+     },
+     {
+      "name": "Pro",
+      "price": "$99",
+      "features": [
+       "10 users",
+       "Advanced reports",
+       "API access"
+      ]
+     },
+     {
+      "name": "Enterprise",
+      "price": "Contact sales",
+      "features": [
+       "SSO"
+      ]
+     }
+    ],
+    "prices": [
+     "$49",
+     "$99"
+    ],
+    "text": "pricing starter $49 /month - 3 users - basic reports pro $99 /month - 10 users - advanced reports - api access enterprise contact sales - sso"
+   },
+   "out": [
+    {
+     "kind": "pricing",
+     "text": "Pricing: Starter went from $59 to $49",
+     "before": "$59",
+     "after": "$49"
+    },
+    {
+     "kind": "pricing",
+     "text": "Pricing: Pro 1 feature added",
+     "after": "API access"
+    },
+    {
+     "kind": "pricing",
+     "text": "Pricing: new plan Enterprise (Contact sales)",
+     "after": "Contact sales"
+    },
+    {
+     "kind": "pricing",
+     "text": "Pricing: Scale plan removed",
+     "before": "$299"
+    }
+   ]
+  },
+  {
+   "a": {
+    "plans": [
+     {
+      "name": "Starter",
+      "price": "$59",
+      "features": [
+       "3 users",
+       "Basic reports"
+      ]
+     },
+     {
+      "name": "Pro",
+      "price": "$99",
+      "features": [
+       "10 users",
+       "Advanced reports"
+      ]
+     },
+     {
+      "name": "Scale",
+      "price": "$299",
+      "features": [
+       "Unlimited"
+      ]
+     }
+    ],
+    "prices": [
+     "$59",
+     "$99",
+     "$299"
+    ],
+    "text": "pricing starter $59 /month - 3 users - basic reports pro $99 /month - 10 users - advanced reports scale $299/mo - unlimited"
+   },
+   "b": {
+    "plans": [
+     {
+      "name": "Starter",
+      "price": "$59",
+      "features": [
+       "3 users",
+       "Basic reports"
+      ]
+     },
+     {
+      "name": "Pro",
+      "price": "$99",
+      "features": [
+       "10 users",
+       "Advanced reports"
+      ]
+     },
+     {
+      "name": "Scale",
+      "price": "$299",
+      "features": [
+       "Unlimited"
+      ]
+     }
+    ],
+    "prices": [
+     "$59",
+     "$99",
+     "$299"
+    ],
+    "text": "pricing starter $59 /month - 3 users - basic reports pro $99 /month - 10 users - advanced reports scale $299/mo - unlimited"
+   },
+   "out": []
+  },
+  {
+   "a": {
+    "plans": [
+     {
+      "name": "Starter",
+      "price": "$59",
+      "features": [
+       "3 users",
+       "Basic reports"
+      ]
+     },
+     {
+      "name": "Pro",
+      "price": "$99",
+      "features": [
+       "10 users",
+       "Advanced reports"
+      ]
+     },
+     {
+      "name": "Scale",
+      "price": "$299",
+      "features": [
+       "Unlimited"
+      ]
+     }
+    ],
+    "prices": [
+     "$59",
+     "$99",
+     "$299"
+    ],
+    "text": "pricing starter $59 /month - 3 users - basic reports pro $99 /month - 10 users - advanced reports scale $299/mo - unlimited"
+   },
+   "b": {
+    "plans": [],
+    "prices": [
+     "€29"
+    ],
+    "text": "plans start at €29 per user per month, billed yearly. free for 14 days"
+   },
+   "out": [
+    {
+     "kind": "pricing",
+     "text": "Pricing: prices on the page changed",
+     "before": "$299, $59, $99",
+     "after": "€29"
+    }
+   ]
+  },
+  {
+   "a": {
+    "plans": [
+     {
+      "name": "Starter",
+      "price": "$59",
+      "features": [
+       "3 users",
+       "Basic reports"
+      ]
+     },
+     {
+      "name": "Pro",
+      "price": "$99",
+      "features": [
+       "10 users",
+       "Advanced reports"
+      ]
+     },
+     {
+      "name": "Scale",
+      "price": "$299",
+      "features": [
+       "Unlimited"
+      ]
+     }
+    ],
+    "prices": [
+     "$59",
+     "$99",
+     "$299"
+    ],
+    "text": "pricing starter $59 /month - 3 users - basic reports pro $99 /month - 10 users - advanced reports scale $299/mo - unlimited"
+   },
+   "b": {
+    "plans": [],
+    "prices": [],
+    "text": ""
+   },
+   "out": []
+  },
+  {
+   "a": {
+    "plans": [
+     {
+      "name": "Starter",
+      "price": "$59",
+      "features": [
+       "3 users",
+       "Basic reports"
+      ]
+     },
+     {
+      "name": "Pro",
+      "price": "$99",
+      "features": [
+       "10 users",
+       "Advanced reports"
+      ]
+     },
+     {
+      "name": "Scale",
+      "price": "$299",
+      "features": [
+       "Unlimited"
+      ]
+     }
+    ],
+    "prices": [
+     "$59",
+     "$99",
+     "$299"
+    ],
+    "text": "pricing starter $59 /month - 3 users - basic reports pro $99 /month - 10 users - advanced reports scale $299/mo - unlimited"
+   },
+   "b": {
+    "plans": [],
+    "prices": [
+     "$10",
+     "$25"
+    ],
+    "text": "plan price --- --- basic $10 team $25/user/mo"
+   },
+   "out": [
+    {
+     "kind": "pricing",
+     "text": "Pricing: prices on the page changed",
+     "before": "$299, $59, $99",
+     "after": "$10, $25"
+    }
+   ]
+  },
+  {
+   "a": {
+    "plans": [],
+    "prices": [
+     "€29"
+    ],
+    "text": "plans start at €29 per user per month, billed yearly. free for 14 days"
+   },
+   "b": {
+    "plans": [
+     {
+      "name": "Starter",
+      "price": "$49",
+      "features": [
+       "3 users",
+       "Basic reports"
+      ]
+     },
+     {
+      "name": "Pro",
+      "price": "$99",
+      "features": [
+       "10 users",
+       "Advanced reports",
+       "API access"
+      ]
+     },
+     {
+      "name": "Enterprise",
+      "price": "Contact sales",
+      "features": [
+       "SSO"
+      ]
+     }
+    ],
+    "prices": [
+     "$49",
+     "$99"
+    ],
+    "text": "pricing starter $49 /month - 3 users - basic reports pro $99 /month - 10 users - advanced reports - api access enterprise contact sales - sso"
+   },
+   "out": [
+    {
+     "kind": "pricing",
+     "text": "Pricing: prices on the page changed",
+     "before": "€29",
+     "after": "$49, $99"
+    }
+   ]
+  },
+  {
+   "a": {
+    "plans": [],
+    "prices": [
+     "€29"
+    ],
+    "text": "plans start at €29 per user per month, billed yearly. free for 14 days"
+   },
+   "b": {
+    "plans": [
+     {
+      "name": "Starter",
+      "price": "$59",
+      "features": [
+       "3 users",
+       "Basic reports"
+      ]
+     },
+     {
+      "name": "Pro",
+      "price": "$99",
+      "features": [
+       "10 users",
+       "Advanced reports"
+      ]
+     },
+     {
+      "name": "Scale",
+      "price": "$299",
+      "features": [
+       "Unlimited"
+      ]
+     }
+    ],
+    "prices": [
+     "$59",
+     "$99",
+     "$299"
+    ],
+    "text": "pricing starter $59 /month - 3 users - basic reports pro $99 /month - 10 users - advanced reports scale $299/mo - unlimited"
+   },
+   "out": [
+    {
+     "kind": "pricing",
+     "text": "Pricing: prices on the page changed",
+     "before": "€29",
+     "after": "$299, $59, $99"
+    }
+   ]
+  },
+  {
+   "a": {
+    "plans": [],
+    "prices": [
+     "€29"
+    ],
+    "text": "plans start at €29 per user per month, billed yearly. free for 14 days"
+   },
+   "b": {
+    "plans": [],
+    "prices": [
+     "€29"
+    ],
+    "text": "plans start at €29 per user per month, billed yearly. free for 14 days"
+   },
+   "out": []
+  },
+  {
+   "a": {
+    "plans": [],
+    "prices": [
+     "€29"
+    ],
+    "text": "plans start at €29 per user per month, billed yearly. free for 14 days"
+   },
+   "b": {
+    "plans": [],
+    "prices": [],
+    "text": ""
+   },
+   "out": []
+  },
+  {
+   "a": {
+    "plans": [],
+    "prices": [
+     "€29"
+    ],
+    "text": "plans start at €29 per user per month, billed yearly. free for 14 days"
+   },
+   "b": {
+    "plans": [],
+    "prices": [
+     "$10",
+     "$25"
+    ],
+    "text": "plan price --- --- basic $10 team $25/user/mo"
+   },
+   "out": [
+    {
+     "kind": "pricing",
+     "text": "Pricing: prices on the page changed",
+     "before": "€29",
+     "after": "$10, $25"
+    }
+   ]
+  },
+  {
+   "a": null,
+   "b": {
+    "plans": [
+     {
+      "name": "Starter",
+      "price": "$49",
+      "features": [
+       "3 users",
+       "Basic reports"
+      ]
+     },
+     {
+      "name": "Pro",
+      "price": "$99",
+      "features": [
+       "10 users",
+       "Advanced reports",
+       "API access"
+      ]
+     },
+     {
+      "name": "Enterprise",
+      "price": "Contact sales",
+      "features": [
+       "SSO"
+      ]
+     }
+    ],
+    "prices": [
+     "$49",
+     "$99"
+    ],
+    "text": "pricing starter $49 /month - 3 users - basic reports pro $99 /month - 10 users - advanced reports - api access enterprise contact sales - sso"
+   },
+   "out": []
+  },
+  {
+   "a": null,
+   "b": {
+    "plans": [
+     {
+      "name": "Starter",
+      "price": "$59",
+      "features": [
+       "3 users",
+       "Basic reports"
+      ]
+     },
+     {
+      "name": "Pro",
+      "price": "$99",
+      "features": [
+       "10 users",
+       "Advanced reports"
+      ]
+     },
+     {
+      "name": "Scale",
+      "price": "$299",
+      "features": [
+       "Unlimited"
+      ]
+     }
+    ],
+    "prices": [
+     "$59",
+     "$99",
+     "$299"
+    ],
+    "text": "pricing starter $59 /month - 3 users - basic reports pro $99 /month - 10 users - advanced reports scale $299/mo - unlimited"
+   },
+   "out": []
+  },
+  {
+   "a": null,
+   "b": {
+    "plans": [],
+    "prices": [
+     "€29"
+    ],
+    "text": "plans start at €29 per user per month, billed yearly. free for 14 days"
+   },
+   "out": []
+  },
+  {
+   "a": null,
+   "b": {
+    "plans": [],
+    "prices": [],
+    "text": ""
+   },
+   "out": []
+  },
+  {
+   "a": null,
+   "b": {
+    "plans": [],
+    "prices": [
+     "$10",
+     "$25"
+    ],
+    "text": "plan price --- --- basic $10 team $25/user/mo"
+   },
+   "out": []
+  },
+  {
+   "a": {
+    "plans": [],
+    "prices": [
+     "$10",
+     "$25"
+    ],
+    "text": "plan price --- --- basic $10 team $25/user/mo"
+   },
+   "b": {
+    "plans": [
+     {
+      "name": "Starter",
+      "price": "$49",
+      "features": [
+       "3 users",
+       "Basic reports"
+      ]
+     },
+     {
+      "name": "Pro",
+      "price": "$99",
+      "features": [
+       "10 users",
+       "Advanced reports",
+       "API access"
+      ]
+     },
+     {
+      "name": "Enterprise",
+      "price": "Contact sales",
+      "features": [
+       "SSO"
+      ]
+     }
+    ],
+    "prices": [
+     "$49",
+     "$99"
+    ],
+    "text": "pricing starter $49 /month - 3 users - basic reports pro $99 /month - 10 users - advanced reports - api access enterprise contact sales - sso"
+   },
+   "out": [
+    {
+     "kind": "pricing",
+     "text": "Pricing: prices on the page changed",
+     "before": "$10, $25",
+     "after": "$49, $99"
+    }
+   ]
+  },
+  {
+   "a": {
+    "plans": [],
+    "prices": [
+     "$10",
+     "$25"
+    ],
+    "text": "plan price --- --- basic $10 team $25/user/mo"
+   },
+   "b": {
+    "plans": [
+     {
+      "name": "Starter",
+      "price": "$59",
+      "features": [
+       "3 users",
+       "Basic reports"
+      ]
+     },
+     {
+      "name": "Pro",
+      "price": "$99",
+      "features": [
+       "10 users",
+       "Advanced reports"
+      ]
+     },
+     {
+      "name": "Scale",
+      "price": "$299",
+      "features": [
+       "Unlimited"
+      ]
+     }
+    ],
+    "prices": [
+     "$59",
+     "$99",
+     "$299"
+    ],
+    "text": "pricing starter $59 /month - 3 users - basic reports pro $99 /month - 10 users - advanced reports scale $299/mo - unlimited"
+   },
+   "out": [
+    {
+     "kind": "pricing",
+     "text": "Pricing: prices on the page changed",
+     "before": "$10, $25",
+     "after": "$299, $59, $99"
+    }
+   ]
+  },
+  {
+   "a": {
+    "plans": [],
+    "prices": [
+     "$10",
+     "$25"
+    ],
+    "text": "plan price --- --- basic $10 team $25/user/mo"
+   },
+   "b": {
+    "plans": [],
+    "prices": [
+     "€29"
+    ],
+    "text": "plans start at €29 per user per month, billed yearly. free for 14 days"
+   },
+   "out": [
+    {
+     "kind": "pricing",
+     "text": "Pricing: prices on the page changed",
+     "before": "$10, $25",
+     "after": "€29"
+    }
+   ]
+  },
+  {
+   "a": {
+    "plans": [],
+    "prices": [
+     "$10",
+     "$25"
+    ],
+    "text": "plan price --- --- basic $10 team $25/user/mo"
+   },
+   "b": {
+    "plans": [],
+    "prices": [],
+    "text": ""
+   },
+   "out": []
+  },
+  {
+   "a": {
+    "plans": [],
+    "prices": [
+     "$10",
+     "$25"
+    ],
+    "text": "plan price --- --- basic $10 team $25/user/mo"
+   },
+   "b": {
+    "plans": [],
+    "prices": [
+     "$10",
+     "$25"
+    ],
+    "text": "plan price --- --- basic $10 team $25/user/mo"
+   },
+   "out": []
+  }
+ ],
+ "similar": [
+  {
+   "a": "Close your books faster",
+   "b": "Close your books 3x faster",
+   "out": 0.8
+  },
+  {
+   "a": "",
+   "b": "",
+   "out": 1
+  },
+  {
+   "a": "abc",
+   "b": "xyz",
+   "out": 0
+  },
+  {
+   "a": "The close software",
+   "b": "the close software!",
+   "out": 1
+  }
+ ],
+ "plain": [
+  {
+   "in": "**Bold** [link](https://x) ![img](y) `code` &amp; &nbsp; x",
+   "plain": "Bold link code & x",
+   "norm": "bold link code & x"
+  },
+  {
+   "in": "  Spaces\n\nand\tTabs ",
+   "plain": "Spaces and Tabs",
+   "norm": "spaces and tabs"
+  }
+ ],
+ "normUrl": [
+  {
+   "in": "https://www.Acme.com/Blog/Post/?utm=1#x",
+   "out": "acme.com/blog/post"
+  },
+  {
+   "in": "http://acme.com",
+   "out": "acme.com"
+  },
+  {
+   "in": "acme.com/a",
+   "out": null
+  },
+  {
+   "in": "https://acme.com/a%20b/",
+   "out": "acme.com/a b"
+  },
+  {
+   "in": "not a url",
+   "out": null
+  },
+  {
+   "in": "https://acme.com/%E0%A4%A",
+   "out": null
+  }
+ ],
+ "sitemaps": [
+  {
+   "in": "<?xml version=\"1.0\"?><urlset><url><loc>https://acme.com/</loc></url><url><loc> https://www.acme.com/blog/post-1?utm=x </loc></url><url><loc><![CDATA[https://acme.com/pricing/]]></loc></url><url><loc>https://acme.com/a&amp;b</loc></url></urlset>",
+   "out": {
+    "urls": [
+     "https://acme.com/",
+     "https://www.acme.com/blog/post-1?utm=x",
+     "https://acme.com/pricing/",
+     "https://acme.com/a&b"
+    ],
+    "children": []
+   }
+  },
+  {
+   "in": "<sitemapindex><sitemap><loc>https://acme.com/sitemap-1.xml</loc></sitemap><sitemap><loc>https://acme.com/sitemap-2.xml.gz</loc></sitemap></sitemapindex>",
+   "out": {
+    "urls": [],
+    "children": [
+     "https://acme.com/sitemap-1.xml",
+     "https://acme.com/sitemap-2.xml.gz"
+    ]
+   }
+  },
+  {
+   "in": "not xml",
+   "out": {
+    "urls": [],
+    "children": []
+   }
+  }
+ ],
+ "diffPages": [
+  {
+   "a": [
+    "acme.com/",
+    "acme.com/blog/a",
+    "acme.com/blog/b",
+    "acme.com/pricing"
+   ],
+   "b": [
+    "acme.com/",
+    "acme.com/blog/a",
+    "acme.com/blog/b",
+    "acme.com/pricing"
+   ],
+   "out": []
+  },
+  {
+   "a": [
+    "acme.com/",
+    "acme.com/blog/a",
+    "acme.com/blog/b",
+    "acme.com/pricing"
+   ],
+   "b": [
+    "acme.com/",
+    "acme.com/blog/a",
+    "acme.com/blog/c",
+    "acme.com/vs/rival",
+    "acme.com/integrations/slack",
+    "acme.com/pricing",
+    "acme.com/customers/big-co",
+    "acme.com/alternatives/rival",
+    "acme.com/templates/close-checklist",
+    "acme.com/blog/d",
+    "acme.com/blog/e",
+    "acme.com/blog/f",
+    "acme.com/blog/g",
+    "acme.com/blog/h",
+    "acme.com/blog/i",
+    "acme.com/blog/j"
+   ],
+   "out": [
+    {
+     "kind": "page",
+     "text": "13 new pages",
+     "after": "/blog/c\n/vs/rival\n/integrations/slack\n/customers/big-co\n/alternatives/rival\n/templates/close-checklist\n/blog/d\n/blog/e\n/blog/f\n/blog/g\n/blog/h\n/blog/i\n/blog/j"
+    },
+    {
+     "kind": "removed",
+     "text": "Page removed: /blog/b",
+     "url": "https://acme.com/blog/b"
+    }
+   ]
+  },
+  {
+   "a": [
+    "acme.com/",
+    "acme.com/blog/a",
+    "acme.com/blog/b",
+    "acme.com/pricing"
+   ],
+   "b": [],
+   "out": []
+  },
+  {
+   "a": [
+    "acme.com/",
+    "acme.com/blog/a",
+    "acme.com/blog/c",
+    "acme.com/vs/rival",
+    "acme.com/integrations/slack",
+    "acme.com/pricing",
+    "acme.com/customers/big-co",
+    "acme.com/alternatives/rival",
+    "acme.com/templates/close-checklist",
+    "acme.com/blog/d",
+    "acme.com/blog/e",
+    "acme.com/blog/f",
+    "acme.com/blog/g",
+    "acme.com/blog/h",
+    "acme.com/blog/i",
+    "acme.com/blog/j"
+   ],
+   "b": [
+    "acme.com/",
+    "acme.com/blog/a",
+    "acme.com/blog/b",
+    "acme.com/pricing"
+   ],
+   "out": [
+    {
+     "kind": "page",
+     "text": "New page: /blog/b",
+     "url": "https://acme.com/blog/b"
+    }
+   ]
+  },
+  {
+   "a": [
+    "acme.com/",
+    "acme.com/blog/a",
+    "acme.com/blog/c",
+    "acme.com/vs/rival",
+    "acme.com/integrations/slack",
+    "acme.com/pricing",
+    "acme.com/customers/big-co",
+    "acme.com/alternatives/rival",
+    "acme.com/templates/close-checklist",
+    "acme.com/blog/d",
+    "acme.com/blog/e",
+    "acme.com/blog/f",
+    "acme.com/blog/g",
+    "acme.com/blog/h",
+    "acme.com/blog/i",
+    "acme.com/blog/j"
+   ],
+   "b": [
+    "acme.com/",
+    "acme.com/blog/a",
+    "acme.com/blog/c",
+    "acme.com/vs/rival",
+    "acme.com/integrations/slack",
+    "acme.com/pricing",
+    "acme.com/customers/big-co",
+    "acme.com/alternatives/rival",
+    "acme.com/templates/close-checklist",
+    "acme.com/blog/d",
+    "acme.com/blog/e",
+    "acme.com/blog/f",
+    "acme.com/blog/g",
+    "acme.com/blog/h",
+    "acme.com/blog/i",
+    "acme.com/blog/j"
+   ],
+   "out": []
+  },
+  {
+   "a": [
+    "acme.com/",
+    "acme.com/blog/a",
+    "acme.com/blog/c",
+    "acme.com/vs/rival",
+    "acme.com/integrations/slack",
+    "acme.com/pricing",
+    "acme.com/customers/big-co",
+    "acme.com/alternatives/rival",
+    "acme.com/templates/close-checklist",
+    "acme.com/blog/d",
+    "acme.com/blog/e",
+    "acme.com/blog/f",
+    "acme.com/blog/g",
+    "acme.com/blog/h",
+    "acme.com/blog/i",
+    "acme.com/blog/j"
+   ],
+   "b": [],
+   "out": []
+  },
+  {
+   "a": null,
+   "b": [
+    "acme.com/",
+    "acme.com/blog/a",
+    "acme.com/blog/b",
+    "acme.com/pricing"
+   ],
+   "out": []
+  },
+  {
+   "a": null,
+   "b": [
+    "acme.com/",
+    "acme.com/blog/a",
+    "acme.com/blog/c",
+    "acme.com/vs/rival",
+    "acme.com/integrations/slack",
+    "acme.com/pricing",
+    "acme.com/customers/big-co",
+    "acme.com/alternatives/rival",
+    "acme.com/templates/close-checklist",
+    "acme.com/blog/d",
+    "acme.com/blog/e",
+    "acme.com/blog/f",
+    "acme.com/blog/g",
+    "acme.com/blog/h",
+    "acme.com/blog/i",
+    "acme.com/blog/j"
+   ],
+   "out": []
+  },
+  {
+   "a": null,
+   "b": [],
+   "out": []
+  }
+ ],
+ "pricingFrom": [
+  {
+   "in": [
+    "acme.com/",
+    "acme.com/blog/a",
+    "acme.com/blog/b",
+    "acme.com/pricing"
+   ],
+   "out": "acme.com/pricing"
+  },
+  {
+   "in": [
+    "acme.com/",
+    "acme.com/blog/a",
+    "acme.com/blog/c",
+    "acme.com/vs/rival",
+    "acme.com/integrations/slack",
+    "acme.com/pricing",
+    "acme.com/customers/big-co",
+    "acme.com/alternatives/rival",
+    "acme.com/templates/close-checklist",
+    "acme.com/blog/d",
+    "acme.com/blog/e",
+    "acme.com/blog/f",
+    "acme.com/blog/g",
+    "acme.com/blog/h",
+    "acme.com/blog/i",
+    "acme.com/blog/j"
+   ],
+   "out": "acme.com/pricing"
+  },
+  {
+   "in": [],
+   "out": null
+  },
+  {
+   "in": [
+    "acme.com/plans",
+    "acme.com/x"
+   ],
+   "out": "acme.com/plans"
+  }
+ ],
+ "pricingLink": [
+  {
+   "md": "See [Pricing](/pricing) and [Docs](/docs)",
+   "origin": "https://acme.com",
+   "out": "https://acme.com/pricing"
+  },
+  {
+   "md": "[Plans](https://acme.com/plans/)",
+   "origin": "https://acme.com",
+   "out": "https://acme.com/plans/"
+  },
+  {
+   "md": "[Pricing](https://other.com/pricing)",
+   "origin": "https://acme.com",
+   "out": null
+  },
+  {
+   "md": "no links",
+   "origin": "https://acme.com",
+   "out": null
+  }
+ ],
+ "ideaOf": [
+  {
+   "in": "/vs/rival",
+   "out": null
+  },
+  {
+   "in": "/compare/acme-vs-rival",
+   "out": "acme vs rival"
+  },
+  {
+   "in": "/alternatives/rival",
+   "out": null
+  },
+  {
+   "in": "/integrations/slack",
+   "out": null
+  },
+  {
+   "in": "/blog/how-to-close",
+   "out": "how to close"
+  },
+  {
+   "in": "/customers/acme",
+   "out": null
+  },
+  {
+   "in": "/templates/x",
+   "out": null
+  },
+  {
+   "in": "/",
+   "out": null
+  },
+  {
+   "in": "/pricing",
+   "out": null
+  },
+  {
+   "in": "/solutions/finance-teams",
+   "out": "finance teams"
+  },
+  {
+   "in": "/glossary/accrual",
+   "out": null
+  },
+  {
+   "in": "/use-cases/ap",
+   "out": null
+  }
+ ],
+ "sourceFromLink": [
+  {
+   "p": "linkedin",
+   "link": "linkedin.com/company/asana",
+   "out": {
+    "url": "https://www.linkedin.com/company/asana",
+    "name": "asana"
+   }
+  },
+  {
+   "p": "linkedin",
+   "link": "https://www.linkedin.com/company/1234567/",
+   "out": {
+    "id": "1234567",
+    "url": "https://www.linkedin.com/company/1234567"
+   }
+  },
+  {
+   "p": "linkedin",
+   "link": "https://www.linkedin.com/showcase/acme-labs",
+   "out": {
+    "url": "https://www.linkedin.com/showcase/acme-labs",
+    "name": "acme labs"
+   }
+  },
+  {
+   "p": "linkedin",
+   "link": "https://www.linkedin.com/ad-library/search?companyIds=987",
+   "out": {
+    "id": "987",
+    "url": "https://www.linkedin.com/company/987"
+   }
+  },
+  {
+   "p": "linkedin",
+   "link": "https://www.linkedin.com/ad-library/search?accountOwner=Acme%20Inc",
+   "out": {
+    "name": "Acme Inc",
+    "url": "https://www.linkedin.com/ad-library/search?accountOwner=Acme%20Inc"
+   }
+  },
+  {
+   "p": "linkedin",
+   "link": "https://x.com/company/a",
+   "out": null
+  },
+  {
+   "p": "linkedin_page",
+   "link": "https://www.linkedin.com/ad-library/search?companyIds=987",
+   "out": null
+  },
+  {
+   "p": "linkedin",
+   "link": "https://uk.linkedin.com/company/acme_co-uk",
+   "out": {
+    "url": "https://www.linkedin.com/company/acme_co-uk",
+    "name": "acme co uk"
+   }
+  },
+  {
+   "p": "google",
+   "link": "https://adstransparency.google.com/advertiser/AR123abc?region=US",
+   "out": {
+    "id": "AR123abc",
+    "url": "https://adstransparency.google.com/advertiser/AR123abc"
+   }
+  },
+  {
+   "p": "google",
+   "link": "https://adstransparency.google.com/?region=US&domain=www.acme.com",
+   "out": {
+    "domain": "acme.com",
+    "name": "acme.com",
+    "url": "https://adstransparency.google.com/?domain=acme.com"
+   }
+  },
+  {
+   "p": "google",
+   "link": "https://adstransparency.google.com/#?domain=acme.io",
+   "out": {
+    "domain": "acme.io",
+    "name": "acme.io",
+    "url": "https://adstransparency.google.com/?domain=acme.io"
+   }
+  },
+  {
+   "p": "google",
+   "link": "https://adstransparency.google.com/",
+   "out": null
+  },
+  {
+   "p": "google",
+   "link": "https://google.com/advertiser/AR1",
+   "out": null
+  },
+  {
+   "p": "meta",
+   "link": "https://www.facebook.com/ads/library/?active_status=all&view_all_page_id=55555",
+   "out": {
+    "id": "55555",
+    "url": "https://www.facebook.com/ads/library/?view_all_page_id=55555"
+   }
+  },
+  {
+   "p": "meta",
+   "link": "https://www.facebook.com/profile.php?id=4242",
+   "out": {
+    "id": "4242",
+    "url": "https://www.facebook.com/ads/library/?view_all_page_id=4242"
+   }
+  },
+  {
+   "p": "meta",
+   "link": "https://www.facebook.com/people/Acme-Co/100064/",
+   "out": {
+    "id": "100064",
+    "name": "Acme Co",
+    "url": "https://www.facebook.com/ads/library/?view_all_page_id=100064"
+   }
+  },
+  {
+   "p": "meta",
+   "link": "https://www.facebook.com/ads/library/?q=acme%20inc",
+   "out": {
+    "name": "acme inc",
+    "url": "https://www.facebook.com/ads/library/?q=acme%20inc"
+   }
+  },
+  {
+   "p": "meta",
+   "link": "facebook.com/acmeco",
+   "out": {
+    "name": "acmeco",
+    "url": "https://www.facebook.com/acmeco"
+   }
+  },
+  {
+   "p": "meta",
+   "link": "https://www.facebook.com/groups/abc",
+   "out": null
+  },
+  {
+   "p": "meta",
+   "link": "https://fb.com/acme.page?ref=x",
+   "out": {
+    "name": "acme.page",
+    "url": "https://www.facebook.com/acme.page"
+   }
+  },
+  {
+   "p": "meta",
+   "link": "https://instagram.com/acme",
+   "out": null
+  },
+  {
+   "p": "meta",
+   "link": "not a link at all",
+   "out": null
+  }
+ ],
+ "libraryLink": [
+  {
+   "p": "linkedin",
+   "w": {
+    "name": "Acme Inc"
+   },
+   "domain": "acme.com",
+   "out": "https://www.linkedin.com/ad-library/search?accountOwner=Acme%20Inc"
+  },
+  {
+   "p": "linkedin",
+   "w": {},
+   "domain": "acme.co.uk",
+   "out": "https://www.linkedin.com/ad-library/search?accountOwner=acme"
+  },
+  {
+   "p": "google",
+   "w": {
+    "id": "AR123"
+   },
+   "domain": "acme.com",
+   "out": "https://adstransparency.google.com/advertiser/AR123"
+  },
+  {
+   "p": "google",
+   "w": {},
+   "domain": "acme.com",
+   "out": "https://adstransparency.google.com/?domain=acme.com"
+  },
+  {
+   "p": "meta",
+   "w": {
+    "id": "555"
+   },
+   "domain": "acme.com",
+   "out": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=555"
+  },
+  {
+   "p": "meta",
+   "w": {
+    "name": "Acme & Co"
+   },
+   "domain": "acme.com",
+   "out": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&q=Acme%20%26%20Co"
+  },
+  {
+   "p": "meta",
+   "w": {},
+   "domain": "acme.com",
+   "out": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&q=acme.com"
+  },
+  {
+   "p": "tiktok",
+   "w": {},
+   "domain": "acme.com",
+   "out": "https://library.tiktok.com/ads?region=all&adv_name=acme"
+  },
+  {
+   "p": "tiktok",
+   "w": {
+    "name": "acme official"
+   },
+   "domain": "acme.com",
+   "out": "https://library.tiktok.com/ads?region=all&adv_name=acme%20official"
+  }
+ ],
+ "parse": [
+  {
+   "p": "linkedin",
+   "body": {
+    "totalAds": 42,
+    "ads": [
+     {
+      "id": 1,
+      "advertiser": "  Acme\n Inc ",
+      "headline": "Close faster",
+      "description": "Body   text",
+      "image": "https://i/1.png",
+      "url": "https://li/ad/1",
+      "adType": "Single Image",
+      "advertiserId": 77,
+      "advertiserUrl": "https://linkedin.com/company/acme",
+      "clickUrl": "https://acme.com/lp?utm=1",
+      "ctaText": "Learn more"
+     },
+     {
+      "url": "https://li/ad/2",
+      "poster": "Acme",
+      "carouselImages": [
+       "https://i/c.png"
+      ]
+     },
+     {
+      "headline": "no id"
+     }
+    ]
+   },
+   "out": {
+    "ads": [
+     {
+      "id": "1",
+      "advertiser": "Acme Inc",
+      "headline": "Close faster",
+      "body": "Body text",
+      "picture": "https://i/1.png",
+      "url": "https://li/ad/1",
+      "format": "Single Image",
+      "started": null,
+      "landing": "https://acme.com/lp?utm=1",
+      "cta": "Learn more"
+     },
+     {
+      "id": "https://li/ad/2",
+      "advertiser": "Acme",
+      "headline": null,
+      "body": null,
+      "picture": "https://i/c.png",
+      "url": "https://li/ad/2",
+      "format": null,
+      "started": null,
+      "landing": null,
+      "cta": null
+     }
+    ],
+    "total": 42,
+    "advertiser": "Acme Inc",
+    "who": {
+     "name": "Acme Inc",
+     "id": 77,
+     "url": "https://linkedin.com/company/acme",
+     "picture": null
+    }
+   }
+  },
+  {
+   "p": "linkedin",
+   "body": {
+    "ads": []
+   },
+   "out": {
+    "ads": [],
+    "total": 0,
+    "advertiser": null
+   }
+  },
+  {
+   "p": "google",
+   "body": {
+    "number_of_ads_estimate": "120",
+    "ads": [
+     {
+      "creativeId": "CR1",
+      "advertiserName": "Acme",
+      "advertiserId": "AR9",
+      "imageUrl": "https://g/1.png",
+      "adUrl": "https://g/ad/1",
+      "format": "IMAGE",
+      "firstShown": "2026-03-01"
+     },
+     {
+      "adUrl": "https://g/ad/2",
+      "format": "TEXT"
+     }
+    ]
+   },
+   "out": {
+    "ads": [
+     {
+      "id": "CR1",
+      "advertiser": "Acme",
+      "headline": null,
+      "body": null,
+      "picture": "https://g/1.png",
+      "url": "https://g/ad/1",
+      "format": "IMAGE",
+      "started": "2026-03-01"
+     },
+     {
+      "id": "https://g/ad/2",
+      "advertiser": null,
+      "headline": null,
+      "body": null,
+      "picture": null,
+      "url": "https://g/ad/2",
+      "format": "TEXT",
+      "started": null
+     }
+    ],
+    "total": 120,
+    "advertiser": "Acme",
+    "who": {
+     "name": "Acme",
+     "id": "AR9",
+     "url": "https://adstransparency.google.com/advertiser/AR9",
+     "picture": null
+    }
+   }
+  },
+  {
+   "p": "meta",
+   "body": {
+    "searchResultsCount": 0,
+    "results": [
+     {
+      "ad_archive_id": "A1",
+      "page_name": "Acme",
+      "page_id": "P9",
+      "url": "https://fb/ad/1",
+      "start_date_string": "2026-05-02T07:00:00.000Z",
+      "snapshot": {
+       "title": "Big title",
+       "body": {
+        "text": "Hello"
+       },
+       "cards": [
+        {
+         "resized_image_url": "https://f/c.png",
+         "link_url": "https://acme.com/x"
+        }
+       ],
+       "display_format": "IMAGE",
+       "page_profile_uri": "https://facebook.com/acme",
+       "page_profile_picture_url": "https://f/p.png",
+       "cta_text": "Sign Up"
+      }
+     },
+     {
+      "collation_id": 9,
+      "is_active": false
+     },
+     {
+      "collation_id": 10,
+      "snapshot": {
+       "cards": [
+        {
+         "title": "Card title",
+         "body": "card body",
+         "cta_text": "Shop"
+        }
+       ],
+       "page_name": "Acme Two"
+      }
+     }
+    ]
+   },
+   "out": {
+    "ads": [
+     {
+      "id": "A1",
+      "advertiser": "Acme",
+      "headline": "Big title",
+      "body": "Hello",
+      "picture": "https://f/c.png",
+      "url": "https://fb/ad/1",
+      "format": "IMAGE",
+      "started": "2026-05-02T07:00:00.000Z",
+      "landing": "https://acme.com/x",
+      "cta": "Sign Up"
+     },
+     {
+      "id": "10",
+      "advertiser": "Acme Two",
+      "headline": "Card title",
+      "body": "card body",
+      "picture": null,
+      "url": null,
+      "format": null,
+      "started": null,
+      "landing": null,
+      "cta": "Shop"
+     }
+    ],
+    "total": 2,
+    "advertiser": "Acme",
+    "who": {
+     "name": "Acme",
+     "id": "P9",
+     "url": "https://facebook.com/acme",
+     "picture": "https://f/p.png"
+    }
+   }
+  },
+  {
+   "p": "tiktok",
+   "body": {
+    "handle": "acme",
+    "advertiser_data": {
+     "nickname": "Acme Official"
+    },
+    "brand_ads": [
+     {
+      "aweme_id": "T1",
+      "desc": "A  video",
+      "cover": "https://t/c.jpg",
+      "url": "https://tt/1"
+     },
+     {
+      "url": "https://tt/2",
+      "thumbnail": "https://t/t.jpg"
+     }
+    ]
+   },
+   "out": {
+    "ads": [
+     {
+      "id": "T1",
+      "advertiser": "Acme Official",
+      "headline": null,
+      "body": "A video",
+      "picture": "https://t/c.jpg",
+      "url": "https://tt/1",
+      "format": "video",
+      "started": null
+     },
+     {
+      "id": "https://tt/2",
+      "advertiser": "Acme Official",
+      "headline": null,
+      "body": null,
+      "picture": "https://t/t.jpg",
+      "url": "https://tt/2",
+      "format": "video",
+      "started": null
+     }
+    ],
+    "total": 2,
+    "advertiser": "Acme Official",
+    "who": {
+     "name": "Acme Official",
+     "id": "acme",
+     "url": "https://www.tiktok.com/@acme",
+     "picture": null
+    }
+   }
+  },
+  {
+   "p": "tiktok",
+   "body": {},
+   "out": {
+    "ads": [],
+    "total": 0,
+    "advertiser": null
+   }
+  },
+  {
+   "p": "meta",
+   "body": {
+    "results": []
+   },
+   "out": {
+    "ads": [],
+    "total": 0,
+    "advertiser": null
+   }
+  }
+ ],
+ "linksIn": [
+  {
+   "in": "<a href=\"https://www.linkedin.com/company/acme-inc/\">LinkedIn</a> <a href=\"https://www.facebook.com/sharer/sharer.php?u=x\">share</a> <a href='https://facebook.com/acmeco/'>fb</a> <meta property=\"og:site_name\" content=\"Acme Inc\">",
+   "out": {
+    "linkedin": "https://www.linkedin.com/company/acme-inc",
+    "facebook": "https://www.facebook.com/acmeco",
+    "name": "Acme Inc"
+   }
+  },
+  {
+   "in": "<a href=\"https://fb.com/plugins/like\">x</a> <a href=\"https://m.facebook.com/acme.page?ref=1\">x</a>",
+   "out": {
+    "linkedin": null,
+    "facebook": "https://www.facebook.com/acme.page",
+    "name": null
+   }
+  },
+  {
+   "in": "nothing here",
+   "out": {
+    "linkedin": null,
+    "facebook": null,
+    "name": null
+   }
+  },
+  {
+   "in": "<a href=\"https://uk.linkedin.com/company/acme_co%20x\">x</a><meta property='og:site_name' content='A'>",
+   "out": {
+    "linkedin": "https://www.linkedin.com/company/acme_co%20x",
+    "facebook": null,
+    "name": null
+   }
+  }
+ ],
+ "profilesIn": [
+  {
+   "in": "<a href=\"https://www.linkedin.com/in/jane-doe-1a2b3c4d/\">Jane Doe</a> <a class=\"x\" href=\"https://linkedin.com/in/bob-smith-42\">  <span>LinkedIn</span> </a> https://www.linkedin.com/in/carol_ann-lee and https://uk.linkedin.com/in/dave%C3%A9-x",
+   "out": [
+    {
+     "url": "https://www.linkedin.com/in/jane-doe-1a2b3c4d",
+     "name": "Jane Doe"
+    },
+    {
+     "url": "https://www.linkedin.com/in/bob-smith-42",
+     "name": "Bob Smith"
+    },
+    {
+     "url": "https://www.linkedin.com/in/carol_ann-lee",
+     "name": "Carol Ann Lee"
+    },
+    {
+     "url": "https://www.linkedin.com/in/dave%C3%A9-x",
+     "name": "Daveé X"
+    }
+   ]
+  },
+  {
+   "in": "<a href=\"/in/x\">x</a><a href=\"https://www.linkedin.com/in/mary-o'neil\">Mary O'Neil Smith</a>",
+   "out": [
+    {
+     "url": "https://www.linkedin.com/in/mary-o",
+     "name": "Mary O"
+    }
+   ]
+  },
+  {
+   "in": "",
+   "out": []
+  }
+ ],
+ "nameFromSlug": [
+  {
+   "in": "jane-doe-1a2b3c4d",
+   "out": "Jane Doe"
+  },
+  {
+   "in": "bob-smith-42",
+   "out": "Bob Smith"
+  },
+  {
+   "in": "carol_ann-lee",
+   "out": "Carol Ann Lee"
+  },
+  {
+   "in": "dave%C3%A9-x",
+   "out": "Daveé X"
+  },
+  {
+   "in": "x",
+   "out": "X"
+  }
+ ],
+ "profileUrl": [
+  {
+   "in": "linkedin.com/in/jane/",
+   "out": "https://www.linkedin.com/in/jane"
+  },
+  {
+   "in": "https://www.linkedin.com/in/jane-doe?x=1",
+   "out": "https://www.linkedin.com/in/jane-doe"
+  },
+  {
+   "in": "https://x.com/in/jane",
+   "out": null
+  },
+  {
+   "in": "",
+   "out": null
+  }
+ ]
+}

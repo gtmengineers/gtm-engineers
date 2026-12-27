@@ -1,0 +1,201 @@
+{
+ "_note": "Anthropic Messages API responses (content[].text, usage) used while AI calls are off. Made-up text.",
+ "brief": {
+  "id": "msg_fixture",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+   {
+    "type": "text",
+    "text": "# Brief\n\n- Keyword: {kw}\n- Reader: small legal and ops teams\n- Sections: what it is, why it matters, a step-by-step, a checklist, FAQs\n- Beat the top 3: add a template and a worked example\n- Length: about 1,800 words"
+   }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+   "input_tokens": 1200,
+   "output_tokens": 900
+  }
+ },
+ "brief_day": {
+  "id": "msg_fixture",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+   {
+    "type": "text",
+    "text": "Morning, {first}. {n} {things} you, starting with “{first_item}”. {ran} runs finished overnight; the details are in Work."
+   }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+   "input_tokens": 1200,
+   "output_tokens": 900
+  }
+ },
+ "chat_answer": {
+  "id": "msg_fixture",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+   {
+    "type": "text",
+    "text": "{agent} here: I've looked at it. Nothing in my numbers needs a decision yet; I'll post here if that changes."
+   }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+   "input_tokens": 1200,
+   "output_tokens": 900
+  }
+ },
+ "linkedin_week": {
+  "id": "msg_fixture",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+   {
+    "type": "text",
+    "text": "[{\"day\":\"Mon\",\"format\":\"Text\",\"title\":\"What we learned this month about {topic}\",\"why\":\"A plain lesson from your own work\"},{\"day\":\"Tue\",\"format\":\"Carousel\",\"title\":\"5 checks before you choose a {topic} tool\",\"why\":\"Checklists get saved and shared\"},{\"day\":\"Wed\",\"format\":\"Text\",\"title\":\"The question every buyer asks {company} first\",\"why\":\"Answers a real objection\"},{\"day\":\"Thu\",\"format\":\"Picture\",\"title\":\"One number that changed how we think about {topic}\",\"why\":\"A single clear proof point\"},{\"day\":\"Fri\",\"format\":\"Poll\",\"title\":\"Which part of {topic} takes your team longest?\",\"why\":\"Starts a conversation in the comments\"}]"
+   }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+   "input_tokens": 1200,
+   "output_tokens": 900
+  }
+ },
+ "linkedin_post": {
+  "id": "msg_fixture",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+   {
+    "type": "text",
+    "text": "{title}\n\nMost teams we talk to start in the same place: too many tools, not enough time.\n\nThree things that help:\n1. Write down the one result that matters this quarter.\n2. Cut the steps that don't move it.\n3. Check it every Monday.\n\nWhat would you add?"
+   }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+   "input_tokens": 1200,
+   "output_tokens": 900
+  }
+ },
+ "pr_ideas": {
+  "id": "msg_fixture",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+   {
+    "type": "text",
+    "text": "[{\"headline\":\"New data on how teams buy {topic}\",\"why\":\"{company} sees this in its own customers' questions\",\"angle\":\"What buyers ask first, and why it matters this year\"},{\"headline\":\"The hidden cost of doing {topic} by hand\",\"why\":\"A clear before-and-after from {company}'s customers\",\"angle\":\"Where the hours go, in numbers\"},{\"headline\":\"{topic}: what changes in 2027\",\"why\":\"{company} can say what it is building and why\",\"angle\":\"Three shifts small teams should plan for\"}]"
+   }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+   "input_tokens": 1200,
+   "output_tokens": 900
+  }
+ },
+ "newsletter_plan": {
+  "id": "msg_fixture",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+   {
+    "type": "text",
+    "text": "[{\"t\":\"The one thing we'd fix first in {topic}\",\"src\":\"Your blog\",\"lead\":true},{\"t\":\"A customer's first 90 days with {company}\",\"src\":\"Customer story\"},{\"t\":\"What we shipped this month\",\"src\":\"Release notes\"},{\"t\":\"A checklist for {topic}\",\"src\":\"Your library\"}]"
+   }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+   "input_tokens": 1200,
+   "output_tokens": 900
+  }
+ },
+ "draft": {
+  "id": "msg_fixture",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+   {
+    "type": "text",
+    "text": "# {title}\n\n{title} matters because small legal teams lose money to missed dates and unclear terms.\n\n## What it is\n\nA short, plain explanation for teams without a full legal-ops function.\n\n## Step by step\n\n1. List every contract and its owner.\n2. Record the dates that matter.\n3. Set reminders 90, 60 and 30 days out.\n\n## Checklist\n\n- Owner named\n- Dates recorded\n- Reminders set\n\n## FAQs\n\n**How long does this take?** About an hour for 50 contracts."
+   }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+   "input_tokens": 1200,
+   "output_tokens": 900
+  }
+ },
+ "air_cover_ad": {
+  "id": "msg_fixture",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+   {
+    "type": "text",
+    "text": "{\"headline\":\"Contract reviews in days, not weeks\",\"intro\":\"Teams like {who} keep every vendor contract in one review flow. See how it works.\"}"
+   }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+   "input_tokens": 600,
+   "output_tokens": 80
+  }
+ },
+ "rep_email": {
+  "id": "msg_fixture",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+   {
+    "type": "text",
+    "text": "{\"subject\":\"{company} and contract reviews\",\"body\":\"Hi {first},\\n\\nI saw {company} is growing its contracts team. Teams like yours often tell us reviews pile up when that happens.\\n\\nWould it help to see how others keep reviews under a week?\\n\\nThanks\"}"
+   }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+   "input_tokens": 500,
+   "output_tokens": 120
+  }
+ },
+ "weekly_review": {
+  "id": "msg_fixture",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+   {
+    "type": "text",
+    "text": "A {tone} week: {done} things done across {agents}, {spent} spent. {top} did the most. First this week: {first_move}."
+   }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+   "input_tokens": 1200,
+   "output_tokens": 900
+  }
+ }
+}

@@ -1,0 +1,32 @@
+/* Dark mode · The app's colours are tokens on :root (globals.css); dark mode swaps those tokens. Chosen in Settings › Account: Light, Dark or Match my computer (stored in this browser). The video editor keeps its own dark look either way. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --n0: #17181c; --n25: #1b1c21; --n50: #1f2026; --n100: #26272e; --n150: #2d2e36; --n200: #363741; --n300: #464752;
+  --n400: #6c6d78; --n450: #82838e; --n500: #9c9da8; --n600: #babbc4; --n800: #e4e4e9; --n900: #f3f3f6;
+  --acc: #7180ff; --acc-hover: #8892ff; --acc-ink: #aab2ff; --acc-bg: #222648; --acc-line: #353b74; --acc-soft: #2a2f5e;
+  --ok: #3fcf93; --ok-bg: #11301f; --wn: #f2a945; --wn-bg: #33250f; --er: #ff6f65; --er-bg: #3b1714;
+  --info: #6eabff; --info-bg: #13263f; --amber: #f2a945; --amber-line: #5a4318; --hl-bg: #4a3d12;
+  --rev-bg: #1d1b16; --rev-line: #3a3326; --kd-h: #ffa76b; --kd-h-bg: #3d2414; --pink: #ff6fc0; --pink-bg: #3a1530;
+  --heat-1: #1f3a5a; --heat-2: #2f69a6;
+  --ring: 0 0 0 1px var(--n200); --ring2: 0 0 0 1px var(--n300);
+  --lift: 0 1px 2px rgba(0, 0, 0, .35);
+  --pop: 0 0 0 1px rgba(255, 255, 255, .06), 0 16px 40px -12px rgba(0, 0, 0, .6), 0 4px 10px -4px rgba(0, 0, 0, .4);
+  --focus: 0 0 0 1px var(--acc), 0 0 0 4px rgba(113, 128, 255, .25);
+  --bg: #17181c;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] {
+    color-scheme: dark;
+    --n0: #17181c; --n25: #1b1c21; --n50: #1f2026; --n100: #26272e; --n150: #2d2e36; --n200: #363741; --n300: #464752;
+    --n400: #6c6d78; --n450: #82838e; --n500: #9c9da8; --n600: #babbc4; --n800: #e4e4e9; --n900: #f3f3f6;
+    --acc: #7180ff; --acc-hover: #8892ff; --acc-ink: #aab2ff; --acc-bg: #222648; --acc-line: #353b74; --acc-soft: #2a2f5e;
+    --ok: #3fcf93; --ok-bg: #11301f; --wn: #f2a945; --wn-bg: #33250f; --er: #ff6f65; --er-bg: #3b1714;
+    --info: #6eabff; --info-bg: #13263f; --amber: #f2a945; --amber-line: #5a4318; --hl-bg: #4a3d12;
+    --rev-bg: #1d1b16; --rev-line: #3a3326; --kd-h: #ffa76b; --kd-h-bg: #3d2414; --pink: #ff6fc0; --pink-bg: #3a1530;
+    --heat-1: #1f3a5a; --heat-2: #2f69a6;
+    --lift: 0 1px 2px rgba(0, 0, 0, .35);
+    --pop: 0 0 0 1px rgba(255, 255, 255, .06), 0 16px 40px -12px rgba(0, 0, 0, .6), 0 4px 10px -4px rgba(0, 0, 0, .4);
+    --focus: 0 0 0 1px var(--acc), 0 0 0 4px rgba(113, 128, 255, .25);
+    --bg: #17181c;
+  }
+}

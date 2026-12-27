@@ -1,0 +1,22 @@
+[package]
+name = "gtm-jobs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+chrono = "0.4"
+futures-util = "0.3"
+gtm-telemetry = { path = "../telemetry" }
+gtm-db = { path = "../db" }
+serde_json = "1"
+sqlx = { version = "0.8", default-features = false, features = ["postgres", "json", "chrono", "runtime-tokio"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-desk-ai-login"
+description = "Enables the desk_ai_login command without any pre-configured scope."
+commands.allow = ["desk_ai_login"]
+
+[[permission]]
+identifier = "deny-desk-ai-login"
+description = "Denies the desk_ai_login command without any pre-configured scope."
+commands.deny = ["desk_ai_login"]

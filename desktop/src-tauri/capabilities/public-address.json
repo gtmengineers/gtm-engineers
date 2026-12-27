@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "public-address",
+  "description": "The Public address window (dist/tunnel.html): its four commands and nothing else. The main window gets its own at start (bridge.rs, window.gtmDesktop): only from the app's exact address, and each command refuses customer pages (landing pages, shared pages).",
+  "windows": ["tunnel"],
+  "permissions": ["allow-tunnel-status", "allow-tunnel-save", "allow-tunnel-set-on", "allow-tunnel-install"]
+}

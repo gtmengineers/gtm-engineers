@@ -1,0 +1,15 @@
+# Only what the image build reads goes to the builder.
+**/node_modules
+**/target
+.dev
+.oss-ref
+.pgdata*
+.git
+web/dist
+contracts/*
+!contracts/routes.csv
+!contracts/tools.json
+!contracts/operations-described.json
+crates/edge/build
+*.log
+.env*

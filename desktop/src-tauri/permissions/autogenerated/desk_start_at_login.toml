@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-desk-start-at-login"
+description = "Enables the desk_start_at_login command without any pre-configured scope."
+commands.allow = ["desk_start_at_login"]
+
+[[permission]]
+identifier = "deny-desk-start-at-login"
+description = "Denies the desk_start_at_login command without any pre-configured scope."
+commands.deny = ["desk_start_at_login"]

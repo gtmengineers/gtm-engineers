@@ -1,0 +1,35 @@
+# GTM Engineers on one computer: Postgres, the migrations (once per start), the app and the worker.
+#   cp .env.example .env   # fill in at least APP_URL, OWNER_EMAILS and the four secrets
+#   docker compose up -d   # then open http://localhost:3300
+services:
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: gtm, POSTGRES_PASSWORD: gtm, POSTGRES_DB: gtm }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U gtm"], interval: 2s, timeout: 5s, retries: 30 }
+  migrate:
+    build: .
+    image: gtm-engineers
+    command: ["/app/gtm-server", "migrate"]
+    env_file: [{ path: .env, required: false }]
+    environment: { DATABASE_URL: "postgres://gtm:gtm@db:5432/gtm" }
+    depends_on: { db: { condition: service_healthy } }
+  app:
+    image: gtm-engineers
+    env_file: [{ path: .env, required: false }]
+    environment: { DATABASE_URL: "postgres://gtm:gtm@db:5432/gtm" }
+    ports: ["3300:3300"]
+    volumes: [uploads:/data]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    restart: unless-stopped
+  worker:
+    image: gtm-engineers
+    command: ["/app/gtm-server", "worker"]
+    env_file: [{ path: .env, required: false }]
+    environment: { DATABASE_URL: "postgres://gtm:gtm@db:5432/gtm" }
+    volumes: [uploads:/data]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    restart: unless-stopped
+volumes:
+  pgdata:
+  uploads:

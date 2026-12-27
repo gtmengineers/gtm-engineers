@@ -1,0 +1,5556 @@
+{
+ "breakdownMock": [
+  {
+   "offer": "Contract management software for law firms",
+   "icp": {
+    "industries": [
+     "Legal services"
+    ],
+    "titles": [
+     "Managing Partner",
+     "COO"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "employees_min": 10,
+    "employees_max": 200
+   },
+   "out": {
+    "who": "Managing Partner or COO at legal services firms",
+    "niche": "Legal services firms",
+    "industries": [
+     "Legal services"
+    ],
+    "titles": [
+     "Managing Partner",
+     "COO"
+    ],
+    "locations": [
+     "United States"
+    ],
+    "size_min": 10,
+    "size_max": 200,
+    "pain": "Keeping on top of contract management  for law firms without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "contract",
+     "management",
+     "firms"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "Legal services association member directory",
+     "find a Legal services firm directory",
+     "Legal services exhibitors list"
+    ],
+    "maps_query": "Legal services",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   }
+  },
+  {
+   "offer": "Patient scheduling platform for dental clinics",
+   "icp": null,
+   "out": {
+    "who": "Owners at patient scheduling firms",
+    "niche": "Patient scheduling firms",
+    "industries": [
+     "Patient scheduling"
+    ],
+    "titles": [],
+    "locations": [
+     "United States"
+    ],
+    "pain": "Keeping on top of patient scheduling  for dental clinics without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "patient",
+     "scheduling",
+     "dental",
+     "clinics"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "Patient scheduling association member directory",
+     "find a Patient scheduling firm directory",
+     "Patient scheduling exhibitors list"
+    ],
+    "maps_query": "Patient scheduling",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   }
+  },
+  {
+   "offer": "HVAC dispatch app",
+   "icp": {},
+   "out": {
+    "who": "Owners at hvac dispatch firms",
+    "niche": "HVAC dispatch firms",
+    "industries": [
+     "HVAC dispatch"
+    ],
+    "titles": [],
+    "locations": [
+     "United States"
+    ],
+    "pain": "Keeping on top of hvac dispatch without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "hvac",
+     "dispatch"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "HVAC dispatch association member directory",
+     "find a HVAC dispatch firm directory",
+     "HVAC dispatch exhibitors list"
+    ],
+    "maps_query": "HVAC dispatch",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   }
+  },
+  {
+   "offer": "Compliance tools",
+   "icp": {
+    "industries": [
+     "Banking",
+     "Insurance",
+     "Fintech",
+     "Healthcare"
+    ],
+    "titles": []
+   },
+   "out": {
+    "who": " at banking and insurance and fintech and healthcare firms",
+    "niche": "Banking and Insurance and Fintech and Healthcare firms",
+    "industries": [
+     "Banking",
+     "Insurance",
+     "Fintech",
+     "Healthcare"
+    ],
+    "titles": [],
+    "locations": [
+     "United States"
+    ],
+    "pain": "Keeping on top of compliance without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "compliance"
+    ],
+    "local": false,
+    "too_broad": "4 industries in one offer: pick one per list",
+    "source_queries": [
+     "Banking association member directory",
+     "find a Banking firm directory",
+     "Insurance association member directory",
+     "find a Insurance firm directory",
+     "Banking exhibitors list"
+    ],
+    "maps_query": null,
+    "places": []
+   }
+  },
+  {
+   "offer": "AI research tools for biotech startups",
+   "icp": {
+    "industries": []
+   },
+   "out": {
+    "who": "Owners at ai research firms",
+    "niche": "AI research firms",
+    "industries": [
+     "AI research"
+    ],
+    "titles": [],
+    "locations": [
+     "United States"
+    ],
+    "pain": "Keeping on top of ai research  for biotech startups without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "research",
+     "biotech",
+     "startups"
+    ],
+    "local": false,
+    "too_broad": null,
+    "source_queries": [
+     "AI research association member directory",
+     "find a AI research firm directory",
+     "AI research exhibitors list"
+    ],
+    "maps_query": null,
+    "places": []
+   }
+  },
+  {
+   "offer": "Services",
+   "icp": {
+    "titles": null,
+    "countries": [
+     "Texas"
+    ]
+   },
+   "out": {
+    "who": "Owners at services firms",
+    "niche": "Services firms",
+    "industries": [
+     "Services"
+    ],
+    "titles": [],
+    "locations": [
+     "Texas"
+    ],
+    "pain": "Keeping on top of services without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "services"
+    ],
+    "local": false,
+    "too_broad": null,
+    "source_queries": [
+     "Services association member directory",
+     "find a Services firm directory",
+     "Services exhibitors list"
+    ],
+    "maps_query": null,
+    "places": []
+   }
+  },
+  {
+   "offer": "éclair supply platform for cafés and spa owners",
+   "icp": null,
+   "out": {
+    "who": "Owners at éclair supply firms",
+    "niche": "éClair supply firms",
+    "industries": [
+     "éclair supply"
+    ],
+    "titles": [],
+    "locations": [
+     "United States"
+    ],
+    "pain": "Keeping on top of éclair supply  for cafés and spa owners without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "éclair",
+     "supply",
+     "cafés",
+     "owners"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "éclair supply association member directory",
+     "find a éclair supply firm directory",
+     "éclair supply exhibitors list"
+    ],
+    "maps_query": "éclair supply",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   }
+  }
+ ],
+ "breakdownRaw": [
+  {
+   "raw": {
+    "who": "Ops leads at law firms",
+    "niche": "Law firms",
+    "industries": [
+     "Legal",
+     " ",
+     null,
+     5,
+     "Law"
+    ],
+    "titles": [
+     "COO"
+    ],
+    "locations": [
+     "United States"
+    ],
+    "size_min": "20",
+    "size_max": 0,
+    "pain": "Lost contracts",
+    "why_now": "Audit",
+    "words": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f"
+    ],
+    "local": 0,
+    "too_broad": "",
+    "source_queries": [
+     "q1",
+     "q2"
+    ],
+    "maps_query": "",
+    "places": "Austin"
+   },
+   "offer": "Contract software",
+   "out": {
+    "who": "Ops leads at law firms",
+    "niche": "Law firms",
+    "industries": [
+     "Legal",
+     "null",
+     "5",
+     "Law"
+    ],
+    "titles": [
+     "COO"
+    ],
+    "locations": [
+     "United States"
+    ],
+    "size_min": 20,
+    "pain": "Lost contracts",
+    "why_now": "Audit",
+    "words": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e"
+    ],
+    "local": false,
+    "too_broad": null,
+    "source_queries": [
+     "q1",
+     "q2"
+    ],
+    "maps_query": null,
+    "places": []
+   }
+  },
+  {
+   "raw": {
+    "niche": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "industries": "Legal",
+    "size_min": null,
+    "size_max": "abc",
+    "local": "yes",
+    "too_broad": 3,
+    "maps_query": 7,
+    "places": [
+     "Austin",
+     "Denver",
+     "",
+     "Tampa",
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f",
+     "g",
+     "h"
+    ]
+   },
+   "offer": "Contract software",
+   "out": {
+    "who": "",
+    "niche": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "industries": [],
+    "titles": [],
+    "locations": [],
+    "pain": "",
+    "why_now": "",
+    "words": [],
+    "local": true,
+    "too_broad": "3",
+    "source_queries": [],
+    "maps_query": "7",
+    "places": [
+     "Austin",
+     "Denver",
+     "Tampa",
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f",
+     "g"
+    ]
+   }
+  },
+  {
+   "raw": {},
+   "offer": "Contract software",
+   "out": {
+    "who": "",
+    "niche": "Contract software",
+    "industries": [],
+    "titles": [],
+    "locations": [],
+    "pain": "",
+    "why_now": "",
+    "words": [],
+    "local": false,
+    "too_broad": null,
+    "source_queries": [],
+    "maps_query": null,
+    "places": []
+   }
+  },
+  {
+   "raw": {
+    "who": 12,
+    "niche": null,
+    "size_min": "1e400",
+    "size_max": [
+     50
+    ],
+    "local": true,
+    "source_queries": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "offer": "Contract software",
+   "out": {
+    "who": "12",
+    "niche": "Contract software",
+    "industries": [],
+    "titles": [],
+    "locations": [],
+    "size_min": null,
+    "size_max": 50,
+    "pain": "",
+    "why_now": "",
+    "words": [],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "maps_query": null,
+    "places": []
+   }
+  }
+ ],
+ "market": [
+  {
+   "about": 0,
+   "out": {
+    "about": 0,
+    "mode": "few",
+    "why": "A small market: wait for a signal so every email has a reason to go now.",
+    "signals": true,
+    "per_day": 100,
+    "segment": "50–500"
+   }
+  },
+  {
+   "about": 150,
+   "out": {
+    "about": 150,
+    "mode": "few",
+    "why": "A small market: wait for a signal so every email has a reason to go now.",
+    "signals": true,
+    "per_day": 100,
+    "segment": "50–500"
+   }
+  },
+  {
+   "about": 2999,
+   "out": {
+    "about": 2999,
+    "mode": "few",
+    "why": "A small market: wait for a signal so every email has a reason to go now.",
+    "signals": true,
+    "per_day": 100,
+    "segment": "50–500"
+   }
+  },
+  {
+   "about": 3000,
+   "out": {
+    "about": 3000,
+    "mode": "focused",
+    "why": "A tight market: the segment itself makes the email relevant, so no signals needed.",
+    "signals": false,
+    "per_day": 1000,
+    "segment": "1,000–5,000"
+   }
+  },
+  {
+   "about": 45000,
+   "out": {
+    "about": 45000,
+    "mode": "focused",
+    "why": "A tight market: the segment itself makes the email relevant, so no signals needed.",
+    "signals": false,
+    "per_day": 1000,
+    "segment": "1,000–5,000"
+   }
+  },
+  {
+   "about": 199999,
+   "out": {
+    "about": 199999,
+    "mode": "focused",
+    "why": "A tight market: the segment itself makes the email relevant, so no signals needed.",
+    "signals": false,
+    "per_day": 1000,
+    "segment": "1,000–5,000"
+   }
+  },
+  {
+   "about": 200000,
+   "out": {
+    "about": 200000,
+    "mode": "wide",
+    "why": "Reach all 200,000 in many small segments. Signals would only shrink a market this size.",
+    "signals": false,
+    "per_day": 10000,
+    "segment": "2,000–10,000"
+   }
+  },
+  {
+   "about": 1234567,
+   "out": {
+    "about": 1234567,
+    "mode": "wide",
+    "why": "Reach all 1,234,567 in many small segments. Signals would only shrink a market this size.",
+    "signals": false,
+    "per_day": 10000,
+    "segment": "2,000–10,000"
+   }
+  }
+ ],
+ "registries": [
+  {
+   "b": {
+    "who": "Managing Partner or COO at legal services firms",
+    "niche": "Legal services firms",
+    "industries": [
+     "Legal services"
+    ],
+    "titles": [
+     "Managing Partner",
+     "COO"
+    ],
+    "locations": [
+     "United States"
+    ],
+    "size_min": 10,
+    "size_max": 200,
+    "pain": "Keeping on top of contract management  for law firms without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "contract",
+     "management",
+     "firms"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "Legal services association member directory",
+     "find a Legal services firm directory",
+     "Legal services exhibitors list"
+    ],
+    "maps_query": "Legal services",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "out": []
+  },
+  {
+   "b": {
+    "who": "Owners at patient scheduling firms",
+    "niche": "Patient scheduling firms",
+    "industries": [
+     "Patient scheduling"
+    ],
+    "titles": [],
+    "locations": [
+     "United States"
+    ],
+    "pain": "Keeping on top of patient scheduling  for dental clinics without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "patient",
+     "scheduling",
+     "dental",
+     "clinics"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "Patient scheduling association member directory",
+     "find a Patient scheduling firm directory",
+     "Patient scheduling exhibitors list"
+    ],
+    "maps_query": "Patient scheduling",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "out": [
+    {
+     "key": "nppes",
+     "name": "NPPES: dental practices in NY",
+     "why": "Every US healthcare practice registers here: the full list, not just the ones on directories",
+     "url": "https://npiregistry.cms.hhs.gov/api/?version=2.1&enumeration_type=NPI-2&taxonomy_description=dental&state=NY&limit=200",
+     "hint": "Each result is a practice: take its organization name, city, state and phone."
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "Owners at hvac dispatch firms",
+    "niche": "HVAC dispatch firms",
+    "industries": [
+     "HVAC dispatch"
+    ],
+    "titles": [],
+    "locations": [
+     "United States"
+    ],
+    "pain": "Keeping on top of hvac dispatch without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "hvac",
+     "dispatch"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "HVAC dispatch association member directory",
+     "find a HVAC dispatch firm directory",
+     "HVAC dispatch exhibitors list"
+    ],
+    "maps_query": "HVAC dispatch",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "out": []
+  },
+  {
+   "b": {
+    "who": " at banking and insurance and fintech and healthcare firms",
+    "niche": "Banking and Insurance and Fintech and Healthcare firms",
+    "industries": [
+     "Banking",
+     "Insurance",
+     "Fintech",
+     "Healthcare"
+    ],
+    "titles": [],
+    "locations": [
+     "United States"
+    ],
+    "pain": "Keeping on top of compliance without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "compliance"
+    ],
+    "local": false,
+    "too_broad": "4 industries in one offer: pick one per list",
+    "source_queries": [
+     "Banking association member directory",
+     "find a Banking firm directory",
+     "Insurance association member directory",
+     "find a Insurance firm directory",
+     "Banking exhibitors list"
+    ],
+    "maps_query": null,
+    "places": []
+   },
+   "out": [
+    {
+     "key": "nppes",
+     "name": "NPPES: clinic practices",
+     "why": "Every US healthcare practice registers here: the full list, not just the ones on directories",
+     "url": "https://npiregistry.cms.hhs.gov/api/?version=2.1&enumeration_type=NPI-2&taxonomy_description=clinic&limit=200",
+     "hint": "Each result is a practice: take its organization name, city, state and phone."
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "Owners at ai research firms",
+    "niche": "AI research firms",
+    "industries": [
+     "AI research"
+    ],
+    "titles": [],
+    "locations": [
+     "United States"
+    ],
+    "pain": "Keeping on top of ai research  for biotech startups without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "research",
+     "biotech",
+     "startups"
+    ],
+    "local": false,
+    "too_broad": null,
+    "source_queries": [
+     "AI research association member directory",
+     "find a AI research firm directory",
+     "AI research exhibitors list"
+    ],
+    "maps_query": null,
+    "places": []
+   },
+   "out": [
+    {
+     "key": "sbir",
+     "name": "SBIR awards · AI research firms",
+     "why": "Startups that won US research grants: funded, technical, small teams",
+     "url": "https://www.sbir.gov/awards?keywords=AI%20research%20firms",
+     "hint": "Each award is to a company (firm): take the firm's name, city, state and website. Skip agencies and departments."
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "Owners at services firms",
+    "niche": "Services firms",
+    "industries": [
+     "Services"
+    ],
+    "titles": [],
+    "locations": [
+     "Texas"
+    ],
+    "pain": "Keeping on top of services without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "services"
+    ],
+    "local": false,
+    "too_broad": null,
+    "source_queries": [
+     "Services association member directory",
+     "find a Services firm directory",
+     "Services exhibitors list"
+    ],
+    "maps_query": null,
+    "places": []
+   },
+   "out": []
+  },
+  {
+   "b": {
+    "who": "Owners at éclair supply firms",
+    "niche": "éClair supply firms",
+    "industries": [
+     "éclair supply"
+    ],
+    "titles": [],
+    "locations": [
+     "United States"
+    ],
+    "pain": "Keeping on top of éclair supply  for cafés and spa owners without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "éclair",
+     "supply",
+     "cafés",
+     "owners"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "éclair supply association member directory",
+     "find a éclair supply firm directory",
+     "éclair supply exhibitors list"
+    ],
+    "maps_query": "éclair supply",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "out": []
+  },
+  {
+   "b": {
+    "who": "Ops leads at law firms",
+    "niche": "Law firms",
+    "industries": [
+     "Legal",
+     "null",
+     "5",
+     "Law"
+    ],
+    "titles": [
+     "COO"
+    ],
+    "locations": [
+     "United States"
+    ],
+    "size_min": 20,
+    "pain": "Lost contracts",
+    "why_now": "Audit",
+    "words": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e"
+    ],
+    "local": false,
+    "too_broad": null,
+    "source_queries": [
+     "q1",
+     "q2"
+    ],
+    "maps_query": null,
+    "places": []
+   },
+   "out": []
+  },
+  {
+   "b": {
+    "who": "",
+    "niche": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "industries": [],
+    "titles": [],
+    "locations": [],
+    "pain": "",
+    "why_now": "",
+    "words": [],
+    "local": true,
+    "too_broad": "3",
+    "source_queries": [],
+    "maps_query": "7",
+    "places": [
+     "Austin",
+     "Denver",
+     "Tampa",
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f",
+     "g"
+    ]
+   },
+   "out": []
+  },
+  {
+   "b": {
+    "who": "",
+    "niche": "Contract software",
+    "industries": [],
+    "titles": [],
+    "locations": [],
+    "pain": "",
+    "why_now": "",
+    "words": [],
+    "local": false,
+    "too_broad": null,
+    "source_queries": [],
+    "maps_query": null,
+    "places": []
+   },
+   "out": []
+  },
+  {
+   "b": {
+    "who": "12",
+    "niche": "Contract software",
+    "industries": [],
+    "titles": [],
+    "locations": [],
+    "size_min": null,
+    "size_max": 50,
+    "pain": "",
+    "why_now": "",
+    "words": [],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "maps_query": null,
+    "places": []
+   },
+   "out": []
+  },
+  {
+   "b": {
+    "who": "Owners",
+    "niche": "Dental practices",
+    "industries": [
+     "Dentistry"
+    ],
+    "words": [],
+    "locations": [
+     "United States"
+    ],
+    "places": [
+     "Austin, TX"
+    ]
+   },
+   "out": [
+    {
+     "key": "nppes",
+     "name": "NPPES: dental practices in TX",
+     "why": "Every US healthcare practice registers here: the full list, not just the ones on directories",
+     "url": "https://npiregistry.cms.hhs.gov/api/?version=2.1&enumeration_type=NPI-2&taxonomy_description=dental&state=TX&limit=200",
+     "hint": "Each result is a practice: take its organization name, city, state and phone."
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "BD leads at federal contractors",
+    "niche": "Government contractors & defence",
+    "industries": [],
+    "words": [
+     "gsa"
+    ],
+    "locations": [],
+    "places": []
+   },
+   "out": [
+    {
+     "key": "sam",
+     "name": "SAM.gov: registered contractors · Government contractors & defence",
+     "why": "Companies registered to sell to the US government",
+     "url": "https://sam.gov/search/?index=ei&page=1&pageSize=100&sort=-relevance&q=Government%20contractors%20%26%20defence",
+     "hint": "Each result is a registered entity: take its legal name, city and state."
+    },
+    {
+     "key": "usaspending",
+     "name": "USAspending: award recipients · Government contractors & defence",
+     "why": "Companies that won federal contracts: they have budget and buy services",
+     "url": "https://www.usaspending.gov/keyword_search/Government%20contractors%20%26%20defence",
+     "hint": "Take each recipient company's name and location."
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "Founders",
+    "niche": "Deep tech startups",
+    "industries": [
+     "Robotics"
+    ],
+    "words": [],
+    "locations": [
+     "Boston"
+    ],
+    "places": []
+   },
+   "out": [
+    {
+     "key": "sbir",
+     "name": "SBIR awards · Deep tech startups",
+     "why": "Startups that won US research grants: funded, technical, small teams",
+     "url": "https://www.sbir.gov/awards?keywords=Deep%20tech%20startups",
+     "hint": "Each award is to a company (firm): take the firm's name, city, state and website. Skip agencies and departments."
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "CFOs",
+    "niche": "Enterprise software",
+    "industries": [
+     "SaaS"
+    ],
+    "words": [],
+    "locations": [
+     "california"
+    ],
+    "places": [],
+    "size_min": 500
+   },
+   "out": [
+    {
+     "key": "edgar",
+     "name": "SEC EDGAR: public companies (SIC 7372) in CA",
+     "why": "Public companies in this industry, from their filings",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&SIC=7372&State=CA&type=10-K&owner=include&count=100",
+     "hint": "Each row is a company that files with the SEC: take its name and state."
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "x",
+    "niche": "",
+    "industries": [
+     "Physical therapy clinics",
+     "Health"
+    ],
+    "words": [
+     "public companies"
+    ],
+    "locations": [
+     "Ohio"
+    ],
+    "places": []
+   },
+   "out": [
+    {
+     "key": "nppes",
+     "name": "NPPES: physical therap practices in OH",
+     "why": "Every US healthcare practice registers here: the full list, not just the ones on directories",
+     "url": "https://npiregistry.cms.hhs.gov/api/?version=2.1&enumeration_type=NPI-2&taxonomy_description=physical%20therap&state=OH&limit=200",
+     "hint": "Each result is a practice: take its organization name, city, state and phone."
+    },
+    {
+     "key": "edgar",
+     "name": "SEC EDGAR: public companies (SIC 8000) in OH",
+     "why": "Public companies in this industry, from their filings",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&SIC=8000&State=OH&type=10-K&owner=include&count=100",
+     "hint": "Each row is a company that files with the SEC: take its name and state."
+    }
+   ]
+  }
+ ],
+ "notCompany": [
+  {
+   "key": "sbir",
+   "name": "Department of Energy",
+   "out": true
+  },
+  {
+   "key": "sbir",
+   "name": "Acme Robotics",
+   "out": false
+  },
+  {
+   "key": "sbir",
+   "name": " U.S. Navy",
+   "out": true
+  },
+  {
+   "key": "sbir",
+   "name": "Small Business Administration",
+   "out": true
+  },
+  {
+   "key": "nppes",
+   "name": "Department of Energy",
+   "out": false
+  },
+  {
+   "key": null,
+   "name": "National Labs",
+   "out": false
+  },
+  {
+   "key": "sbir",
+   "name": "National Robotics Inc",
+   "out": true
+  },
+  {
+   "key": "sbir",
+   "name": "Institute of Things LLC",
+   "out": true
+  }
+ ],
+ "findSources": [
+  {
+   "b": {
+    "who": "Managing Partner or COO at legal services firms",
+    "niche": "Legal services firms",
+    "industries": [
+     "Legal services"
+    ],
+    "titles": [
+     "Managing Partner",
+     "COO"
+    ],
+    "locations": [
+     "United States"
+    ],
+    "size_min": 10,
+    "size_max": 200,
+    "pain": "Keeping on top of contract management  for law firms without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "contract",
+     "management",
+     "firms"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "Legal services association member directory",
+     "find a Legal services firm directory",
+     "Legal services exhibitors list"
+    ],
+    "maps_query": "Legal services",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "market": {
+    "about": 0,
+    "mode": "few",
+    "why": "A small market: wait for a signal so every email has a reason to go now.",
+    "signals": true,
+    "per_day": 100,
+    "segment": "50–500"
+   },
+   "canned": {
+    "web.search": [
+     {
+      "kind": "hit",
+      "data": [
+       {
+        "title": "Legal services association member directory Association | Member Directory",
+        "url": "https://www.0assoc.org/members/?page=1#top",
+        "snippet": "Find a member near you (Legal services association member directory)."
+       },
+       {
+        "title": "Find a Provider – Legal services association member directory",
+        "url": "https://find0.com/providers/",
+        "snippet": ""
+       },
+       {
+        "title": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/0",
+        "snippet": "Encyclopedia"
+       },
+       {
+        "title": "Blog post",
+        "url": "https://blog0.example.com/top-10",
+        "snippet": "Our picks"
+       },
+       {
+        "title": "Dup",
+        "url": "https://www.0assoc.org/members",
+        "snippet": "dup"
+       },
+       {
+        "title": "Bad link",
+        "url": "not a url",
+        "snippet": "member"
+       },
+       {
+        "title": "LinkedIn",
+        "url": "https://www.linkedin.com/company/x",
+        "snippet": "member directory"
+       },
+       {
+        "title": "",
+        "url": "https://exhibitors0.events.com/list",
+        "snippet": "Exhibitor list"
+       }
+      ],
+      "costUsd": 0.001
+     },
+     {
+      "kind": "miss",
+      "costUsd": 0.001
+     },
+     {
+      "kind": "hit",
+      "data": [
+       {
+        "title": "Legal services exhibitors list Association | Member Directory",
+        "url": "https://www.2assoc.org/members/?page=1#top",
+        "snippet": "Find a member near you (Legal services exhibitors list)."
+       },
+       {
+        "title": "Find a Provider – Legal services exhibitors list",
+        "url": "https://find2.com/providers/",
+        "snippet": ""
+       },
+       {
+        "title": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/2",
+        "snippet": "Encyclopedia"
+       },
+       {
+        "title": "Blog post",
+        "url": "https://blog2.example.com/top-10",
+        "snippet": "Our picks"
+       },
+       {
+        "title": "Dup",
+        "url": "https://www.2assoc.org/members",
+        "snippet": "dup"
+       },
+       {
+        "title": "Bad link",
+        "url": "not a url",
+        "snippet": "member"
+       },
+       {
+        "title": "LinkedIn",
+        "url": "https://www.linkedin.com/company/x",
+        "snippet": "member directory"
+       },
+       {
+        "title": "",
+        "url": "https://exhibitors2.events.com/list",
+        "snippet": "Exhibitor list"
+       }
+      ],
+      "costUsd": 0.001
+     }
+    ]
+   },
+   "out": [
+    {
+     "id": "f7c6f0bfb3",
+     "kind": "directory",
+     "name": "Legal services association member directory Association",
+     "url": "https://www.0assoc.org/members/?page=1#top",
+     "why": "Find a member near you (Legal services association member directory).",
+     "uniq": "few",
+     "unit": "page",
+     "unit_credits": 1,
+     "est": null,
+     "status": "new"
+    },
+    {
+     "id": "59c7454dd4",
+     "kind": "directory",
+     "name": "Find a Provider",
+     "url": "https://find0.com/providers/",
+     "why": "Lists businesses in this niche",
+     "uniq": "few",
+     "unit": "page",
+     "unit_credits": 1,
+     "est": null,
+     "status": "new"
+    },
+    {
+     "id": "59b800eca8",
+     "kind": "directory",
+     "name": "exhibitors0.events.com",
+     "url": "https://exhibitors0.events.com/list",
+     "why": "Exhibitor list",
+     "uniq": "few",
+     "unit": "page",
+     "unit_credits": 1,
+     "est": null,
+     "status": "new"
+    },
+    {
+     "id": "6bb1e88bb3",
+     "kind": "directory",
+     "name": "Legal services exhibitors list Association",
+     "url": "https://www.2assoc.org/members/?page=1#top",
+     "why": "Find a member near you (Legal services exhibitors list).",
+     "uniq": "few",
+     "unit": "page",
+     "unit_credits": 1,
+     "est": null,
+     "status": "new"
+    },
+    {
+     "id": "ab45c68477",
+     "kind": "maps",
+     "name": "Google Maps: \"Legal services\" in 10 cities",
+     "query": "Legal services",
+     "places": [
+      "New York",
+      "Los Angeles",
+      "Chicago",
+      "Houston",
+      "Phoenix",
+      "Dallas",
+      "Austin",
+      "Atlanta",
+      "Miami",
+      "Denver"
+     ],
+     "why": "Local businesses with their site and phone. Owners read the info@ inbox.",
+     "uniq": "some",
+     "unit": "search",
+     "unit_credits": 0.2,
+     "est": 200,
+     "status": "new"
+    },
+    {
+     "id": "database",
+     "kind": "database",
+     "name": "Shared databases",
+     "why": "Fastest to pull. It's also the list most senders already email.",
+     "uniq": "most",
+     "unit": "row",
+     "unit_credits": 1,
+     "est": 0,
+     "status": "new"
+    }
+   ],
+   "calls": [
+    {
+     "op": "web.search",
+     "input": {
+      "q": "Legal services association member directory",
+      "limit": 10
+     },
+     "col": "_plan"
+    },
+    {
+     "op": "web.search",
+     "input": {
+      "q": "find a Legal services firm directory",
+      "limit": 10
+     },
+     "col": "_plan"
+    },
+    {
+     "op": "web.search",
+     "input": {
+      "q": "Legal services exhibitors list",
+      "limit": 10
+     },
+     "col": "_plan"
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "Owners at patient scheduling firms",
+    "niche": "Patient scheduling firms",
+    "industries": [
+     "Patient scheduling"
+    ],
+    "titles": [],
+    "locations": [
+     "United States"
+    ],
+    "pain": "Keeping on top of patient scheduling  for dental clinics without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "patient",
+     "scheduling",
+     "dental",
+     "clinics"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "Patient scheduling association member directory",
+     "find a Patient scheduling firm directory",
+     "Patient scheduling exhibitors list"
+    ],
+    "maps_query": "Patient scheduling",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "market": {
+    "about": 150,
+    "mode": "few",
+    "why": "A small market: wait for a signal so every email has a reason to go now.",
+    "signals": true,
+    "per_day": 100,
+    "segment": "50–500"
+   },
+   "canned": {
+    "web.search": [
+     {
+      "kind": "hit",
+      "data": [
+       {
+        "title": "Patient scheduling association member directory Association | Member Directory",
+        "url": "https://www.10assoc.org/members/?page=1#top",
+        "snippet": "Find a member near you (Patient scheduling association member directory)."
+       },
+       {
+        "title": "Find a Provider – Patient scheduling association member directory",
+        "url": "https://find10.com/providers/",
+        "snippet": ""
+       },
+       {
+        "title": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/10",
+        "snippet": "Encyclopedia"
+       },
+       {
+        "title": "Blog post",
+        "url": "https://blog10.example.com/top-10",
+        "snippet": "Our picks"
+       },
+       {
+        "title": "Dup",
+        "url": "https://www.10assoc.org/members",
+        "snippet": "dup"
+       },
+       {
+        "title": "Bad link",
+        "url": "not a url",
+        "snippet": "member"
+       },
+       {
+        "title": "LinkedIn",
+        "url": "https://www.linkedin.com/company/x",
+        "snippet": "member directory"
+       },
+       {
+        "title": "",
+        "url": "https://exhibitors10.events.com/list",
+        "snippet": "Exhibitor list"
+       }
+      ],
+      "costUsd": 0.001
+     },
+     {
+      "kind": "miss",
+      "costUsd": 0.001
+     },
+     {
+      "kind": "hit",
+      "data": [
+       {
+        "title": "Patient scheduling exhibitors list Association | Member Directory",
+        "url": "https://www.12assoc.org/members/?page=1#top",
+        "snippet": "Find a member near you (Patient scheduling exhibitors list)."
+       },
+       {
+        "title": "Find a Provider – Patient scheduling exhibitors list",
+        "url": "https://find12.com/providers/",
+        "snippet": ""
+       },
+       {
+        "title": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/12",
+        "snippet": "Encyclopedia"
+       },
+       {
+        "title": "Blog post",
+        "url": "https://blog12.example.com/top-10",
+        "snippet": "Our picks"
+       },
+       {
+        "title": "Dup",
+        "url": "https://www.12assoc.org/members",
+        "snippet": "dup"
+       },
+       {
+        "title": "Bad link",
+        "url": "not a url",
+        "snippet": "member"
+       },
+       {
+        "title": "LinkedIn",
+        "url": "https://www.linkedin.com/company/x",
+        "snippet": "member directory"
+       },
+       {
+        "title": "",
+        "url": "https://exhibitors12.events.com/list",
+        "snippet": "Exhibitor list"
+       }
+      ],
+      "costUsd": 0.001
+     }
+    ]
+   },
+   "out": [
+    {
+     "id": "2a23dfb4a5",
+     "kind": "directory",
+     "name": "Patient scheduling association member directory Association",
+     "url": "https://www.10assoc.org/members/?page=1#top",
+     "why": "Find a member near you (Patient scheduling association member directory).",
+     "uniq": "few",
+     "unit": "page",
+     "unit_credits": 1,
+     "est": null,
+     "status": "new"
+    },
+    {
+     "id": "25adfcc2e8",
+     "kind": "directory",
+     "name": "Find a Provider",
+     "url": "https://find10.com/providers/",
+     "why": "Lists businesses in this niche",
+     "uniq": "few",
+     "unit": "page",
+     "unit_credits": 1,
+     "est": null,
+     "status": "new"
+    },
+    {
+     "id": "050915882d",
+     "kind": "directory",
+     "name": "exhibitors10.events.com",
+     "url": "https://exhibitors10.events.com/list",
+     "why": "Exhibitor list",
+     "uniq": "few",
+     "unit": "page",
+     "unit_credits": 1,
+     "est": null,
+     "status": "new"
+    },
+    {
+     "id": "24c3dcef25",
+     "kind": "directory",
+     "name": "Patient scheduling exhibitors list Association",
+     "url": "https://www.12assoc.org/members/?page=1#top",
+     "why": "Find a member near you (Patient scheduling exhibitors list).",
+     "uniq": "few",
+     "unit": "page",
+     "unit_credits": 1,
+     "est": null,
+     "status": "new"
+    },
+    {
+     "id": "4ce27e79ed",
+     "kind": "directory",
+     "registry": "nppes",
+     "hint": "Each result is a practice: take its organization name, city, state and phone.",
+     "name": "NPPES: dental practices in NY",
+     "url": "https://npiregistry.cms.hhs.gov/api/?version=2.1&enumeration_type=NPI-2&taxonomy_description=dental&state=NY&limit=200",
+     "why": "Public registry · Every US healthcare practice registers here: the full list, not just the ones on directories",
+     "uniq": "few",
+     "unit": "page",
+     "unit_credits": 1,
+     "est": null,
+     "status": "new"
+    },
+    {
+     "id": "5358d39650",
+     "kind": "maps",
+     "name": "Google Maps: \"Patient scheduling\" in 10 cities",
+     "query": "Patient scheduling",
+     "places": [
+      "New York",
+      "Los Angeles",
+      "Chicago",
+      "Houston",
+      "Phoenix",
+      "Dallas",
+      "Austin",
+      "Atlanta",
+      "Miami",
+      "Denver"
+     ],
+     "why": "Local businesses with their site and phone. Owners read the info@ inbox.",
+     "uniq": "some",
+     "unit": "search",
+     "unit_credits": 0.2,
+     "est": 200,
+     "status": "new"
+    },
+    {
+     "id": "database",
+     "kind": "database",
+     "name": "Shared databases",
+     "why": "Fastest to pull. It's also the list most senders already email.",
+     "uniq": "most",
+     "unit": "row",
+     "unit_credits": 1,
+     "est": 150,
+     "status": "new"
+    }
+   ],
+   "calls": [
+    {
+     "op": "web.search",
+     "input": {
+      "q": "Patient scheduling association member directory",
+      "limit": 10
+     },
+     "col": "_plan"
+    },
+    {
+     "op": "web.search",
+     "input": {
+      "q": "find a Patient scheduling firm directory",
+      "limit": 10
+     },
+     "col": "_plan"
+    },
+    {
+     "op": "web.search",
+     "input": {
+      "q": "Patient scheduling exhibitors list",
+      "limit": 10
+     },
+     "col": "_plan"
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "Owners at hvac dispatch firms",
+    "niche": "HVAC dispatch firms",
+    "industries": [
+     "HVAC dispatch"
+    ],
+    "titles": [],
+    "locations": [
+     "United States"
+    ],
+    "pain": "Keeping on top of hvac dispatch without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "hvac",
+     "dispatch"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "HVAC dispatch association member directory",
+     "find a HVAC dispatch firm directory",
+     "HVAC dispatch exhibitors list"
+    ],
+    "maps_query": "HVAC dispatch",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "market": {
+    "about": 2999,
+    "mode": "few",
+    "why": "A small market: wait for a signal so every email has a reason to go now.",
+    "signals": true,
+    "per_day": 100,
+    "segment": "50–500"
+   },
+   "canned": {
+    "web.search": [
+     {
+      "kind": "hit",
+      "data": [
+       {
+        "title": "HVAC dispatch association member directory Association | Member Directory",
+        "url": "https://www.20assoc.org/members/?page=1#top",
+        "snippet": "Find a member near you (HVAC dispatch association member directory)."
+       },
+       {
+        "title": "Find a Provider – HVAC dispatch association member directory",
+        "url": "https://find20.com/providers/",
+        "snippet": ""
+       },
+       {
+        "title": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/20",
+        "snippet": "Encyclopedia"
+       },
+       {
+        "title": "Blog post",
+        "url": "https://blog20.example.com/top-10",
+        "snippet": "Our picks"
+       },
+       {
+        "title": "Dup",
+        "url": "https://www.20assoc.org/members",
+        "snippet": "dup"
+       },
+       {
+        "title": "Bad link",
+        "url": "not a url",
+        "snippet": "member"
+       },
+       {
+        "title": "LinkedIn",
+        "url": "https://www.linkedin.com/company/x",
+        "snippet": "member directory"
+       },
+       {
+        "title": "",
+        "url": "https://exhibitors20.events.com/list",
+        "snippet": "Exhibitor list"
+       }
+      ],
+      "costUsd": 0.001
+     },
+     {
+      "kind": "miss",
+      "costUsd": 0.001
+     },
+     {
+      "kind": "hit",
+      "data": [
+       {
+        "title": "HVAC dispatch exhibitors list Association | Member Directory",
+        "url": "https://www.22assoc.org/members/?page=1#top",
+        "snippet": "Find a member near you (HVAC dispatch exhibitors list)."
+       },
+       {
+        "title": "Find a Provider – HVAC dispatch exhibitors list",
+        "url": "https://find22.com/providers/",
+        "snippet": ""
+       },
+       {
+        "title": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/22",
+        "snippet": "Encyclopedia"
+       },
+       {
+        "title": "Blog post",
+        "url": "https://blog22.example.com/top-10",
+        "snippet": "Our picks"
+       },
+       {
+        "title": "Dup",
+        "url": "https://www.22assoc.org/members",
+        "snippet": "dup"
+       },
+       {
+        "title": "Bad link",
+        "url": "not a url",
+        "snippet": "member"
+       },
+       {
+        "title": "LinkedIn",
+        "url": "https://www.linkedin.com/company/x",
+        "snippet": "member directory"
+       },
+       {
+        "title": "",
+        "url": "https://exhibitors22.events.com/list",
+        "snippet": "Exhibitor list"
+       }
+      ],
+      "costUsd": 0.001
+     }
+    ]
+   },
+   "out": [
+    {
+     "id": "e091e1e1ba",
+     "kind": "directory",
+     "name": "HVAC dispatch association member directory Association",
+     "url": "https://www.20assoc.org/members/?page=1#top",
+     "why": "Find a member near you (HVAC dispatch association member directory).",
+     "uniq": "few",
+     "unit": "page",
+     "unit_credits": 1,
+     "est": null,
+     "status": "new"
+    },
+    {
+     "id": "8a86c6c1df",
+     "kind": "directory",
+     "name": "Find a Provider",
+     "url": "https://find20.com/providers/",
+     "why": "Lists businesses in this niche",
+     "uniq": "few",
+     "unit": "page",
+     "unit_credits": 1,
+     "est": null,
+     "status": "new"
+    },
+    {
+     "id": "57f0e75d62",
+     "kind": "directory",
+     "name": "exhibitors20.events.com",
+     "url": "https://exhibitors20.events.com/list",
+     "why": "Exhibitor list",
+     "uniq": "few",
+     "unit": "page",
+     "unit_credits": 1,
+     "est": null,
+     "status": "new"
+    },
+    {
+     "id": "182c6dedbb",
+     "kind": "directory",
+     "name": "HVAC dispatch exhibitors list Association",
+     "url": "https://www.22assoc.org/members/?page=1#top",
+     "why": "Find a member near you (HVAC dispatch exhibitors list).",
+     "uniq": "few",
+     "unit": "page",
+     "unit_credits": 1,
+     "est": null,
+     "status": "new"
+    },
+    {
+     "id": "d093e88e73",
+     "kind": "maps",
+     "name": "Google Maps: \"HVAC dispatch\" in 10 cities",
+     "query": "HVAC dispatch",
+     "places": [
+      "New York",
+      "Los Angeles",
+      "Chicago",
+      "Houston",
+      "Phoenix",
+      "Dallas",
+      "Austin",
+      "Atlanta",
+      "Miami",
+      "Denver"
+     ],
+     "why": "Local businesses with their site and phone. Owners read the info@ inbox.",
+     "uniq": "some",
+     "unit": "search",
+     "unit_credits": 0.2,
+     "est": 200,
+     "status": "new"
+    },
+    {
+     "id": "database",
+     "kind": "database",
+     "name": "Shared databases",
+     "why": "Fastest to pull. It's also the list most senders already email.",
+     "uniq": "most",
+     "unit": "row",
+     "unit_credits": 1,
+     "est": 2999,
+     "status": "new"
+    }
+   ],
+   "calls": [
+    {
+     "op": "web.search",
+     "input": {
+      "q": "HVAC dispatch association member directory",
+      "limit": 10
+     },
+     "col": "_plan"
+    },
+    {
+     "op": "web.search",
+     "input": {
+      "q": "find a HVAC dispatch firm directory",
+      "limit": 10
+     },
+     "col": "_plan"
+    },
+    {
+     "op": "web.search",
+     "input": {
+      "q": "HVAC dispatch exhibitors list",
+      "limit": 10
+     },
+     "col": "_plan"
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "Founders",
+    "niche": "Deep tech startups",
+    "industries": [
+     "Robotics"
+    ],
+    "words": [],
+    "locations": [
+     "Boston"
+    ],
+    "places": [],
+    "source_queries": [
+     "deep tech startups list"
+    ]
+   },
+   "market": {
+    "about": 3000,
+    "mode": "focused",
+    "why": "A tight market: the segment itself makes the email relevant, so no signals needed.",
+    "signals": false,
+    "per_day": 1000,
+    "segment": "1,000–5,000"
+   },
+   "canned": {
+    "web.search": [
+     {
+      "kind": "hit",
+      "data": [
+       {
+        "title": "deep tech startups list Association | Member Directory",
+        "url": "https://www.30assoc.org/members/?page=1#top",
+        "snippet": "Find a member near you (deep tech startups list)."
+       },
+       {
+        "title": "Find a Provider – deep tech startups list",
+        "url": "https://find30.com/providers/",
+        "snippet": ""
+       },
+       {
+        "title": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/30",
+        "snippet": "Encyclopedia"
+       },
+       {
+        "title": "Blog post",
+        "url": "https://blog30.example.com/top-10",
+        "snippet": "Our picks"
+       },
+       {
+        "title": "Dup",
+        "url": "https://www.30assoc.org/members",
+        "snippet": "dup"
+       },
+       {
+        "title": "Bad link",
+        "url": "not a url",
+        "snippet": "member"
+       },
+       {
+        "title": "LinkedIn",
+        "url": "https://www.linkedin.com/company/x",
+        "snippet": "member directory"
+       },
+       {
+        "title": "",
+        "url": "https://exhibitors30.events.com/list",
+        "snippet": "Exhibitor list"
+       }
+      ],
+      "costUsd": 0.001
+     }
+    ]
+   },
+   "out": [
+    {
+     "id": "14588613af",
+     "kind": "directory",
+     "name": "deep tech startups list Association",
+     "url": "https://www.30assoc.org/members/?page=1#top",
+     "why": "Find a member near you (deep tech startups list).",
+     "uniq": "few",
+     "unit": "page",
+     "unit_credits": 1,
+     "est": null,
+     "status": "new"
+    },
+    {
+     "id": "989d3de14b",
+     "kind": "directory",
+     "name": "Find a Provider",
+     "url": "https://find30.com/providers/",
+     "why": "Lists businesses in this niche",
+     "uniq": "few",
+     "unit": "page",
+     "unit_credits": 1,
+     "est": null,
+     "status": "new"
+    },
+    {
+     "id": "820aa312e6",
+     "kind": "directory",
+     "name": "exhibitors30.events.com",
+     "url": "https://exhibitors30.events.com/list",
+     "why": "Exhibitor list",
+     "uniq": "few",
+     "unit": "page",
+     "unit_credits": 1,
+     "est": null,
+     "status": "new"
+    },
+    {
+     "id": "cb7272b3d6",
+     "kind": "directory",
+     "registry": "sbir",
+     "hint": "Each award is to a company (firm): take the firm's name, city, state and website. Skip agencies and departments.",
+     "name": "SBIR awards · Deep tech startups",
+     "url": "https://www.sbir.gov/awards?keywords=Deep%20tech%20startups",
+     "why": "Public registry · Startups that won US research grants: funded, technical, small teams",
+     "uniq": "few",
+     "unit": "page",
+     "unit_credits": 1,
+     "est": null,
+     "status": "new"
+    },
+    {
+     "id": "database",
+     "kind": "database",
+     "name": "Shared databases",
+     "why": "Fastest to pull. It's also the list most senders already email.",
+     "uniq": "most",
+     "unit": "row",
+     "unit_credits": 1,
+     "est": 3000,
+     "status": "new"
+    }
+   ],
+   "calls": [
+    {
+     "op": "web.search",
+     "input": {
+      "q": "deep tech startups list",
+      "limit": 10
+     },
+     "col": "_plan"
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "",
+    "niche": "Contract software",
+    "industries": [],
+    "titles": [],
+    "locations": [],
+    "pain": "",
+    "why_now": "",
+    "words": [],
+    "local": false,
+    "too_broad": null,
+    "source_queries": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f"
+    ],
+    "maps_query": null,
+    "places": []
+   },
+   "market": {
+    "about": 45000,
+    "mode": "focused",
+    "why": "A tight market: the segment itself makes the email relevant, so no signals needed.",
+    "signals": false,
+    "per_day": 1000,
+    "segment": "1,000–5,000"
+   },
+   "canned": {
+    "web.search": [
+     {
+      "kind": "hit",
+      "data": [
+       {
+        "title": "a Association | Member Directory",
+        "url": "https://www.40assoc.org/members/?page=1#top",
+        "snippet": "Find a member near you (a)."
+       },
+       {
+        "title": "Find a Provider – a",
+        "url": "https://find40.com/providers/",
+        "snippet": ""
+       },
+       {
+        "title": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/40",
+        "snippet": "Encyclopedia"
+       },
+       {
+        "title": "Blog post",
+        "url": "https://blog40.example.com/top-10",
+        "snippet": "Our picks"
+       },
+       {
+        "title": "Dup",
+        "url": "https://www.40assoc.org/members",
+        "snippet": "dup"
+       },
+       {
+        "title": "Bad link",
+        "url": "not a url",
+        "snippet": "member"
+       },
+       {
+        "title": "LinkedIn",
+        "url": "https://www.linkedin.com/company/x",
+        "snippet": "member directory"
+       },
+       {
+        "title": "",
+        "url": "https://exhibitors40.events.com/list",
+        "snippet": "Exhibitor list"
+       }
+      ],
+      "costUsd": 0.001
+     },
+     {
+      "kind": "miss",
+      "costUsd": 0.001
+     },
+     {
+      "kind": "hit",
+      "data": [
+       {
+        "title": "c Association | Member Directory",
+        "url": "https://www.42assoc.org/members/?page=1#top",
+        "snippet": "Find a member near you (c)."
+       },
+       {
+        "title": "Find a Provider – c",
+        "url": "https://find42.com/providers/",
+        "snippet": ""
+       },
+       {
+        "title": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/42",
+        "snippet": "Encyclopedia"
+       },
+       {
+        "title": "Blog post",
+        "url": "https://blog42.example.com/top-10",
+        "snippet": "Our picks"
+       },
+       {
+        "title": "Dup",
+        "url": "https://www.42assoc.org/members",
+        "snippet": "dup"
+       },
+       {
+        "title": "Bad link",
+        "url": "not a url",
+        "snippet": "member"
+       },
+       {
+        "title": "LinkedIn",
+        "url": "https://www.linkedin.com/company/x",
+        "snippet": "member directory"
+       },
+       {
+        "title": "",
+        "url": "https://exhibitors42.events.com/list",
+        "snippet": "Exhibitor list"
+       }
+      ],
+      "costUsd": 0.001
+     },
+     {
+      "kind": "hit",
+      "data": [
+       {
+        "title": "d Association | Member Directory",
+        "url": "https://www.43assoc.org/members/?page=1#top",
+        "snippet": "Find a member near you (d)."
+       },
+       {
+        "title": "Find a Provider – d",
+        "url": "https://find43.com/providers/",
+        "snippet": ""
+       },
+       {
+        "title": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/43",
+        "snippet": "Encyclopedia"
+       },
+       {
+        "title": "Blog post",
+        "url": "https://blog43.example.com/top-10",
+        "snippet": "Our picks"
+       },
+       {
+        "title": "Dup",
+        "url": "https://www.43assoc.org/members",
+        "snippet": "dup"
+       },
+       {
+        "title": "Bad link",
+        "url": "not a url",
+        "snippet": "member"
+       },
+       {
+        "title": "LinkedIn",
+        "url": "https://www.linkedin.com/company/x",
+        "snippet": "member directory"
+       },
+       {
+        "title": "",
+        "url": "https://exhibitors43.events.com/list",
+        "snippet": "Exhibitor list"
+       }
+      ],
+      "costUsd": 0.001
+     },
+     {
+      "kind": "hit",
+      "data": [
+       {
+        "title": "e Association | Member Directory",
+        "url": "https://www.44assoc.org/members/?page=1#top",
+        "snippet": "Find a member near you (e)."
+       },
+       {
+        "title": "Find a Provider – e",
+        "url": "https://find44.com/providers/",
+        "snippet": ""
+       },
+       {
+        "title": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/44",
+        "snippet": "Encyclopedia"
+       },
+       {
+        "title": "Blog post",
+        "url": "https://blog44.example.com/top-10",
+        "snippet": "Our picks"
+       },
+       {
+        "title": "Dup",
+        "url": "https://www.44assoc.org/members",
+        "snippet": "dup"
+       },
+       {
+        "title": "Bad link",
+        "url": "not a url",
+        "snippet": "member"
+       },
+       {
+        "title": "LinkedIn",
+        "url": "https://www.linkedin.com/company/x",
+        "snippet": "member directory"
+       },
+       {
+        "title": "",
+        "url": "https://exhibitors44.events.com/list",
+        "snippet": "Exhibitor list"
+       }
+      ],
+      "costUsd": 0.001
+     }
+    ]
+   },
+   "out": [
+    {
+     "id": "6dbfce7722",
+     "kind": "directory",
+     "name": "a Association",
+     "url": "https://www.40assoc.org/members/?page=1#top",
+     "why": "Find a member near you (a).",
+     "uniq": "few",
+     "unit": "page",
+     "unit_credits": 1,
+     "est": null,
+     "status": "new"
+    },
+    {
+     "id": "275b46c536",
+     "kind": "directory",
+     "name": "Find a Provider",
+     "url": "https://find40.com/providers/",
+     "why": "Lists businesses in this niche",
+     "uniq": "few",
+     "unit": "page",
+     "unit_credits": 1,
+     "est": null,
+     "status": "new"
+    },
+    {
+     "id": "23958bf030",
+     "kind": "directory",
+     "name": "exhibitors40.events.com",
+     "url": "https://exhibitors40.events.com/list",
+     "why": "Exhibitor list",
+     "uniq": "few",
+     "unit": "page",
+     "unit_credits": 1,
+     "est": null,
+     "status": "new"
+    },
+    {
+     "id": "a501e04079",
+     "kind": "directory",
+     "name": "c Association",
+     "url": "https://www.42assoc.org/members/?page=1#top",
+     "why": "Find a member near you (c).",
+     "uniq": "few",
+     "unit": "page",
+     "unit_credits": 1,
+     "est": null,
+     "status": "new"
+    },
+    {
+     "id": "database",
+     "kind": "database",
+     "name": "Shared databases",
+     "why": "Fastest to pull. It's also the list most senders already email.",
+     "uniq": "most",
+     "unit": "row",
+     "unit_credits": 1,
+     "est": 45000,
+     "status": "new"
+    }
+   ],
+   "calls": [
+    {
+     "op": "web.search",
+     "input": {
+      "q": "a",
+      "limit": 10
+     },
+     "col": "_plan"
+    },
+    {
+     "op": "web.search",
+     "input": {
+      "q": "b",
+      "limit": 10
+     },
+     "col": "_plan"
+    },
+    {
+     "op": "web.search",
+     "input": {
+      "q": "c",
+      "limit": 10
+     },
+     "col": "_plan"
+    },
+    {
+     "op": "web.search",
+     "input": {
+      "q": "d",
+      "limit": 10
+     },
+     "col": "_plan"
+    },
+    {
+     "op": "web.search",
+     "input": {
+      "q": "e",
+      "limit": 10
+     },
+     "col": "_plan"
+    }
+   ]
+  }
+ ],
+ "gathers": [
+  {
+   "b": {
+    "who": "Managing Partner or COO at legal services firms",
+    "niche": "Legal services firms",
+    "industries": [
+     "Legal services"
+    ],
+    "titles": [
+     "Managing Partner",
+     "COO"
+    ],
+    "locations": [
+     "United States"
+    ],
+    "size_min": 10,
+    "size_max": 200,
+    "pain": "Keeping on top of contract management  for law firms without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "contract",
+     "management",
+     "firms"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "Legal services association member directory",
+     "find a Legal services firm directory",
+     "Legal services exhibitors list"
+    ],
+    "maps_query": "Legal services",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "s": {
+    "id": "a",
+    "kind": "directory",
+    "name": "Law Directory",
+    "url": "https://d.org/list",
+    "status": "new"
+   },
+   "o": {
+    "pages": 2
+   },
+   "canned": {
+    "web.list": [
+     {
+      "kind": "hit",
+      "costUsd": 0.01,
+      "data": {
+       "items": [
+        {
+         "company": "Acme 1",
+         "domain": "acme1.com",
+         "city": "Austin",
+         "region": null,
+         "country": "US",
+         "phone": null,
+         "category": "Legal",
+         "profile_url": "https://d.org/1",
+         "extra": 1
+        },
+        {
+         "company": "Beta 1",
+         "domain": "",
+         "city": "Denver"
+        },
+        {
+         "company": "Beta 1",
+         "domain": "",
+         "city": "Denver"
+        },
+        {
+         "company": "",
+         "domain": "nobody1.com"
+        },
+        {
+         "company": "Gamma 1",
+         "domain": "ACME1.com"
+        }
+       ],
+       "next": "https://d.org/list?page=2",
+       "total": 30
+      }
+     },
+     {
+      "kind": "hit",
+      "costUsd": 0.01,
+      "data": {
+       "items": [
+        {
+         "company": "Acme 2",
+         "domain": "acme2.com",
+         "city": "Austin",
+         "region": null,
+         "country": "US",
+         "phone": null,
+         "category": "Legal",
+         "profile_url": "https://d.org/2",
+         "extra": 1
+        },
+        {
+         "company": "Beta 2",
+         "domain": "",
+         "city": "Denver"
+        },
+        {
+         "company": "Beta 2",
+         "domain": "",
+         "city": "Denver"
+        },
+        {
+         "company": "",
+         "domain": "nobody2.com"
+        },
+        {
+         "company": "Gamma 2",
+         "domain": "ACME2.com"
+        }
+       ],
+       "next": "https://d.org/list?page=3",
+       "total": 30
+      }
+     }
+    ]
+   },
+   "out": {
+    "rows": [
+     {
+      "company": "Acme 1",
+      "domain": "acme1.com",
+      "listed_in": "Law Directory",
+      "category": "Legal",
+      "city": "Austin",
+      "region": null,
+      "country": "US",
+      "phone": null,
+      "profile_url": "https://d.org/1",
+      "source": "Directory"
+     },
+     {
+      "company": "Beta 1",
+      "domain": "",
+      "listed_in": "Law Directory",
+      "city": "Denver",
+      "source": "Directory"
+     },
+     {
+      "company": "Acme 2",
+      "domain": "acme2.com",
+      "listed_in": "Law Directory",
+      "category": "Legal",
+      "city": "Austin",
+      "region": null,
+      "country": "US",
+      "phone": null,
+      "profile_url": "https://d.org/2",
+      "source": "Directory"
+     },
+     {
+      "company": "Beta 2",
+      "domain": "",
+      "listed_in": "Law Directory",
+      "city": "Denver",
+      "source": "Directory"
+     }
+    ],
+    "usd": 0.02,
+    "s": {
+     "id": "a",
+     "kind": "directory",
+     "name": "Law Directory",
+     "url": "https://d.org/list?page=3",
+     "status": "new",
+     "origin": "https://d.org/list",
+     "note": "More pages left: pull again for the next ones"
+    },
+    "calls": [
+     {
+      "op": "web.list",
+      "input": {
+       "url": "https://d.org/list",
+       "hint": "Businesses like: Managing Partner or COO at legal services firms."
+      },
+      "col": "_plan"
+     },
+     {
+      "op": "web.list",
+      "input": {
+       "url": "https://d.org/list?page=2",
+       "hint": "Businesses like: Managing Partner or COO at legal services firms."
+      },
+      "col": "_plan"
+     }
+    ]
+   }
+  },
+  {
+   "b": {
+    "who": "Managing Partner or COO at legal services firms",
+    "niche": "Legal services firms",
+    "industries": [
+     "Legal services"
+    ],
+    "titles": [
+     "Managing Partner",
+     "COO"
+    ],
+    "locations": [
+     "United States"
+    ],
+    "size_min": 10,
+    "size_max": 200,
+    "pain": "Keeping on top of contract management  for law firms without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "contract",
+     "management",
+     "firms"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "Legal services association member directory",
+     "find a Legal services firm directory",
+     "Legal services exhibitors list"
+    ],
+    "maps_query": "Legal services",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "s": {
+    "id": "b",
+    "kind": "directory",
+    "name": "Law Directory",
+    "url": "https://d.org/list",
+    "status": "previewed",
+    "note": "x",
+    "page1": {
+     "items": [
+      {
+       "company": "Acme 0",
+       "domain": "acme0.com",
+       "city": "Austin",
+       "region": null,
+       "country": "US",
+       "phone": null,
+       "category": "Legal",
+       "profile_url": "https://d.org/0",
+       "extra": 1
+      },
+      {
+       "company": "Beta 0",
+       "domain": "",
+       "city": "Denver"
+      },
+      {
+       "company": "Beta 0",
+       "domain": "",
+       "city": "Denver"
+      },
+      {
+       "company": "",
+       "domain": "nobody0.com"
+      },
+      {
+       "company": "Gamma 0",
+       "domain": "ACME0.com"
+      }
+     ],
+     "next": "https://d.org/list?page=2",
+     "total": 30
+    }
+   },
+   "o": {},
+   "canned": {
+    "web.list": [
+     {
+      "kind": "hit",
+      "costUsd": 0.01,
+      "data": {
+       "items": [
+        {
+         "company": "Acme 5",
+         "domain": "acme5.com",
+         "city": "Austin",
+         "region": null,
+         "country": "US",
+         "phone": null,
+         "category": "Legal",
+         "profile_url": "https://d.org/5",
+         "extra": 1
+        },
+        {
+         "company": "Beta 5",
+         "domain": "",
+         "city": "Denver"
+        },
+        {
+         "company": "Beta 5",
+         "domain": "",
+         "city": "Denver"
+        },
+        {
+         "company": "",
+         "domain": "nobody5.com"
+        },
+        {
+         "company": "Gamma 5",
+         "domain": "ACME5.com"
+        }
+       ],
+       "next": null,
+       "total": 30
+      }
+     }
+    ]
+   },
+   "out": {
+    "rows": [
+     {
+      "company": "Acme 0",
+      "domain": "acme0.com",
+      "listed_in": "Law Directory",
+      "category": "Legal",
+      "city": "Austin",
+      "region": null,
+      "country": "US",
+      "phone": null,
+      "profile_url": "https://d.org/0",
+      "source": "Directory"
+     },
+     {
+      "company": "Beta 0",
+      "domain": "",
+      "listed_in": "Law Directory",
+      "city": "Denver",
+      "source": "Directory"
+     },
+     {
+      "company": "Acme 5",
+      "domain": "acme5.com",
+      "listed_in": "Law Directory",
+      "category": "Legal",
+      "city": "Austin",
+      "region": null,
+      "country": "US",
+      "phone": null,
+      "profile_url": "https://d.org/5",
+      "source": "Directory"
+     },
+     {
+      "company": "Beta 5",
+      "domain": "",
+      "listed_in": "Law Directory",
+      "city": "Denver",
+      "source": "Directory"
+     }
+    ],
+    "usd": 0.01,
+    "s": {
+     "id": "b",
+     "kind": "directory",
+     "name": "Law Directory",
+     "url": "https://d.org/list",
+     "status": "previewed",
+     "origin": "https://d.org/list"
+    },
+    "calls": [
+     {
+      "op": "web.list",
+      "input": {
+       "url": "https://d.org/list?page=2",
+       "hint": "Businesses like: Managing Partner or COO at legal services firms."
+      },
+      "col": "_plan"
+     }
+    ]
+   }
+  },
+  {
+   "b": {
+    "who": "",
+    "niche": "Legal services firms",
+    "industries": [
+     "Legal services"
+    ],
+    "titles": [
+     "Managing Partner",
+     "COO"
+    ],
+    "locations": [
+     "United States"
+    ],
+    "size_min": 10,
+    "size_max": 200,
+    "pain": "Keeping on top of contract management  for law firms without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "contract",
+     "management",
+     "firms"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "Legal services association member directory",
+     "find a Legal services firm directory",
+     "Legal services exhibitors list"
+    ],
+    "maps_query": "Legal services",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "s": {
+    "id": "c",
+    "kind": "directory",
+    "name": "SBIR awards",
+    "registry": "sbir",
+    "url": "https://sbir.gov/a",
+    "origin": "https://sbir.gov/0",
+    "status": "new"
+   },
+   "o": {
+    "pages": "3"
+   },
+   "canned": {
+    "web.list": [
+     {
+      "kind": "hit",
+      "costUsd": 0.01,
+      "data": {
+       "items": [
+        {
+         "company": "Acme 1",
+         "domain": "acme1.com",
+         "city": "Austin",
+         "region": null,
+         "country": "US",
+         "phone": null,
+         "category": "Legal",
+         "profile_url": "https://d.org/1",
+         "extra": 1
+        },
+        {
+         "company": "Beta 1",
+         "domain": "",
+         "city": "Denver"
+        },
+        {
+         "company": "Beta 1",
+         "domain": "",
+         "city": "Denver"
+        },
+        {
+         "company": "",
+         "domain": "nobody1.com"
+        },
+        {
+         "company": "Gamma 1",
+         "domain": "ACME1.com"
+        },
+        {
+         "company": "Department of Energy"
+        },
+        {
+         "company": "Robo Inc",
+         "domain": "robo.com"
+        }
+       ],
+       "next": "https://sbir.gov/b",
+       "total": 30
+      }
+     },
+     {
+      "kind": "error",
+      "costUsd": 0.002
+     }
+    ]
+   },
+   "out": {
+    "rows": [
+     {
+      "company": "Acme 1",
+      "domain": "acme1.com",
+      "listed_in": "SBIR awards",
+      "category": "Legal",
+      "city": "Austin",
+      "region": null,
+      "country": "US",
+      "phone": null,
+      "profile_url": "https://d.org/1",
+      "source": "Public registry"
+     },
+     {
+      "company": "Beta 1",
+      "domain": "",
+      "listed_in": "SBIR awards",
+      "city": "Denver",
+      "source": "Public registry"
+     },
+     {
+      "company": "Robo Inc",
+      "domain": "robo.com",
+      "listed_in": "SBIR awards",
+      "source": "Public registry"
+     }
+    ],
+    "usd": 0.012,
+    "s": {
+     "id": "c",
+     "kind": "directory",
+     "name": "SBIR awards",
+     "registry": "sbir",
+     "url": "https://sbir.gov/b",
+     "origin": "https://sbir.gov/0",
+     "status": "new",
+     "note": "More pages left: pull again for the next ones"
+    },
+    "calls": [
+     {
+      "op": "web.list",
+      "input": {
+       "url": "https://sbir.gov/a"
+      },
+      "col": "_plan"
+     },
+     {
+      "op": "web.list",
+      "input": {
+       "url": "https://sbir.gov/b"
+      },
+      "col": "_plan"
+     }
+    ]
+   }
+  },
+  {
+   "b": {
+    "who": "Managing Partner or COO at legal services firms",
+    "niche": "Legal services firms",
+    "industries": [
+     "Legal services"
+    ],
+    "titles": [
+     "Managing Partner",
+     "COO"
+    ],
+    "locations": [
+     "United States"
+    ],
+    "size_min": 10,
+    "size_max": 200,
+    "pain": "Keeping on top of contract management  for law firms without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "contract",
+     "management",
+     "firms"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "Legal services association member directory",
+     "find a Legal services firm directory",
+     "Legal services exhibitors list"
+    ],
+    "maps_query": "Legal services",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "s": {
+    "id": "d",
+    "kind": "directory",
+    "name": "X",
+    "url": "https://x.org",
+    "status": "new"
+   },
+   "o": {
+    "pages": "abc"
+   },
+   "canned": {},
+   "out": {
+    "rows": [],
+    "usd": 0,
+    "s": {
+     "id": "d",
+     "kind": "directory",
+     "name": "X",
+     "url": "https://x.org",
+     "status": "new",
+     "origin": "https://x.org",
+     "note": "More pages left: pull again for the next ones"
+    },
+    "calls": []
+   }
+  },
+  {
+   "b": {
+    "who": "Managing Partner or COO at legal services firms",
+    "niche": "Legal services firms",
+    "industries": [
+     "Legal services"
+    ],
+    "titles": [
+     "Managing Partner",
+     "COO"
+    ],
+    "locations": [
+     "United States"
+    ],
+    "size_min": 10,
+    "size_max": 200,
+    "pain": "Keeping on top of contract management  for law firms without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "contract",
+     "management",
+     "firms"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "Legal services association member directory",
+     "find a Legal services firm directory",
+     "Legal services exhibitors list"
+    ],
+    "maps_query": "Legal services",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "s": {
+    "id": "e",
+    "kind": "directory",
+    "name": "X",
+    "url": "https://x.org",
+    "status": "new"
+   },
+   "o": {
+    "pages": 99.6
+   },
+   "canned": {
+    "web.list": [
+     {
+      "kind": "hit",
+      "costUsd": 0.01,
+      "data": {
+       "items": [
+        {
+         "company": "Acme 1",
+         "domain": "acme1.com",
+         "city": "Austin",
+         "region": null,
+         "country": "US",
+         "phone": null,
+         "category": "Legal",
+         "profile_url": "https://d.org/1",
+         "extra": 1
+        },
+        {
+         "company": "Beta 1",
+         "domain": "",
+         "city": "Denver"
+        },
+        {
+         "company": "Beta 1",
+         "domain": "",
+         "city": "Denver"
+        },
+        {
+         "company": "",
+         "domain": "nobody1.com"
+        },
+        {
+         "company": "Gamma 1",
+         "domain": "ACME1.com"
+        }
+       ],
+       "next": "",
+       "total": 30
+      }
+     }
+    ]
+   },
+   "out": {
+    "rows": [
+     {
+      "company": "Acme 1",
+      "domain": "acme1.com",
+      "listed_in": "X",
+      "category": "Legal",
+      "city": "Austin",
+      "region": null,
+      "country": "US",
+      "phone": null,
+      "profile_url": "https://d.org/1",
+      "source": "Directory"
+     },
+     {
+      "company": "Beta 1",
+      "domain": "",
+      "listed_in": "X",
+      "city": "Denver",
+      "source": "Directory"
+     }
+    ],
+    "usd": 0.01,
+    "s": {
+     "id": "e",
+     "kind": "directory",
+     "name": "X",
+     "url": "https://x.org",
+     "status": "new",
+     "origin": "https://x.org"
+    },
+    "calls": [
+     {
+      "op": "web.list",
+      "input": {
+       "url": "https://x.org",
+       "hint": "Businesses like: Managing Partner or COO at legal services firms."
+      },
+      "col": "_plan"
+     }
+    ]
+   }
+  },
+  {
+   "b": {
+    "who": "Managing Partner or COO at legal services firms",
+    "niche": "Legal services firms",
+    "industries": [
+     "Legal services"
+    ],
+    "titles": [
+     "Managing Partner",
+     "COO"
+    ],
+    "locations": [
+     "United States"
+    ],
+    "size_min": 10,
+    "size_max": 200,
+    "pain": "Keeping on top of contract management  for law firms without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "contract",
+     "management",
+     "firms"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "Legal services association member directory",
+     "find a Legal services firm directory",
+     "Legal services exhibitors list"
+    ],
+    "maps_query": "Legal services",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "s": {
+    "id": "m",
+    "kind": "maps",
+    "name": "Maps",
+    "query": "dentist",
+    "places": [
+     "Austin",
+     "Denver",
+     "Tampa"
+    ],
+    "status": "new"
+   },
+   "o": {},
+   "canned": {
+    "maps.search": [
+     {
+      "kind": "hit",
+      "costUsd": 0.00015,
+      "data": [
+       {
+        "company": "Smile Dental",
+        "domain": "smile.com",
+        "phone": "+1",
+        "address": "1 Main",
+        "rating": "4.5",
+        "reviews": 20,
+        "category": "Dentist"
+       },
+       {
+        "company": "No Site",
+        "domain": "",
+        "address": "2 Main"
+       }
+      ]
+     },
+     {
+      "kind": "miss",
+      "costUsd": 0
+     },
+     {
+      "kind": "hit",
+      "costUsd": 0.00015,
+      "data": [
+       {
+        "company": "Smile Dental",
+        "domain": "SMILE.com"
+       },
+       {
+        "company": "No Site",
+        "domain": "",
+        "address": "3 Main"
+       }
+      ]
+     }
+    ]
+   },
+   "out": {
+    "rows": [
+     {
+      "company": "Smile Dental",
+      "domain": "smile.com",
+      "listed_in": "Google Maps",
+      "category": "Dentist",
+      "address": "1 Main",
+      "phone": "+1",
+      "rating": "4.5",
+      "reviews": 20,
+      "source": "Google Maps"
+     },
+     {
+      "company": "No Site",
+      "domain": "",
+      "listed_in": "Google Maps",
+      "address": "2 Main",
+      "source": "Google Maps"
+     }
+    ],
+    "usd": 0.0003,
+    "s": {
+     "id": "m",
+     "kind": "maps",
+     "name": "Maps",
+     "query": "dentist",
+     "places": [
+      "Austin",
+      "Denver",
+      "Tampa"
+     ],
+     "status": "new"
+    },
+    "calls": [
+     {
+      "op": "maps.search",
+      "input": {
+       "q": "dentist in Austin",
+       "limit": 20
+      },
+      "col": "_plan"
+     },
+     {
+      "op": "maps.search",
+      "input": {
+       "q": "dentist in Denver",
+       "limit": 20
+      },
+      "col": "_plan"
+     },
+     {
+      "op": "maps.search",
+      "input": {
+       "q": "dentist in Tampa",
+       "limit": 20
+      },
+      "col": "_plan"
+     }
+    ]
+   }
+  },
+  {
+   "b": {
+    "who": "Managing Partner or COO at legal services firms",
+    "niche": "Legal services firms",
+    "industries": [
+     "Legal services"
+    ],
+    "titles": [
+     "Managing Partner",
+     "COO"
+    ],
+    "locations": [
+     "United States"
+    ],
+    "size_min": 10,
+    "size_max": 200,
+    "pain": "Keeping on top of contract management  for law firms without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "contract",
+     "management",
+     "firms"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "Legal services association member directory",
+     "find a Legal services firm directory",
+     "Legal services exhibitors list"
+    ],
+    "maps_query": "Legal services",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "s": {
+    "id": "database",
+    "kind": "database",
+    "name": "Shared databases",
+    "status": "new"
+   },
+   "o": {
+    "limit": 5
+   },
+   "canned": {
+    "companies.find": [
+     {
+      "kind": "hit",
+      "costUsd": 0,
+      "provider": "p1",
+      "data": {
+       "rows": [
+        {
+         "company": "One",
+         "domain": "one.com",
+         "employees": 50,
+         "country": "US",
+         "industry": "Legal"
+        },
+        {
+         "company": "Two",
+         "domain": "two.com"
+        },
+        {
+         "company": "One again",
+         "domain": "ONE.com"
+        },
+        {
+         "company": "Three",
+         "domain": "three.com"
+        }
+       ]
+      }
+     },
+     {
+      "kind": "hit",
+      "costUsd": 0,
+      "provider": "p2",
+      "data": {
+       "rows": [
+        {
+         "company": "Four",
+         "domain": "four.com"
+        },
+        {
+         "company": "Five",
+         "domain": "five.com"
+        },
+        {
+         "company": "Six",
+         "domain": "six.com"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "out": {
+    "rows": [
+     {
+      "company": "One",
+      "domain": "one.com",
+      "industry": "Legal",
+      "employees": 50,
+      "country": "US",
+      "source": "Shared database"
+     },
+     {
+      "company": "Two",
+      "domain": "two.com",
+      "source": "Shared database"
+     },
+     {
+      "company": "Three",
+      "domain": "three.com",
+      "source": "Shared database"
+     },
+     {
+      "company": "Four",
+      "domain": "four.com",
+      "source": "Shared database"
+     },
+     {
+      "company": "Five",
+      "domain": "five.com",
+      "source": "Shared database"
+     }
+    ],
+    "usd": 0,
+    "s": {
+     "id": "database",
+     "kind": "database",
+     "name": "Shared databases",
+     "status": "new"
+    },
+    "calls": [
+     {
+      "op": "companies.find",
+      "input": {
+       "q": "10-200 employee Legal services companies in United States",
+       "limit": 15
+      },
+      "col": "_plan:0"
+     },
+     {
+      "op": "companies.find",
+      "input": {
+       "q": "10-200 employee Legal services companies in United States",
+       "limit": 12,
+       "exclude": "p1"
+      },
+      "col": "_plan:1"
+     }
+    ]
+   }
+  },
+  {
+   "b": {
+    "who": "Managing Partner or COO at legal services firms",
+    "niche": "Legal services firms",
+    "industries": [
+     "Legal services"
+    ],
+    "titles": [
+     "Managing Partner",
+     "COO"
+    ],
+    "locations": [
+     "United States"
+    ],
+    "size_min": 10,
+    "size_max": 200,
+    "pain": "Keeping on top of contract management  for law firms without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "contract",
+     "management",
+     "firms"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "Legal services association member directory",
+     "find a Legal services firm directory",
+     "Legal services exhibitors list"
+    ],
+    "maps_query": "Legal services",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "s": {
+    "id": "database",
+    "kind": "database",
+    "name": "Shared databases",
+    "status": "pulled",
+    "pulled": 40
+   },
+   "o": {
+    "limit": 2000,
+    "offset": 40.4,
+    "extra": {
+     "size_max": 50,
+     "locations": [
+      "Canada"
+     ]
+    }
+   },
+   "canned": {
+    "companies.find": [
+     {
+      "kind": "miss",
+      "costUsd": 0
+     },
+     {
+      "kind": "hit",
+      "costUsd": 0.5,
+      "data": {
+       "rows": [
+        {
+         "company": "Z",
+         "domain": "z.com"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "out": {
+    "rows": [
+     {
+      "company": "Z",
+      "domain": "z.com",
+      "source": "Shared database"
+     }
+    ],
+    "usd": 0.5,
+    "s": {
+     "id": "database",
+     "kind": "database",
+     "name": "Shared databases",
+     "status": "pulled",
+     "pulled": 40
+    },
+    "calls": [
+     {
+      "op": "companies.find",
+      "input": {
+       "q": "10-50 employee Legal services companies in Canada",
+       "limit": 100,
+       "offset": 40
+      },
+      "col": "_plan:0"
+     },
+     {
+      "op": "companies.find",
+      "input": {
+       "q": "10-50 employee Legal services companies in Canada",
+       "limit": 100,
+       "offset": 40
+      },
+      "col": "_plan:1"
+     }
+    ]
+   }
+  },
+  {
+   "b": {
+    "who": "Managing Partner or COO at legal services firms",
+    "niche": "Legal services firms",
+    "industries": [
+     "Legal services"
+    ],
+    "titles": [
+     "Managing Partner",
+     "COO"
+    ],
+    "locations": [
+     "United States"
+    ],
+    "size_min": 10,
+    "size_max": 200,
+    "pain": "Keeping on top of contract management  for law firms without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "contract",
+     "management",
+     "firms"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "Legal services association member directory",
+     "find a Legal services firm directory",
+     "Legal services exhibitors list"
+    ],
+    "maps_query": "Legal services",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "s": {
+    "id": "database",
+    "kind": "database",
+    "status": "new"
+   },
+   "o": {
+    "limit": 0
+   },
+   "canned": {
+    "companies.find": [
+     {
+      "kind": "hit",
+      "costUsd": 0,
+      "provider": "p1",
+      "data": {
+       "rows": [
+        {
+         "company": "A",
+         "domain": "a.com"
+        },
+        {
+         "company": "B",
+         "domain": "b.com"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "out": {
+    "rows": [
+     {
+      "company": "A",
+      "domain": "a.com",
+      "source": "Shared database"
+     }
+    ],
+    "usd": 0,
+    "s": {
+     "id": "database",
+     "kind": "database",
+     "status": "new"
+    },
+    "calls": [
+     {
+      "op": "companies.find",
+      "input": {
+       "q": "10-200 employee Legal services companies in United States",
+       "limit": 11
+      },
+      "col": "_plan:0"
+     }
+    ]
+   }
+  }
+ ],
+ "lines": [
+  {
+   "xs": [
+    "- one",
+    "2) two",
+    "  * three  ",
+    "",
+    null,
+    "• four",
+    "10. ten",
+    5,
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   ],
+   "max": 6,
+   "out": [
+    "one",
+    "two",
+    "three",
+    "four",
+    "ten",
+    "5"
+   ]
+  },
+  {
+   "xs": "1. a\n2. b\n\n- c\n",
+   "max": 8,
+   "out": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "xs": null,
+   "max": 3,
+   "out": []
+  },
+  {
+   "xs": "",
+   "max": 3,
+   "out": []
+  },
+  {
+   "xs": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g"
+   ],
+   "max": 6,
+   "out": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f"
+   ]
+  },
+  {
+   "xs": {
+    "x": 1
+   },
+   "max": 3,
+   "out": [
+    "[object Object]"
+   ]
+  }
+ ],
+ "sizes": [
+  {
+   "n": 0,
+   "out": 0
+  },
+  {
+   "n": 1,
+   "out": 1
+  },
+  {
+   "n": 19,
+   "out": 19
+  },
+  {
+   "n": 20,
+   "out": 20
+  },
+  {
+   "n": 500,
+   "out": 20
+  },
+  {
+   "n": 2000,
+   "out": 20
+  },
+  {
+   "n": 2001,
+   "out": 21
+  },
+  {
+   "n": 9999,
+   "out": 100
+  },
+  {
+   "n": 10000,
+   "out": 100
+  },
+  {
+   "n": 50000,
+   "out": 100
+  }
+ ],
+ "criteria": [
+  {
+   "b": {
+    "who": "Managing Partner or COO at legal services firms",
+    "niche": "Legal services firms",
+    "industries": [
+     "Legal services"
+    ],
+    "titles": [
+     "Managing Partner",
+     "COO"
+    ],
+    "locations": [
+     "United States"
+    ],
+    "size_min": 10,
+    "size_max": 200,
+    "pain": "Keeping on top of contract management  for law firms without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "contract",
+     "management",
+     "firms"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "Legal services association member directory",
+     "find a Legal services firm directory",
+     "Legal services exhibitors list"
+    ],
+    "maps_query": "Legal services",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "out": [
+    "Is one of: Legal services, not a supplier, school, association or directory",
+    "An independent business or small group, not a national chain or franchise",
+    "Based in United States",
+    "Open and trading: a working website or listing",
+    "Likely to feel this: keeping on top of contract management  for law firms without a proper tool"
+   ]
+  },
+  {
+   "b": {
+    "who": "Owners at patient scheduling firms",
+    "niche": "Patient scheduling firms",
+    "industries": [
+     "Patient scheduling"
+    ],
+    "titles": [],
+    "locations": [
+     "United States"
+    ],
+    "pain": "Keeping on top of patient scheduling  for dental clinics without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "patient",
+     "scheduling",
+     "dental",
+     "clinics"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "Patient scheduling association member directory",
+     "find a Patient scheduling firm directory",
+     "Patient scheduling exhibitors list"
+    ],
+    "maps_query": "Patient scheduling",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "out": [
+    "Is one of: Patient scheduling, not a supplier, school, association or directory",
+    "An independent business or small group, not a national chain or franchise",
+    "Based in United States",
+    "Open and trading: a working website or listing",
+    "Likely to feel this: keeping on top of patient scheduling  for dental clinics without a proper tool"
+   ]
+  },
+  {
+   "b": {
+    "who": "Owners at hvac dispatch firms",
+    "niche": "HVAC dispatch firms",
+    "industries": [
+     "HVAC dispatch"
+    ],
+    "titles": [],
+    "locations": [
+     "United States"
+    ],
+    "pain": "Keeping on top of hvac dispatch without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "hvac",
+     "dispatch"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "HVAC dispatch association member directory",
+     "find a HVAC dispatch firm directory",
+     "HVAC dispatch exhibitors list"
+    ],
+    "maps_query": "HVAC dispatch",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "out": [
+    "Is one of: HVAC dispatch, not a supplier, school, association or directory",
+    "An independent business or small group, not a national chain or franchise",
+    "Based in United States",
+    "Open and trading: a working website or listing",
+    "Likely to feel this: keeping on top of hvac dispatch without a proper tool"
+   ]
+  },
+  {
+   "b": {
+    "who": " at banking and insurance and fintech and healthcare firms",
+    "niche": "Banking and Insurance and Fintech and Healthcare firms",
+    "industries": [
+     "Banking",
+     "Insurance",
+     "Fintech",
+     "Healthcare"
+    ],
+    "titles": [],
+    "locations": [
+     "United States"
+    ],
+    "pain": "Keeping on top of compliance without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "compliance"
+    ],
+    "local": false,
+    "too_broad": "4 industries in one offer: pick one per list",
+    "source_queries": [
+     "Banking association member directory",
+     "find a Banking firm directory",
+     "Insurance association member directory",
+     "find a Insurance firm directory",
+     "Banking exhibitors list"
+    ],
+    "maps_query": null,
+    "places": []
+   },
+   "out": [
+    "Is one of: Banking or Insurance or Fintech or Healthcare, not a supplier, school, association or directory",
+    "A business of its own, not part of a large group",
+    "Based in United States",
+    "Open and trading: a working website or listing",
+    "Likely to feel this: keeping on top of compliance without a proper tool"
+   ]
+  },
+  {
+   "b": {
+    "who": "Owners at ai research firms",
+    "niche": "AI research firms",
+    "industries": [
+     "AI research"
+    ],
+    "titles": [],
+    "locations": [
+     "United States"
+    ],
+    "pain": "Keeping on top of ai research  for biotech startups without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "research",
+     "biotech",
+     "startups"
+    ],
+    "local": false,
+    "too_broad": null,
+    "source_queries": [
+     "AI research association member directory",
+     "find a AI research firm directory",
+     "AI research exhibitors list"
+    ],
+    "maps_query": null,
+    "places": []
+   },
+   "out": [
+    "Is one of: AI research, not a supplier, school, association or directory",
+    "A business of its own, not part of a large group",
+    "Based in United States",
+    "Open and trading: a working website or listing",
+    "Likely to feel this: keeping on top of ai research  for biotech startups without a proper tool"
+   ]
+  },
+  {
+   "b": {
+    "who": "Owners at services firms",
+    "niche": "Services firms",
+    "industries": [
+     "Services"
+    ],
+    "titles": [],
+    "locations": [
+     "Texas"
+    ],
+    "pain": "Keeping on top of services without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "services"
+    ],
+    "local": false,
+    "too_broad": null,
+    "source_queries": [
+     "Services association member directory",
+     "find a Services firm directory",
+     "Services exhibitors list"
+    ],
+    "maps_query": null,
+    "places": []
+   },
+   "out": [
+    "Is one of: Services, not a supplier, school, association or directory",
+    "A business of its own, not part of a large group",
+    "Based in Texas",
+    "Open and trading: a working website or listing",
+    "Likely to feel this: keeping on top of services without a proper tool"
+   ]
+  },
+  {
+   "b": {
+    "who": "Owners at éclair supply firms",
+    "niche": "éClair supply firms",
+    "industries": [
+     "éclair supply"
+    ],
+    "titles": [],
+    "locations": [
+     "United States"
+    ],
+    "pain": "Keeping on top of éclair supply  for cafés and spa owners without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "éclair",
+     "supply",
+     "cafés",
+     "owners"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "éclair supply association member directory",
+     "find a éclair supply firm directory",
+     "éclair supply exhibitors list"
+    ],
+    "maps_query": "éclair supply",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "out": [
+    "Is one of: éclair supply, not a supplier, school, association or directory",
+    "An independent business or small group, not a national chain or franchise",
+    "Based in United States",
+    "Open and trading: a working website or listing",
+    "Likely to feel this: keeping on top of éclair supply  for cafés and spa owners without a proper tool"
+   ]
+  },
+  {
+   "b": {
+    "who": "Ops leads at law firms",
+    "niche": "Law firms",
+    "industries": [
+     "Legal",
+     "null",
+     "5",
+     "Law"
+    ],
+    "titles": [
+     "COO"
+    ],
+    "locations": [
+     "United States"
+    ],
+    "size_min": 20,
+    "pain": "Lost contracts",
+    "why_now": "Audit",
+    "words": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e"
+    ],
+    "local": false,
+    "too_broad": null,
+    "source_queries": [
+     "q1",
+     "q2"
+    ],
+    "maps_query": null,
+    "places": []
+   },
+   "out": [
+    "Is one of: Legal or null or 5 or Law, not a supplier, school, association or directory",
+    "About 20 to any number of people",
+    "Based in United States",
+    "Open and trading: a working website or listing",
+    "Likely to feel this: lost contracts"
+   ]
+  },
+  {
+   "b": {
+    "who": "",
+    "niche": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "industries": [],
+    "titles": [],
+    "locations": [],
+    "pain": "",
+    "why_now": "",
+    "words": [],
+    "local": true,
+    "too_broad": "3",
+    "source_queries": [],
+    "maps_query": "7",
+    "places": [
+     "Austin",
+     "Denver",
+     "Tampa",
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f",
+     "g"
+    ]
+   },
+   "out": [
+    "Is one of: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx, not a supplier, school, association or directory",
+    "An independent business or small group, not a national chain or franchise",
+    "Open and trading: a working website or listing"
+   ]
+  },
+  {
+   "b": {
+    "who": "",
+    "niche": "Contract software",
+    "industries": [],
+    "titles": [],
+    "locations": [],
+    "pain": "",
+    "why_now": "",
+    "words": [],
+    "local": false,
+    "too_broad": null,
+    "source_queries": [],
+    "maps_query": null,
+    "places": []
+   },
+   "out": [
+    "Is one of: Contract software, not a supplier, school, association or directory",
+    "A business of its own, not part of a large group",
+    "Open and trading: a working website or listing"
+   ]
+  },
+  {
+   "b": {
+    "who": "12",
+    "niche": "Contract software",
+    "industries": [],
+    "titles": [],
+    "locations": [],
+    "size_min": null,
+    "size_max": 50,
+    "pain": "",
+    "why_now": "",
+    "words": [],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "maps_query": null,
+    "places": []
+   },
+   "out": [
+    "Is one of: Contract software, not a supplier, school, association or directory",
+    "An independent business or small group, not a national chain or franchise",
+    "Open and trading: a working website or listing"
+   ]
+  },
+  {
+   "b": {
+    "who": "Owners",
+    "niche": "Dental practices",
+    "industries": [
+     "Dentistry"
+    ],
+    "words": [],
+    "locations": [
+     "United States"
+    ],
+    "places": [
+     "Austin, TX"
+    ]
+   },
+   "out": [
+    "Is one of: Dentistry, not a supplier, school, association or directory",
+    "A business of its own, not part of a large group",
+    "Based in United States",
+    "Open and trading: a working website or listing"
+   ]
+  },
+  {
+   "b": {
+    "who": "BD leads at federal contractors",
+    "niche": "Government contractors & defence",
+    "industries": [],
+    "words": [
+     "gsa"
+    ],
+    "locations": [],
+    "places": []
+   },
+   "out": [
+    "Is one of: Government contractors & defence, not a supplier, school, association or directory",
+    "A business of its own, not part of a large group",
+    "Open and trading: a working website or listing"
+   ]
+  },
+  {
+   "b": {
+    "who": "Founders",
+    "niche": "Deep tech startups",
+    "industries": [
+     "Robotics"
+    ],
+    "words": [],
+    "locations": [
+     "Boston"
+    ],
+    "places": []
+   },
+   "out": [
+    "Is one of: Robotics, not a supplier, school, association or directory",
+    "A business of its own, not part of a large group",
+    "Based in Boston",
+    "Open and trading: a working website or listing"
+   ]
+  },
+  {
+   "b": {
+    "who": "CFOs",
+    "niche": "Enterprise software",
+    "industries": [
+     "SaaS"
+    ],
+    "words": [],
+    "locations": [
+     "california"
+    ],
+    "places": [],
+    "size_min": 500
+   },
+   "out": [
+    "Is one of: SaaS, not a supplier, school, association or directory",
+    "About 500 to any number of people",
+    "Based in california",
+    "Open and trading: a working website or listing"
+   ]
+  },
+  {
+   "b": {
+    "who": "x",
+    "niche": "",
+    "industries": [
+     "Physical therapy clinics",
+     "Health"
+    ],
+    "words": [
+     "public companies"
+    ],
+    "locations": [
+     "Ohio"
+    ],
+    "places": []
+   },
+   "out": [
+    "Is one of: Physical therapy clinics or Health, not a supplier, school, association or directory",
+    "A business of its own, not part of a large group",
+    "Based in Ohio",
+    "Open and trading: a working website or listing"
+   ]
+  },
+  {
+   "b": {
+    "industries": [],
+    "niche": "Clinics",
+    "local": false,
+    "size_max": 50,
+    "locations": [],
+    "pain": ""
+   },
+   "out": [
+    "Is one of: Clinics, not a supplier, school, association or directory",
+    "About 1 to 50 people",
+    "Open and trading: a working website or listing"
+   ]
+  }
+ ],
+ "fitQ": [
+  {
+   "b": {
+    "who": "Managing Partner or COO at legal services firms",
+    "niche": "Legal services firms",
+    "industries": [
+     "Legal services"
+    ],
+    "titles": [
+     "Managing Partner",
+     "COO"
+    ],
+    "locations": [
+     "United States"
+    ],
+    "size_min": 10,
+    "size_max": 200,
+    "pain": "Keeping on top of contract management  for law firms without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "contract",
+     "management",
+     "firms"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "Legal services association member directory",
+     "find a Legal services firm directory",
+     "Legal services exhibitors list"
+    ],
+    "maps_query": "Legal services",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "c": [
+    "A law firm.",
+    "In the US",
+    "Open."
+   ],
+   "cols": [
+    "company",
+    "domain"
+   ],
+   "out": "Is {{company}} a fit for this list (Managing Partner or COO at legal services firms)? It must meet all of these: (1) A law firm; (2) In the US; (3) Open."
+  },
+  {
+   "b": {
+    "who": "Owners"
+   },
+   "c": [
+    "x.."
+   ],
+   "cols": [
+    "domain"
+   ],
+   "out": "Is {{domain}} a fit for this list (Owners)? It must meet all of these: (1) x.."
+  }
+ ],
+ "facts": [
+  {
+   "b": {
+    "who": "Managing Partner or COO at legal services firms",
+    "niche": "Legal services firms",
+    "industries": [
+     "Legal services"
+    ],
+    "titles": [
+     "Managing Partner",
+     "COO"
+    ],
+    "locations": [
+     "United States"
+    ],
+    "size_min": 10,
+    "size_max": 200,
+    "pain": "Keeping on top of contract management  for law firms without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "contract",
+     "management",
+     "firms"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "Legal services association member directory",
+     "find a Legal services firm directory",
+     "Legal services exhibitors list"
+    ],
+    "maps_query": "Legal services",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "out": [
+    {
+     "name": "Books online",
+     "kind": "yesno",
+     "question": "Can customers book an appointment online on their website?"
+    },
+    {
+     "name": "Locations",
+     "kind": "band",
+     "question": "How many locations or offices do they have?"
+    },
+    {
+     "name": "Replies to reviews",
+     "kind": "yesno",
+     "question": "Does the business reply to its Google reviews?"
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "Owners at patient scheduling firms",
+    "niche": "Patient scheduling firms",
+    "industries": [
+     "Patient scheduling"
+    ],
+    "titles": [],
+    "locations": [
+     "United States"
+    ],
+    "pain": "Keeping on top of patient scheduling  for dental clinics without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "patient",
+     "scheduling",
+     "dental",
+     "clinics"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "Patient scheduling association member directory",
+     "find a Patient scheduling firm directory",
+     "Patient scheduling exhibitors list"
+    ],
+    "maps_query": "Patient scheduling",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "out": [
+    {
+     "name": "Books online",
+     "kind": "yesno",
+     "question": "Can customers book an appointment online on their website?"
+    },
+    {
+     "name": "Locations",
+     "kind": "band",
+     "question": "How many locations or offices do they have?"
+    },
+    {
+     "name": "Replies to reviews",
+     "kind": "yesno",
+     "question": "Does the business reply to its Google reviews?"
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "Owners at hvac dispatch firms",
+    "niche": "HVAC dispatch firms",
+    "industries": [
+     "HVAC dispatch"
+    ],
+    "titles": [],
+    "locations": [
+     "United States"
+    ],
+    "pain": "Keeping on top of hvac dispatch without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "hvac",
+     "dispatch"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "HVAC dispatch association member directory",
+     "find a HVAC dispatch firm directory",
+     "HVAC dispatch exhibitors list"
+    ],
+    "maps_query": "HVAC dispatch",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "out": [
+    {
+     "name": "Books online",
+     "kind": "yesno",
+     "question": "Can customers book an appointment online on their website?"
+    },
+    {
+     "name": "Locations",
+     "kind": "band",
+     "question": "How many locations or offices do they have?"
+    },
+    {
+     "name": "Replies to reviews",
+     "kind": "yesno",
+     "question": "Does the business reply to its Google reviews?"
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": " at banking and insurance and fintech and healthcare firms",
+    "niche": "Banking and Insurance and Fintech and Healthcare firms",
+    "industries": [
+     "Banking",
+     "Insurance",
+     "Fintech",
+     "Healthcare"
+    ],
+    "titles": [],
+    "locations": [
+     "United States"
+    ],
+    "pain": "Keeping on top of compliance without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "compliance"
+    ],
+    "local": false,
+    "too_broad": "4 industries in one offer: pick one per list",
+    "source_queries": [
+     "Banking association member directory",
+     "find a Banking firm directory",
+     "Insurance association member directory",
+     "find a Insurance firm directory",
+     "Banking exhibitors list"
+    ],
+    "maps_query": null,
+    "places": []
+   },
+   "out": [
+    {
+     "name": "Hiring Operations",
+     "kind": "hiring",
+     "question": "Are they hiring for Operations?",
+     "roles": [
+      "Operations"
+     ]
+    },
+    {
+     "name": "Pricing page",
+     "kind": "yesno",
+     "question": "Does their website have a public pricing page?"
+    },
+    {
+     "name": "Case studies",
+     "kind": "yesno",
+     "question": "Does their website show customer case studies or testimonials?"
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "Owners at ai research firms",
+    "niche": "AI research firms",
+    "industries": [
+     "AI research"
+    ],
+    "titles": [],
+    "locations": [
+     "United States"
+    ],
+    "pain": "Keeping on top of ai research  for biotech startups without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "research",
+     "biotech",
+     "startups"
+    ],
+    "local": false,
+    "too_broad": null,
+    "source_queries": [
+     "AI research association member directory",
+     "find a AI research firm directory",
+     "AI research exhibitors list"
+    ],
+    "maps_query": null,
+    "places": []
+   },
+   "out": [
+    {
+     "name": "Hiring Operations",
+     "kind": "hiring",
+     "question": "Are they hiring for Operations?",
+     "roles": [
+      "Operations"
+     ]
+    },
+    {
+     "name": "Pricing page",
+     "kind": "yesno",
+     "question": "Does their website have a public pricing page?"
+    },
+    {
+     "name": "Case studies",
+     "kind": "yesno",
+     "question": "Does their website show customer case studies or testimonials?"
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "Owners at services firms",
+    "niche": "Services firms",
+    "industries": [
+     "Services"
+    ],
+    "titles": [],
+    "locations": [
+     "Texas"
+    ],
+    "pain": "Keeping on top of services without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "services"
+    ],
+    "local": false,
+    "too_broad": null,
+    "source_queries": [
+     "Services association member directory",
+     "find a Services firm directory",
+     "Services exhibitors list"
+    ],
+    "maps_query": null,
+    "places": []
+   },
+   "out": [
+    {
+     "name": "Hiring Operations",
+     "kind": "hiring",
+     "question": "Are they hiring for Operations?",
+     "roles": [
+      "Operations"
+     ]
+    },
+    {
+     "name": "Pricing page",
+     "kind": "yesno",
+     "question": "Does their website have a public pricing page?"
+    },
+    {
+     "name": "Case studies",
+     "kind": "yesno",
+     "question": "Does their website show customer case studies or testimonials?"
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "Owners at éclair supply firms",
+    "niche": "éClair supply firms",
+    "industries": [
+     "éclair supply"
+    ],
+    "titles": [],
+    "locations": [
+     "United States"
+    ],
+    "pain": "Keeping on top of éclair supply  for cafés and spa owners without a proper tool",
+    "why_now": "A new person in the role, a busy quarter coming, or a recent miss",
+    "words": [
+     "éclair",
+     "supply",
+     "cafés",
+     "owners"
+    ],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "éclair supply association member directory",
+     "find a éclair supply firm directory",
+     "éclair supply exhibitors list"
+    ],
+    "maps_query": "éclair supply",
+    "places": [
+     "New York",
+     "Los Angeles",
+     "Chicago",
+     "Houston",
+     "Phoenix",
+     "Dallas",
+     "Austin",
+     "Atlanta",
+     "Miami",
+     "Denver"
+    ]
+   },
+   "out": [
+    {
+     "name": "Books online",
+     "kind": "yesno",
+     "question": "Can customers book an appointment online on their website?"
+    },
+    {
+     "name": "Locations",
+     "kind": "band",
+     "question": "How many locations or offices do they have?"
+    },
+    {
+     "name": "Replies to reviews",
+     "kind": "yesno",
+     "question": "Does the business reply to its Google reviews?"
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "Ops leads at law firms",
+    "niche": "Law firms",
+    "industries": [
+     "Legal",
+     "null",
+     "5",
+     "Law"
+    ],
+    "titles": [
+     "COO"
+    ],
+    "locations": [
+     "United States"
+    ],
+    "size_min": 20,
+    "pain": "Lost contracts",
+    "why_now": "Audit",
+    "words": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e"
+    ],
+    "local": false,
+    "too_broad": null,
+    "source_queries": [
+     "q1",
+     "q2"
+    ],
+    "maps_query": null,
+    "places": []
+   },
+   "out": [
+    {
+     "name": "Hiring COO",
+     "kind": "hiring",
+     "question": "Are they hiring for COO?",
+     "roles": [
+      "COO"
+     ]
+    },
+    {
+     "name": "Pricing page",
+     "kind": "yesno",
+     "question": "Does their website have a public pricing page?"
+    },
+    {
+     "name": "Case studies",
+     "kind": "yesno",
+     "question": "Does their website show customer case studies or testimonials?"
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "",
+    "niche": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "industries": [],
+    "titles": [],
+    "locations": [],
+    "pain": "",
+    "why_now": "",
+    "words": [],
+    "local": true,
+    "too_broad": "3",
+    "source_queries": [],
+    "maps_query": "7",
+    "places": [
+     "Austin",
+     "Denver",
+     "Tampa",
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f",
+     "g"
+    ]
+   },
+   "out": [
+    {
+     "name": "Books online",
+     "kind": "yesno",
+     "question": "Can customers book an appointment online on their website?"
+    },
+    {
+     "name": "Locations",
+     "kind": "band",
+     "question": "How many locations or offices do they have?"
+    },
+    {
+     "name": "Replies to reviews",
+     "kind": "yesno",
+     "question": "Does the business reply to its Google reviews?"
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "",
+    "niche": "Contract software",
+    "industries": [],
+    "titles": [],
+    "locations": [],
+    "pain": "",
+    "why_now": "",
+    "words": [],
+    "local": false,
+    "too_broad": null,
+    "source_queries": [],
+    "maps_query": null,
+    "places": []
+   },
+   "out": [
+    {
+     "name": "Hiring Operations",
+     "kind": "hiring",
+     "question": "Are they hiring for Operations?",
+     "roles": [
+      "Operations"
+     ]
+    },
+    {
+     "name": "Pricing page",
+     "kind": "yesno",
+     "question": "Does their website have a public pricing page?"
+    },
+    {
+     "name": "Case studies",
+     "kind": "yesno",
+     "question": "Does their website show customer case studies or testimonials?"
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "12",
+    "niche": "Contract software",
+    "industries": [],
+    "titles": [],
+    "locations": [],
+    "size_min": null,
+    "size_max": 50,
+    "pain": "",
+    "why_now": "",
+    "words": [],
+    "local": true,
+    "too_broad": null,
+    "source_queries": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "maps_query": null,
+    "places": []
+   },
+   "out": [
+    {
+     "name": "Books online",
+     "kind": "yesno",
+     "question": "Can customers book an appointment online on their website?"
+    },
+    {
+     "name": "Locations",
+     "kind": "band",
+     "question": "How many locations or offices do they have?"
+    },
+    {
+     "name": "Replies to reviews",
+     "kind": "yesno",
+     "question": "Does the business reply to its Google reviews?"
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "Owners",
+    "niche": "Dental practices",
+    "industries": [
+     "Dentistry"
+    ],
+    "words": [],
+    "locations": [
+     "United States"
+    ],
+    "places": [
+     "Austin, TX"
+    ],
+    "titles": []
+   },
+   "out": [
+    {
+     "name": "Hiring Operations",
+     "kind": "hiring",
+     "question": "Are they hiring for Operations?",
+     "roles": [
+      "Operations"
+     ]
+    },
+    {
+     "name": "Pricing page",
+     "kind": "yesno",
+     "question": "Does their website have a public pricing page?"
+    },
+    {
+     "name": "Case studies",
+     "kind": "yesno",
+     "question": "Does their website show customer case studies or testimonials?"
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "BD leads at federal contractors",
+    "niche": "Government contractors & defence",
+    "industries": [],
+    "words": [
+     "gsa"
+    ],
+    "locations": [],
+    "places": [],
+    "titles": []
+   },
+   "out": [
+    {
+     "name": "Hiring Operations",
+     "kind": "hiring",
+     "question": "Are they hiring for Operations?",
+     "roles": [
+      "Operations"
+     ]
+    },
+    {
+     "name": "Pricing page",
+     "kind": "yesno",
+     "question": "Does their website have a public pricing page?"
+    },
+    {
+     "name": "Case studies",
+     "kind": "yesno",
+     "question": "Does their website show customer case studies or testimonials?"
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "Founders",
+    "niche": "Deep tech startups",
+    "industries": [
+     "Robotics"
+    ],
+    "words": [],
+    "locations": [
+     "Boston"
+    ],
+    "places": [],
+    "titles": []
+   },
+   "out": [
+    {
+     "name": "Hiring Operations",
+     "kind": "hiring",
+     "question": "Are they hiring for Operations?",
+     "roles": [
+      "Operations"
+     ]
+    },
+    {
+     "name": "Pricing page",
+     "kind": "yesno",
+     "question": "Does their website have a public pricing page?"
+    },
+    {
+     "name": "Case studies",
+     "kind": "yesno",
+     "question": "Does their website show customer case studies or testimonials?"
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "CFOs",
+    "niche": "Enterprise software",
+    "industries": [
+     "SaaS"
+    ],
+    "words": [],
+    "locations": [
+     "california"
+    ],
+    "places": [],
+    "size_min": 500,
+    "titles": []
+   },
+   "out": [
+    {
+     "name": "Hiring Operations",
+     "kind": "hiring",
+     "question": "Are they hiring for Operations?",
+     "roles": [
+      "Operations"
+     ]
+    },
+    {
+     "name": "Pricing page",
+     "kind": "yesno",
+     "question": "Does their website have a public pricing page?"
+    },
+    {
+     "name": "Case studies",
+     "kind": "yesno",
+     "question": "Does their website show customer case studies or testimonials?"
+    }
+   ]
+  },
+  {
+   "b": {
+    "who": "x",
+    "niche": "",
+    "industries": [
+     "Physical therapy clinics",
+     "Health"
+    ],
+    "words": [
+     "public companies"
+    ],
+    "locations": [
+     "Ohio"
+    ],
+    "places": [],
+    "titles": []
+   },
+   "out": [
+    {
+     "name": "Hiring Operations",
+     "kind": "hiring",
+     "question": "Are they hiring for Operations?",
+     "roles": [
+      "Operations"
+     ]
+    },
+    {
+     "name": "Pricing page",
+     "kind": "yesno",
+     "question": "Does their website have a public pricing page?"
+    },
+    {
+     "name": "Case studies",
+     "kind": "yesno",
+     "question": "Does their website show customer case studies or testimonials?"
+    }
+   ]
+  }
+ ],
+ "specs": [
+  {
+   "f": {
+    "id": "f1",
+    "name": "Books online",
+    "kind": "yesno",
+    "question": "Can they book?"
+   },
+   "keys": [
+    "company",
+    "domain",
+    "books_online",
+    "books_online_2"
+   ],
+   "out": {
+    "key": "books_online_3",
+    "name": "Books online",
+    "kind": "research",
+    "config": {
+     "question": "Can they book? About {{company}} ({{domain}}). Answer from their website and listings.",
+     "fields": {
+      "value": "Yes or No"
+     },
+     "pick": "value",
+     "fact": "f1"
+    },
+    "run_condition": null
+   }
+  },
+  {
+   "f": {
+    "id": "f2",
+    "name": "Locations",
+    "kind": "band",
+    "question": "How many?"
+   },
+   "keys": [
+    "domain"
+   ],
+   "out": {
+    "key": "locations",
+    "name": "Locations",
+    "kind": "research",
+    "config": {
+     "question": "How many? About {{domain}}. Answer from their website and listings.",
+     "fields": {
+      "value": "One of: 1, 2–5, 6+"
+     },
+     "pick": "value",
+     "fact": "f2"
+    },
+    "run_condition": null
+   }
+  },
+  {
+   "f": {
+    "id": "f3",
+    "name": "Hiring COO",
+    "kind": "hiring",
+    "question": "Hiring?",
+    "roles": [
+     "COO"
+    ]
+   },
+   "keys": [
+    "domain"
+   ],
+   "out": {
+    "key": "hiring_coo",
+    "name": "Hiring COO",
+    "kind": "enrichment",
+    "config": {
+     "op": "hiring.signals",
+     "input": {
+      "domain": "{{domain}}",
+      "roles": [
+       "COO"
+      ]
+     },
+     "fact": "f3"
+    },
+    "run_condition": "!!{{domain}}"
+   }
+  },
+  {
+   "f": {
+    "id": "f4",
+    "name": "!!!",
+    "kind": "hiring",
+    "question": "Hiring?"
+   },
+   "keys": [
+    "fact"
+   ],
+   "out": {
+    "key": "fact_2",
+    "name": "!!!",
+    "kind": "enrichment",
+    "config": {
+     "op": "hiring.signals",
+     "input": {
+      "domain": "{{domain}}",
+      "roles": []
+     },
+     "fact": "f4"
+    },
+    "run_condition": "!!{{domain}}"
+   }
+  },
+  {
+   "f": {
+    "id": "f5",
+    "name": "A very long fact name that goes on and on and on",
+    "kind": "yesno",
+    "question": "Q"
+   },
+   "keys": [],
+   "out": {
+    "key": "a_very_long_fact_name_that_goe",
+    "name": "A very long fact name that goes on and on and on",
+    "kind": "research",
+    "config": {
+     "question": "Q About {{domain}}. Answer from their website and listings.",
+     "fields": {
+      "value": "Yes or No"
+     },
+     "pick": "value",
+     "fact": "f5"
+    },
+    "run_condition": null
+   }
+  }
+ ],
+ "paths": [
+  {
+   "local": true,
+   "keys": [],
+   "out": "!!{{domain}} ? 'Their site' : ''"
+  },
+  {
+   "local": false,
+   "keys": [],
+   "out": "!{{domain}} ? '' : 'LinkedIn'"
+  },
+  {
+   "local": false,
+   "keys": [
+    "source"
+   ],
+   "out": "!{{domain}} ? '' : ({{source}} === 'Google Maps') ? 'Their site' : 'LinkedIn'"
+  },
+  {
+   "local": false,
+   "keys": [
+    "employees"
+   ],
+   "out": "!{{domain}} ? '' : (between({{employees}}, 1, 9)) ? 'Their site' : 'LinkedIn'"
+  },
+  {
+   "local": false,
+   "keys": [
+    "source",
+    "employees",
+    "domain"
+   ],
+   "out": "!{{domain}} ? '' : ({{source}} === 'Google Maps' || between({{employees}}, 1, 9)) ? 'Their site' : 'LinkedIn'"
+  }
+ ],
+ "siteEmail": [
+  {
+   "site": "site_contact",
+   "generic": true,
+   "out": {
+    "steps": [
+     {
+      "op": "email.guess",
+      "input": {
+       "domain": "{{domain}}",
+       "shape": "given",
+       "email": "{{site_contact.email}}"
+      }
+     },
+     {
+      "op": "email.guess",
+      "input": {
+       "domain": "{{domain}}",
+       "shape": "first.last",
+       "full_name": "{{site_contact.name}}"
+      }
+     },
+     {
+      "op": "email.guess",
+      "input": {
+       "domain": "{{domain}}",
+       "shape": "first",
+       "full_name": "{{site_contact.name}}"
+      }
+     },
+     {
+      "op": "email.guess",
+      "input": {
+       "domain": "{{domain}}",
+       "shape": "flast",
+       "full_name": "{{site_contact.name}}"
+      }
+     },
+     {
+      "op": "email.guess",
+      "input": {
+       "domain": "{{domain}}",
+       "shape": "firstlast",
+       "full_name": "{{site_contact.name}}"
+      }
+     },
+     {
+      "op": "email.guess",
+      "input": {
+       "domain": "{{domain}}",
+       "shape": "generic",
+       "email": "{{site_contact.generic_email}}"
+      },
+      "accept": [
+       "valid",
+       "catch_all"
+      ]
+     }
+    ],
+    "verify": {
+     "op": "email.verify",
+     "input": {
+      "email": "{{__value.email}}"
+     },
+     "accept": [
+      "valid"
+     ]
+    },
+    "max_cost_usd": 0.04,
+    "people_path": "site"
+   },
+   "usd": 0.05
+  },
+  {
+   "site": "site_contact_2",
+   "generic": false,
+   "out": {
+    "steps": [
+     {
+      "op": "email.guess",
+      "input": {
+       "domain": "{{domain}}",
+       "shape": "given",
+       "email": "{{site_contact_2.email}}"
+      }
+     },
+     {
+      "op": "email.guess",
+      "input": {
+       "domain": "{{domain}}",
+       "shape": "first.last",
+       "full_name": "{{site_contact_2.name}}"
+      }
+     },
+     {
+      "op": "email.guess",
+      "input": {
+       "domain": "{{domain}}",
+       "shape": "first",
+       "full_name": "{{site_contact_2.name}}"
+      }
+     },
+     {
+      "op": "email.guess",
+      "input": {
+       "domain": "{{domain}}",
+       "shape": "flast",
+       "full_name": "{{site_contact_2.name}}"
+      }
+     },
+     {
+      "op": "email.guess",
+      "input": {
+       "domain": "{{domain}}",
+       "shape": "firstlast",
+       "full_name": "{{site_contact_2.name}}"
+      }
+     }
+    ],
+    "verify": {
+     "op": "email.verify",
+     "input": {
+      "email": "{{__value.email}}"
+     },
+     "accept": [
+      "valid"
+     ]
+    },
+    "max_cost_usd": 0.04,
+    "people_path": "site"
+   },
+   "usd": 0.045
+  }
+ ],
+ "slugs": [
+  {
+   "s": "Books online",
+   "out": "books_online"
+  },
+  {
+   "s": "  ",
+   "out": "fact"
+  },
+  {
+   "s": "Hiring: VP Sales!",
+   "out": "hiring_vp_sales"
+  },
+  {
+   "s": "Ünïcode name",
+   "out": "n_code_name"
+  },
+  {
+   "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "out": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  }
+ ]
+}

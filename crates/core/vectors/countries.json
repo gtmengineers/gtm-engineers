@@ -1,0 +1,2722 @@
+[
+  {
+    "input": "",
+    "code": null,
+    "name": ""
+  },
+  {
+    "input": "USA",
+    "code": "us",
+    "name": "USA"
+  },
+  {
+    "input": "u.s.",
+    "code": "us",
+    "name": "U.S."
+  },
+  {
+    "input": "u.s.a.",
+    "code": "us",
+    "name": "U.S.A."
+  },
+  {
+    "input": "america",
+    "code": "us",
+    "name": "AMERICA"
+  },
+  {
+    "input": "United States of America",
+    "code": "us",
+    "name": "UNITED STATES OF AMERICA"
+  },
+  {
+    "input": "UK",
+    "code": "gb",
+    "name": "UK"
+  },
+  {
+    "input": "Great Britain",
+    "code": "gb",
+    "name": "GREAT BRITAIN"
+  },
+  {
+    "input": "england",
+    "code": "gb",
+    "name": "ENGLAND"
+  },
+  {
+    "input": "britain",
+    "code": "gb",
+    "name": "BRITAIN"
+  },
+  {
+    "input": "ß",
+    "code": null,
+    "name": "SS"
+  },
+  {
+    "input": "🦀",
+    "code": null,
+    "name": "🦀"
+  },
+  {
+    "input": "us",
+    "code": "us",
+    "name": "United States"
+  },
+  {
+    "input": "US",
+    "code": "us",
+    "name": "United States"
+  },
+  {
+    "input": "United States",
+    "code": "us",
+    "name": "UNITED STATES"
+  },
+  {
+    "input": "  UNITED STATES ",
+    "code": "us",
+    "name": "  UNITED STATES "
+  },
+  {
+    "input": "gb",
+    "code": "gb",
+    "name": "United Kingdom"
+  },
+  {
+    "input": "GB",
+    "code": "gb",
+    "name": "United Kingdom"
+  },
+  {
+    "input": "United Kingdom",
+    "code": "gb",
+    "name": "UNITED KINGDOM"
+  },
+  {
+    "input": "  UNITED KINGDOM ",
+    "code": "gb",
+    "name": "  UNITED KINGDOM "
+  },
+  {
+    "input": "ca",
+    "code": "ca",
+    "name": "Canada"
+  },
+  {
+    "input": "CA",
+    "code": "ca",
+    "name": "Canada"
+  },
+  {
+    "input": "Canada",
+    "code": "ca",
+    "name": "CANADA"
+  },
+  {
+    "input": "  CANADA ",
+    "code": "ca",
+    "name": "  CANADA "
+  },
+  {
+    "input": "au",
+    "code": "au",
+    "name": "Australia"
+  },
+  {
+    "input": "AU",
+    "code": "au",
+    "name": "Australia"
+  },
+  {
+    "input": "Australia",
+    "code": "au",
+    "name": "AUSTRALIA"
+  },
+  {
+    "input": "  AUSTRALIA ",
+    "code": "au",
+    "name": "  AUSTRALIA "
+  },
+  {
+    "input": "in",
+    "code": "in",
+    "name": "India"
+  },
+  {
+    "input": "IN",
+    "code": "in",
+    "name": "India"
+  },
+  {
+    "input": "India",
+    "code": "in",
+    "name": "INDIA"
+  },
+  {
+    "input": "  INDIA ",
+    "code": "in",
+    "name": "  INDIA "
+  },
+  {
+    "input": "de",
+    "code": "de",
+    "name": "Germany"
+  },
+  {
+    "input": "DE",
+    "code": "de",
+    "name": "Germany"
+  },
+  {
+    "input": "Germany",
+    "code": "de",
+    "name": "GERMANY"
+  },
+  {
+    "input": "  GERMANY ",
+    "code": "de",
+    "name": "  GERMANY "
+  },
+  {
+    "input": "fr",
+    "code": "fr",
+    "name": "France"
+  },
+  {
+    "input": "FR",
+    "code": "fr",
+    "name": "France"
+  },
+  {
+    "input": "France",
+    "code": "fr",
+    "name": "FRANCE"
+  },
+  {
+    "input": "  FRANCE ",
+    "code": "fr",
+    "name": "  FRANCE "
+  },
+  {
+    "input": "nl",
+    "code": "nl",
+    "name": "Netherlands"
+  },
+  {
+    "input": "NL",
+    "code": "nl",
+    "name": "Netherlands"
+  },
+  {
+    "input": "Netherlands",
+    "code": "nl",
+    "name": "NETHERLANDS"
+  },
+  {
+    "input": "  NETHERLANDS ",
+    "code": "nl",
+    "name": "  NETHERLANDS "
+  },
+  {
+    "input": "es",
+    "code": "es",
+    "name": "Spain"
+  },
+  {
+    "input": "ES",
+    "code": "es",
+    "name": "Spain"
+  },
+  {
+    "input": "Spain",
+    "code": "es",
+    "name": "SPAIN"
+  },
+  {
+    "input": "  SPAIN ",
+    "code": "es",
+    "name": "  SPAIN "
+  },
+  {
+    "input": "it",
+    "code": "it",
+    "name": "Italy"
+  },
+  {
+    "input": "IT",
+    "code": "it",
+    "name": "Italy"
+  },
+  {
+    "input": "Italy",
+    "code": "it",
+    "name": "ITALY"
+  },
+  {
+    "input": "  ITALY ",
+    "code": "it",
+    "name": "  ITALY "
+  },
+  {
+    "input": "ie",
+    "code": "ie",
+    "name": "Ireland"
+  },
+  {
+    "input": "IE",
+    "code": "ie",
+    "name": "Ireland"
+  },
+  {
+    "input": "Ireland",
+    "code": "ie",
+    "name": "IRELAND"
+  },
+  {
+    "input": "  IRELAND ",
+    "code": "ie",
+    "name": "  IRELAND "
+  },
+  {
+    "input": "se",
+    "code": "se",
+    "name": "Sweden"
+  },
+  {
+    "input": "SE",
+    "code": "se",
+    "name": "Sweden"
+  },
+  {
+    "input": "Sweden",
+    "code": "se",
+    "name": "SWEDEN"
+  },
+  {
+    "input": "  SWEDEN ",
+    "code": "se",
+    "name": "  SWEDEN "
+  },
+  {
+    "input": "no",
+    "code": "no",
+    "name": "Norway"
+  },
+  {
+    "input": "NO",
+    "code": "no",
+    "name": "Norway"
+  },
+  {
+    "input": "Norway",
+    "code": "no",
+    "name": "NORWAY"
+  },
+  {
+    "input": "  NORWAY ",
+    "code": "no",
+    "name": "  NORWAY "
+  },
+  {
+    "input": "dk",
+    "code": "dk",
+    "name": "Denmark"
+  },
+  {
+    "input": "DK",
+    "code": "dk",
+    "name": "Denmark"
+  },
+  {
+    "input": "Denmark",
+    "code": "dk",
+    "name": "DENMARK"
+  },
+  {
+    "input": "  DENMARK ",
+    "code": "dk",
+    "name": "  DENMARK "
+  },
+  {
+    "input": "fi",
+    "code": "fi",
+    "name": "Finland"
+  },
+  {
+    "input": "FI",
+    "code": "fi",
+    "name": "Finland"
+  },
+  {
+    "input": "Finland",
+    "code": "fi",
+    "name": "FINLAND"
+  },
+  {
+    "input": "  FINLAND ",
+    "code": "fi",
+    "name": "  FINLAND "
+  },
+  {
+    "input": "ch",
+    "code": "ch",
+    "name": "Switzerland"
+  },
+  {
+    "input": "CH",
+    "code": "ch",
+    "name": "Switzerland"
+  },
+  {
+    "input": "Switzerland",
+    "code": "ch",
+    "name": "SWITZERLAND"
+  },
+  {
+    "input": "  SWITZERLAND ",
+    "code": "ch",
+    "name": "  SWITZERLAND "
+  },
+  {
+    "input": "at",
+    "code": "at",
+    "name": "Austria"
+  },
+  {
+    "input": "AT",
+    "code": "at",
+    "name": "Austria"
+  },
+  {
+    "input": "Austria",
+    "code": "at",
+    "name": "AUSTRIA"
+  },
+  {
+    "input": "  AUSTRIA ",
+    "code": "at",
+    "name": "  AUSTRIA "
+  },
+  {
+    "input": "be",
+    "code": "be",
+    "name": "Belgium"
+  },
+  {
+    "input": "BE",
+    "code": "be",
+    "name": "Belgium"
+  },
+  {
+    "input": "Belgium",
+    "code": "be",
+    "name": "BELGIUM"
+  },
+  {
+    "input": "  BELGIUM ",
+    "code": "be",
+    "name": "  BELGIUM "
+  },
+  {
+    "input": "pl",
+    "code": "pl",
+    "name": "Poland"
+  },
+  {
+    "input": "PL",
+    "code": "pl",
+    "name": "Poland"
+  },
+  {
+    "input": "Poland",
+    "code": "pl",
+    "name": "POLAND"
+  },
+  {
+    "input": "  POLAND ",
+    "code": "pl",
+    "name": "  POLAND "
+  },
+  {
+    "input": "pt",
+    "code": "pt",
+    "name": "Portugal"
+  },
+  {
+    "input": "PT",
+    "code": "pt",
+    "name": "Portugal"
+  },
+  {
+    "input": "Portugal",
+    "code": "pt",
+    "name": "PORTUGAL"
+  },
+  {
+    "input": "  PORTUGAL ",
+    "code": "pt",
+    "name": "  PORTUGAL "
+  },
+  {
+    "input": "il",
+    "code": "il",
+    "name": "Israel"
+  },
+  {
+    "input": "IL",
+    "code": "il",
+    "name": "Israel"
+  },
+  {
+    "input": "Israel",
+    "code": "il",
+    "name": "ISRAEL"
+  },
+  {
+    "input": "  ISRAEL ",
+    "code": "il",
+    "name": "  ISRAEL "
+  },
+  {
+    "input": "ae",
+    "code": "ae",
+    "name": "United Arab Emirates"
+  },
+  {
+    "input": "AE",
+    "code": "ae",
+    "name": "United Arab Emirates"
+  },
+  {
+    "input": "United Arab Emirates",
+    "code": "ae",
+    "name": "UNITED ARAB EMIRATES"
+  },
+  {
+    "input": "  UNITED ARAB EMIRATES ",
+    "code": "ae",
+    "name": "  UNITED ARAB EMIRATES "
+  },
+  {
+    "input": "sa",
+    "code": "sa",
+    "name": "Saudi Arabia"
+  },
+  {
+    "input": "SA",
+    "code": "sa",
+    "name": "Saudi Arabia"
+  },
+  {
+    "input": "Saudi Arabia",
+    "code": "sa",
+    "name": "SAUDI ARABIA"
+  },
+  {
+    "input": "  SAUDI ARABIA ",
+    "code": "sa",
+    "name": "  SAUDI ARABIA "
+  },
+  {
+    "input": "sg",
+    "code": "sg",
+    "name": "Singapore"
+  },
+  {
+    "input": "SG",
+    "code": "sg",
+    "name": "Singapore"
+  },
+  {
+    "input": "Singapore",
+    "code": "sg",
+    "name": "SINGAPORE"
+  },
+  {
+    "input": "  SINGAPORE ",
+    "code": "sg",
+    "name": "  SINGAPORE "
+  },
+  {
+    "input": "nz",
+    "code": "nz",
+    "name": "New Zealand"
+  },
+  {
+    "input": "NZ",
+    "code": "nz",
+    "name": "New Zealand"
+  },
+  {
+    "input": "New Zealand",
+    "code": "nz",
+    "name": "NEW ZEALAND"
+  },
+  {
+    "input": "  NEW ZEALAND ",
+    "code": "nz",
+    "name": "  NEW ZEALAND "
+  },
+  {
+    "input": "jp",
+    "code": "jp",
+    "name": "Japan"
+  },
+  {
+    "input": "JP",
+    "code": "jp",
+    "name": "Japan"
+  },
+  {
+    "input": "Japan",
+    "code": "jp",
+    "name": "JAPAN"
+  },
+  {
+    "input": "  JAPAN ",
+    "code": "jp",
+    "name": "  JAPAN "
+  },
+  {
+    "input": "kr",
+    "code": "kr",
+    "name": "South Korea"
+  },
+  {
+    "input": "KR",
+    "code": "kr",
+    "name": "South Korea"
+  },
+  {
+    "input": "South Korea",
+    "code": "kr",
+    "name": "SOUTH KOREA"
+  },
+  {
+    "input": "  SOUTH KOREA ",
+    "code": "kr",
+    "name": "  SOUTH KOREA "
+  },
+  {
+    "input": "hk",
+    "code": "hk",
+    "name": "Hong Kong"
+  },
+  {
+    "input": "HK",
+    "code": "hk",
+    "name": "Hong Kong"
+  },
+  {
+    "input": "Hong Kong",
+    "code": "hk",
+    "name": "HONG KONG"
+  },
+  {
+    "input": "  HONG KONG ",
+    "code": "hk",
+    "name": "  HONG KONG "
+  },
+  {
+    "input": "id",
+    "code": "id",
+    "name": "Indonesia"
+  },
+  {
+    "input": "ID",
+    "code": "id",
+    "name": "Indonesia"
+  },
+  {
+    "input": "Indonesia",
+    "code": "id",
+    "name": "INDONESIA"
+  },
+  {
+    "input": "  INDONESIA ",
+    "code": "id",
+    "name": "  INDONESIA "
+  },
+  {
+    "input": "my",
+    "code": "my",
+    "name": "Malaysia"
+  },
+  {
+    "input": "MY",
+    "code": "my",
+    "name": "Malaysia"
+  },
+  {
+    "input": "Malaysia",
+    "code": "my",
+    "name": "MALAYSIA"
+  },
+  {
+    "input": "  MALAYSIA ",
+    "code": "my",
+    "name": "  MALAYSIA "
+  },
+  {
+    "input": "ph",
+    "code": "ph",
+    "name": "Philippines"
+  },
+  {
+    "input": "PH",
+    "code": "ph",
+    "name": "Philippines"
+  },
+  {
+    "input": "Philippines",
+    "code": "ph",
+    "name": "PHILIPPINES"
+  },
+  {
+    "input": "  PHILIPPINES ",
+    "code": "ph",
+    "name": "  PHILIPPINES "
+  },
+  {
+    "input": "vn",
+    "code": "vn",
+    "name": "Vietnam"
+  },
+  {
+    "input": "VN",
+    "code": "vn",
+    "name": "Vietnam"
+  },
+  {
+    "input": "Vietnam",
+    "code": "vn",
+    "name": "VIETNAM"
+  },
+  {
+    "input": "  VIETNAM ",
+    "code": "vn",
+    "name": "  VIETNAM "
+  },
+  {
+    "input": "th",
+    "code": "th",
+    "name": "Thailand"
+  },
+  {
+    "input": "TH",
+    "code": "th",
+    "name": "Thailand"
+  },
+  {
+    "input": "Thailand",
+    "code": "th",
+    "name": "THAILAND"
+  },
+  {
+    "input": "  THAILAND ",
+    "code": "th",
+    "name": "  THAILAND "
+  },
+  {
+    "input": "br",
+    "code": "br",
+    "name": "Brazil"
+  },
+  {
+    "input": "BR",
+    "code": "br",
+    "name": "Brazil"
+  },
+  {
+    "input": "Brazil",
+    "code": "br",
+    "name": "BRAZIL"
+  },
+  {
+    "input": "  BRAZIL ",
+    "code": "br",
+    "name": "  BRAZIL "
+  },
+  {
+    "input": "mx",
+    "code": "mx",
+    "name": "Mexico"
+  },
+  {
+    "input": "MX",
+    "code": "mx",
+    "name": "Mexico"
+  },
+  {
+    "input": "Mexico",
+    "code": "mx",
+    "name": "MEXICO"
+  },
+  {
+    "input": "  MEXICO ",
+    "code": "mx",
+    "name": "  MEXICO "
+  },
+  {
+    "input": "ar",
+    "code": "ar",
+    "name": "Argentina"
+  },
+  {
+    "input": "AR",
+    "code": "ar",
+    "name": "Argentina"
+  },
+  {
+    "input": "Argentina",
+    "code": "ar",
+    "name": "ARGENTINA"
+  },
+  {
+    "input": "  ARGENTINA ",
+    "code": "ar",
+    "name": "  ARGENTINA "
+  },
+  {
+    "input": "cl",
+    "code": "cl",
+    "name": "Chile"
+  },
+  {
+    "input": "CL",
+    "code": "cl",
+    "name": "Chile"
+  },
+  {
+    "input": "Chile",
+    "code": "cl",
+    "name": "CHILE"
+  },
+  {
+    "input": "  CHILE ",
+    "code": "cl",
+    "name": "  CHILE "
+  },
+  {
+    "input": "co",
+    "code": "co",
+    "name": "Colombia"
+  },
+  {
+    "input": "CO",
+    "code": "co",
+    "name": "Colombia"
+  },
+  {
+    "input": "Colombia",
+    "code": "co",
+    "name": "COLOMBIA"
+  },
+  {
+    "input": "  COLOMBIA ",
+    "code": "co",
+    "name": "  COLOMBIA "
+  },
+  {
+    "input": "za",
+    "code": "za",
+    "name": "South Africa"
+  },
+  {
+    "input": "ZA",
+    "code": "za",
+    "name": "South Africa"
+  },
+  {
+    "input": "South Africa",
+    "code": "za",
+    "name": "SOUTH AFRICA"
+  },
+  {
+    "input": "  SOUTH AFRICA ",
+    "code": "za",
+    "name": "  SOUTH AFRICA "
+  },
+  {
+    "input": "ng",
+    "code": "ng",
+    "name": "Nigeria"
+  },
+  {
+    "input": "NG",
+    "code": "ng",
+    "name": "Nigeria"
+  },
+  {
+    "input": "Nigeria",
+    "code": "ng",
+    "name": "NIGERIA"
+  },
+  {
+    "input": "  NIGERIA ",
+    "code": "ng",
+    "name": "  NIGERIA "
+  },
+  {
+    "input": "ke",
+    "code": "ke",
+    "name": "Kenya"
+  },
+  {
+    "input": "KE",
+    "code": "ke",
+    "name": "Kenya"
+  },
+  {
+    "input": "Kenya",
+    "code": "ke",
+    "name": "KENYA"
+  },
+  {
+    "input": "  KENYA ",
+    "code": "ke",
+    "name": "  KENYA "
+  },
+  {
+    "input": "eg",
+    "code": "eg",
+    "name": "Egypt"
+  },
+  {
+    "input": "EG",
+    "code": "eg",
+    "name": "Egypt"
+  },
+  {
+    "input": "Egypt",
+    "code": "eg",
+    "name": "EGYPT"
+  },
+  {
+    "input": "  EGYPT ",
+    "code": "eg",
+    "name": "  EGYPT "
+  },
+  {
+    "input": "tr",
+    "code": "tr",
+    "name": "Turkey"
+  },
+  {
+    "input": "TR",
+    "code": "tr",
+    "name": "Turkey"
+  },
+  {
+    "input": "Turkey",
+    "code": "tr",
+    "name": "TURKEY"
+  },
+  {
+    "input": "  TURKEY ",
+    "code": "tr",
+    "name": "  TURKEY "
+  },
+  {
+    "input": "",
+    "code": null,
+    "name": ""
+  },
+  {
+    "input": "  ",
+    "code": null,
+    "name": "  "
+  },
+  {
+    "input": "éÉ 🦀",
+    "code": null,
+    "name": "ÉÉ 🦀"
+  },
+  {
+    "input": "﻿cto﻿",
+    "code": null,
+    "name": "﻿CTO﻿"
+  },
+  {
+    "input": "salesandmarketing",
+    "code": null,
+    "name": "SALESANDMARKETING"
+  },
+  {
+    "input": "CEO and Founder",
+    "code": null,
+    "name": "CEO AND FOUNDER"
+  },
+  {
+    "input": "head OF operations",
+    "code": null,
+    "name": "HEAD OF OPERATIONS"
+  },
+  {
+    "input": "McKinsey iOS SaaS",
+    "code": null,
+    "name": "MCKINSEY IOS SAAS"
+  },
+  {
+    "input": "vp of sales",
+    "code": null,
+    "name": "VP OF SALES"
+  },
+  {
+    "input": "foo-bar & the CTO",
+    "code": null,
+    "name": "FOO-BAR & THE CTO"
+  },
+  {
+    "input": "sAles sAles & and",
+    "code": null,
+    "name": "SALES SALES & AND"
+  },
+  {
+    "input": "the SALES and sAles 123",
+    "code": null,
+    "name": "THE SALES AND SALES 123"
+  },
+  {
+    "input": "& of and",
+    "code": null,
+    "name": "& OF AND"
+  },
+  {
+    "input": "and and revops the école AI 123",
+    "code": null,
+    "name": "AND AND REVOPS THE ÉCOLE AI 123"
+  },
+  {
+    "input": "SALES of and AI & the of",
+    "code": null,
+    "name": "SALES OF AND AI & THE OF"
+  },
+  {
+    "input": "\n CTO\t \n CTO\t SALES the sAles 123 AI sAles",
+    "code": null,
+    "name": "\n CTO\t \n CTO\t SALES THE SALES 123 AI SALES"
+  },
+  {
+    "input": "revops sAles école",
+    "code": null,
+    "name": "REVOPS SALES ÉCOLE"
+  },
+  {
+    "input": "of sAles école école revops and & SALES",
+    "code": null,
+    "name": "OF SALES ÉCOLE ÉCOLE REVOPS AND & SALES"
+  },
+  {
+    "input": "revops SALES \n CTO\t école sAles & école",
+    "code": null,
+    "name": "REVOPS SALES \n CTO\t ÉCOLE SALES & ÉCOLE"
+  },
+  {
+    "input": "sAles of sAles",
+    "code": null,
+    "name": "SALES OF SALES"
+  },
+  {
+    "input": "123",
+    "code": null,
+    "name": "123"
+  },
+  {
+    "input": "of 123 the of",
+    "code": null,
+    "name": "OF 123 THE OF"
+  },
+  {
+    "input": "sAles the of école 123",
+    "code": null,
+    "name": "SALES THE OF ÉCOLE 123"
+  },
+  {
+    "input": "AI & 123 the of SALES of école école",
+    "code": null,
+    "name": "AI & 123 THE OF SALES OF ÉCOLE ÉCOLE"
+  },
+  {
+    "input": "revops 123 the 123 123 école the the SALES",
+    "code": null,
+    "name": "REVOPS 123 THE 123 123 ÉCOLE THE THE SALES"
+  },
+  {
+    "input": "sAles AI \n CTO\t and revops SALES revops école",
+    "code": null,
+    "name": "SALES AI \n CTO\t AND REVOPS SALES REVOPS ÉCOLE"
+  },
+  {
+    "input": "sAles & sAles 123 the",
+    "code": null,
+    "name": "SALES & SALES 123 THE"
+  },
+  {
+    "input": "revops sAles AI the école sAles",
+    "code": null,
+    "name": "REVOPS SALES AI THE ÉCOLE SALES"
+  },
+  {
+    "input": "and of & revops SALES the of",
+    "code": null,
+    "name": "AND OF & REVOPS SALES THE OF"
+  },
+  {
+    "input": "AI \n CTO\t SALES sAles sAles",
+    "code": null,
+    "name": "AI \n CTO\t SALES SALES SALES"
+  },
+  {
+    "input": "of",
+    "code": null,
+    "name": "OF"
+  },
+  {
+    "input": "and SALES",
+    "code": null,
+    "name": "AND SALES"
+  },
+  {
+    "input": "\n CTO\t AI of AI AI of sAles",
+    "code": null,
+    "name": "\n CTO\t AI OF AI AI OF SALES"
+  },
+  {
+    "input": "\n CTO\t école and revops",
+    "code": null,
+    "name": "\n CTO\t ÉCOLE AND REVOPS"
+  },
+  {
+    "input": "AI revops and the revops \n CTO\t",
+    "code": null,
+    "name": "AI REVOPS AND THE REVOPS \n CTO\t"
+  },
+  {
+    "input": "SALES \n CTO\t the revops of SALES",
+    "code": null,
+    "name": "SALES \n CTO\t THE REVOPS OF SALES"
+  },
+  {
+    "input": "the and & 123 & and \n CTO\t revops",
+    "code": null,
+    "name": "THE AND & 123 & AND \n CTO\t REVOPS"
+  },
+  {
+    "input": "SALES sAles 123 of & revops the 123 &",
+    "code": null,
+    "name": "SALES SALES 123 OF & REVOPS THE 123 &"
+  },
+  {
+    "input": "sAles revops",
+    "code": null,
+    "name": "SALES REVOPS"
+  },
+  {
+    "input": "sAles \n CTO\t sAles the école the of",
+    "code": null,
+    "name": "SALES \n CTO\t SALES THE ÉCOLE THE OF"
+  },
+  {
+    "input": "revops \n CTO\t",
+    "code": null,
+    "name": "REVOPS \n CTO\t"
+  },
+  {
+    "input": "SALES sAles sAles & of",
+    "code": null,
+    "name": "SALES SALES SALES & OF"
+  },
+  {
+    "input": "\n CTO\t revops of école the",
+    "code": null,
+    "name": "\n CTO\t REVOPS OF ÉCOLE THE"
+  },
+  {
+    "input": "& école SALES sAles and \n CTO\t",
+    "code": null,
+    "name": "& ÉCOLE SALES SALES AND \n CTO\t"
+  },
+  {
+    "input": "\n CTO\t sAles and",
+    "code": null,
+    "name": "\n CTO\t SALES AND"
+  },
+  {
+    "input": "& & revops the \n CTO\t the AI sAles the",
+    "code": null,
+    "name": "& & REVOPS THE \n CTO\t THE AI SALES THE"
+  },
+  {
+    "input": "and",
+    "code": null,
+    "name": "AND"
+  },
+  {
+    "input": "& école SALES 123",
+    "code": null,
+    "name": "& ÉCOLE SALES 123"
+  },
+  {
+    "input": "SALES revops and of",
+    "code": null,
+    "name": "SALES REVOPS AND OF"
+  },
+  {
+    "input": "\n CTO\t école of sAles revops the SALES SALES",
+    "code": null,
+    "name": "\n CTO\t ÉCOLE OF SALES REVOPS THE SALES SALES"
+  },
+  {
+    "input": "école \n CTO\t AI 123 revops SALES \n CTO\t of",
+    "code": null,
+    "name": "ÉCOLE \n CTO\t AI 123 REVOPS SALES \n CTO\t OF"
+  },
+  {
+    "input": "the 123 123 sAles",
+    "code": null,
+    "name": "THE 123 123 SALES"
+  },
+  {
+    "input": "\n CTO\t & 123 the 123 école sAles \n CTO\t and",
+    "code": null,
+    "name": "\n CTO\t & 123 THE 123 ÉCOLE SALES \n CTO\t AND"
+  },
+  {
+    "input": "of revops école SALES \n CTO\t SALES 123",
+    "code": null,
+    "name": "OF REVOPS ÉCOLE SALES \n CTO\t SALES 123"
+  },
+  {
+    "input": "SALES 123",
+    "code": null,
+    "name": "SALES 123"
+  },
+  {
+    "input": "revops 123",
+    "code": null,
+    "name": "REVOPS 123"
+  },
+  {
+    "input": "revops \n CTO\t the",
+    "code": null,
+    "name": "REVOPS \n CTO\t THE"
+  },
+  {
+    "input": "école revops 123 \n CTO\t of école",
+    "code": null,
+    "name": "ÉCOLE REVOPS 123 \n CTO\t OF ÉCOLE"
+  },
+  {
+    "input": "\n CTO\t AI sAles école of AI \n CTO\t",
+    "code": null,
+    "name": "\n CTO\t AI SALES ÉCOLE OF AI \n CTO\t"
+  },
+  {
+    "input": "revops AI & SALES of \n CTO\t 123 and SALES",
+    "code": null,
+    "name": "REVOPS AI & SALES OF \n CTO\t 123 AND SALES"
+  },
+  {
+    "input": "AI of the and of",
+    "code": null,
+    "name": "AI OF THE AND OF"
+  },
+  {
+    "input": "& sAles 123 sAles école",
+    "code": null,
+    "name": "& SALES 123 SALES ÉCOLE"
+  },
+  {
+    "input": "123",
+    "code": null,
+    "name": "123"
+  },
+  {
+    "input": "& AI SALES",
+    "code": null,
+    "name": "& AI SALES"
+  },
+  {
+    "input": "école the SALES the of",
+    "code": null,
+    "name": "ÉCOLE THE SALES THE OF"
+  },
+  {
+    "input": "revops & of and SALES école SALES",
+    "code": null,
+    "name": "REVOPS & OF AND SALES ÉCOLE SALES"
+  },
+  {
+    "input": "& the \n CTO\t AI & SALES",
+    "code": null,
+    "name": "& THE \n CTO\t AI & SALES"
+  },
+  {
+    "input": "and",
+    "code": null,
+    "name": "AND"
+  },
+  {
+    "input": "sAles",
+    "code": null,
+    "name": "SALES"
+  },
+  {
+    "input": "& of \n CTO\t 123 & sAles & &",
+    "code": null,
+    "name": "& OF \n CTO\t 123 & SALES & &"
+  },
+  {
+    "input": "of",
+    "code": null,
+    "name": "OF"
+  },
+  {
+    "input": "& & école SALES",
+    "code": null,
+    "name": "& & ÉCOLE SALES"
+  },
+  {
+    "input": "SALES & école 123 123",
+    "code": null,
+    "name": "SALES & ÉCOLE 123 123"
+  },
+  {
+    "input": "école école \n CTO\t and of sAles",
+    "code": null,
+    "name": "ÉCOLE ÉCOLE \n CTO\t AND OF SALES"
+  },
+  {
+    "input": "& and and revops \n CTO\t of \n CTO\t",
+    "code": null,
+    "name": "& AND AND REVOPS \n CTO\t OF \n CTO\t"
+  },
+  {
+    "input": "the and SALES revops revops école revops \n CTO\t 123",
+    "code": null,
+    "name": "THE AND SALES REVOPS REVOPS ÉCOLE REVOPS \n CTO\t 123"
+  },
+  {
+    "input": "SALES \n CTO\t of revops 123 sAles AI the the",
+    "code": null,
+    "name": "SALES \n CTO\t OF REVOPS 123 SALES AI THE THE"
+  },
+  {
+    "input": "\n CTO\t and sAles revops \n CTO\t",
+    "code": null,
+    "name": "\n CTO\t AND SALES REVOPS \n CTO\t"
+  },
+  {
+    "input": "the 123 sAles école \n CTO\t the and",
+    "code": null,
+    "name": "THE 123 SALES ÉCOLE \n CTO\t THE AND"
+  },
+  {
+    "input": "AI AI \n CTO\t & SALES",
+    "code": null,
+    "name": "AI AI \n CTO\t & SALES"
+  },
+  {
+    "input": "& sAles école the revops",
+    "code": null,
+    "name": "& SALES ÉCOLE THE REVOPS"
+  },
+  {
+    "input": "and and 123",
+    "code": null,
+    "name": "AND AND 123"
+  },
+  {
+    "input": "école the 123 of sAles of",
+    "code": null,
+    "name": "ÉCOLE THE 123 OF SALES OF"
+  },
+  {
+    "input": "sAles \n CTO\t revops \n CTO\t \n CTO\t and",
+    "code": null,
+    "name": "SALES \n CTO\t REVOPS \n CTO\t \n CTO\t AND"
+  },
+  {
+    "input": "123 and the école and SALES",
+    "code": null,
+    "name": "123 AND THE ÉCOLE AND SALES"
+  },
+  {
+    "input": "\n CTO\t SALES &",
+    "code": null,
+    "name": "\n CTO\t SALES &"
+  },
+  {
+    "input": "école and 123 of sAles 123 \n CTO\t AI AI",
+    "code": null,
+    "name": "ÉCOLE AND 123 OF SALES 123 \n CTO\t AI AI"
+  },
+  {
+    "input": "SALES the AI 123 école AI",
+    "code": null,
+    "name": "SALES THE AI 123 ÉCOLE AI"
+  },
+  {
+    "input": "revops revops \n CTO\t sAles \n CTO\t sAles revops the 123",
+    "code": null,
+    "name": "REVOPS REVOPS \n CTO\t SALES \n CTO\t SALES REVOPS THE 123"
+  },
+  {
+    "input": "revops \n CTO\t SALES of & école",
+    "code": null,
+    "name": "REVOPS \n CTO\t SALES OF & ÉCOLE"
+  },
+  {
+    "input": "& and \n CTO\t revops",
+    "code": null,
+    "name": "& AND \n CTO\t REVOPS"
+  },
+  {
+    "input": "\n CTO\t 123 \n CTO\t",
+    "code": null,
+    "name": "\n CTO\t 123 \n CTO\t"
+  },
+  {
+    "input": "of revops \n CTO\t AI and \n CTO\t",
+    "code": null,
+    "name": "OF REVOPS \n CTO\t AI AND \n CTO\t"
+  },
+  {
+    "input": "and & AI SALES SALES SALES & SALES",
+    "code": null,
+    "name": "AND & AI SALES SALES SALES & SALES"
+  },
+  {
+    "input": "SALES \n CTO\t revops école",
+    "code": null,
+    "name": "SALES \n CTO\t REVOPS ÉCOLE"
+  },
+  {
+    "input": "& SALES the revops and &",
+    "code": null,
+    "name": "& SALES THE REVOPS AND &"
+  },
+  {
+    "input": "of and and SALES revops",
+    "code": null,
+    "name": "OF AND AND SALES REVOPS"
+  },
+  {
+    "input": "& \n CTO\t",
+    "code": null,
+    "name": "& \n CTO\t"
+  },
+  {
+    "input": "\n CTO\t \n CTO\t of of école revops école",
+    "code": null,
+    "name": "\n CTO\t \n CTO\t OF OF ÉCOLE REVOPS ÉCOLE"
+  },
+  {
+    "input": "123 \n CTO\t \n CTO\t AI the & the sAles",
+    "code": null,
+    "name": "123 \n CTO\t \n CTO\t AI THE & THE SALES"
+  },
+  {
+    "input": "of AI SALES AI \n CTO\t and",
+    "code": null,
+    "name": "OF AI SALES AI \n CTO\t AND"
+  },
+  {
+    "input": "AI",
+    "code": null,
+    "name": "AI"
+  },
+  {
+    "input": "AI",
+    "code": null,
+    "name": "AI"
+  },
+  {
+    "input": "the \n CTO\t école and 123 sAles & of école",
+    "code": null,
+    "name": "THE \n CTO\t ÉCOLE AND 123 SALES & OF ÉCOLE"
+  },
+  {
+    "input": "revops the 123 the and SALES",
+    "code": null,
+    "name": "REVOPS THE 123 THE AND SALES"
+  },
+  {
+    "input": "of the and the",
+    "code": null,
+    "name": "OF THE AND THE"
+  },
+  {
+    "input": "revops",
+    "code": null,
+    "name": "REVOPS"
+  },
+  {
+    "input": "SALES revops of \n CTO\t revops",
+    "code": null,
+    "name": "SALES REVOPS OF \n CTO\t REVOPS"
+  },
+  {
+    "input": "\n CTO\t",
+    "code": null,
+    "name": "\n CTO\t"
+  },
+  {
+    "input": "& 123",
+    "code": null,
+    "name": "& 123"
+  },
+  {
+    "input": "the sAles AI of 123 SALES école the of",
+    "code": null,
+    "name": "THE SALES AI OF 123 SALES ÉCOLE THE OF"
+  },
+  {
+    "input": "école & 123 \n CTO\t école of",
+    "code": null,
+    "name": "ÉCOLE & 123 \n CTO\t ÉCOLE OF"
+  },
+  {
+    "input": "revops",
+    "code": null,
+    "name": "REVOPS"
+  },
+  {
+    "input": "école of sAles école of of",
+    "code": null,
+    "name": "ÉCOLE OF SALES ÉCOLE OF OF"
+  },
+  {
+    "input": "AI & sAles revops",
+    "code": null,
+    "name": "AI & SALES REVOPS"
+  },
+  {
+    "input": "123 & and & the sAles revops revops",
+    "code": null,
+    "name": "123 & AND & THE SALES REVOPS REVOPS"
+  },
+  {
+    "input": "the SALES école sAles the & sAles",
+    "code": null,
+    "name": "THE SALES ÉCOLE SALES THE & SALES"
+  },
+  {
+    "input": "revops",
+    "code": null,
+    "name": "REVOPS"
+  },
+  {
+    "input": "the the the the &",
+    "code": null,
+    "name": "THE THE THE THE &"
+  },
+  {
+    "input": "of \n CTO\t école and école and",
+    "code": null,
+    "name": "OF \n CTO\t ÉCOLE AND ÉCOLE AND"
+  },
+  {
+    "input": "sAles 123 \n CTO\t the AI \n CTO\t",
+    "code": null,
+    "name": "SALES 123 \n CTO\t THE AI \n CTO\t"
+  },
+  {
+    "input": "the the SALES and the and 123 \n CTO\t the",
+    "code": null,
+    "name": "THE THE SALES AND THE AND 123 \n CTO\t THE"
+  },
+  {
+    "input": "123 123 123 the",
+    "code": null,
+    "name": "123 123 123 THE"
+  },
+  {
+    "input": "the and SALES & the",
+    "code": null,
+    "name": "THE AND SALES & THE"
+  },
+  {
+    "input": "\n CTO\t",
+    "code": null,
+    "name": "\n CTO\t"
+  },
+  {
+    "input": "and 123",
+    "code": null,
+    "name": "AND 123"
+  },
+  {
+    "input": "123 \n CTO\t of AI & AI sAles AI \n CTO\t",
+    "code": null,
+    "name": "123 \n CTO\t OF AI & AI SALES AI \n CTO\t"
+  },
+  {
+    "input": "SALES & of of 123",
+    "code": null,
+    "name": "SALES & OF OF 123"
+  },
+  {
+    "input": "123 SALES",
+    "code": null,
+    "name": "123 SALES"
+  },
+  {
+    "input": "école SALES and & of and",
+    "code": null,
+    "name": "ÉCOLE SALES AND & OF AND"
+  },
+  {
+    "input": "and of & 123 of SALES",
+    "code": null,
+    "name": "AND OF & 123 OF SALES"
+  },
+  {
+    "input": "\n CTO\t \n CTO\t of",
+    "code": null,
+    "name": "\n CTO\t \n CTO\t OF"
+  },
+  {
+    "input": "the revops école sAles \n CTO\t revops",
+    "code": null,
+    "name": "THE REVOPS ÉCOLE SALES \n CTO\t REVOPS"
+  },
+  {
+    "input": "the & revops and",
+    "code": null,
+    "name": "THE & REVOPS AND"
+  },
+  {
+    "input": "& AI école sAles",
+    "code": null,
+    "name": "& AI ÉCOLE SALES"
+  },
+  {
+    "input": "SALES école \n CTO\t & sAles \n CTO\t 123",
+    "code": null,
+    "name": "SALES ÉCOLE \n CTO\t & SALES \n CTO\t 123"
+  },
+  {
+    "input": "of SALES revops SALES SALES",
+    "code": null,
+    "name": "OF SALES REVOPS SALES SALES"
+  },
+  {
+    "input": "sAles école \n CTO\t 123 of \n CTO\t revops sAles",
+    "code": null,
+    "name": "SALES ÉCOLE \n CTO\t 123 OF \n CTO\t REVOPS SALES"
+  },
+  {
+    "input": "sAles AI 123",
+    "code": null,
+    "name": "SALES AI 123"
+  },
+  {
+    "input": "école the of revops AI SALES",
+    "code": null,
+    "name": "ÉCOLE THE OF REVOPS AI SALES"
+  },
+  {
+    "input": "\n CTO\t 123 and revops the",
+    "code": null,
+    "name": "\n CTO\t 123 AND REVOPS THE"
+  },
+  {
+    "input": "and",
+    "code": null,
+    "name": "AND"
+  },
+  {
+    "input": "SALES \n CTO\t and & & of SALES and sAles",
+    "code": null,
+    "name": "SALES \n CTO\t AND & & OF SALES AND SALES"
+  },
+  {
+    "input": "& & AI \n CTO\t the sAles \n CTO\t & \n CTO\t",
+    "code": null,
+    "name": "& & AI \n CTO\t THE SALES \n CTO\t & \n CTO\t"
+  },
+  {
+    "input": "SALES 123 the of and and revops",
+    "code": null,
+    "name": "SALES 123 THE OF AND AND REVOPS"
+  },
+  {
+    "input": "sAles SALES AI sAles",
+    "code": null,
+    "name": "SALES SALES AI SALES"
+  },
+  {
+    "input": "& école and \n CTO\t & école & SALES",
+    "code": null,
+    "name": "& ÉCOLE AND \n CTO\t & ÉCOLE & SALES"
+  },
+  {
+    "input": "of \n CTO\t 123 revops and and",
+    "code": null,
+    "name": "OF \n CTO\t 123 REVOPS AND AND"
+  },
+  {
+    "input": "& AI AI AI &",
+    "code": null,
+    "name": "& AI AI AI &"
+  },
+  {
+    "input": "\n CTO\t the \n CTO\t of sAles",
+    "code": null,
+    "name": "\n CTO\t THE \n CTO\t OF SALES"
+  },
+  {
+    "input": "revops AI of 123 & AI",
+    "code": null,
+    "name": "REVOPS AI OF 123 & AI"
+  },
+  {
+    "input": "of & the 123 & SALES of revops \n CTO\t",
+    "code": null,
+    "name": "OF & THE 123 & SALES OF REVOPS \n CTO\t"
+  },
+  {
+    "input": "école and SALES sAles 123 &",
+    "code": null,
+    "name": "ÉCOLE AND SALES SALES 123 &"
+  },
+  {
+    "input": "sAles 123 école and",
+    "code": null,
+    "name": "SALES 123 ÉCOLE AND"
+  },
+  {
+    "input": "123 sAles revops the sAles SALES 123 sAles the",
+    "code": null,
+    "name": "123 SALES REVOPS THE SALES SALES 123 SALES THE"
+  },
+  {
+    "input": "\n CTO\t revops the AI AI & sAles and the",
+    "code": null,
+    "name": "\n CTO\t REVOPS THE AI AI & SALES AND THE"
+  },
+  {
+    "input": "and & SALES école the revops & AI",
+    "code": null,
+    "name": "AND & SALES ÉCOLE THE REVOPS & AI"
+  },
+  {
+    "input": "and 123 \n CTO\t SALES \n CTO\t",
+    "code": null,
+    "name": "AND 123 \n CTO\t SALES \n CTO\t"
+  },
+  {
+    "input": "revops",
+    "code": null,
+    "name": "REVOPS"
+  },
+  {
+    "input": "\n CTO\t SALES SALES AI SALES école of AI of",
+    "code": null,
+    "name": "\n CTO\t SALES SALES AI SALES ÉCOLE OF AI OF"
+  },
+  {
+    "input": "AI \n CTO\t 123 and and 123 école école",
+    "code": null,
+    "name": "AI \n CTO\t 123 AND AND 123 ÉCOLE ÉCOLE"
+  },
+  {
+    "input": "& sAles AI and \n CTO\t \n CTO\t AI 123 sAles",
+    "code": null,
+    "name": "& SALES AI AND \n CTO\t \n CTO\t AI 123 SALES"
+  },
+  {
+    "input": "\n CTO\t revops SALES AI",
+    "code": null,
+    "name": "\n CTO\t REVOPS SALES AI"
+  },
+  {
+    "input": "&",
+    "code": null,
+    "name": "&"
+  },
+  {
+    "input": "AI 123 \n CTO\t sAles SALES",
+    "code": null,
+    "name": "AI 123 \n CTO\t SALES SALES"
+  },
+  {
+    "input": "& 123 AI the",
+    "code": null,
+    "name": "& 123 AI THE"
+  },
+  {
+    "input": "SALES 123 of",
+    "code": null,
+    "name": "SALES 123 OF"
+  },
+  {
+    "input": "of sAles AI and the sAles sAles of and",
+    "code": null,
+    "name": "OF SALES AI AND THE SALES SALES OF AND"
+  },
+  {
+    "input": "revops",
+    "code": null,
+    "name": "REVOPS"
+  },
+  {
+    "input": "SALES 123 123 école of",
+    "code": null,
+    "name": "SALES 123 123 ÉCOLE OF"
+  },
+  {
+    "input": "revops and &",
+    "code": null,
+    "name": "REVOPS AND &"
+  },
+  {
+    "input": "\n CTO\t of and",
+    "code": null,
+    "name": "\n CTO\t OF AND"
+  },
+  {
+    "input": "the of",
+    "code": null,
+    "name": "THE OF"
+  },
+  {
+    "input": "revops revops",
+    "code": null,
+    "name": "REVOPS REVOPS"
+  },
+  {
+    "input": "123 école the revops the \n CTO\t AI \n CTO\t",
+    "code": null,
+    "name": "123 ÉCOLE THE REVOPS THE \n CTO\t AI \n CTO\t"
+  },
+  {
+    "input": "123 of of SALES AI & SALES",
+    "code": null,
+    "name": "123 OF OF SALES AI & SALES"
+  },
+  {
+    "input": "the",
+    "code": null,
+    "name": "THE"
+  },
+  {
+    "input": "\n CTO\t",
+    "code": null,
+    "name": "\n CTO\t"
+  },
+  {
+    "input": "of AI & SALES revops the \n CTO\t & sAles",
+    "code": null,
+    "name": "OF AI & SALES REVOPS THE \n CTO\t & SALES"
+  },
+  {
+    "input": "\n CTO\t SALES the école",
+    "code": null,
+    "name": "\n CTO\t SALES THE ÉCOLE"
+  },
+  {
+    "input": "AI école",
+    "code": null,
+    "name": "AI ÉCOLE"
+  },
+  {
+    "input": "and AI sAles & the sAles",
+    "code": null,
+    "name": "AND AI SALES & THE SALES"
+  },
+  {
+    "input": "école SALES AI 123",
+    "code": null,
+    "name": "ÉCOLE SALES AI 123"
+  },
+  {
+    "input": "of sAles the the & école",
+    "code": null,
+    "name": "OF SALES THE THE & ÉCOLE"
+  },
+  {
+    "input": "SALES the SALES sAles & and",
+    "code": null,
+    "name": "SALES THE SALES SALES & AND"
+  },
+  {
+    "input": "école and and sAles & and école",
+    "code": null,
+    "name": "ÉCOLE AND AND SALES & AND ÉCOLE"
+  },
+  {
+    "input": "the 123 &",
+    "code": null,
+    "name": "THE 123 &"
+  },
+  {
+    "input": "and SALES of and & of",
+    "code": null,
+    "name": "AND SALES OF AND & OF"
+  },
+  {
+    "input": "& and \n CTO\t école revops",
+    "code": null,
+    "name": "& AND \n CTO\t ÉCOLE REVOPS"
+  },
+  {
+    "input": "123 \n CTO\t",
+    "code": null,
+    "name": "123 \n CTO\t"
+  },
+  {
+    "input": "AI revops revops AI &",
+    "code": null,
+    "name": "AI REVOPS REVOPS AI &"
+  },
+  {
+    "input": "& the revops revops",
+    "code": null,
+    "name": "& THE REVOPS REVOPS"
+  },
+  {
+    "input": "of the the sAles revops",
+    "code": null,
+    "name": "OF THE THE SALES REVOPS"
+  },
+  {
+    "input": "AI revops & & &",
+    "code": null,
+    "name": "AI REVOPS & & &"
+  },
+  {
+    "input": "123 SALES",
+    "code": null,
+    "name": "123 SALES"
+  },
+  {
+    "input": "the",
+    "code": null,
+    "name": "THE"
+  },
+  {
+    "input": "& of the \n CTO\t and",
+    "code": null,
+    "name": "& OF THE \n CTO\t AND"
+  },
+  {
+    "input": "revops & \n CTO\t",
+    "code": null,
+    "name": "REVOPS & \n CTO\t"
+  },
+  {
+    "input": "of AI &",
+    "code": null,
+    "name": "OF AI &"
+  },
+  {
+    "input": "& revops of of \n CTO\t revops and école revops",
+    "code": null,
+    "name": "& REVOPS OF OF \n CTO\t REVOPS AND ÉCOLE REVOPS"
+  },
+  {
+    "input": "revops 123 SALES AI",
+    "code": null,
+    "name": "REVOPS 123 SALES AI"
+  },
+  {
+    "input": "123 \n CTO\t & and AI &",
+    "code": null,
+    "name": "123 \n CTO\t & AND AI &"
+  },
+  {
+    "input": "\n CTO\t & & 123 & of",
+    "code": null,
+    "name": "\n CTO\t & & 123 & OF"
+  },
+  {
+    "input": "& SALES \n CTO\t AI",
+    "code": null,
+    "name": "& SALES \n CTO\t AI"
+  },
+  {
+    "input": "AI AI sAles 123",
+    "code": null,
+    "name": "AI AI SALES 123"
+  },
+  {
+    "input": "sAles sAles",
+    "code": null,
+    "name": "SALES SALES"
+  },
+  {
+    "input": "and SALES",
+    "code": null,
+    "name": "AND SALES"
+  },
+  {
+    "input": "AI and sAles the and",
+    "code": null,
+    "name": "AI AND SALES THE AND"
+  },
+  {
+    "input": "&",
+    "code": null,
+    "name": "&"
+  },
+  {
+    "input": "école and the \n CTO\t",
+    "code": null,
+    "name": "ÉCOLE AND THE \n CTO\t"
+  },
+  {
+    "input": "& AI the & revops sAles the the",
+    "code": null,
+    "name": "& AI THE & REVOPS SALES THE THE"
+  },
+  {
+    "input": "the SALES revops SALES the",
+    "code": null,
+    "name": "THE SALES REVOPS SALES THE"
+  },
+  {
+    "input": "école \n CTO\t of the and \n CTO\t",
+    "code": null,
+    "name": "ÉCOLE \n CTO\t OF THE AND \n CTO\t"
+  },
+  {
+    "input": "of \n CTO\t sAles sAles AI sAles and \n CTO\t",
+    "code": null,
+    "name": "OF \n CTO\t SALES SALES AI SALES AND \n CTO\t"
+  },
+  {
+    "input": "of the \n CTO\t \n CTO\t revops AI revops 123 123",
+    "code": null,
+    "name": "OF THE \n CTO\t \n CTO\t REVOPS AI REVOPS 123 123"
+  },
+  {
+    "input": "revops of 123 & 123 AI sAles",
+    "code": null,
+    "name": "REVOPS OF 123 & 123 AI SALES"
+  },
+  {
+    "input": "SALES and SALES and 123",
+    "code": null,
+    "name": "SALES AND SALES AND 123"
+  },
+  {
+    "input": "the 123 sAles and of & and \n CTO\t revops",
+    "code": null,
+    "name": "THE 123 SALES AND OF & AND \n CTO\t REVOPS"
+  },
+  {
+    "input": "and 123 école",
+    "code": null,
+    "name": "AND 123 ÉCOLE"
+  },
+  {
+    "input": "& 123 the & école",
+    "code": null,
+    "name": "& 123 THE & ÉCOLE"
+  },
+  {
+    "input": "\n CTO\t revops AI",
+    "code": null,
+    "name": "\n CTO\t REVOPS AI"
+  },
+  {
+    "input": "and 123 \n CTO\t",
+    "code": null,
+    "name": "AND 123 \n CTO\t"
+  },
+  {
+    "input": "SALES \n CTO\t",
+    "code": null,
+    "name": "SALES \n CTO\t"
+  },
+  {
+    "input": "sAles sAles",
+    "code": null,
+    "name": "SALES SALES"
+  },
+  {
+    "input": "revops école & and of of 123 SALES 123",
+    "code": null,
+    "name": "REVOPS ÉCOLE & AND OF OF 123 SALES 123"
+  },
+  {
+    "input": "école sAles &",
+    "code": null,
+    "name": "ÉCOLE SALES &"
+  },
+  {
+    "input": "of 123 the \n CTO\t 123",
+    "code": null,
+    "name": "OF 123 THE \n CTO\t 123"
+  },
+  {
+    "input": "AI & and SALES",
+    "code": null,
+    "name": "AI & AND SALES"
+  },
+  {
+    "input": "the of revops \n CTO\t SALES",
+    "code": null,
+    "name": "THE OF REVOPS \n CTO\t SALES"
+  },
+  {
+    "input": "123 of SALES",
+    "code": null,
+    "name": "123 OF SALES"
+  },
+  {
+    "input": "and revops 123 \n CTO\t and",
+    "code": null,
+    "name": "AND REVOPS 123 \n CTO\t AND"
+  },
+  {
+    "input": "SALES 123 SALES \n CTO\t sAles",
+    "code": null,
+    "name": "SALES 123 SALES \n CTO\t SALES"
+  },
+  {
+    "input": "AI revops AI sAles sAles 123",
+    "code": null,
+    "name": "AI REVOPS AI SALES SALES 123"
+  },
+  {
+    "input": "and sAles of the école",
+    "code": null,
+    "name": "AND SALES OF THE ÉCOLE"
+  },
+  {
+    "input": "\n CTO\t école the SALES AI école & revops &",
+    "code": null,
+    "name": "\n CTO\t ÉCOLE THE SALES AI ÉCOLE & REVOPS &"
+  },
+  {
+    "input": "sAles école école",
+    "code": null,
+    "name": "SALES ÉCOLE ÉCOLE"
+  },
+  {
+    "input": "of 123 123 AI of and sAles 123",
+    "code": null,
+    "name": "OF 123 123 AI OF AND SALES 123"
+  },
+  {
+    "input": "revops 123 revops école revops of of sAles",
+    "code": null,
+    "name": "REVOPS 123 REVOPS ÉCOLE REVOPS OF OF SALES"
+  },
+  {
+    "input": "revops and & revops and \n CTO\t revops école",
+    "code": null,
+    "name": "REVOPS AND & REVOPS AND \n CTO\t REVOPS ÉCOLE"
+  },
+  {
+    "input": "école and and 123 of",
+    "code": null,
+    "name": "ÉCOLE AND AND 123 OF"
+  },
+  {
+    "input": "of the 123 AI",
+    "code": null,
+    "name": "OF THE 123 AI"
+  },
+  {
+    "input": "SALES",
+    "code": null,
+    "name": "SALES"
+  },
+  {
+    "input": "\n CTO\t 123 sAles SALES sAles",
+    "code": null,
+    "name": "\n CTO\t 123 SALES SALES SALES"
+  },
+  {
+    "input": "SALES 123 AI 123 of revops \n CTO\t",
+    "code": null,
+    "name": "SALES 123 AI 123 OF REVOPS \n CTO\t"
+  },
+  {
+    "input": "revops 123 & SALES \n CTO\t",
+    "code": null,
+    "name": "REVOPS 123 & SALES \n CTO\t"
+  },
+  {
+    "input": "& SALES of AI école of the revops",
+    "code": null,
+    "name": "& SALES OF AI ÉCOLE OF THE REVOPS"
+  },
+  {
+    "input": "SALES & the 123 revops SALES the",
+    "code": null,
+    "name": "SALES & THE 123 REVOPS SALES THE"
+  },
+  {
+    "input": "revops école",
+    "code": null,
+    "name": "REVOPS ÉCOLE"
+  },
+  {
+    "input": "AI 123 école",
+    "code": null,
+    "name": "AI 123 ÉCOLE"
+  },
+  {
+    "input": "revops",
+    "code": null,
+    "name": "REVOPS"
+  },
+  {
+    "input": "AI & 123 & \n CTO\t 123 the and",
+    "code": null,
+    "name": "AI & 123 & \n CTO\t 123 THE AND"
+  },
+  {
+    "input": "SALES and",
+    "code": null,
+    "name": "SALES AND"
+  },
+  {
+    "input": "and the of AI école AI of SALES",
+    "code": null,
+    "name": "AND THE OF AI ÉCOLE AI OF SALES"
+  },
+  {
+    "input": "AI revops the the SALES AI SALES 123",
+    "code": null,
+    "name": "AI REVOPS THE THE SALES AI SALES 123"
+  },
+  {
+    "input": "revops AI SALES and the and sAles &",
+    "code": null,
+    "name": "REVOPS AI SALES AND THE AND SALES &"
+  },
+  {
+    "input": "\n CTO\t the of revops sAles revops the of",
+    "code": null,
+    "name": "\n CTO\t THE OF REVOPS SALES REVOPS THE OF"
+  },
+  {
+    "input": "123 école the \n CTO\t the the and",
+    "code": null,
+    "name": "123 ÉCOLE THE \n CTO\t THE THE AND"
+  },
+  {
+    "input": "and of AI sAles",
+    "code": null,
+    "name": "AND OF AI SALES"
+  },
+  {
+    "input": "revops of école",
+    "code": null,
+    "name": "REVOPS OF ÉCOLE"
+  },
+  {
+    "input": "the AI SALES the SALES SALES SALES",
+    "code": null,
+    "name": "THE AI SALES THE SALES SALES SALES"
+  },
+  {
+    "input": "AI of and \n CTO\t of",
+    "code": null,
+    "name": "AI OF AND \n CTO\t OF"
+  },
+  {
+    "input": "and & the \n CTO\t SALES and of &",
+    "code": null,
+    "name": "AND & THE \n CTO\t SALES AND OF &"
+  },
+  {
+    "input": "SALES SALES sAles revops AI",
+    "code": null,
+    "name": "SALES SALES SALES REVOPS AI"
+  },
+  {
+    "input": "of école sAles",
+    "code": null,
+    "name": "OF ÉCOLE SALES"
+  },
+  {
+    "input": "revops SALES the \n CTO\t of &",
+    "code": null,
+    "name": "REVOPS SALES THE \n CTO\t OF &"
+  },
+  {
+    "input": "sAles the sAles école école école AI and",
+    "code": null,
+    "name": "SALES THE SALES ÉCOLE ÉCOLE ÉCOLE AI AND"
+  },
+  {
+    "input": "the 123 & and SALES école",
+    "code": null,
+    "name": "THE 123 & AND SALES ÉCOLE"
+  },
+  {
+    "input": "\n CTO\t of école sAles",
+    "code": null,
+    "name": "\n CTO\t OF ÉCOLE SALES"
+  },
+  {
+    "input": "the école of sAles of école sAles école AI",
+    "code": null,
+    "name": "THE ÉCOLE OF SALES OF ÉCOLE SALES ÉCOLE AI"
+  },
+  {
+    "input": "sAles SALES",
+    "code": null,
+    "name": "SALES SALES"
+  },
+  {
+    "input": "123",
+    "code": null,
+    "name": "123"
+  },
+  {
+    "input": "of",
+    "code": null,
+    "name": "OF"
+  },
+  {
+    "input": "& & \n CTO\t of 123 & sAles 123 SALES",
+    "code": null,
+    "name": "& & \n CTO\t OF 123 & SALES 123 SALES"
+  },
+  {
+    "input": "& sAles of sAles AI of SALES",
+    "code": null,
+    "name": "& SALES OF SALES AI OF SALES"
+  },
+  {
+    "input": "école \n CTO\t the revops 123 123 SALES",
+    "code": null,
+    "name": "ÉCOLE \n CTO\t THE REVOPS 123 123 SALES"
+  },
+  {
+    "input": "AI",
+    "code": null,
+    "name": "AI"
+  },
+  {
+    "input": "123 the of \n CTO\t of",
+    "code": null,
+    "name": "123 THE OF \n CTO\t OF"
+  },
+  {
+    "input": "\n CTO\t \n CTO\t 123 revops",
+    "code": null,
+    "name": "\n CTO\t \n CTO\t 123 REVOPS"
+  },
+  {
+    "input": "\n CTO\t \n CTO\t revops 123 \n CTO\t",
+    "code": null,
+    "name": "\n CTO\t \n CTO\t REVOPS 123 \n CTO\t"
+  },
+  {
+    "input": "AI and",
+    "code": null,
+    "name": "AI AND"
+  },
+  {
+    "input": "and and",
+    "code": null,
+    "name": "AND AND"
+  },
+  {
+    "input": "& 123",
+    "code": null,
+    "name": "& 123"
+  },
+  {
+    "input": "AI",
+    "code": null,
+    "name": "AI"
+  },
+  {
+    "input": "the and & SALES revops the SALES revops",
+    "code": null,
+    "name": "THE AND & SALES REVOPS THE SALES REVOPS"
+  },
+  {
+    "input": "\n CTO\t of SALES \n CTO\t revops",
+    "code": null,
+    "name": "\n CTO\t OF SALES \n CTO\t REVOPS"
+  },
+  {
+    "input": "the of sAles revops sAles",
+    "code": null,
+    "name": "THE OF SALES REVOPS SALES"
+  },
+  {
+    "input": "sAles of and",
+    "code": null,
+    "name": "SALES OF AND"
+  },
+  {
+    "input": "of the",
+    "code": null,
+    "name": "OF THE"
+  },
+  {
+    "input": "the \n CTO\t \n CTO\t revops &",
+    "code": null,
+    "name": "THE \n CTO\t \n CTO\t REVOPS &"
+  },
+  {
+    "input": "and the école revops SALES & revops",
+    "code": null,
+    "name": "AND THE ÉCOLE REVOPS SALES & REVOPS"
+  },
+  {
+    "input": "AI",
+    "code": null,
+    "name": "AI"
+  },
+  {
+    "input": "123",
+    "code": null,
+    "name": "123"
+  },
+  {
+    "input": "and école of SALES SALES revops",
+    "code": null,
+    "name": "AND ÉCOLE OF SALES SALES REVOPS"
+  },
+  {
+    "input": "\n CTO\t & AI and école revops",
+    "code": null,
+    "name": "\n CTO\t & AI AND ÉCOLE REVOPS"
+  },
+  {
+    "input": "the école \n CTO\t 123 & &",
+    "code": null,
+    "name": "THE ÉCOLE \n CTO\t 123 & &"
+  },
+  {
+    "input": "école école sAles revops sAles of école",
+    "code": null,
+    "name": "ÉCOLE ÉCOLE SALES REVOPS SALES OF ÉCOLE"
+  },
+  {
+    "input": "123 sAles AI SALES sAles &",
+    "code": null,
+    "name": "123 SALES AI SALES SALES &"
+  },
+  {
+    "input": "revops",
+    "code": null,
+    "name": "REVOPS"
+  },
+  {
+    "input": "sAles sAles revops SALES & the revops",
+    "code": null,
+    "name": "SALES SALES REVOPS SALES & THE REVOPS"
+  },
+  {
+    "input": "123 the revops \n CTO\t of école and revops",
+    "code": null,
+    "name": "123 THE REVOPS \n CTO\t OF ÉCOLE AND REVOPS"
+  },
+  {
+    "input": "AI revops \n CTO\t the sAles revops",
+    "code": null,
+    "name": "AI REVOPS \n CTO\t THE SALES REVOPS"
+  },
+  {
+    "input": "sAles AI of revops",
+    "code": null,
+    "name": "SALES AI OF REVOPS"
+  },
+  {
+    "input": "SALES",
+    "code": null,
+    "name": "SALES"
+  },
+  {
+    "input": "école the",
+    "code": null,
+    "name": "ÉCOLE THE"
+  },
+  {
+    "input": "123 & école the and SALES & the",
+    "code": null,
+    "name": "123 & ÉCOLE THE AND SALES & THE"
+  },
+  {
+    "input": "& and 123 and",
+    "code": null,
+    "name": "& AND 123 AND"
+  },
+  {
+    "input": "école",
+    "code": null,
+    "name": "ÉCOLE"
+  },
+  {
+    "input": "\n CTO\t AI SALES AI of",
+    "code": null,
+    "name": "\n CTO\t AI SALES AI OF"
+  },
+  {
+    "input": "the revops \n CTO\t \n CTO\t école \n CTO\t & the \n CTO\t",
+    "code": null,
+    "name": "THE REVOPS \n CTO\t \n CTO\t ÉCOLE \n CTO\t & THE \n CTO\t"
+  },
+  {
+    "input": "sAles",
+    "code": null,
+    "name": "SALES"
+  },
+  {
+    "input": "123 SALES AI & AI of",
+    "code": null,
+    "name": "123 SALES AI & AI OF"
+  },
+  {
+    "input": "the revops revops \n CTO\t \n CTO\t 123 SALES the of",
+    "code": null,
+    "name": "THE REVOPS REVOPS \n CTO\t \n CTO\t 123 SALES THE OF"
+  },
+  {
+    "input": "the sAles AI & of",
+    "code": null,
+    "name": "THE SALES AI & OF"
+  },
+  {
+    "input": "and école and and of",
+    "code": null,
+    "name": "AND ÉCOLE AND AND OF"
+  },
+  {
+    "input": "SALES and sAles and AI",
+    "code": null,
+    "name": "SALES AND SALES AND AI"
+  },
+  {
+    "input": "& and AI AI SALES",
+    "code": null,
+    "name": "& AND AI AI SALES"
+  },
+  {
+    "input": "sAles école and revops of and revops",
+    "code": null,
+    "name": "SALES ÉCOLE AND REVOPS OF AND REVOPS"
+  },
+  {
+    "input": "and AI \n CTO\t 123",
+    "code": null,
+    "name": "AND AI \n CTO\t 123"
+  },
+  {
+    "input": "SALES \n CTO\t AI école &",
+    "code": null,
+    "name": "SALES \n CTO\t AI ÉCOLE &"
+  },
+  {
+    "input": "the",
+    "code": null,
+    "name": "THE"
+  },
+  {
+    "input": "\n CTO\t sAles",
+    "code": null,
+    "name": "\n CTO\t SALES"
+  },
+  {
+    "input": "AI of sAles \n CTO\t",
+    "code": null,
+    "name": "AI OF SALES \n CTO\t"
+  },
+  {
+    "input": "\n CTO\t and sAles",
+    "code": null,
+    "name": "\n CTO\t AND SALES"
+  },
+  {
+    "input": "école 123",
+    "code": null,
+    "name": "ÉCOLE 123"
+  },
+  {
+    "input": "\n CTO\t and SALES SALES & of SALES",
+    "code": null,
+    "name": "\n CTO\t AND SALES SALES & OF SALES"
+  },
+  {
+    "input": "and the revops 123 SALES",
+    "code": null,
+    "name": "AND THE REVOPS 123 SALES"
+  },
+  {
+    "input": "of revops the of",
+    "code": null,
+    "name": "OF REVOPS THE OF"
+  },
+  {
+    "input": "& SALES & revops",
+    "code": null,
+    "name": "& SALES & REVOPS"
+  },
+  {
+    "input": "revops 123 sAles of 123 and",
+    "code": null,
+    "name": "REVOPS 123 SALES OF 123 AND"
+  },
+  {
+    "input": "\n CTO\t 123 the of and revops of",
+    "code": null,
+    "name": "\n CTO\t 123 THE OF AND REVOPS OF"
+  },
+  {
+    "input": "123 and AI the sAles sAles \n CTO\t &",
+    "code": null,
+    "name": "123 AND AI THE SALES SALES \n CTO\t &"
+  },
+  {
+    "input": "\n CTO\t of sAles sAles SALES and école",
+    "code": null,
+    "name": "\n CTO\t OF SALES SALES SALES AND ÉCOLE"
+  },
+  {
+    "input": "123 of 123 école the école sAles",
+    "code": null,
+    "name": "123 OF 123 ÉCOLE THE ÉCOLE SALES"
+  },
+  {
+    "input": "the AI sAles revops revops revops & sAles école",
+    "code": null,
+    "name": "THE AI SALES REVOPS REVOPS REVOPS & SALES ÉCOLE"
+  },
+  {
+    "input": "123 SALES",
+    "code": null,
+    "name": "123 SALES"
+  },
+  {
+    "input": "of SALES \n CTO\t",
+    "code": null,
+    "name": "OF SALES \n CTO\t"
+  },
+  {
+    "input": "sAles of AI and",
+    "code": null,
+    "name": "SALES OF AI AND"
+  },
+  {
+    "input": "SALES of revops and",
+    "code": null,
+    "name": "SALES OF REVOPS AND"
+  },
+  {
+    "input": "SALES SALES revops école",
+    "code": null,
+    "name": "SALES SALES REVOPS ÉCOLE"
+  },
+  {
+    "input": "école & sAles",
+    "code": null,
+    "name": "ÉCOLE & SALES"
+  },
+  {
+    "input": "école and école and 123 \n CTO\t",
+    "code": null,
+    "name": "ÉCOLE AND ÉCOLE AND 123 \n CTO\t"
+  },
+  {
+    "input": "\n CTO\t sAles &",
+    "code": null,
+    "name": "\n CTO\t SALES &"
+  },
+  {
+    "input": "of",
+    "code": null,
+    "name": "OF"
+  },
+  {
+    "input": "&",
+    "code": null,
+    "name": "&"
+  },
+  {
+    "input": "of the & the SALES école",
+    "code": null,
+    "name": "OF THE & THE SALES ÉCOLE"
+  },
+  {
+    "input": "revops of",
+    "code": null,
+    "name": "REVOPS OF"
+  },
+  {
+    "input": "the \n CTO\t AI SALES & of",
+    "code": null,
+    "name": "THE \n CTO\t AI SALES & OF"
+  },
+  {
+    "input": "école revops AI 123 AI revops école revops",
+    "code": null,
+    "name": "ÉCOLE REVOPS AI 123 AI REVOPS ÉCOLE REVOPS"
+  },
+  {
+    "input": "SALES and",
+    "code": null,
+    "name": "SALES AND"
+  },
+  {
+    "input": "sAles SALES",
+    "code": null,
+    "name": "SALES SALES"
+  },
+  {
+    "input": "123 and \n CTO\t AI école &",
+    "code": null,
+    "name": "123 AND \n CTO\t AI ÉCOLE &"
+  },
+  {
+    "input": "revops",
+    "code": null,
+    "name": "REVOPS"
+  },
+  {
+    "input": "and AI revops the 123",
+    "code": null,
+    "name": "AND AI REVOPS THE 123"
+  },
+  {
+    "input": "of & and sAles SALES SALES AI",
+    "code": null,
+    "name": "OF & AND SALES SALES SALES AI"
+  },
+  {
+    "input": "123 \n CTO\t of revops 123 école",
+    "code": null,
+    "name": "123 \n CTO\t OF REVOPS 123 ÉCOLE"
+  },
+  {
+    "input": "AI of revops of & of",
+    "code": null,
+    "name": "AI OF REVOPS OF & OF"
+  },
+  {
+    "input": "the école revops sAles of",
+    "code": null,
+    "name": "THE ÉCOLE REVOPS SALES OF"
+  },
+  {
+    "input": "the &",
+    "code": null,
+    "name": "THE &"
+  },
+  {
+    "input": "sAles 123",
+    "code": null,
+    "name": "SALES 123"
+  },
+  {
+    "input": "of sAles école of & école \n CTO\t",
+    "code": null,
+    "name": "OF SALES ÉCOLE OF & ÉCOLE \n CTO\t"
+  }
+]

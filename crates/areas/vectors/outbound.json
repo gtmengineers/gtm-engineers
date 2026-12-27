@@ -1,0 +1,2880 @@
+{
+ "versions": [
+  {
+   "in": "{Hi|Hello|Hey} {{first_name}},",
+   "out": [
+    "Hi {{first_name}},",
+    "Hello {{first_name}},",
+    "Hey {{first_name}},"
+   ],
+   "cap3": [
+    "Hi {{first_name}},",
+    "Hello {{first_name}},",
+    "Hey {{first_name}},"
+   ],
+   "has": true
+  },
+  {
+   "in": "Plain text",
+   "out": [
+    "Plain text"
+   ],
+   "cap3": [
+    "Plain text"
+   ],
+   "has": false
+  },
+  {
+   "in": "{a|b} and {c|d|e}",
+   "out": [
+    "a and c",
+    "a and d",
+    "a and e",
+    "b and c",
+    "b and d",
+    "b and e"
+   ],
+   "cap3": [
+    "a and c",
+    "a and d",
+    "a and e"
+   ],
+   "has": true
+  },
+  {
+   "in": "{{company}} {x|y}",
+   "out": [
+    "{{company}} x",
+    "{{company}} y"
+   ],
+   "cap3": [
+    "{{company}} x",
+    "{{company}} y"
+   ],
+   "has": true
+  },
+  {
+   "in": "{only}",
+   "out": [
+    "only"
+   ],
+   "cap3": [
+    "only"
+   ],
+   "has": false
+  },
+  {
+   "in": "{a|{b|c}}",
+   "out": [
+    "a",
+    "b",
+    "c"
+   ],
+   "cap3": [
+    "a",
+    "b",
+    "c"
+   ],
+   "has": true
+  },
+  {
+   "in": "Nested {one|two} {{first_name}} {three|four|five|six}",
+   "out": [
+    "Nested one {{first_name}} three",
+    "Nested one {{first_name}} four",
+    "Nested one {{first_name}} five",
+    "Nested one {{first_name}} six",
+    "Nested two {{first_name}} three",
+    "Nested two {{first_name}} four",
+    "Nested two {{first_name}} five",
+    "Nested two {{first_name}} six"
+   ],
+   "cap3": [
+    "Nested one {{first_name}} three",
+    "Nested one {{first_name}} four",
+    "Nested one {{first_name}} five"
+   ],
+   "has": true
+  },
+  {
+   "in": "",
+   "out": [],
+   "cap3": [],
+   "has": false
+  },
+  {
+   "in": "{|empty}",
+   "out": [
+    "empty"
+   ],
+   "cap3": [
+    "empty"
+   ],
+   "has": true
+  },
+  {
+   "in": "Short {a|b|c|d|e|f|g|h|i|j} {k|l|m|n|o|p|q|r|s|t} {u|v|w|x}",
+   "out": [
+    "Short a k u",
+    "Short a k v",
+    "Short a k w",
+    "Short a k x",
+    "Short a l u",
+    "Short a l v",
+    "Short a l w",
+    "Short a l x",
+    "Short a m u",
+    "Short a m v",
+    "Short a m w",
+    "Short a m x",
+    "Short a n u",
+    "Short a n v",
+    "Short a n w",
+    "Short a n x",
+    "Short a o u",
+    "Short a o v",
+    "Short a o w",
+    "Short a o x",
+    "Short a p u",
+    "Short a p v",
+    "Short a p w",
+    "Short a p x",
+    "Short a q u",
+    "Short a q v",
+    "Short a q w",
+    "Short a q x",
+    "Short a r u",
+    "Short a r v",
+    "Short a r w",
+    "Short a r x",
+    "Short a s u",
+    "Short a s v",
+    "Short a s w",
+    "Short a s x",
+    "Short a t u",
+    "Short a t v",
+    "Short a t w",
+    "Short a t x",
+    "Short b k u",
+    "Short b k v",
+    "Short b k w",
+    "Short b k x",
+    "Short b l u",
+    "Short b l v",
+    "Short b l w",
+    "Short b l x",
+    "Short b m u",
+    "Short b m v",
+    "Short b m w",
+    "Short b m x",
+    "Short b n u",
+    "Short b n v",
+    "Short b n w",
+    "Short b n x",
+    "Short b o u",
+    "Short b o v",
+    "Short b o w",
+    "Short b o x",
+    "Short b p u",
+    "Short b p v",
+    "Short b p w",
+    "Short b p x",
+    "Short b q u",
+    "Short b q v",
+    "Short b q w",
+    "Short b q x",
+    "Short b r u",
+    "Short b r v",
+    "Short b r w",
+    "Short b r x",
+    "Short b s u",
+    "Short b s v",
+    "Short b s w",
+    "Short b s x",
+    "Short b t u",
+    "Short b t v",
+    "Short b t w",
+    "Short b t x",
+    "Short c k u",
+    "Short c k v",
+    "Short c k w",
+    "Short c k x",
+    "Short c l u",
+    "Short c l v",
+    "Short c l w",
+    "Short c l x",
+    "Short c m u",
+    "Short c m v",
+    "Short c m w",
+    "Short c m x",
+    "Short c n u",
+    "Short c n v",
+    "Short c n w",
+    "Short c n x",
+    "Short c o u",
+    "Short c o v",
+    "Short c o w",
+    "Short c o x",
+    "Short c p u",
+    "Short c p v",
+    "Short c p w",
+    "Short c p x",
+    "Short c q u",
+    "Short c q v",
+    "Short c q w",
+    "Short c q x",
+    "Short c r u",
+    "Short c r v",
+    "Short c r w",
+    "Short c r x",
+    "Short c s u",
+    "Short c s v",
+    "Short c s w",
+    "Short c s x",
+    "Short c t u",
+    "Short c t v",
+    "Short c t w",
+    "Short c t x",
+    "Short d k u",
+    "Short d k v",
+    "Short d k w",
+    "Short d k x",
+    "Short d l u",
+    "Short d l v",
+    "Short d l w",
+    "Short d l x",
+    "Short d m u",
+    "Short d m v",
+    "Short d m w",
+    "Short d m x",
+    "Short d n u",
+    "Short d n v",
+    "Short d n w",
+    "Short d n x",
+    "Short d o u",
+    "Short d o v",
+    "Short d o w",
+    "Short d o x",
+    "Short d p u",
+    "Short d p v",
+    "Short d p w",
+    "Short d p x",
+    "Short d q u",
+    "Short d q v",
+    "Short d q w",
+    "Short d q x",
+    "Short d r u",
+    "Short d r v",
+    "Short d r w",
+    "Short d r x",
+    "Short d s u",
+    "Short d s v",
+    "Short d s w",
+    "Short d s x",
+    "Short d t u",
+    "Short d t v",
+    "Short d t w",
+    "Short d t x",
+    "Short e k u",
+    "Short e k v",
+    "Short e k w",
+    "Short e k x",
+    "Short e l u",
+    "Short e l v",
+    "Short e l w",
+    "Short e l x",
+    "Short e m u",
+    "Short e m v",
+    "Short e m w",
+    "Short e m x",
+    "Short e n u",
+    "Short e n v",
+    "Short e n w",
+    "Short e n x",
+    "Short e o u",
+    "Short e o v",
+    "Short e o w",
+    "Short e o x",
+    "Short e p u",
+    "Short e p v",
+    "Short e p w",
+    "Short e p x",
+    "Short e q u",
+    "Short e q v",
+    "Short e q w",
+    "Short e q x",
+    "Short e r u",
+    "Short e r v",
+    "Short e r w",
+    "Short e r x",
+    "Short e s u",
+    "Short e s v",
+    "Short e s w",
+    "Short e s x",
+    "Short e t u",
+    "Short e t v",
+    "Short e t w",
+    "Short e t x"
+   ],
+   "cap3": [
+    "Short a k u",
+    "Short a k v",
+    "Short a k w"
+   ],
+   "has": true
+  }
+ ],
+ "picks": {
+  "sets": {
+   "subject": "{Quick question|A thought|{{company}} contracts}",
+   "greeting": "{Hi|Hello} {{first_name}},",
+   "cta": "{Worth a look?|Open to seeing it?}",
+   "signoff": "{Best|Thanks},\n{{sendingAccountFirstName}}",
+   "ps": "",
+   "optout": "{Not for you? Just say so.|Reply stop and I won't write again.}",
+   "followup": "{Bumping this up.|Any thoughts?|Circling back.}"
+  },
+  "seeds": [
+   "row-0-",
+   "row-1-x",
+   "row-2-xx",
+   "row-3-xxx",
+   "row-4-xxxx",
+   "row-5-xxxxx",
+   "row-6-xxxxxx",
+   "row-7-xxxxxxx",
+   "row-8-xxxxxxxx"
+  ],
+  "picks": [
+   {
+    "subject": 0,
+    "greeting": 0,
+    "cta": 1,
+    "signoff": 1,
+    "optout": 0,
+    "followup": 0
+   },
+   {
+    "subject": 1,
+    "greeting": 1,
+    "cta": 0,
+    "signoff": 0,
+    "optout": 1,
+    "followup": 1
+   },
+   {
+    "subject": 2,
+    "greeting": 0,
+    "cta": 1,
+    "signoff": 2,
+    "optout": 0,
+    "followup": 2
+   },
+   {
+    "subject": 1,
+    "greeting": 1,
+    "cta": 0,
+    "signoff": 0,
+    "optout": 1,
+    "followup": 1
+   },
+   {
+    "subject": 2,
+    "greeting": 0,
+    "cta": 1,
+    "signoff": 2,
+    "optout": 0,
+    "followup": 2
+   },
+   {
+    "subject": 0,
+    "greeting": 1,
+    "cta": 0,
+    "signoff": 1,
+    "optout": 1,
+    "followup": 0
+   },
+   {
+    "subject": 0,
+    "greeting": 0,
+    "cta": 1,
+    "signoff": 2,
+    "optout": 0,
+    "followup": 0
+   },
+   {
+    "subject": 1,
+    "greeting": 1,
+    "cta": 0,
+    "signoff": 0,
+    "optout": 1,
+    "followup": 1
+   },
+   {
+    "subject": 2,
+    "greeting": 0,
+    "cta": 1,
+    "signoff": 1,
+    "optout": 0,
+    "followup": 2
+   }
+  ],
+  "counts": {
+   "subject": [
+    3,
+    3,
+    3
+   ],
+   "greeting": [
+    5,
+    4
+   ],
+   "cta": [
+    4,
+    5
+   ],
+   "signoff": [
+    3,
+    3,
+    3
+   ],
+   "ps": [],
+   "optout": [
+    5,
+    4
+   ],
+   "followup": [
+    3,
+    3,
+    3
+   ]
+  },
+  "resolved": [
+   {
+    "subject": "Quick question",
+    "greeting": "Hi {{first_name}},",
+    "cta": "Open to seeing it?",
+    "signoff": "Thanks,",
+    "ps": "",
+    "optout": "Not for you? Just say so.",
+    "followup": "Bumping this up."
+   },
+   {
+    "subject": "A thought",
+    "greeting": "Hello {{first_name}},",
+    "cta": "Worth a look?",
+    "signoff": "Best,",
+    "ps": "",
+    "optout": "Reply stop and I won't write again.",
+    "followup": "Any thoughts?"
+   },
+   {
+    "subject": "{{company}} contracts",
+    "greeting": "Hi {{first_name}},",
+    "cta": "Open to seeing it?",
+    "signoff": "{{sendingAccountFirstName}}",
+    "ps": "",
+    "optout": "Not for you? Just say so.",
+    "followup": "Circling back."
+   },
+   {
+    "subject": "A thought",
+    "greeting": "Hello {{first_name}},",
+    "cta": "Worth a look?",
+    "signoff": "Best,",
+    "ps": "",
+    "optout": "Reply stop and I won't write again.",
+    "followup": "Any thoughts?"
+   },
+   {
+    "subject": "{{company}} contracts",
+    "greeting": "Hi {{first_name}},",
+    "cta": "Open to seeing it?",
+    "signoff": "{{sendingAccountFirstName}}",
+    "ps": "",
+    "optout": "Not for you? Just say so.",
+    "followup": "Circling back."
+   },
+   {
+    "subject": "Quick question",
+    "greeting": "Hello {{first_name}},",
+    "cta": "Worth a look?",
+    "signoff": "Thanks,",
+    "ps": "",
+    "optout": "Reply stop and I won't write again.",
+    "followup": "Bumping this up."
+   },
+   {
+    "subject": "Quick question",
+    "greeting": "Hi {{first_name}},",
+    "cta": "Open to seeing it?",
+    "signoff": "{{sendingAccountFirstName}}",
+    "ps": "",
+    "optout": "Not for you? Just say so.",
+    "followup": "Bumping this up."
+   },
+   {
+    "subject": "A thought",
+    "greeting": "Hello {{first_name}},",
+    "cta": "Worth a look?",
+    "signoff": "Best,",
+    "ps": "",
+    "optout": "Reply stop and I won't write again.",
+    "followup": "Any thoughts?"
+   },
+   {
+    "subject": "{{company}} contracts",
+    "greeting": "Hi {{first_name}},",
+    "cta": "Open to seeing it?",
+    "signoff": "Thanks,",
+    "ps": "",
+    "optout": "Not for you? Just say so.",
+    "followup": "Circling back."
+   }
+  ],
+  "variants": [
+   "A",
+   "B",
+   "C",
+   "C",
+   "B",
+   "A",
+   "C",
+   "A",
+   "B"
+  ],
+  "used": {
+   "A": 3,
+   "B": 3,
+   "C": 3
+  }
+ },
+ "overlap": [
+  1,
+  0.4375,
+  0,
+  0.5,
+  0,
+  0.4375,
+  1,
+  0,
+  0.5384615384615384,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0.5,
+  0.5384615384615384,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "texts": [
+  "We help legal teams sign contracts in two days. It saves hours every week.",
+  "We help legal teams sign contracts in two days. Your team is hiring.",
+  "Totally different words here! Nothing shared?",
+  "We help legal teams sign contracts in two days.\nAnother line",
+  "Short."
+ ],
+ "repeated": [
+  {
+   "sentence": "we help legal teams sign contracts in two days",
+   "count": 3,
+   "share": 0.6
+  }
+ ],
+ "uses": [
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "words": [
+  14,
+  13,
+  6,
+  11,
+  1,
+  3,
+  0,
+  3
+ ],
+ "unfilled": [
+  true,
+  false,
+  true,
+  true,
+  true,
+  false
+ ],
+ "emails": [
+  {
+   "e": {
+    "subject": "Quick question",
+    "body": "Hi Ana,\n\nWe help legal teams sign contracts in two days.\n\nWorth a look?\n\nBest,\n{{sendingAccountFirstName}}\n\nNot for you? Just say so.",
+    "followup": "Bumping this up.",
+    "words": 14,
+    "optout": "Not for you? Just say so."
+   },
+   "soft": [
+    {
+     "check": "length",
+     "level": "flag",
+     "text": "14 words, under 25"
+    }
+   ],
+   "hard": [
+    {
+     "check": "length",
+     "level": "flag",
+     "text": "14 words, under 25"
+    },
+    {
+     "check": "cta",
+     "level": "flag",
+     "text": "The ask reads soft; this variant's is hard"
+    }
+   ]
+  },
+  {
+   "e": {
+    "subject": "FREE!!! Act now, guaranteed results",
+    "body": "Hi {{first_name}}, [Company] is {great|good}. Click here 😀 to buy now. Free for a short call this week?",
+    "followup": "",
+    "words": 90,
+    "optout": ""
+   },
+   "soft": [
+    {
+     "check": "length",
+     "level": "flag",
+     "text": "90 words, over 75"
+    },
+    {
+     "check": "subject",
+     "level": "flag",
+     "text": "Subject 5 words, keep to 1–3"
+    },
+    {
+     "check": "subject",
+     "level": "flag",
+     "text": "Subject has a number, emoji, \"free\" or \"guarantee\""
+    },
+    {
+     "check": "placeholders",
+     "level": "block",
+     "text": "Unfilled placeholder in the email"
+    },
+    {
+     "check": "spam",
+     "level": "flag",
+     "text": "Spam words in the email: click here, buy now"
+    },
+    {
+     "check": "optout",
+     "level": "block",
+     "text": "No opt-out line"
+    },
+    {
+     "check": "followup",
+     "level": "block",
+     "text": "No follow-up"
+    }
+   ],
+   "hard": [
+    {
+     "check": "length",
+     "level": "flag",
+     "text": "90 words, over 75"
+    },
+    {
+     "check": "subject",
+     "level": "flag",
+     "text": "Subject 5 words, keep to 1–3"
+    },
+    {
+     "check": "subject",
+     "level": "flag",
+     "text": "Subject has a number, emoji, \"free\" or \"guarantee\""
+    },
+    {
+     "check": "placeholders",
+     "level": "block",
+     "text": "Unfilled placeholder in the email"
+    },
+    {
+     "check": "spam",
+     "level": "flag",
+     "text": "Spam words in the email: click here, buy now"
+    },
+    {
+     "check": "cta",
+     "level": "flag",
+     "text": "The ask reads soft; this variant's is hard"
+    },
+    {
+     "check": "optout",
+     "level": "block",
+     "text": "No opt-out line"
+    },
+    {
+     "check": "followup",
+     "level": "block",
+     "text": "No follow-up"
+    }
+   ]
+  },
+  {
+   "e": {
+    "subject": "re: your contracts at acme corp and the many other things we could talk about today",
+    "body": "Hello there. We worked with Acme Legal. PS one more thing",
+    "followup": "Any thoughts?",
+    "words": 40,
+    "optout": "Reply stop."
+   },
+   "soft": [
+    {
+     "check": "subject",
+     "level": "flag",
+     "text": "Subject 16 words, keep to 1–3"
+    },
+    {
+     "check": "optout",
+     "level": "block",
+     "text": "No opt-out line"
+    },
+    {
+     "check": "names",
+     "level": "block",
+     "text": "Names Acme Legal without OK to name"
+    }
+   ],
+   "hard": [
+    {
+     "check": "subject",
+     "level": "flag",
+     "text": "Subject 16 words, keep to 1–3"
+    },
+    {
+     "check": "cta",
+     "level": "flag",
+     "text": "The ask reads soft; this variant's is hard"
+    },
+    {
+     "check": "optout",
+     "level": "block",
+     "text": "No opt-out line"
+    }
+   ]
+  }
+ ],
+ "subjects": [
+  {
+   "in": "Quick question",
+   "out": []
+  },
+  {
+   "in": "RE: hello",
+   "out": []
+  },
+  {
+   "in": "Free money!!!",
+   "out": [
+    {
+     "check": "subject",
+     "level": "flag",
+     "text": "Subject has a number, emoji, \"free\" or \"guarantee\""
+    }
+   ]
+  },
+  {
+   "in": "a b c d e f g h i j",
+   "out": [
+    {
+     "check": "subject",
+     "level": "flag",
+     "text": "Subject 10 words, keep to 1–3"
+    }
+   ]
+  },
+  {
+   "in": "{{company}} and you",
+   "out": []
+  },
+  {
+   "in": "",
+   "out": [
+    {
+     "check": "subject",
+     "level": "flag",
+     "text": "Subject 0 words, keep to 1–3"
+    }
+   ]
+  }
+ ],
+ "sets": [
+  {
+   "sets": {
+    "subject": "{Quick question|A thought|{{company}} contracts}",
+    "greeting": "{Hi|Hello} {{first_name}},",
+    "cta": "{Worth a look?|Open to seeing it?}",
+    "signoff": "{Best|Thanks},\n{{sendingAccountFirstName}}",
+    "ps": "",
+    "optout": "{Not for you? Just say so.|Reply stop and I won't write again.}",
+    "followup": "{Bumping this up.|Any thoughts?|Circling back.}"
+   },
+   "unnamed": [],
+   "ps": false,
+   "out": {
+    "subject": [
+     "3 versions, needs 5+"
+    ],
+    "greeting": [
+     "2 versions, needs 3+"
+    ],
+    "cta": [
+     "2 versions, needs 5+"
+    ],
+    "optout": [
+     "2 versions, needs 5+"
+    ],
+    "followup": [
+     "3 versions, needs 5+"
+    ]
+   },
+   "n": 5
+  },
+  {
+   "sets": {
+    "subject": "{Acme Legal saved 3 days|Hi}",
+    "greeting": "{Hi|Hello} {{first_name}},",
+    "cta": "Free for a call this week?",
+    "signoff": "{Best|Thanks},\n{{sendingAccountFirstName}}",
+    "ps": "",
+    "optout": "{Not for you? Just say so.|Reply stop and I won't write again.}",
+    "followup": "{Bumping this up.|Any thoughts?|Circling back.}"
+   },
+   "unnamed": [
+    "Acme Legal"
+   ],
+   "ps": true,
+   "out": {
+    "subject": [
+     "2 versions, needs 5+",
+     "“Acme Legal saved 3 days”: 5 words, keep to 1–3",
+     "“Acme Legal saved 3 days”: has a number, emoji, \"free\" or \"guarantee\"",
+     "“Acme Legal saved 3 days”: names Acme Legal without OK to name"
+    ],
+    "greeting": [
+     "2 versions, needs 3+"
+    ],
+    "cta": [
+     "1 version, needs 5+"
+    ],
+    "ps": [
+     "0 versions, needs 5+"
+    ],
+    "optout": [
+     "2 versions, needs 5+"
+    ],
+    "followup": [
+     "3 versions, needs 5+"
+    ]
+   },
+   "n": 9
+  },
+  {
+   "sets": {
+    "subject": "",
+    "greeting": "",
+    "cta": "",
+    "signoff": "",
+    "ps": "",
+    "optout": "",
+    "followup": ""
+   },
+   "unnamed": [],
+   "ps": false,
+   "out": {
+    "subject": [
+     "0 versions, needs 5+"
+    ],
+    "greeting": [
+     "0 versions, needs 3+"
+    ],
+    "cta": [
+     "0 versions, needs 5+"
+    ],
+    "signoff": [
+     "0 versions, needs 3+"
+    ],
+    "optout": [
+     "0 versions, needs 5+"
+    ],
+    "followup": [
+     "0 versions, needs 5+"
+    ]
+   },
+   "n": 6
+  }
+ ],
+ "assemble": [
+  {
+   "in": {
+    "subject": "S",
+    "greeting": "Hi Ana,",
+    "middle": "We help.",
+    "cta": "Worth a look?",
+    "signoff": "Best,\n{{sendingAccountFirstName}}",
+    "ps": "PS one thing",
+    "optout": "Reply stop.",
+    "followup": "Bump."
+   },
+   "out": {
+    "subject": "S",
+    "body": "Hi Ana,\n\nWe help.\n\nWorth a look?\n\nBest,\n{{sendingAccountFirstName}}\n\nPS one thing\n\nReply stop.",
+    "followup": "Bump."
+   },
+   "words": 10
+  },
+  {
+   "in": {
+    "subject": "S",
+    "greeting": "",
+    "middle": "M",
+    "cta": "",
+    "signoff": "",
+    "ps": "",
+    "optout": "",
+    "followup": ""
+   },
+   "out": {
+    "subject": "S",
+    "body": "M",
+    "followup": ""
+   },
+   "words": 1
+  }
+ ],
+ "available": [
+  {
+   "in": {
+    "proof": true,
+    "asset": true,
+    "type": "front_end",
+    "guarantee": true,
+    "pain": true,
+    "signal": true
+   },
+   "out": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "in": {
+    "proof": false,
+    "asset": false,
+    "type": "asset",
+    "guarantee": false,
+    "pain": false,
+    "signal": true
+   },
+   "out": [
+    5,
+    6
+   ]
+  },
+  {
+   "in": {
+    "proof": true,
+    "asset": false,
+    "type": "free_sample",
+    "guarantee": false,
+    "pain": true,
+    "signal": false
+   },
+   "out": [
+    2,
+    4
+   ]
+  }
+ ],
+ "signals": [
+  {
+   "raw": "Hiring a head of operations, posted 3 days ago",
+   "co": "Acme",
+   "out": "Acme is hiring a head of operations days ago"
+  },
+  {
+   "raw": "Raised Series B (Oct 2026)",
+   "co": "Acme",
+   "out": "Acme raised Series B"
+  },
+  {
+   "raw": "Moved to Globex · New role",
+   "co": "Globex",
+   "out": "you moved to Globex"
+  },
+  {
+   "raw": "",
+   "co": "Acme",
+   "out": ""
+  },
+  {
+   "raw": "Acme is hiring 3 lawyers.",
+   "co": "Acme",
+   "out": "Acme is hiring 3 lawyers"
+  },
+  {
+   "raw": "Opened a new office in Austin",
+   "co": "Initech",
+   "out": "Opened a new office in Austin"
+  }
+ ],
+ "facts": [
+  {
+   "company": "Acme",
+   "title": "Head of Operations",
+   "signal": "Hiring a head of operations",
+   "promise": "We cut contract review time in half.",
+   "proof": "a law firm cut review time by 40%"
+  },
+  {
+   "company": "",
+   "promise": "Contracts signed in two days",
+   "signal": ""
+  },
+  {
+   "company": "Globex",
+   "title": "Legal Counsel",
+   "promise": "we help teams close faster",
+   "proof": null,
+   "signal": "Raised Series B"
+  }
+ ],
+ "mocks": [
+  {
+   "f": 1,
+   "facts": 0,
+   "attempt": 0,
+   "shorter": false,
+   "avoid": [],
+   "out": "Companies such as Acme tend to ask how a law firm cut review time by 40%. There's a write-up for head of operationss, five minutes to read."
+  },
+  {
+   "f": 1,
+   "facts": 0,
+   "attempt": 1,
+   "shorter": false,
+   "avoid": [
+    "Companies such as Acme tend to ask how a law firm cut review time by 40%. There's a write-up for head of operationss, five minutes to read."
+   ],
+   "out": "Groups like Acme often ask how a law firm cut review time by 40%. We wrote it up for head of operationss, step by step."
+  },
+  {
+   "f": 1,
+   "facts": 0,
+   "attempt": 2,
+   "shorter": true,
+   "avoid": [],
+   "out": "Teams like Acme often ask how a law firm cut review time by 40%. It's written up for head of operationss, numbers included."
+  },
+  {
+   "f": 1,
+   "facts": 1,
+   "attempt": 0,
+   "shorter": false,
+   "avoid": [],
+   "out": "Companies such as your team tend to ask how a similar team got there. There's a write-up for ops leads, five minutes to read."
+  },
+  {
+   "f": 1,
+   "facts": 1,
+   "attempt": 1,
+   "shorter": false,
+   "avoid": [
+    "Companies such as your team tend to ask how a similar team got there. There's a write-up for ops leads, five minutes to read."
+   ],
+   "out": "Teams like your team usually ask how a similar team got there. We wrote it up for ops leads, step by step."
+  },
+  {
+   "f": 1,
+   "facts": 1,
+   "attempt": 2,
+   "shorter": true,
+   "avoid": [],
+   "out": "Teams like your team tend to ask how a similar team got there. It's written up for ops leads, numbers included."
+  },
+  {
+   "f": 1,
+   "facts": 2,
+   "attempt": 0,
+   "shorter": false,
+   "avoid": [],
+   "out": "Teams like Globex often ask how a similar team got there. It's written up for legal counsels, five minutes to read."
+  },
+  {
+   "f": 1,
+   "facts": 2,
+   "attempt": 1,
+   "shorter": false,
+   "avoid": [
+    "Teams like Globex often ask how a similar team got there. It's written up for legal counsels, five minutes to read."
+   ],
+   "out": "Companies such as Globex usually ask how a similar team got there. There's a write-up for legal counsels, step by step."
+  },
+  {
+   "f": 1,
+   "facts": 2,
+   "attempt": 2,
+   "shorter": true,
+   "avoid": [],
+   "out": "Teams like Globex often ask how a similar team got there. There's a write-up for legal counsels, numbers included."
+  },
+  {
+   "f": 2,
+   "facts": 0,
+   "attempt": 0,
+   "shorter": false,
+   "avoid": [],
+   "out": "One idea for Acme. We can cut contract review time in half, you judge it."
+  },
+  {
+   "f": 2,
+   "facts": 0,
+   "attempt": 1,
+   "shorter": false,
+   "avoid": [
+    "One idea for Acme. We can cut contract review time in half, you judge it."
+   ],
+   "out": "A small offer for Acme. Happy to cut contract review time in half to show it works."
+  },
+  {
+   "f": 2,
+   "facts": 0,
+   "attempt": 2,
+   "shorter": true,
+   "avoid": [],
+   "out": "Something for Acme. We can cut contract review time in half."
+  },
+  {
+   "f": 2,
+   "facts": 1,
+   "attempt": 0,
+   "shorter": false,
+   "avoid": [],
+   "out": "One idea for your team. We can contracts signed in two days, you judge it."
+  },
+  {
+   "f": 2,
+   "facts": 1,
+   "attempt": 1,
+   "shorter": false,
+   "avoid": [
+    "One idea for your team. We can contracts signed in two days, you judge it."
+   ],
+   "out": "A small offer for your team. Happy to contracts signed in two days to show it works."
+  },
+  {
+   "f": 2,
+   "facts": 1,
+   "attempt": 2,
+   "shorter": true,
+   "avoid": [],
+   "out": "Something for your team, briefly. We'd contracts signed in two days."
+  },
+  {
+   "f": 2,
+   "facts": 2,
+   "attempt": 0,
+   "shorter": false,
+   "avoid": [],
+   "out": "A small offer for Globex, briefly. We'd help teams close faster, you judge it."
+  },
+  {
+   "f": 2,
+   "facts": 2,
+   "attempt": 1,
+   "shorter": false,
+   "avoid": [
+    "A small offer for Globex, briefly. We'd help teams close faster, you judge it."
+   ],
+   "out": "One idea for Globex. Happy to help teams close faster to show it works."
+  },
+  {
+   "f": 2,
+   "facts": 2,
+   "attempt": 2,
+   "shorter": true,
+   "avoid": [],
+   "out": "Something for Globex, briefly. We'd help teams close faster."
+  },
+  {
+   "f": 3,
+   "facts": 0,
+   "attempt": 0,
+   "shorter": false,
+   "avoid": [],
+   "out": "One promise for Acme. We cut contract review time in half, and if we miss, Acme doesn't pay."
+  },
+  {
+   "f": 3,
+   "facts": 0,
+   "attempt": 1,
+   "shorter": false,
+   "avoid": [
+    "One promise for Acme. We cut contract review time in half, and if we miss, Acme doesn't pay."
+   ],
+   "out": "A straight offer for Acme, no fine print. We cut contract review time in half, and if it doesn't land, you owe nothing."
+  },
+  {
+   "f": 3,
+   "facts": 0,
+   "attempt": 2,
+   "shorter": true,
+   "avoid": [],
+   "out": "One promise for Acme. We cut contract review time in half, and if we miss, you owe nothing."
+  },
+  {
+   "f": 3,
+   "facts": 1,
+   "attempt": 0,
+   "shorter": false,
+   "avoid": [],
+   "out": "One promise for your team. We contracts signed in two days, and if we miss, your team doesn't pay."
+  },
+  {
+   "f": 3,
+   "facts": 1,
+   "attempt": 1,
+   "shorter": false,
+   "avoid": [
+    "One promise for your team. We contracts signed in two days, and if we miss, your team doesn't pay."
+   ],
+   "out": "A straight offer for your team, no fine print. We contracts signed in two days, and if it doesn't land, you owe nothing."
+  },
+  {
+   "f": 3,
+   "facts": 1,
+   "attempt": 2,
+   "shorter": true,
+   "avoid": [],
+   "out": "One promise for your team. We contracts signed in two days, and if we miss, you owe nothing."
+  },
+  {
+   "f": 3,
+   "facts": 2,
+   "attempt": 0,
+   "shorter": false,
+   "avoid": [],
+   "out": "Simple terms for Globex, no fine print. We help teams close faster, and if it doesn't land, Globex doesn't pay."
+  },
+  {
+   "f": 3,
+   "facts": 2,
+   "attempt": 1,
+   "shorter": false,
+   "avoid": [
+    "Simple terms for Globex, no fine print. We help teams close faster, and if it doesn't land, Globex doesn't pay."
+   ],
+   "out": "A plain deal for Globex. We help teams close faster, and if we miss, you owe nothing."
+  },
+  {
+   "f": 3,
+   "facts": 2,
+   "attempt": 2,
+   "shorter": true,
+   "avoid": [],
+   "out": "Simple terms for Globex. We help teams close faster, and if we miss, Globex doesn't pay."
+  },
+  {
+   "f": 4,
+   "facts": 0,
+   "attempt": 0,
+   "shorter": false,
+   "avoid": [],
+   "out": "Is Acme still handling contracts over email? We fix that: cut contract review time in half."
+  },
+  {
+   "f": 4,
+   "facts": 0,
+   "attempt": 1,
+   "shorter": false,
+   "avoid": [
+    "Is Acme still handling contracts over email? We fix that: cut contract review time in half."
+   ],
+   "out": "Does Acme still track renewals by hand? Our team can cut contract review time in half so it stops."
+  },
+  {
+   "f": 4,
+   "facts": 0,
+   "attempt": 2,
+   "shorter": true,
+   "avoid": [],
+   "out": "Is Acme still handling this by hand? We cut contract review time in half."
+  },
+  {
+   "f": 4,
+   "facts": 1,
+   "attempt": 0,
+   "shorter": false,
+   "avoid": [],
+   "out": "Does your team still chase contracts over email? We fix that: contracts signed in two days."
+  },
+  {
+   "f": 4,
+   "facts": 1,
+   "attempt": 1,
+   "shorter": false,
+   "avoid": [
+    "Does your team still chase contracts over email? We fix that: contracts signed in two days."
+   ],
+   "out": "Is your team still chasing renewals over email? Our team can contracts signed in two days so it stops."
+  },
+  {
+   "f": 4,
+   "facts": 1,
+   "attempt": 2,
+   "shorter": true,
+   "avoid": [],
+   "out": "Is your team still tracking this over email? We contracts signed in two days."
+  },
+  {
+   "f": 4,
+   "facts": 2,
+   "attempt": 0,
+   "shorter": false,
+   "avoid": [],
+   "out": "Is Globex still handling renewals by hand? Our team can help teams close faster instead."
+  },
+  {
+   "f": 4,
+   "facts": 2,
+   "attempt": 1,
+   "shorter": false,
+   "avoid": [
+    "Is Globex still handling renewals by hand? Our team can help teams close faster instead."
+   ],
+   "out": "Does Globex still track this over email? We help teams close faster so it stops."
+  },
+  {
+   "f": 4,
+   "facts": 2,
+   "attempt": 2,
+   "shorter": true,
+   "avoid": [],
+   "out": "Does Globex still track renewals by hand? We help teams close faster."
+  },
+  {
+   "f": 5,
+   "facts": 0,
+   "attempt": 0,
+   "shorter": false,
+   "avoid": [],
+   "out": "Read that Acme is hiring a head of operations. That often piles onto the head of operations, so we cut contract review time in half."
+  },
+  {
+   "f": 5,
+   "facts": 0,
+   "attempt": 1,
+   "shorter": false,
+   "avoid": [
+    "Read that Acme is hiring a head of operations. That often piles onto the head of operations, so we cut contract review time in half."
+   ],
+   "out": "Noticed Acme is hiring a head of operations. It tends to stretch the head of operations at Acme, which is why we cut contract review time in half."
+  },
+  {
+   "f": 5,
+   "facts": 0,
+   "attempt": 2,
+   "shorter": true,
+   "avoid": [],
+   "out": "Spotted that Acme is hiring a head of operations. That often piles onto the head of operations; we cut contract review time in half."
+  },
+  {
+   "f": 5,
+   "facts": 1,
+   "attempt": 0,
+   "shorter": false,
+   "avoid": [],
+   "out": "Had a look at your team recently. That often piles onto the ops lead, so we contracts signed in two days."
+  },
+  {
+   "f": 5,
+   "facts": 1,
+   "attempt": 1,
+   "shorter": false,
+   "avoid": [
+    "Had a look at your team recently. That often piles onto the ops lead, so we contracts signed in two days."
+   ],
+   "out": "Spent a minute on your team this week. That usually lands on the ops lead, which is why we contracts signed in two days."
+  },
+  {
+   "f": 5,
+   "facts": 1,
+   "attempt": 2,
+   "shorter": true,
+   "avoid": [],
+   "out": "Looked into your team today. That often piles onto the ops lead; we contracts signed in two days."
+  },
+  {
+   "f": 5,
+   "facts": 2,
+   "attempt": 0,
+   "shorter": false,
+   "avoid": [],
+   "out": "Saw that Globex raised Series B. That often piles onto the legal counsel at Globex, so we help teams close faster."
+  },
+  {
+   "f": 5,
+   "facts": 2,
+   "attempt": 1,
+   "shorter": false,
+   "avoid": [
+    "Saw that Globex raised Series B. That often piles onto the legal counsel at Globex, so we help teams close faster."
+   ],
+   "out": "Noticed Globex raised Series B. It tends to stretch the legal counsel, which is why we help teams close faster."
+  },
+  {
+   "f": 5,
+   "facts": 2,
+   "attempt": 2,
+   "shorter": true,
+   "avoid": [],
+   "out": "Saw that Globex raised Series B. It tends to stretch the legal counsel; we help teams close faster."
+  },
+  {
+   "f": 6,
+   "facts": 0,
+   "attempt": 0,
+   "shorter": false,
+   "avoid": [],
+   "out": "With Acme is hiring a head of operations, things move fast. Teams like Acme often cut contract review time in half next."
+  },
+  {
+   "f": 6,
+   "facts": 0,
+   "attempt": 1,
+   "shorter": false,
+   "avoid": [
+    "With Acme is hiring a head of operations, things move fast. Teams like Acme often cut contract review time in half next."
+   ],
+   "out": "After Acme is hiring a head of operations, the next quarter gets busy. Firms like Acme tend to cut contract review time in half then."
+  },
+  {
+   "f": 6,
+   "facts": 0,
+   "attempt": 2,
+   "shorter": true,
+   "avoid": [],
+   "out": "After Acme is hiring a head of operations, timing matters. Firms like Acme often cut contract review time in half then."
+  },
+  {
+   "f": 6,
+   "facts": 1,
+   "attempt": 0,
+   "shorter": false,
+   "avoid": [],
+   "out": "your team looks busy lately. Companies like your team often contracts signed in two days next."
+  },
+  {
+   "f": 6,
+   "facts": 1,
+   "attempt": 1,
+   "shorter": false,
+   "avoid": [
+    "your team looks busy lately. Companies like your team often contracts signed in two days next."
+   ],
+   "out": "your team seems to be growing this year. Teams like your team tend to contracts signed in two days early."
+  },
+  {
+   "f": 6,
+   "facts": 1,
+   "attempt": 2,
+   "shorter": true,
+   "avoid": [],
+   "out": "your team seems busy lately. Teams like your team usually contracts signed in two days then."
+  },
+  {
+   "f": 6,
+   "facts": 2,
+   "attempt": 0,
+   "shorter": false,
+   "avoid": [],
+   "out": "After Globex raised Series B, the next quarter gets busy. Firms like Globex tend to help teams close faster next."
+  },
+  {
+   "f": 6,
+   "facts": 2,
+   "attempt": 1,
+   "shorter": false,
+   "avoid": [
+    "After Globex raised Series B, the next quarter gets busy. Firms like Globex tend to help teams close faster next."
+   ],
+   "out": "Following Globex raised Series B, things move fast. Companies like Globex usually help teams close faster early."
+  },
+  {
+   "f": 6,
+   "facts": 2,
+   "attempt": 2,
+   "shorter": true,
+   "avoid": [],
+   "out": "Following Globex raised Series B, timing matters. Teams like Globex usually help teams close faster next."
+  }
+ ],
+ "prompts": [
+  {
+   "f": 1,
+   "o": {
+    "promise": "Contracts signed in two days",
+    "type": "front_end",
+    "asset": null,
+    "proof": null,
+    "cta": "soft",
+    "avoid": [],
+    "reasons": []
+   },
+   "out": "Write the personal middle of one cold email, framework \"Lead magnet + case study\": One line tying their situation to a named result from the proof, then offer the asset (case study, playbook, video) as the reason to reply.\n\nThe offer: Contracts signed in two days.\n\n1 to 3 sentences, 15 to 30 words. No greeting, no ask, no sign-off, no PS: those are added after. No em or en dashes, no exclamation marks, no flattery, nothing invented beyond the facts. Vary sentence structure; never start with \"I hope\" or \"I noticed\".\n\nReply as JSON: {\"text\": \"...\"}"
+  },
+  {
+   "f": 2,
+   "o": {
+    "promise": "Contracts signed in two days",
+    "type": "front_end",
+    "asset": "https://x.com/guide",
+    "proof": "a law firm cut review time by 40%",
+    "cta": "soft",
+    "avoid": [],
+    "reasons": []
+   },
+   "out": "Write the personal middle of one cold email, framework \"One-liner free offer + PS proof\": One or two short lines: what you'll do for them free or cheap, in the buyer's words. The proof goes in the PS, not here.\n\nThe offer: Contracts signed in two days (asset: https://x.com/guide).\n\n1 to 3 sentences, 15 to 30 words. No greeting, no ask, no sign-off, no PS: those are added after. No em or en dashes, no exclamation marks, no flattery, nothing invented beyond the facts. Vary sentence structure; never start with \"I hope\" or \"I noticed\".\n\nReply as JSON: {\"text\": \"...\"}"
+  },
+  {
+   "f": 3,
+   "o": {
+    "promise": "Contracts signed in two days",
+    "type": "front_end",
+    "asset": null,
+    "proof": "a law firm cut review time by 40%",
+    "cta": "soft",
+    "avoid": [
+     "We help teams."
+    ],
+    "reasons": []
+   },
+   "out": "Write the personal middle of one cold email, framework \"Direct offer + guarantee\": State the promised outcome plainly and the risk reversal (what happens if it doesn't work). No hype.\n\nThe offer: Contracts signed in two days. Proof you may use: a law firm cut review time by 40%.\n\n1 to 3 sentences, 15 to 30 words. No greeting, no ask, no sign-off, no PS: those are added after. No em or en dashes, no exclamation marks, no flattery, nothing invented beyond the facts. Vary sentence structure; never start with \"I hope\" or \"I noticed\".\n\nIt must read differently from these emails already written for the same campaign:\n- We help teams.\n\nReply as JSON: {\"text\": \"...\"}"
+  },
+  {
+   "f": 4,
+   "o": {
+    "promise": "Contracts signed in two days",
+    "type": "front_end",
+    "asset": "https://x.com/guide",
+    "proof": null,
+    "cta": "soft",
+    "avoid": [],
+    "reasons": [
+     "Too long",
+     "Names a client"
+    ]
+   },
+   "out": "Write the personal middle of one cold email, framework \"Pain question + solution + PS proof\": Open with a short question about a pain this kind of company has, then one line on how it's solved. Proof goes in the PS.\n\nThe offer: Contracts signed in two days (asset: https://x.com/guide).\n\n1 to 3 sentences, 15 to 30 words. No greeting, no ask, no sign-off, no PS: those are added after. No em or en dashes, no exclamation marks, no flattery, nothing invented beyond the facts. Vary sentence structure; never start with \"I hope\" or \"I noticed\".\n\nThe last version failed these checks, fix them: Too long; Names a client.\n\nReply as JSON: {\"text\": \"...\"}"
+  },
+  {
+   "f": 5,
+   "o": {
+    "promise": "Contracts signed in two days",
+    "type": "front_end",
+    "asset": null,
+    "proof": "a law firm cut review time by 40%",
+    "cta": "soft",
+    "avoid": [],
+    "reasons": []
+   },
+   "out": "Write the personal middle of one cold email, framework \"Touchpoint + observed issue\": Mention one specific thing you noticed about them (from the facts), the issue it usually causes, and the offer in one line.\n\nThe offer: Contracts signed in two days. Proof you may use: a law firm cut review time by 40%.\n\n1 to 3 sentences, 15 to 30 words. No greeting, no ask, no sign-off, no PS: those are added after. No em or en dashes, no exclamation marks, no flattery, nothing invented beyond the facts. Vary sentence structure; never start with \"I hope\" or \"I noticed\".\n\nReply as JSON: {\"text\": \"...\"}"
+  },
+  {
+   "f": 6,
+   "o": {
+    "promise": "Contracts signed in two days",
+    "type": "front_end",
+    "asset": "https://x.com/guide",
+    "proof": "a law firm cut review time by 40%",
+    "cta": "soft",
+    "avoid": [],
+    "reasons": []
+   },
+   "out": "Write the personal middle of one cold email, framework \"Market insight\": Lead with the signal (funding, news, hiring, job change) and what companies at that moment usually need next, then the offer.\n\nThe offer: Contracts signed in two days (asset: https://x.com/guide). Proof you may use: a law firm cut review time by 40%.\n\n1 to 3 sentences, 15 to 30 words. No greeting, no ask, no sign-off, no PS: those are added after. No em or en dashes, no exclamation marks, no flattery, nothing invented beyond the facts. Vary sentence structure; never start with \"I hope\" or \"I noticed\".\n\nReply as JSON: {\"text\": \"...\"}"
+  }
+ ],
+ "scores": [
+  {
+   "type": "front_end",
+   "a": {},
+   "out": {
+    "offer": null,
+    "market": null,
+    "bracket": null
+   }
+  },
+  {
+   "type": "front_end",
+   "a": {
+    "saturation": "low",
+    "demand": "generation",
+    "different": "clearly",
+    "guarantee": true
+   },
+   "out": {
+    "offer": 10,
+    "market": 8,
+    "bracket": "better than 1 per 750"
+   }
+  },
+  {
+   "type": "front_end",
+   "a": {
+    "saturation": "high",
+    "demand": "capture",
+    "different": "same"
+   },
+   "out": {
+    "offer": 4,
+    "market": 2,
+    "bracket": "1 per 3,000+"
+   }
+  },
+  {
+   "type": "front_end",
+   "a": {
+    "saturation": "some",
+    "demand": "generation",
+    "different": "somewhat"
+   },
+   "out": {
+    "offer": 8,
+    "market": 5,
+    "bracket": "1 per 750–1,500"
+   }
+  },
+  {
+   "type": "asset",
+   "a": {},
+   "out": {
+    "offer": null,
+    "market": null,
+    "bracket": null
+   }
+  },
+  {
+   "type": "asset",
+   "a": {
+    "saturation": "low",
+    "demand": "generation",
+    "different": "clearly",
+    "guarantee": true
+   },
+   "out": {
+    "offer": 10,
+    "market": 8,
+    "bracket": "better than 1 per 750"
+   }
+  },
+  {
+   "type": "asset",
+   "a": {
+    "saturation": "high",
+    "demand": "capture",
+    "different": "same"
+   },
+   "out": {
+    "offer": 3,
+    "market": 2,
+    "bracket": "1 per 3,000+"
+   }
+  },
+  {
+   "type": "asset",
+   "a": {
+    "saturation": "some",
+    "demand": "generation",
+    "different": "somewhat"
+   },
+   "out": {
+    "offer": 7,
+    "market": 5,
+    "bracket": "1 per 750–1,500"
+   }
+  },
+  {
+   "type": "free_sample",
+   "a": {},
+   "out": {
+    "offer": null,
+    "market": null,
+    "bracket": null
+   }
+  },
+  {
+   "type": "free_sample",
+   "a": {
+    "saturation": "low",
+    "demand": "generation",
+    "different": "clearly",
+    "guarantee": true
+   },
+   "out": {
+    "offer": 10,
+    "market": 8,
+    "bracket": "better than 1 per 750"
+   }
+  },
+  {
+   "type": "free_sample",
+   "a": {
+    "saturation": "high",
+    "demand": "capture",
+    "different": "same"
+   },
+   "out": {
+    "offer": 4,
+    "market": 2,
+    "bracket": "1 per 3,000+"
+   }
+  },
+  {
+   "type": "free_sample",
+   "a": {
+    "saturation": "some",
+    "demand": "generation",
+    "different": "somewhat"
+   },
+   "out": {
+    "offer": 8,
+    "market": 5,
+    "bracket": "1 per 750–1,500"
+   }
+  }
+ ],
+ "proofs": [
+  {
+   "in": null,
+   "out": null
+  },
+  {
+   "in": {
+    "client": "Acme Legal",
+    "kind": "a law firm",
+    "result": "cut review time by 40%",
+    "ok_to_name": true
+   },
+   "out": "Acme Legal cut review time by 40%"
+  },
+  {
+   "in": {
+    "client": "Acme",
+    "kind": "accounting firm",
+    "result": "saved 3 days a month",
+    "ok_to_name": false
+   },
+   "out": "an accounting firm saved 3 days a month"
+  },
+  {
+   "in": {
+    "client": "X",
+    "kind": "",
+    "result": "closed 2x faster.",
+    "ok_to_name": false
+   },
+   "out": "a client closed 2x faster"
+  },
+  {
+   "in": {
+    "client": "Y",
+    "kind": "The insurer",
+    "result": "",
+    "ok_to_name": false
+   },
+   "out": "an insurer"
+  }
+ ],
+ "limits": [
+  {
+   "in": null,
+   "out": {
+    "min_contacts": 100,
+    "bounce": 0.03,
+    "fit": 0.5,
+    "spam_reply": 0.005,
+    "low_reply": 0.01,
+    "positive_share": 0.25,
+    "meetings_share": 0.3,
+    "slow_minutes": 240,
+    "pcpl_good": 500,
+    "pcpl_broken": 1000,
+    "pcpl_judge": 2000,
+    "circle_days": 42
+   }
+  },
+  {
+   "in": {
+    "pcpl_good": 300,
+    "bounce": "0.05",
+    "nope": 1,
+    "min_contacts": -5
+   },
+   "out": {
+    "min_contacts": 100,
+    "bounce": 0.05,
+    "fit": 0.5,
+    "spam_reply": 0.005,
+    "low_reply": 0.01,
+    "positive_share": 0.25,
+    "meetings_share": 0.3,
+    "slow_minutes": 240,
+    "pcpl_good": 300,
+    "pcpl_broken": 1000,
+    "pcpl_judge": 2000,
+    "circle_days": 42
+   }
+  },
+  {
+   "in": {
+    "pcpl_broken": 800
+   },
+   "out": {
+    "min_contacts": 100,
+    "bounce": 0.03,
+    "fit": 0.5,
+    "spam_reply": 0.005,
+    "low_reply": 0.01,
+    "positive_share": 0.25,
+    "meetings_share": 0.3,
+    "slow_minutes": 240,
+    "pcpl_good": 500,
+    "pcpl_broken": 800,
+    "pcpl_judge": 2000,
+    "circle_days": 42
+   }
+  }
+ ],
+ "diag": [
+  {
+   "in": {
+    "contacts": 40,
+    "replies": 0,
+    "positive": 0,
+    "bounces": 0,
+    "meetings": 0
+   },
+   "limits": null,
+   "out": {
+    "step": null,
+    "title": "Too early to tell",
+    "why": "40 emailed so far; judged after 100",
+    "fix": null,
+    "pcpl": null,
+    "band": null,
+    "worst": null
+   }
+  },
+  {
+   "in": {
+    "contacts": 40,
+    "replies": 0,
+    "positive": 0,
+    "bounces": 0,
+    "meetings": 0
+   },
+   "limits": {
+    "pcpl_good": 300,
+    "bounce": "0.05",
+    "nope": 1,
+    "min_contacts": -5
+   },
+   "out": {
+    "step": null,
+    "title": "Too early to tell",
+    "why": "40 emailed so far; judged after 100",
+    "fix": null,
+    "pcpl": null,
+    "band": null,
+    "worst": null
+   }
+  },
+  {
+   "in": {
+    "contacts": 40,
+    "replies": 0,
+    "positive": 0,
+    "bounces": 0,
+    "meetings": 0
+   },
+   "limits": {
+    "pcpl_broken": 800
+   },
+   "out": {
+    "step": null,
+    "title": "Too early to tell",
+    "why": "40 emailed so far; judged after 100",
+    "fix": null,
+    "pcpl": null,
+    "band": null,
+    "worst": null
+   }
+  },
+  {
+   "in": {
+    "contacts": 1200,
+    "emails": 2400,
+    "replies": 30,
+    "positive": 4,
+    "bounces": 90,
+    "meetings": 1,
+    "groups": [
+     {
+      "key": "p1",
+      "name": "Hiring",
+      "contacts": 800,
+      "positive": 1,
+      "bounces": 70,
+      "emails": 1600,
+      "href": "/outbound/plays/p1"
+     },
+     {
+      "key": "p2",
+      "name": "Funding",
+      "contacts": 400,
+      "positive": 3,
+      "emails": 800
+     }
+    ]
+   },
+   "limits": null,
+   "out": {
+    "step": "list",
+    "title": "The list",
+    "why": "3.8% bounced (keep under 3%): the list or its emails are bad",
+    "fix": {
+     "label": "Check the emails in Hiring",
+     "href": "/outbound/plays/p1"
+    },
+    "pcpl": 300,
+    "band": "good",
+    "worst": {
+     "name": "Hiring",
+     "pcpl": 800,
+     "band": "okay"
+    }
+   }
+  },
+  {
+   "in": {
+    "contacts": 1200,
+    "emails": 2400,
+    "replies": 30,
+    "positive": 4,
+    "bounces": 90,
+    "meetings": 1,
+    "groups": [
+     {
+      "key": "p1",
+      "name": "Hiring",
+      "contacts": 800,
+      "positive": 1,
+      "bounces": 70,
+      "emails": 1600,
+      "href": "/outbound/plays/p1"
+     },
+     {
+      "key": "p2",
+      "name": "Funding",
+      "contacts": 400,
+      "positive": 3,
+      "emails": 800
+     }
+    ]
+   },
+   "limits": {
+    "pcpl_good": 300,
+    "bounce": "0.05",
+    "nope": 1,
+    "min_contacts": -5
+   },
+   "out": {
+    "step": "offer",
+    "title": "The offer",
+    "why": "2.5% reply, but only 13% of replies are positive (1 per 300)",
+    "fix": {
+     "label": "Rework your offer",
+     "href": "/outbound/settings?tab=offer"
+    },
+    "pcpl": 300,
+    "band": "okay",
+    "worst": {
+     "name": "Hiring",
+     "pcpl": 800,
+     "band": "okay"
+    }
+   }
+  },
+  {
+   "in": {
+    "contacts": 1200,
+    "emails": 2400,
+    "replies": 30,
+    "positive": 4,
+    "bounces": 90,
+    "meetings": 1,
+    "groups": [
+     {
+      "key": "p1",
+      "name": "Hiring",
+      "contacts": 800,
+      "positive": 1,
+      "bounces": 70,
+      "emails": 1600,
+      "href": "/outbound/plays/p1"
+     },
+     {
+      "key": "p2",
+      "name": "Funding",
+      "contacts": 400,
+      "positive": 3,
+      "emails": 800
+     }
+    ]
+   },
+   "limits": {
+    "pcpl_broken": 800
+   },
+   "out": {
+    "step": "list",
+    "title": "The list",
+    "why": "3.8% bounced (keep under 3%): the list or its emails are bad",
+    "fix": {
+     "label": "Check the emails in Hiring",
+     "href": "/outbound/plays/p1"
+    },
+    "pcpl": 300,
+    "band": "good",
+    "worst": {
+     "name": "Hiring",
+     "pcpl": 800,
+     "band": "okay"
+    }
+   }
+  },
+  {
+   "in": {
+    "contacts": 1500,
+    "replies": 3,
+    "positive": 0,
+    "bounces": 10,
+    "meetings": 0,
+    "fit": {
+     "judged": 100,
+     "keep": 30
+    }
+   },
+   "limits": null,
+   "out": {
+    "step": "list",
+    "title": "The list",
+    "why": "Only 30% of the people emailed fit your ICP",
+    "fix": {
+     "label": "Plan a better list",
+     "href": "/outbound/plan"
+    },
+    "pcpl": null,
+    "band": null,
+    "worst": null
+   }
+  },
+  {
+   "in": {
+    "contacts": 1500,
+    "replies": 3,
+    "positive": 0,
+    "bounces": 10,
+    "meetings": 0,
+    "fit": {
+     "judged": 100,
+     "keep": 30
+    }
+   },
+   "limits": {
+    "pcpl_good": 300,
+    "bounce": "0.05",
+    "nope": 1,
+    "min_contacts": -5
+   },
+   "out": {
+    "step": "list",
+    "title": "The list",
+    "why": "Only 30% of the people emailed fit your ICP",
+    "fix": {
+     "label": "Plan a better list",
+     "href": "/outbound/plan"
+    },
+    "pcpl": null,
+    "band": null,
+    "worst": null
+   }
+  },
+  {
+   "in": {
+    "contacts": 1500,
+    "replies": 3,
+    "positive": 0,
+    "bounces": 10,
+    "meetings": 0,
+    "fit": {
+     "judged": 100,
+     "keep": 30
+    }
+   },
+   "limits": {
+    "pcpl_broken": 800
+   },
+   "out": {
+    "step": "list",
+    "title": "The list",
+    "why": "Only 30% of the people emailed fit your ICP",
+    "fix": {
+     "label": "Plan a better list",
+     "href": "/outbound/plan"
+    },
+    "pcpl": null,
+    "band": null,
+    "worst": null
+   }
+  },
+  {
+   "in": {
+    "contacts": 1500,
+    "replies": 60,
+    "positive": 6,
+    "bounces": 10,
+    "meetings": 0,
+    "median_reply_minutes": 600,
+    "others": {
+     "pcpl": 300,
+     "senders": 5
+    }
+   },
+   "limits": null,
+   "out": {
+    "step": "offer",
+    "title": "The offer",
+    "why": "4% reply, but only 10% of replies are positive (1 per 250) · others like you: 1 per 300",
+    "fix": {
+     "label": "Rework your offer",
+     "href": "/outbound/settings?tab=offer"
+    },
+    "pcpl": 250,
+    "band": "good",
+    "worst": null
+   }
+  },
+  {
+   "in": {
+    "contacts": 1500,
+    "replies": 60,
+    "positive": 6,
+    "bounces": 10,
+    "meetings": 0,
+    "median_reply_minutes": 600,
+    "others": {
+     "pcpl": 300,
+     "senders": 5
+    }
+   },
+   "limits": {
+    "pcpl_good": 300,
+    "bounce": "0.05",
+    "nope": 1,
+    "min_contacts": -5
+   },
+   "out": {
+    "step": "offer",
+    "title": "The offer",
+    "why": "4% reply, but only 10% of replies are positive (1 per 250) · others like you: 1 per 300",
+    "fix": {
+     "label": "Rework your offer",
+     "href": "/outbound/settings?tab=offer"
+    },
+    "pcpl": 250,
+    "band": "good",
+    "worst": null
+   }
+  },
+  {
+   "in": {
+    "contacts": 1500,
+    "replies": 60,
+    "positive": 6,
+    "bounces": 10,
+    "meetings": 0,
+    "median_reply_minutes": 600,
+    "others": {
+     "pcpl": 300,
+     "senders": 5
+    }
+   },
+   "limits": {
+    "pcpl_broken": 800
+   },
+   "out": {
+    "step": "offer",
+    "title": "The offer",
+    "why": "4% reply, but only 10% of replies are positive (1 per 250) · others like you: 1 per 300",
+    "fix": {
+     "label": "Rework your offer",
+     "href": "/outbound/settings?tab=offer"
+    },
+    "pcpl": 250,
+    "band": "good",
+    "worst": null
+   }
+  },
+  {
+   "in": {
+    "contacts": 900,
+    "replies": 40,
+    "positive": 9,
+    "bounces": 5,
+    "meetings": 5,
+    "median_reply_minutes": 30
+   },
+   "limits": null,
+   "out": {
+    "step": "offer",
+    "title": "The offer",
+    "why": "4.4% reply, but only 23% of replies are positive (1 per 100)",
+    "fix": {
+     "label": "Rework your offer",
+     "href": "/outbound/settings?tab=offer"
+    },
+    "pcpl": 100,
+    "band": "good",
+    "worst": null
+   }
+  },
+  {
+   "in": {
+    "contacts": 900,
+    "replies": 40,
+    "positive": 9,
+    "bounces": 5,
+    "meetings": 5,
+    "median_reply_minutes": 30
+   },
+   "limits": {
+    "pcpl_good": 300,
+    "bounce": "0.05",
+    "nope": 1,
+    "min_contacts": -5
+   },
+   "out": {
+    "step": "offer",
+    "title": "The offer",
+    "why": "4.4% reply, but only 23% of replies are positive (1 per 100)",
+    "fix": {
+     "label": "Rework your offer",
+     "href": "/outbound/settings?tab=offer"
+    },
+    "pcpl": 100,
+    "band": "good",
+    "worst": null
+   }
+  },
+  {
+   "in": {
+    "contacts": 900,
+    "replies": 40,
+    "positive": 9,
+    "bounces": 5,
+    "meetings": 5,
+    "median_reply_minutes": 30
+   },
+   "limits": {
+    "pcpl_broken": 800
+   },
+   "out": {
+    "step": "offer",
+    "title": "The offer",
+    "why": "4.4% reply, but only 23% of replies are positive (1 per 100)",
+    "fix": {
+     "label": "Rework your offer",
+     "href": "/outbound/settings?tab=offer"
+    },
+    "pcpl": 100,
+    "band": "good",
+    "worst": null
+   }
+  },
+  {
+   "in": {
+    "contacts": 5000,
+    "replies": 2,
+    "positive": 1,
+    "bounces": 20,
+    "meetings": 0,
+    "groups": [
+     {
+      "key": "a",
+      "name": "A",
+      "contacts": 3000,
+      "positive": 0
+     },
+     {
+      "key": "b",
+      "name": "B",
+      "contacts": 2000,
+      "positive": 1
+     }
+    ]
+   },
+   "limits": null,
+   "out": {
+    "step": "deliverability",
+    "title": "Deliverability",
+    "why": "0% replied (under 0.5% usually means spam)",
+    "fix": {
+     "label": "Open the deliverability checklist",
+     "href": "/outbound/sending?tab=checks"
+    },
+    "pcpl": 5000,
+    "band": "broken",
+    "worst": {
+     "name": "A",
+     "pcpl": null,
+     "band": "broken"
+    }
+   }
+  },
+  {
+   "in": {
+    "contacts": 5000,
+    "replies": 2,
+    "positive": 1,
+    "bounces": 20,
+    "meetings": 0,
+    "groups": [
+     {
+      "key": "a",
+      "name": "A",
+      "contacts": 3000,
+      "positive": 0
+     },
+     {
+      "key": "b",
+      "name": "B",
+      "contacts": 2000,
+      "positive": 1
+     }
+    ]
+   },
+   "limits": {
+    "pcpl_good": 300,
+    "bounce": "0.05",
+    "nope": 1,
+    "min_contacts": -5
+   },
+   "out": {
+    "step": "deliverability",
+    "title": "Deliverability",
+    "why": "0% replied (under 0.5% usually means spam)",
+    "fix": {
+     "label": "Open the deliverability checklist",
+     "href": "/outbound/sending?tab=checks"
+    },
+    "pcpl": 5000,
+    "band": "broken",
+    "worst": {
+     "name": "A",
+     "pcpl": null,
+     "band": "broken"
+    }
+   }
+  },
+  {
+   "in": {
+    "contacts": 5000,
+    "replies": 2,
+    "positive": 1,
+    "bounces": 20,
+    "meetings": 0,
+    "groups": [
+     {
+      "key": "a",
+      "name": "A",
+      "contacts": 3000,
+      "positive": 0
+     },
+     {
+      "key": "b",
+      "name": "B",
+      "contacts": 2000,
+      "positive": 1
+     }
+    ]
+   },
+   "limits": {
+    "pcpl_broken": 800
+   },
+   "out": {
+    "step": "deliverability",
+    "title": "Deliverability",
+    "why": "0% replied (under 0.5% usually means spam)",
+    "fix": {
+     "label": "Open the deliverability checklist",
+     "href": "/outbound/sending?tab=checks"
+    },
+    "pcpl": 5000,
+    "band": "broken",
+    "worst": {
+     "name": "A",
+     "pcpl": null,
+     "band": "broken"
+    }
+   }
+  },
+  {
+   "in": {
+    "contacts": 600,
+    "replies": 20,
+    "positive": 2,
+    "bounces": 3,
+    "meetings": 0
+   },
+   "limits": null,
+   "out": {
+    "step": "offer",
+    "title": "The offer",
+    "why": "3.3% reply, but only 10% of replies are positive (1 per 300)",
+    "fix": {
+     "label": "Rework your offer",
+     "href": "/outbound/settings?tab=offer"
+    },
+    "pcpl": 300,
+    "band": "good",
+    "worst": null
+   }
+  },
+  {
+   "in": {
+    "contacts": 600,
+    "replies": 20,
+    "positive": 2,
+    "bounces": 3,
+    "meetings": 0
+   },
+   "limits": {
+    "pcpl_good": 300,
+    "bounce": "0.05",
+    "nope": 1,
+    "min_contacts": -5
+   },
+   "out": {
+    "step": "offer",
+    "title": "The offer",
+    "why": "3.3% reply, but only 10% of replies are positive (1 per 300)",
+    "fix": {
+     "label": "Rework your offer",
+     "href": "/outbound/settings?tab=offer"
+    },
+    "pcpl": 300,
+    "band": "okay",
+    "worst": null
+   }
+  },
+  {
+   "in": {
+    "contacts": 600,
+    "replies": 20,
+    "positive": 2,
+    "bounces": 3,
+    "meetings": 0
+   },
+   "limits": {
+    "pcpl_broken": 800
+   },
+   "out": {
+    "step": "offer",
+    "title": "The offer",
+    "why": "3.3% reply, but only 10% of replies are positive (1 per 300)",
+    "fix": {
+     "label": "Rework your offer",
+     "href": "/outbound/settings?tab=offer"
+    },
+    "pcpl": 300,
+    "band": "good",
+    "worst": null
+   }
+  }
+ ],
+ "markets": [
+  {
+   "in": {
+    "industries": [
+     "Dentists"
+    ],
+    "niche": "",
+    "locations": [
+     "Austin, TX"
+    ],
+    "places": []
+   },
+   "out": {
+    "key": "dental|us|tx",
+    "broad": "dental|us",
+    "label": "Dental · TX",
+    "broad_label": "Dental · US"
+   },
+   "industry": "dental"
+  },
+  {
+   "in": {
+    "industries": [],
+    "niche": "B2B SaaS companies",
+    "locations": [
+     "United States"
+    ],
+    "places": []
+   },
+   "out": {
+    "key": "software|us",
+    "broad": "software|us",
+    "label": "Software · US",
+    "broad_label": "Software · US"
+   },
+   "industry": "software"
+  },
+  {
+   "in": {
+    "industries": [
+     "Law firms & legal practices"
+    ],
+    "locations": [
+     "UK"
+    ],
+    "places": []
+   },
+   "out": {
+    "key": "legal|uk",
+    "broad": "legal|uk",
+    "label": "Legal · UK",
+    "broad_label": "Legal · UK"
+   },
+   "industry": "legal"
+  },
+  {
+   "in": {
+    "industries": [
+     "Plumbers"
+    ],
+    "locations": [],
+    "places": [
+     "Dallas, TX",
+     "Houston, TX"
+    ]
+   },
+   "out": {
+    "key": "plumbing|us|tx",
+    "broad": "plumbing|us",
+    "label": "Plumbing · TX",
+    "broad_label": "Plumbing · US"
+   },
+   "industry": "plumbing"
+  },
+  {
+   "in": {
+    "industries": [
+     "Accountants"
+    ],
+    "locations": [
+     "Canada",
+     "Toronto"
+    ],
+    "places": []
+   },
+   "out": {
+    "key": "accounting|ca",
+    "broad": "accounting|ca",
+    "label": "Accounting · CA",
+    "broad_label": "Accounting · CA"
+   },
+   "industry": "accounting"
+  },
+  {
+   "in": {
+    "industries": [],
+    "niche": "",
+    "locations": [],
+    "places": []
+   },
+   "out": {
+    "key": "general|any",
+    "broad": "general|any",
+    "label": "General · ANY",
+    "broad_label": "General · ANY"
+   },
+   "industry": "general"
+  },
+  {
+   "in": {
+    "industries": [
+     "Veterinarians"
+    ],
+    "locations": [
+     "Germany"
+    ],
+    "places": [
+     "Berlin"
+    ]
+   },
+   "out": {
+    "key": "veterinary|de",
+    "broad": "veterinary|de",
+    "label": "Veterinary · DE",
+    "broad_label": "Veterinary · DE"
+   },
+   "industry": "veterinary"
+  },
+  {
+   "in": {
+    "industries": [
+     "Roofing contractors"
+    ],
+    "locations": [
+     "Somewhere Else Entirely Far Away Land"
+    ],
+    "places": []
+   },
+   "out": {
+    "key": "roofing contracting|somewhere else entirely far aw",
+    "broad": "roofing contracting|somewhere else entirely far aw",
+    "label": "Roofing contracting · Somewhere else entirely far aw",
+    "broad_label": "Roofing contracting · Somewhere else entirely far aw"
+   },
+   "industry": "roofing contracting"
+  }
+ ],
+ "sources": [
+  {
+   "in": {
+    "kind": "maps"
+   },
+   "out": "maps"
+  },
+  {
+   "in": {
+    "kind": "database"
+   },
+   "out": "database"
+  },
+  {
+   "in": {
+    "kind": "directory",
+    "url": "https://www.ada.org/find-a-dentist/page/3?x=1"
+   },
+   "out": "ada.org/find-a-dentist"
+  },
+  {
+   "in": {
+    "kind": "directory",
+    "origin": "https://Members.Example.org/list/",
+    "url": "x"
+   },
+   "out": "members.example.org/list"
+  },
+  {
+   "in": {
+    "kind": "directory",
+    "url": "not a url"
+   },
+   "out": ""
+  }
+ ],
+ "why": [
+  {
+   "in": {},
+   "out": ""
+  },
+  {
+   "in": {
+    "hiring": {
+     "title": "Account Executive",
+     "posted": "3 days ago"
+    }
+   },
+   "out": "Hiring an account executive, posted 3 days ago"
+  },
+  {
+   "in": {
+    "hiring": {
+     "title": "head of ops"
+    },
+    "funding": {
+     "round": "Series A",
+     "date": "Oct 2026"
+    },
+    "news": {
+     "title": "Opened in Austin"
+    },
+    "job": {
+     "changed": true,
+     "new_company": "Globex"
+    },
+    "fit": {
+     "reason": "Fits"
+    },
+    "about": {
+     "answer": "They sell CLM"
+    }
+   },
+   "out": "Hiring a head of ops · Raised Series A (Oct 2026) · Opened in Austin · Moved to Globex · They sell CLM"
+  },
+  {
+   "in": {
+    "fit": {
+     "reason": "Right size and industry"
+    },
+    "about": "A string about"
+   },
+   "out": "Right size and industry · A string about"
+  }
+ ],
+ "needs": [
+  {
+   "in": [],
+   "out": null
+  },
+  {
+   "in": [
+    {
+     "app": "instantly",
+     "name": "Instantly",
+     "why": "Sends the messages you approve",
+     "required": true,
+     "connected": false
+    }
+   ],
+   "out": "Connect Instantly first: this play uses it to send the messages you approve. A test run still works; nothing is sent."
+  },
+  {
+   "in": [
+    {
+     "app": "instantly",
+     "name": "Instantly",
+     "why": "Sends the messages you approve",
+     "required": true,
+     "connected": false
+    },
+    {
+     "app": "slack",
+     "name": "Slack",
+     "why": "Posts to #sales",
+     "required": true,
+     "connected": false
+    },
+    {
+     "app": "hubspot",
+     "name": "HubSpot or Salesforce",
+     "why": "Skips companies",
+     "required": false,
+     "connected": false
+    }
+   ],
+   "out": "Connect Instantly and Slack first: this play uses them to send the messages you approve and post to #sales. A test run still works; nothing is sent."
+  }
+ ],
+ "tneeds": [
+  {
+   "in": [],
+   "out": []
+  },
+  {
+   "in": [
+    "send"
+   ],
+   "out": [
+    "Smartlead or Instantly"
+   ]
+  },
+  {
+   "in": [
+    "send",
+    "slack",
+    "crm",
+    "industry"
+   ],
+   "out": [
+    "Smartlead or Instantly",
+    "Slack",
+    "HubSpot or Salesforce"
+   ]
+  }
+ ],
+ "states": [
+  {
+   "in": {
+    "locations": [
+     "Austin, TX"
+    ]
+   },
+   "out": "TX"
+  },
+  {
+   "in": {
+    "locations": [
+     "texas"
+    ]
+   },
+   "out": "TX"
+  },
+  {
+   "in": {
+    "places": [
+     "Miami"
+    ],
+    "locations": []
+   },
+   "out": "FL"
+  },
+  {
+   "in": {
+    "locations": [
+     "United States"
+    ]
+   },
+   "out": null
+  },
+  {
+   "in": {
+    "locations": [
+     "Portland, OR"
+    ],
+    "places": [
+     "Seattle, WA"
+    ]
+   },
+   "out": "WA"
+  }
+ ]
+}

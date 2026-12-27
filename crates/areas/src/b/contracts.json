@@ -1,0 +1,229 @@
+[
+ {
+  "area": "frame",
+  "views": [
+   "frame.session",
+   "frame.work",
+   "frame.find",
+   "frame.agents",
+   "frame.flows",
+   "frame.board",
+   "frame.activity",
+   "frame.schedules",
+   "frame.scheduledJobs",
+   "frame.connections",
+   "frame.team",
+   "frame.company",
+   "frame.keys",
+   "chief.results",
+   "frame.skills",
+   "frame.customAgents",
+   "frame.teamChats",
+   "frame.chatHistory",
+   "chief.brief",
+   "chief.weekly",
+   "chief.asks",
+   "chief.finder",
+   "chief.triggers",
+   "chief.playbooks",
+   "chief.dashboard",
+   "frame.samples",
+   "frame.library",
+   "frame.setup",
+   "frame.competitors",
+   "frame.recipe",
+   "frame.profile"
+  ],
+  "lists": [
+   "frame.launchCreatives"
+  ],
+  "things": []
+ },
+ {
+  "area": "search",
+  "views": [
+   "search.workspace",
+   "search.competitors",
+   "search.rankings",
+   "search.rankingsDetail",
+   "search.ai",
+   "search.pages",
+   "search.plan",
+   "search.profile"
+  ],
+  "lists": [
+   "search.tracked",
+   "search.prompts",
+   "search.compRankings",
+   "search.audit"
+  ],
+  "things": [
+   "search.competitor",
+   "search.prompt"
+  ]
+ },
+ {
+  "area": "abm",
+  "views": [
+   "abm.home",
+   "abm.accounts",
+   "abm.people",
+   "abm.willow",
+   "abm.signals",
+   "abm.stageChanges",
+   "abm.work",
+   "abm.needs",
+   "abm.plays",
+   "abm.buyingGroups",
+   "abm.results",
+   "abm.spend",
+   "abm.icps",
+   "abm.candidates",
+   "abm.adLibrary",
+   "abm.ourAds",
+   "abm.adsByAccount",
+   "abm.tailored",
+   "abm.scoring",
+   "abm.connections"
+  ],
+  "lists": [
+   "abm.list.accounts",
+   "abm.list.people",
+   "abm.list.group"
+  ],
+  "things": [
+   "abm.play",
+   "abm.group"
+  ]
+ },
+ {
+  "area": "outbound",
+  "views": [
+   "outbound.flows",
+   "outbound.work",
+   "outbound.lists",
+   "outbound.campaigns",
+   "outbound.find",
+   "outbound.plan",
+   "outbound.icps",
+   "outbound.plays",
+   "outbound.play",
+   "outbound.saved",
+   "outbound.campaignPlan",
+   "outbound.drafts",
+   "outbound.replies",
+   "outbound.meetings",
+   "outbound.results",
+   "outbound.sending",
+   "outbound.records",
+   "outbound.columns",
+   "outbound.ops",
+   "outbound.profile"
+  ],
+  "lists": [
+   "outbound.leads",
+   "outbound.list",
+   "outbound.accountsTable",
+   "outbound.people",
+   "outbound.savedColumn",
+   "outbound.recipe"
+  ],
+  "things": [
+   "outbound.campaign",
+   "outbound.person"
+  ]
+ },
+ {
+  "area": "linkedin",
+  "views": [
+   "linkedin.home",
+   "linkedin.profile",
+   "linkedin.week",
+   "linkedin.results",
+   "linkedin.trends",
+   "linkedin.points",
+   "linkedin.comments",
+   "linkedin.talk"
+  ],
+  "lists": [
+   "linkedin.libraryPosts",
+   "linkedin.engagers"
+  ],
+  "things": [
+   "linkedin.post"
+  ]
+ },
+ {
+  "area": "newsletter",
+  "views": [
+   "newsletter.home",
+   "newsletter.profile",
+   "newsletter.issue",
+   "newsletter.issues",
+   "newsletter.subscribers",
+   "newsletter.results"
+  ],
+  "lists": [
+   "newsletter.libraryIssues"
+  ],
+  "things": []
+ },
+ {
+  "area": "creatives",
+  "views": [
+   "creatives.home",
+   "creatives.profile",
+   "creatives.maker",
+   "creatives.library",
+   "creatives.approved",
+   "creatives.swipes",
+   "creatives.video"
+  ],
+  "lists": [
+   "creatives.approvedList"
+  ],
+  "things": []
+ },
+ {
+  "area": "pr",
+  "views": [
+   "pr.home",
+   "pr.profile",
+   "pr.ideas",
+   "pr.journalists",
+   "pr.pitches",
+   "pr.coverage",
+   "pr.find",
+   "pr.pitch",
+   "pr.spokes"
+  ],
+  "lists": [
+   "pr.legalPress"
+  ],
+  "things": [
+   "pr.journalist"
+  ]
+ },
+ {
+  "area": "ads",
+  "views": [
+   "ads.home",
+   "ads.profile",
+   "ads.campaigns",
+   "ads.keywordPlan",
+   "ads.results",
+   "ads.report",
+   "ads.meta",
+   "ads.variants",
+   "ads.pastPlans",
+   "ads.planner"
+  ],
+  "lists": [
+   "ads.planKeywords"
+  ],
+  "things": [
+   "ads.campaign",
+   "ads.metaSet"
+  ]
+ }
+]

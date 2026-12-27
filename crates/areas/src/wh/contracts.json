@@ -1,0 +1,2201 @@
+[
+ {
+  "table": "dim_date",
+  "schema": "wh_mart",
+  "kind": "seed",
+  "grain": "a calendar day, 2015–2035",
+  "key": [
+   "date_day"
+  ],
+  "tenant": false,
+  "readBy": [
+   "everything"
+  ],
+  "columns": [
+   {
+    "name": "date_day",
+    "type": "date",
+    "required": true
+   },
+   {
+    "name": "day_of_week",
+    "type": "smallint",
+    "required": true,
+    "desc": "1 = Monday (ISO)"
+   },
+   {
+    "name": "day_name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "is_weekend",
+    "type": "boolean",
+    "required": true
+   },
+   {
+    "name": "iso_week_start",
+    "type": "date",
+    "required": true
+   },
+   {
+    "name": "week_start_sunday",
+    "type": "date",
+    "required": true
+   },
+   {
+    "name": "month_start",
+    "type": "date",
+    "required": true
+   },
+   {
+    "name": "quarter_start",
+    "type": "date",
+    "required": true
+   },
+   {
+    "name": "year",
+    "type": "smallint",
+    "required": true
+   },
+   {
+    "name": "quarter",
+    "type": "smallint",
+    "required": true
+   },
+   {
+    "name": "month",
+    "type": "smallint",
+    "required": true
+   }
+  ]
+ },
+ {
+  "table": "dim_channel",
+  "schema": "wh_mart",
+  "kind": "seed",
+  "grain": "a marketing channel in our fixed list",
+  "key": [
+   "channel_id"
+  ],
+  "tenant": false,
+  "readBy": [
+   "everything"
+  ],
+  "columns": [
+   {
+    "name": "channel_id",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "organic_search",
+     "ai_referral",
+     "paid_search",
+     "paid_social",
+     "display",
+     "organic_social",
+     "email",
+     "outbound",
+     "abm",
+     "referral",
+     "events",
+     "direct",
+     "other",
+     "unattributed"
+    ]
+   },
+   {
+    "name": "channel_name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "channel_group",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "earned",
+     "paid",
+     "owned",
+     "outbound",
+     "unknown"
+    ]
+   },
+   {
+    "name": "ga4_groups",
+    "type": "text[]",
+    "required": true,
+    "desc": "GA4 default channel groups mapped in"
+   },
+   {
+    "name": "sort",
+    "type": "smallint",
+    "required": true
+   }
+  ]
+ },
+ {
+  "table": "seed_event_catalog",
+  "schema": "wh_mart",
+  "kind": "seed",
+  "grain": "an allowed event name (Segment-style)",
+  "key": [
+   "event_name"
+  ],
+  "tenant": false,
+  "readBy": [
+   "models",
+   "loaders"
+  ],
+  "columns": [
+   {
+    "name": "event_name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "segment_event",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "event_type",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "track",
+     "page",
+     "identify"
+    ]
+   },
+   {
+    "name": "is_touch",
+    "type": "boolean",
+    "required": true,
+    "desc": "Counts in attribution"
+   },
+   {
+    "name": "written_by",
+    "type": "text",
+    "required": true
+   }
+  ]
+ },
+ {
+  "table": "dim_fx_rate",
+  "schema": "wh_mart",
+  "kind": "helper",
+  "grain": "one currency's USD rate on one day",
+  "key": [
+   "date_day",
+   "currency_code"
+  ],
+  "tenant": false,
+  "freshness": "26h",
+  "retention": "forever",
+  "readBy": [
+   "models"
+  ],
+  "columns": [
+   {
+    "name": "date_day",
+    "type": "date",
+    "required": true
+   },
+   {
+    "name": "currency_code",
+    "type": "character",
+    "required": true,
+    "desc": "ISO 4217"
+   },
+   {
+    "name": "usd_per_unit",
+    "type": "numeric",
+    "required": true
+   },
+   {
+    "name": "rate_source",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz",
+    "required": true,
+    "desc": "When the model produced the row."
+   }
+  ]
+ },
+ {
+  "table": "dim_source",
+  "schema": "wh_mart",
+  "kind": "helper",
+  "grain": "one connected tool for this company",
+  "key": [
+   "company_id",
+   "source"
+  ],
+  "tenant": true,
+  "freshness": "15m",
+  "readBy": [
+   "every agent"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true,
+    "desc": "The workspace (tenant). Agents see only their own."
+   },
+   {
+    "name": "source",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "source_name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "status",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "new",
+     "loading_history",
+     "ok",
+     "failing",
+     "paused"
+    ]
+   },
+   {
+    "name": "is_connected",
+    "type": "boolean"
+   },
+   {
+    "name": "last_sync_at",
+    "type": "timestamptz"
+   },
+   {
+    "name": "history_from",
+    "type": "date"
+   },
+   {
+    "name": "data_through",
+    "type": "date"
+   },
+   {
+    "name": "last_error_plain",
+    "type": "text"
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz",
+    "required": true,
+    "desc": "When the model produced the row."
+   }
+  ]
+ },
+ {
+  "table": "dim_account",
+  "schema": "wh_mart",
+  "kind": "dim",
+  "grain": "a company (B2B account) known to this workspace",
+  "key": [
+   "account_id"
+  ],
+  "tenant": true,
+  "freshness": "2h",
+  "readBy": [
+   "all agents",
+   "Results",
+   "ABM",
+   "Outbound"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true,
+    "desc": "The workspace (tenant). Agents see only their own."
+   },
+   {
+    "name": "account_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "domain",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "account_name",
+    "type": "text"
+   },
+   {
+    "name": "industry",
+    "type": "text"
+   },
+   {
+    "name": "employee_count",
+    "type": "integer"
+   },
+   {
+    "name": "employee_band",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "1-10",
+     "11-50",
+     "51-200",
+     "201-500",
+     "501-1000",
+     "1001-5000",
+     "5001+",
+     "unknown"
+    ]
+   },
+   {
+    "name": "country_code",
+    "type": "character"
+   },
+   {
+    "name": "linkedin_company_url",
+    "type": "text"
+   },
+   {
+    "name": "lifecycle_stage",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "target",
+     "engaged",
+     "opportunity",
+     "customer",
+     "churned",
+     "other"
+    ]
+   },
+   {
+    "name": "is_customer",
+    "type": "boolean",
+    "required": true
+   },
+   {
+    "name": "crm_ids",
+    "type": "jsonb"
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz"
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz",
+    "required": true,
+    "desc": "When the model produced the row."
+   }
+  ],
+  "tests": [
+   {
+    "name": "domain unique per company",
+    "sql": "select count(*) from (select company_id, domain from wh_mart.dim_account group by 1, 2 having count(*) > 1) x"
+   }
+  ]
+ },
+ {
+  "table": "dim_person",
+  "schema": "wh_mart",
+  "kind": "dim",
+  "grain": "a person at an account",
+  "key": [
+   "person_id"
+  ],
+  "tenant": true,
+  "freshness": "2h",
+  "readBy": [
+   "Outbound",
+   "ABM",
+   "AI CMO"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true,
+    "desc": "The workspace (tenant). Agents see only their own."
+   },
+   {
+    "name": "person_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "account_id",
+    "type": "uuid",
+    "fk": "dim_account.account_id"
+   },
+   {
+    "name": "email",
+    "type": "text",
+    "pii": true
+   },
+   {
+    "name": "email_domain",
+    "type": "text"
+   },
+   {
+    "name": "full_name",
+    "type": "text",
+    "pii": true
+   },
+   {
+    "name": "job_title",
+    "type": "text"
+   },
+   {
+    "name": "seniority",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "c_level",
+     "vp",
+     "director",
+     "manager",
+     "individual_contributor",
+     "unknown"
+    ]
+   },
+   {
+    "name": "linkedin_url",
+    "type": "text",
+    "pii": true
+   },
+   {
+    "name": "crm_ids",
+    "type": "jsonb"
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz"
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz",
+    "required": true,
+    "desc": "When the model produced the row."
+   }
+  ]
+ },
+ {
+  "table": "dim_campaign",
+  "schema": "wh_mart",
+  "kind": "dim",
+  "grain": "an ad campaign on an ad platform",
+  "key": [
+   "company_id",
+   "campaign_key"
+  ],
+  "tenant": true,
+  "freshness": "26h",
+  "readBy": [
+   "Ads",
+   "ABM",
+   "AI CMO",
+   "Results"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true,
+    "desc": "The workspace (tenant). Agents see only their own."
+   },
+   {
+    "name": "campaign_key",
+    "type": "text",
+    "required": true,
+    "desc": "platform:account_id:campaign_id"
+   },
+   {
+    "name": "platform",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "linkedin_ads",
+     "google_ads",
+     "facebook_ads",
+     "microsoft_ads"
+    ]
+   },
+   {
+    "name": "account_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "account_name",
+    "type": "text"
+   },
+   {
+    "name": "campaign_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "campaign_name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "campaign_status",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "active",
+     "paused",
+     "ended",
+     "draft",
+     "removed",
+     "unknown"
+    ]
+   },
+   {
+    "name": "channel_id",
+    "type": "text",
+    "required": true,
+    "fk": "dim_channel.channel_id"
+   },
+   {
+    "name": "objective",
+    "type": "text"
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz",
+    "required": true,
+    "desc": "When the model produced the row."
+   }
+  ]
+ },
+ {
+  "table": "dim_content",
+  "schema": "wh_mart",
+  "kind": "dim",
+  "grain": "a page, post, email, newsletter issue or ad creative",
+  "key": [
+   "content_id"
+  ],
+  "tenant": true,
+  "freshness": "26h",
+  "readBy": [
+   "Search",
+   "Social",
+   "Newsletter",
+   "AI CMO"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true,
+    "desc": "The workspace (tenant). Agents see only their own."
+   },
+   {
+    "name": "content_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "content_type",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "page",
+     "blog_post",
+     "landing_page",
+     "social_post",
+     "newsletter_issue",
+     "email",
+     "ad_creative",
+     "video",
+     "other"
+    ]
+   },
+   {
+    "name": "url",
+    "type": "text"
+   },
+   {
+    "name": "url_host",
+    "type": "text"
+   },
+   {
+    "name": "url_path",
+    "type": "text"
+   },
+   {
+    "name": "title",
+    "type": "text"
+   },
+   {
+    "name": "platform",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "website",
+     "linkedin",
+     "x",
+     "newsletter",
+     "email",
+     "youtube",
+     "other"
+    ]
+   },
+   {
+    "name": "published_at",
+    "type": "timestamptz"
+   },
+   {
+    "name": "created_by_agent",
+    "type": "text"
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz",
+    "required": true,
+    "desc": "When the model produced the row."
+   }
+  ]
+ },
+ {
+  "table": "fct_deal",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "a CRM deal or opportunity",
+  "key": [
+   "deal_id"
+  ],
+  "tenant": true,
+  "freshness": "2h",
+  "readBy": [
+   "Results",
+   "AI CMO",
+   "ABM",
+   "Outbound"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true,
+    "desc": "The workspace (tenant). Agents see only their own."
+   },
+   {
+    "name": "deal_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "source_relation",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "gtme.hubspot",
+     "gtme.zoho_crm",
+     "gtme.salesforce"
+    ]
+   },
+   {
+    "name": "source_system",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "hubspot",
+     "zoho_crm",
+     "salesforce"
+    ]
+   },
+   {
+    "name": "source_deal_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "deal_name",
+    "type": "text"
+   },
+   {
+    "name": "account_id",
+    "type": "uuid",
+    "fk": "dim_account.account_id"
+   },
+   {
+    "name": "pipeline_id",
+    "type": "text"
+   },
+   {
+    "name": "stage_id",
+    "type": "text"
+   },
+   {
+    "name": "stage_name",
+    "type": "text"
+   },
+   {
+    "name": "stage_category",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "open",
+     "won",
+     "lost"
+    ]
+   },
+   {
+    "name": "is_closed",
+    "type": "boolean",
+    "required": true
+   },
+   {
+    "name": "is_won",
+    "type": "boolean",
+    "required": true
+   },
+   {
+    "name": "deal_type",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "new_business",
+     "expansion",
+     "renewal",
+     "other"
+    ]
+   },
+   {
+    "name": "is_new_business",
+    "type": "boolean",
+    "required": true
+   },
+   {
+    "name": "amount",
+    "type": "numeric"
+   },
+   {
+    "name": "currency_code",
+    "type": "character",
+    "required": true
+   },
+   {
+    "name": "amount_usd",
+    "type": "numeric",
+    "desc": "Null when the deal's currency has no rate yet"
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz"
+   },
+   {
+    "name": "closed_at",
+    "type": "timestamptz"
+   },
+   {
+    "name": "close_date",
+    "type": "date"
+   },
+   {
+    "name": "lead_source_raw",
+    "type": "text"
+   },
+   {
+    "name": "heard_about_raw",
+    "type": "text"
+   },
+   {
+    "name": "heard_about_channel_id",
+    "type": "text",
+    "fk": "dim_channel.channel_id"
+   },
+   {
+    "name": "is_deleted",
+    "type": "boolean",
+    "required": true
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz"
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz",
+    "required": true,
+    "desc": "When the model produced the row."
+   }
+  ],
+  "tests": [
+   {
+    "name": "closed deals have closed_at unless only won is known",
+    "sql": "select count(*) from wh_mart.fct_deal where stage_category = 'lost' and closed_at is null"
+   }
+  ]
+ },
+ {
+  "table": "fct_ad_daily",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "one ad group's (today: campaign's, ad_group_id '_all') numbers on one day",
+  "key": [
+   "company_id",
+   "platform",
+   "account_id",
+   "campaign_id",
+   "ad_group_id",
+   "date_day"
+  ],
+  "tenant": true,
+  "freshness": "36h",
+  "retention": "25 months",
+  "readBy": [
+   "Results",
+   "AI CMO",
+   "ABM",
+   "Ads"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true,
+    "desc": "The workspace (tenant). Agents see only their own."
+   },
+   {
+    "name": "source_relation",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "date_day",
+    "type": "date",
+    "required": true
+   },
+   {
+    "name": "platform",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "linkedin_ads",
+     "google_ads",
+     "facebook_ads",
+     "microsoft_ads"
+    ]
+   },
+   {
+    "name": "account_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "account_name",
+    "type": "text"
+   },
+   {
+    "name": "campaign_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "campaign_name",
+    "type": "text"
+   },
+   {
+    "name": "ad_group_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "ad_group_name",
+    "type": "text"
+   },
+   {
+    "name": "campaign_key",
+    "type": "text",
+    "required": true,
+    "fk": "dim_campaign.campaign_key"
+   },
+   {
+    "name": "channel_id",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "paid_social",
+     "paid_search"
+    ]
+   },
+   {
+    "name": "currency_code",
+    "type": "character",
+    "required": true
+   },
+   {
+    "name": "clicks",
+    "type": "bigint",
+    "required": true
+   },
+   {
+    "name": "impressions",
+    "type": "bigint",
+    "required": true
+   },
+   {
+    "name": "spend",
+    "type": "numeric",
+    "required": true
+   },
+   {
+    "name": "spend_usd",
+    "type": "numeric",
+    "desc": "Null when the account currency has no rate yet"
+   },
+   {
+    "name": "fx_rate_to_usd",
+    "type": "numeric"
+   },
+   {
+    "name": "conversions",
+    "type": "numeric",
+    "required": true
+   },
+   {
+    "name": "conversions_value",
+    "type": "numeric",
+    "required": true
+   },
+   {
+    "name": "leads",
+    "type": "bigint"
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz",
+    "required": true,
+    "desc": "When the model produced the row."
+   }
+  ],
+  "tests": [
+   {
+    "name": "spend never negative",
+    "sql": "select count(*) from wh_mart.fct_ad_daily where spend < 0"
+   }
+  ]
+ },
+ {
+  "table": "fct_search_daily",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "tenant": true,
+  "freshness": "72h",
+  "retention": "16 months",
+  "readBy": [
+   "Search agent",
+   "Results",
+   "AI CMO"
+  ],
+  "grain": "one search engine's site totals for one day",
+  "key": [
+   "company_id",
+   "search_engine",
+   "site_url",
+   "date_day"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true,
+    "desc": "The workspace (tenant). Agents see only their own."
+   },
+   {
+    "name": "source_relation",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "gtme.search_console",
+     "gtme.bing_webmaster"
+    ]
+   },
+   {
+    "name": "search_engine",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "google",
+     "bing"
+    ]
+   },
+   {
+    "name": "site_url",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "date_day",
+    "type": "date",
+    "required": true
+   },
+   {
+    "name": "period",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "day",
+     "week"
+    ]
+   },
+   {
+    "name": "clicks",
+    "type": "bigint",
+    "required": true
+   },
+   {
+    "name": "impressions",
+    "type": "bigint",
+    "required": true
+   },
+   {
+    "name": "position_sum",
+    "type": "numeric",
+    "required": true
+   },
+   {
+    "name": "avg_position",
+    "type": "numeric"
+   },
+   {
+    "name": "ctr",
+    "type": "numeric"
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz",
+    "required": true,
+    "desc": "When the model produced the row."
+   }
+  ]
+ },
+ {
+  "table": "fct_search_page_daily",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "tenant": true,
+  "freshness": "72h",
+  "retention": "16 months",
+  "readBy": [
+   "Search agent",
+   "Results",
+   "AI CMO"
+  ],
+  "grain": "one page in one engine on one day (Bing: one week)",
+  "key": [
+   "company_id",
+   "search_engine",
+   "site_url",
+   "page_url",
+   "date_day"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true,
+    "desc": "The workspace (tenant). Agents see only their own."
+   },
+   {
+    "name": "source_relation",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "gtme.search_console",
+     "gtme.bing_webmaster"
+    ]
+   },
+   {
+    "name": "search_engine",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "google",
+     "bing"
+    ]
+   },
+   {
+    "name": "site_url",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "page_url",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "date_day",
+    "type": "date",
+    "required": true
+   },
+   {
+    "name": "period",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "day",
+     "week"
+    ]
+   },
+   {
+    "name": "clicks",
+    "type": "bigint",
+    "required": true
+   },
+   {
+    "name": "impressions",
+    "type": "bigint",
+    "required": true
+   },
+   {
+    "name": "position_sum",
+    "type": "numeric",
+    "required": true
+   },
+   {
+    "name": "avg_position",
+    "type": "numeric"
+   },
+   {
+    "name": "ctr",
+    "type": "numeric"
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz",
+    "required": true,
+    "desc": "When the model produced the row."
+   }
+  ]
+ },
+ {
+  "table": "fct_search_query_daily",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "tenant": true,
+  "freshness": "72h",
+  "retention": "16 months",
+  "readBy": [
+   "Search agent",
+   "Results",
+   "AI CMO"
+  ],
+  "grain": "one search term (and page on Google) on one day (weekly after 90 days)",
+  "key": [
+   "company_id",
+   "search_engine",
+   "site_url",
+   "page_url",
+   "query",
+   "date_day"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true,
+    "desc": "The workspace (tenant). Agents see only their own."
+   },
+   {
+    "name": "source_relation",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "gtme.search_console",
+     "gtme.bing_webmaster"
+    ]
+   },
+   {
+    "name": "search_engine",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "google",
+     "bing"
+    ]
+   },
+   {
+    "name": "site_url",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "page_url",
+    "type": "text",
+    "required": true,
+    "desc": "'' when the engine gives search terms without pages (Bing)"
+   },
+   {
+    "name": "query",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "date_day",
+    "type": "date",
+    "required": true
+   },
+   {
+    "name": "period",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "day",
+     "week"
+    ]
+   },
+   {
+    "name": "clicks",
+    "type": "bigint",
+    "required": true
+   },
+   {
+    "name": "impressions",
+    "type": "bigint",
+    "required": true
+   },
+   {
+    "name": "position_sum",
+    "type": "numeric",
+    "required": true
+   },
+   {
+    "name": "avg_position",
+    "type": "numeric"
+   },
+   {
+    "name": "ctr",
+    "type": "numeric"
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz",
+    "required": true,
+    "desc": "When the model produced the row."
+   }
+  ]
+ },
+ {
+  "table": "fct_web_daily",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "one GA4 property x default channel group on one day",
+  "key": [
+   "company_id",
+   "property_id",
+   "date_day",
+   "session_default_channel_group"
+  ],
+  "tenant": true,
+  "freshness": "48h",
+  "readBy": [
+   "Results",
+   "AI CMO",
+   "Search"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true,
+    "desc": "The workspace (tenant). Agents see only their own."
+   },
+   {
+    "name": "source_relation",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "gtme.google_analytics"
+    ]
+   },
+   {
+    "name": "property_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "date_day",
+    "type": "date",
+    "required": true
+   },
+   {
+    "name": "session_default_channel_group",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "channel_id",
+    "type": "text",
+    "required": true,
+    "fk": "dim_channel.channel_id"
+   },
+   {
+    "name": "sessions",
+    "type": "bigint",
+    "required": true
+   },
+   {
+    "name": "engaged_sessions",
+    "type": "bigint",
+    "required": true
+   },
+   {
+    "name": "new_users",
+    "type": "bigint",
+    "required": true
+   },
+   {
+    "name": "total_users",
+    "type": "bigint",
+    "required": true,
+    "desc": "Not additive across rows"
+   },
+   {
+    "name": "key_events",
+    "type": "numeric",
+    "required": true
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz",
+    "required": true,
+    "desc": "When the model produced the row."
+   }
+  ]
+ },
+ {
+  "table": "fct_web_page_daily",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "one landing page on one day",
+  "key": [
+   "company_id",
+   "property_id",
+   "date_day",
+   "landing_page"
+  ],
+  "tenant": true,
+  "freshness": "48h",
+  "readBy": [
+   "Search",
+   "AI CMO"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true,
+    "desc": "The workspace (tenant). Agents see only their own."
+   },
+   {
+    "name": "source_relation",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "gtme.google_analytics"
+    ]
+   },
+   {
+    "name": "property_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "date_day",
+    "type": "date",
+    "required": true
+   },
+   {
+    "name": "landing_page",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "sessions",
+    "type": "bigint",
+    "required": true
+   },
+   {
+    "name": "key_events",
+    "type": "numeric",
+    "required": true
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz",
+    "required": true,
+    "desc": "When the model produced the row."
+   }
+  ]
+ },
+ {
+  "table": "fct_event",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "one thing that happened to a person or account",
+  "key": [
+   "event_id"
+  ],
+  "tenant": true,
+  "freshness": "1h",
+  "retention": "25 months",
+  "readBy": [
+   "attribution",
+   "Outbound",
+   "ABM",
+   "AI CMO"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true,
+    "desc": "The workspace (tenant). Agents see only their own."
+   },
+   {
+    "name": "event_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "event_name",
+    "type": "text",
+    "required": true,
+    "fk": "seed_event_catalog.event_name"
+   },
+   {
+    "name": "segment_event",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "event_type",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "track",
+     "page",
+     "identify"
+    ]
+   },
+   {
+    "name": "occurred_at",
+    "type": "timestamptz",
+    "required": true
+   },
+   {
+    "name": "source_system",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "source_event_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "account_id",
+    "type": "uuid"
+   },
+   {
+    "name": "person_id",
+    "type": "uuid"
+   },
+   {
+    "name": "deal_id",
+    "type": "uuid"
+   },
+   {
+    "name": "content_id",
+    "type": "uuid"
+   },
+   {
+    "name": "campaign_key",
+    "type": "text"
+   },
+   {
+    "name": "channel_id",
+    "type": "text",
+    "required": true,
+    "fk": "dim_channel.channel_id"
+   },
+   {
+    "name": "utm_source",
+    "type": "text"
+   },
+   {
+    "name": "utm_medium",
+    "type": "text"
+   },
+   {
+    "name": "utm_campaign",
+    "type": "text"
+   },
+   {
+    "name": "utm_content",
+    "type": "text"
+   },
+   {
+    "name": "utm_term",
+    "type": "text"
+   },
+   {
+    "name": "page_url",
+    "type": "text"
+   },
+   {
+    "name": "referrer",
+    "type": "text"
+   },
+   {
+    "name": "is_touch",
+    "type": "boolean",
+    "required": true
+   },
+   {
+    "name": "properties",
+    "type": "jsonb"
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz",
+    "required": true,
+    "desc": "When the model produced the row."
+   }
+  ]
+ },
+ {
+  "table": "fct_deal_touch",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "one deal x one touch before it (or one 'none' row)",
+  "key": [
+   "deal_id",
+   "event_id"
+  ],
+  "tenant": true,
+  "freshness": "2h after fct_deal",
+  "readBy": [
+   "Results",
+   "AI CMO"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true,
+    "desc": "The workspace (tenant). Agents see only their own."
+   },
+   {
+    "name": "deal_id",
+    "type": "uuid",
+    "required": true,
+    "fk": "fct_deal.deal_id"
+   },
+   {
+    "name": "event_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "occurred_at",
+    "type": "timestamptz"
+   },
+   {
+    "name": "days_before_created",
+    "type": "integer"
+   },
+   {
+    "name": "touch_number",
+    "type": "integer"
+   },
+   {
+    "name": "touch_count",
+    "type": "integer"
+   },
+   {
+    "name": "event_name",
+    "type": "text"
+   },
+   {
+    "name": "channel_id",
+    "type": "text",
+    "required": true,
+    "fk": "dim_channel.channel_id"
+   },
+   {
+    "name": "campaign_key",
+    "type": "text"
+   },
+   {
+    "name": "content_id",
+    "type": "uuid"
+   },
+   {
+    "name": "is_pre_creation",
+    "type": "boolean",
+    "required": true
+   },
+   {
+    "name": "first_touch_weight",
+    "type": "numeric",
+    "required": true
+   },
+   {
+    "name": "last_touch_weight",
+    "type": "numeric",
+    "required": true
+   },
+   {
+    "name": "linear_weight",
+    "type": "numeric",
+    "required": true
+   },
+   {
+    "name": "lookback_days",
+    "type": "integer",
+    "required": true
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz",
+    "required": true,
+    "desc": "When the model produced the row."
+   }
+  ],
+  "tests": [
+   {
+    "name": "weights of every deal add up to 1 in each model",
+    "sql": "select count(*) from (select deal_id from wh_mart.fct_deal_touch group by deal_id having abs(sum(first_touch_weight) - 1) > 0.0001 or abs(sum(last_touch_weight) - 1) > 0.0001 or abs(sum(linear_weight) - 1) > 0.0001) x"
+   }
+  ]
+ },
+ {
+  "table": "agg_metric_daily",
+  "schema": "wh_mart",
+  "kind": "agg",
+  "grain": "one simple metric for one day and one slice",
+  "key": [
+   "company_id",
+   "date_day",
+   "metric_name",
+   "slice_type",
+   "slice_value"
+  ],
+  "tenant": true,
+  "freshness": "follows its facts",
+  "readBy": [
+   "the metrics reader (pipeline/wh/metrics.ts)"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true,
+    "desc": "The workspace (tenant). Agents see only their own."
+   },
+   {
+    "name": "date_day",
+    "type": "date",
+    "required": true
+   },
+   {
+    "name": "metric_name",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "deals_created",
+     "pipeline_created",
+     "deals_won",
+     "deals_lost",
+     "won_revenue",
+     "ad_spend",
+     "ad_clicks",
+     "organic_clicks",
+     "organic_impressions",
+     "sessions",
+     "key_events"
+    ]
+   },
+   {
+    "name": "slice_type",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "total",
+     "channel",
+     "platform",
+     "campaign",
+     "source_system",
+     "search_engine"
+    ]
+   },
+   {
+    "name": "slice_value",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "value",
+    "type": "numeric"
+   }
+  ]
+ },
+ {
+  "table": "fct_keyword_month",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "a keyword x place x language x month, from the best source",
+  "key": [
+   "keyword_norm",
+   "location_code",
+   "language_code",
+   "month"
+  ],
+  "tenant": false,
+  "readBy": [
+   "Ads keyword plan",
+   "Search"
+  ],
+  "columns": [
+   {
+    "name": "keyword_norm",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "location_code",
+    "type": "integer",
+    "required": true
+   },
+   {
+    "name": "language_code",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "month",
+    "type": "date",
+    "required": true
+   },
+   {
+    "name": "keyword_text",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "source_relation",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "google_ads_planner",
+     "keyword_data",
+     "competitor_ads"
+    ]
+   },
+   {
+    "name": "volume",
+    "type": "integer"
+   },
+   {
+    "name": "cpc_low_usd",
+    "type": "numeric"
+   },
+   {
+    "name": "cpc_high_usd",
+    "type": "numeric"
+   },
+   {
+    "name": "competition",
+    "type": "text"
+   },
+   {
+    "name": "competition_index",
+    "type": "integer"
+   },
+   {
+    "name": "advertisers_bidding",
+    "type": "integer",
+    "required": true
+   },
+   {
+    "name": "_call_id",
+    "type": "text"
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz",
+    "required": true,
+    "desc": "When the model produced the row."
+   }
+  ]
+ },
+ {
+  "table": "fct_advertiser_keyword_month",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "a domain x keyword x place x language x month x paid/organic",
+  "key": [
+   "domain",
+   "keyword_norm",
+   "location_code",
+   "language_code",
+   "month",
+   "kind",
+   "source_relation"
+  ],
+  "tenant": false,
+  "readBy": [
+   "Ads keyword plan",
+   "Competitor research"
+  ],
+  "columns": [
+   {
+    "name": "domain",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "keyword_norm",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "location_code",
+    "type": "integer",
+    "required": true
+   },
+   {
+    "name": "language_code",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "month",
+    "type": "date",
+    "required": true
+   },
+   {
+    "name": "kind",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "paid",
+     "organic"
+    ]
+   },
+   {
+    "name": "is_paid",
+    "type": "boolean",
+    "required": true
+   },
+   {
+    "name": "source_relation",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "est_cpc_usd",
+    "type": "numeric"
+   },
+   {
+    "name": "est_monthly_cost_usd",
+    "type": "numeric"
+   },
+   {
+    "name": "position",
+    "type": "integer"
+   },
+   {
+    "name": "_call_id",
+    "type": "text"
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz",
+    "required": true,
+    "desc": "When the model produced the row."
+   }
+  ]
+ },
+ {
+  "table": "fct_keyword_judgment",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "this company's latest judgment of a keyword",
+  "key": [
+   "company_id",
+   "keyword_norm",
+   "location_code",
+   "language_code"
+  ],
+  "tenant": true,
+  "readBy": [
+   "Ads keyword plan"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "keyword_norm",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "location_code",
+    "type": "integer",
+    "required": true
+   },
+   {
+    "name": "language_code",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "run_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "icp_prob",
+    "type": "numeric"
+   },
+   {
+    "name": "rung",
+    "type": "text",
+    "enum": [
+     "brand",
+     "high_intent",
+     "competitor",
+     "problem",
+     "research",
+     "junk"
+    ]
+   },
+   {
+    "name": "model",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "rubric_version",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz",
+    "required": true,
+    "desc": "When the model produced the row."
+   }
+  ]
+ },
+ {
+  "table": "dim_market_ad",
+  "schema": "wh_mart",
+  "kind": "dim",
+  "grain": "one competitor ad (platform + its own ad id)",
+  "key": [
+   "ad_key"
+  ],
+  "tenant": false,
+  "readBy": [
+   "Competitor research",
+   "Ads"
+  ],
+  "columns": [
+   {
+    "name": "ad_key",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "platform",
+    "type": "text",
+    "required": true,
+    "enum": [
+     "linkedin",
+     "google",
+     "meta",
+     "tiktok"
+    ]
+   },
+   {
+    "name": "platform_ad_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "advertiser_domain",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "advertiser_name",
+    "type": "text"
+   },
+   {
+    "name": "format",
+    "type": "text"
+   },
+   {
+    "name": "headline",
+    "type": "text"
+   },
+   {
+    "name": "body",
+    "type": "text"
+   },
+   {
+    "name": "cta",
+    "type": "text"
+   },
+   {
+    "name": "landing_url",
+    "type": "text"
+   },
+   {
+    "name": "library_url",
+    "type": "text"
+   },
+   {
+    "name": "picture_url",
+    "type": "text"
+   },
+   {
+    "name": "asset_sha256",
+    "type": "text"
+   },
+   {
+    "name": "platform_started",
+    "type": "date"
+   },
+   {
+    "name": "first_seen_at",
+    "type": "timestamptz",
+    "required": true
+   },
+   {
+    "name": "last_seen_at",
+    "type": "timestamptz",
+    "required": true
+   },
+   {
+    "name": "is_running",
+    "type": "boolean",
+    "required": true
+   },
+   {
+    "name": "days_running",
+    "type": "integer",
+    "required": true
+   },
+   {
+    "name": "weeks_seen",
+    "type": "integer",
+    "required": true
+   },
+   {
+    "name": "angle",
+    "type": "text"
+   },
+   {
+    "name": "offer",
+    "type": "text"
+   },
+   {
+    "name": "audience",
+    "type": "text"
+   },
+   {
+    "name": "hook",
+    "type": "text"
+   },
+   {
+    "name": "tag_model",
+    "type": "text"
+   },
+   {
+    "name": "tag_prompt_version",
+    "type": "text"
+   },
+   {
+    "name": "source_relation",
+    "type": "text"
+   },
+   {
+    "name": "_call_id",
+    "type": "text"
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz",
+    "required": true,
+    "desc": "When the model produced the row."
+   }
+  ]
+ },
+ {
+  "table": "fct_market_ad_week",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "one competitor ad seen running in one week",
+  "key": [
+   "ad_key",
+   "week_start"
+  ],
+  "tenant": false,
+  "readBy": [
+   "Competitor research"
+  ],
+  "columns": [
+   {
+    "name": "ad_key",
+    "type": "text",
+    "required": true,
+    "fk": "dim_market_ad.ad_key"
+   },
+   {
+    "name": "platform",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "advertiser_domain",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "week_start",
+    "type": "date",
+    "required": true
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz",
+    "required": true,
+    "desc": "When the model produced the row."
+   }
+  ]
+ }
+]

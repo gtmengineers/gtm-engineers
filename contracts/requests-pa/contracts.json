@@ -1,0 +1,1244 @@
+{
+ "calls": [
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.session"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.work"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.find"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.agents"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.flows"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.board"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.activity"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.schedules"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.scheduledJobs"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.connections"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.team"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.company"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.keys"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/chief.results"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.skills"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.customAgents"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.teamChats"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.chatHistory",
+   "query": {
+    "chatId": "launch"
+   }
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/chief.brief"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/chief.weekly"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/chief.asks"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/chief.finder",
+   "query": {
+    "id": "pb-launch"
+   }
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/chief.triggers"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/chief.playbooks"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/chief.dashboard"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.samples"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.library"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.setup",
+   "query": {
+    "agent": "pr",
+    "part": "topics"
+   }
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.competitors"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.recipe"
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/v/frame.profile",
+   "query": {
+    "agent": "chief"
+   }
+  },
+  {
+   "area": "frame",
+   "method": "GET",
+   "path": "/api/l/frame.launchCreatives"
+  },
+  {
+   "area": "search",
+   "method": "GET",
+   "path": "/api/v/search.workspace"
+  },
+  {
+   "area": "search",
+   "method": "GET",
+   "path": "/api/v/search.competitors"
+  },
+  {
+   "area": "search",
+   "method": "GET",
+   "path": "/api/v/search.rankings"
+  },
+  {
+   "area": "search",
+   "method": "GET",
+   "path": "/api/v/search.rankingsDetail"
+  },
+  {
+   "area": "search",
+   "method": "GET",
+   "path": "/api/v/search.ai"
+  },
+  {
+   "area": "search",
+   "method": "GET",
+   "path": "/api/v/search.pages"
+  },
+  {
+   "area": "search",
+   "method": "GET",
+   "path": "/api/v/search.plan"
+  },
+  {
+   "area": "search",
+   "method": "GET",
+   "path": "/api/v/search.profile"
+  },
+  {
+   "area": "search",
+   "method": "GET",
+   "path": "/api/l/search.tracked"
+  },
+  {
+   "area": "search",
+   "method": "GET",
+   "path": "/api/l/search.prompts"
+  },
+  {
+   "area": "search",
+   "method": "GET",
+   "path": "/api/l/search.compRankings"
+  },
+  {
+   "area": "search",
+   "method": "GET",
+   "path": "/api/l/search.audit"
+  },
+  {
+   "area": "search",
+   "method": "GET",
+   "path": "/api/t/search.competitor/ironclad.com"
+  },
+  {
+   "area": "search",
+   "method": "GET",
+   "path": "/api/t/search.prompt/q1"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/v/abm.home"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/v/abm.accounts"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/v/abm.people"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/v/abm.willow"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/v/abm.signals"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/v/abm.stageChanges"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/v/abm.work"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/v/abm.needs"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/v/abm.plays"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/v/abm.buyingGroups"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/v/abm.results"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/v/abm.spend"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/v/abm.icps"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/v/abm.candidates"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/v/abm.adLibrary"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/v/abm.ourAds"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/v/abm.adsByAccount"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/v/abm.tailored"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/v/abm.scoring"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/v/abm.connections"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/l/abm.list.accounts"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/l/abm.list.people"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/l/abm.list.group",
+   "query": {
+    "account": "brightwell"
+   }
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/t/abm.play/w1"
+  },
+  {
+   "area": "abm",
+   "method": "GET",
+   "path": "/api/t/abm.group/brightwell"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/v/outbound.flows"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/v/outbound.work"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/v/outbound.lists"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/v/outbound.campaigns"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/v/outbound.find"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/v/outbound.plan"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/v/outbound.icps"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/v/outbound.plays"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/v/outbound.play"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/v/outbound.saved"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/v/outbound.campaignPlan"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/v/outbound.drafts"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/v/outbound.replies"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/v/outbound.meetings"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/v/outbound.results"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/v/outbound.sending"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/v/outbound.records"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/v/outbound.columns"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/v/outbound.ops"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/v/outbound.profile"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/l/outbound.leads"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/l/outbound.list",
+   "query": {
+    "id": "legal-q1"
+   }
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/l/outbound.accountsTable"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/l/outbound.people"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/l/outbound.savedColumn",
+   "query": {
+    "id": "s1"
+   }
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/l/outbound.recipe",
+   "query": {
+    "id": "rc1"
+   }
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/t/outbound.campaign/carriers-q1"
+  },
+  {
+   "area": "outbound",
+   "method": "GET",
+   "path": "/api/t/outbound.person/p1"
+  },
+  {
+   "area": "linkedin",
+   "method": "GET",
+   "path": "/api/v/linkedin.home"
+  },
+  {
+   "area": "linkedin",
+   "method": "GET",
+   "path": "/api/v/linkedin.profile"
+  },
+  {
+   "area": "linkedin",
+   "method": "GET",
+   "path": "/api/v/linkedin.week"
+  },
+  {
+   "area": "linkedin",
+   "method": "GET",
+   "path": "/api/v/linkedin.results"
+  },
+  {
+   "area": "linkedin",
+   "method": "GET",
+   "path": "/api/v/linkedin.trends"
+  },
+  {
+   "area": "linkedin",
+   "method": "GET",
+   "path": "/api/v/linkedin.points"
+  },
+  {
+   "area": "linkedin",
+   "method": "GET",
+   "path": "/api/v/linkedin.comments"
+  },
+  {
+   "area": "linkedin",
+   "method": "GET",
+   "path": "/api/v/linkedin.talk"
+  },
+  {
+   "area": "linkedin",
+   "method": "GET",
+   "path": "/api/l/linkedin.libraryPosts"
+  },
+  {
+   "area": "linkedin",
+   "method": "GET",
+   "path": "/api/l/linkedin.engagers"
+  },
+  {
+   "area": "linkedin",
+   "method": "GET",
+   "path": "/api/t/linkedin.post/soc2"
+  },
+  {
+   "area": "newsletter",
+   "method": "GET",
+   "path": "/api/v/newsletter.home"
+  },
+  {
+   "area": "newsletter",
+   "method": "GET",
+   "path": "/api/v/newsletter.profile"
+  },
+  {
+   "area": "newsletter",
+   "method": "GET",
+   "path": "/api/v/newsletter.issue"
+  },
+  {
+   "area": "newsletter",
+   "method": "GET",
+   "path": "/api/v/newsletter.issues"
+  },
+  {
+   "area": "newsletter",
+   "method": "GET",
+   "path": "/api/v/newsletter.subscribers"
+  },
+  {
+   "area": "newsletter",
+   "method": "GET",
+   "path": "/api/v/newsletter.results"
+  },
+  {
+   "area": "newsletter",
+   "method": "GET",
+   "path": "/api/l/newsletter.libraryIssues"
+  },
+  {
+   "area": "creatives",
+   "method": "GET",
+   "path": "/api/v/creatives.home"
+  },
+  {
+   "area": "creatives",
+   "method": "GET",
+   "path": "/api/v/creatives.profile"
+  },
+  {
+   "area": "creatives",
+   "method": "GET",
+   "path": "/api/v/creatives.maker"
+  },
+  {
+   "area": "creatives",
+   "method": "GET",
+   "path": "/api/v/creatives.library"
+  },
+  {
+   "area": "creatives",
+   "method": "GET",
+   "path": "/api/v/creatives.approved"
+  },
+  {
+   "area": "creatives",
+   "method": "GET",
+   "path": "/api/v/creatives.swipes"
+  },
+  {
+   "area": "creatives",
+   "method": "GET",
+   "path": "/api/v/creatives.video"
+  },
+  {
+   "area": "creatives",
+   "method": "GET",
+   "path": "/api/l/creatives.approvedList"
+  },
+  {
+   "area": "pr",
+   "method": "GET",
+   "path": "/api/v/pr.home"
+  },
+  {
+   "area": "pr",
+   "method": "GET",
+   "path": "/api/v/pr.profile"
+  },
+  {
+   "area": "pr",
+   "method": "GET",
+   "path": "/api/v/pr.ideas"
+  },
+  {
+   "area": "pr",
+   "method": "GET",
+   "path": "/api/v/pr.journalists"
+  },
+  {
+   "area": "pr",
+   "method": "GET",
+   "path": "/api/v/pr.pitches"
+  },
+  {
+   "area": "pr",
+   "method": "GET",
+   "path": "/api/v/pr.coverage"
+  },
+  {
+   "area": "pr",
+   "method": "GET",
+   "path": "/api/v/pr.find"
+  },
+  {
+   "area": "pr",
+   "method": "GET",
+   "path": "/api/v/pr.pitch"
+  },
+  {
+   "area": "pr",
+   "method": "GET",
+   "path": "/api/v/pr.spokes"
+  },
+  {
+   "area": "pr",
+   "method": "GET",
+   "path": "/api/l/pr.legalPress"
+  },
+  {
+   "area": "pr",
+   "method": "GET",
+   "path": "/api/t/pr.journalist/j1"
+  },
+  {
+   "area": "ads",
+   "method": "GET",
+   "path": "/api/v/ads.home"
+  },
+  {
+   "area": "ads",
+   "method": "GET",
+   "path": "/api/v/ads.profile"
+  },
+  {
+   "area": "ads",
+   "method": "GET",
+   "path": "/api/v/ads.campaigns"
+  },
+  {
+   "area": "ads",
+   "method": "GET",
+   "path": "/api/v/ads.keywordPlan"
+  },
+  {
+   "area": "ads",
+   "method": "GET",
+   "path": "/api/v/ads.results"
+  },
+  {
+   "area": "ads",
+   "method": "GET",
+   "path": "/api/v/ads.report",
+   "query": {
+    "range": "30"
+   }
+  },
+  {
+   "area": "ads",
+   "method": "GET",
+   "path": "/api/v/ads.meta"
+  },
+  {
+   "area": "ads",
+   "method": "GET",
+   "path": "/api/v/ads.variants"
+  },
+  {
+   "area": "ads",
+   "method": "GET",
+   "path": "/api/v/ads.pastPlans"
+  },
+  {
+   "area": "ads",
+   "method": "GET",
+   "path": "/api/v/ads.planner"
+  },
+  {
+   "area": "ads",
+   "method": "GET",
+   "path": "/api/l/ads.planKeywords"
+  },
+  {
+   "area": "ads",
+   "method": "GET",
+   "path": "/api/t/ads.campaign/c2"
+  },
+  {
+   "area": "ads",
+   "method": "GET",
+   "path": "/api/t/ads.metaSet/meta1"
+  },
+  {
+   "area": "frame",
+   "method": "POST",
+   "path": "/api/a/frame.editChatMessage",
+   "body": {
+    "chatId": "launch",
+    "msgId": "m1",
+    "text": "Updated"
+   }
+  },
+  {
+   "area": "frame",
+   "method": "POST",
+   "path": "/api/a/frame.deleteChatMessage",
+   "body": {
+    "chatId": "launch",
+    "msgId": "m1"
+   }
+  },
+  {
+   "area": "frame",
+   "method": "POST",
+   "path": "/api/a/frame.chatSignal",
+   "body": {
+    "chatId": "launch",
+    "kind": "typing"
+   }
+  },
+  {
+   "area": "frame",
+   "method": "POST",
+   "path": "/api/a/frame.switchCompany",
+   "body": {
+    "companyId": "fernway"
+   }
+  },
+  {
+   "area": "frame",
+   "method": "POST",
+   "path": "/api/a/frame.saveCompany",
+   "body": {
+    "company": {
+     "pitch": "Contract software for small teams"
+    }
+   }
+  },
+  {
+   "area": "frame",
+   "method": "POST",
+   "path": "/api/a/frame.saveCompetitors",
+   "body": {
+    "competitors": [
+     {
+      "name": "Juro",
+      "domain": "juro.com"
+     }
+    ]
+   }
+  },
+  {
+   "area": "frame",
+   "method": "POST",
+   "path": "/api/a/frame.saveConnection",
+   "body": {
+    "id": "hubspot",
+    "tool": "HubSpot",
+    "state": "on",
+    "how": "signin"
+   }
+  },
+  {
+   "area": "frame",
+   "method": "POST",
+   "path": "/api/a/frame.removeConnection",
+   "body": {
+    "id": "hubspot"
+   }
+  },
+  {
+   "area": "frame",
+   "method": "POST",
+   "path": "/api/a/frame.connectTool",
+   "body": {
+    "id": "gsc"
+   }
+  },
+  {
+   "area": "frame",
+   "method": "POST",
+   "path": "/api/a/frame.saveKey",
+   "body": {
+    "tool": "Apollo",
+    "key": "not-a-real-key-1234"
+   }
+  },
+  {
+   "area": "frame",
+   "method": "POST",
+   "path": "/api/a/frame.saveAdApp",
+   "body": {
+    "platform": "linkedin",
+    "values": {
+     "client_id": "not-real",
+     "client_secret": "not-real-either"
+    }
+   }
+  },
+  {
+   "area": "frame",
+   "method": "POST",
+   "path": "/api/a/frame.removeKey",
+   "body": {
+    "tool": "Apollo"
+   }
+  },
+  {
+   "area": "frame",
+   "method": "POST",
+   "path": "/api/a/frame.saveSetup",
+   "body": {
+    "agent": "pr",
+    "part": "topics",
+    "value": [
+     "contract software"
+    ]
+   }
+  },
+  {
+   "area": "frame",
+   "method": "POST",
+   "path": "/api/a/frame.saveBoard",
+   "body": {
+    "cards": []
+   }
+  },
+  {
+   "area": "frame",
+   "method": "POST",
+   "path": "/api/a/frame.peekSite",
+   "body": {
+    "url": "example.com"
+   }
+  },
+  {
+   "area": "frame",
+   "method": "POST",
+   "path": "/api/a/frame.saveMe",
+   "body": {
+    "name": "Jordan Hale"
+   }
+  },
+  {
+   "area": "frame",
+   "method": "POST",
+   "path": "/api/a/frame.skipSchedule",
+   "body": {
+    "id": ""
+   }
+  },
+  {
+   "area": "frame",
+   "method": "POST",
+   "path": "/api/a/frame.setRole",
+   "body": {
+    "userId": "",
+    "role": "editor"
+   }
+  },
+  {
+   "area": "frame",
+   "method": "POST",
+   "path": "/api/a/frame.removeMember",
+   "body": {
+    "userId": ""
+   }
+  },
+  {
+   "area": "frame",
+   "method": "POST",
+   "path": "/api/a/frame.invite",
+   "body": {
+    "email": "alex@example.com",
+    "role": "editor"
+   }
+  },
+  {
+   "area": "frame",
+   "method": "POST",
+   "path": "/api/a/chief.draftPlaybook",
+   "body": {
+    "text": "1. Watch https://www.linkedin.com/company/acme-legal/ for who comments\n2. Judge their ICP fit\n3. Reps send a connect request"
+   }
+  },
+  {
+   "area": "frame",
+   "method": "POST",
+   "path": "/api/a/chief.pickPlays",
+   "body": {
+    "text": "Get on 20 podcasts by June."
+   }
+  },
+  {
+   "area": "search",
+   "method": "POST",
+   "path": "/api/a/search.track",
+   "body": {
+    "keywords": []
+   }
+  },
+  {
+   "area": "search",
+   "method": "POST",
+   "path": "/api/a/search.untrack",
+   "body": {
+    "keywords": []
+   }
+  },
+  {
+   "area": "search",
+   "method": "POST",
+   "path": "/api/a/search.addPrompts",
+   "body": {
+    "prompts": []
+   }
+  },
+  {
+   "area": "search",
+   "method": "POST",
+   "path": "/api/a/search.removePrompts",
+   "body": {
+    "prompts": []
+   }
+  },
+  {
+   "area": "search",
+   "method": "POST",
+   "path": "/api/a/search.tool.keywords",
+   "body": {}
+  },
+  {
+   "area": "search",
+   "method": "POST",
+   "path": "/api/a/search.tool.serp",
+   "body": {}
+  },
+  {
+   "area": "search",
+   "method": "POST",
+   "path": "/api/a/search.tool.topicalMap",
+   "body": {}
+  },
+  {
+   "area": "search",
+   "method": "POST",
+   "path": "/api/a/search.tool.cannibalisation",
+   "body": {}
+  },
+  {
+   "area": "abm",
+   "method": "POST",
+   "path": "/api/a/abm.buildAccounts",
+   "body": {
+    "limit": 25
+   }
+  },
+  {
+   "area": "abm",
+   "method": "POST",
+   "path": "/api/a/abm.uploadAccounts",
+   "body": {
+    "csv": "name,domain\nNorthwind,northwind.example"
+   }
+  },
+  {
+   "area": "abm",
+   "method": "POST",
+   "path": "/api/a/abm.tool.group",
+   "body": {
+    "account": "brightwellhealth.org"
+   }
+  },
+  {
+   "area": "abm",
+   "method": "POST",
+   "path": "/api/a/abm.tool.research",
+   "body": {
+    "account": "ardentbank.com"
+   }
+  },
+  {
+   "area": "abm",
+   "method": "POST",
+   "path": "/api/a/abm.tool.visits",
+   "body": {
+    "days": "30"
+   }
+  },
+  {
+   "area": "outbound",
+   "method": "POST",
+   "path": "/api/a/outbound.findLeads",
+   "body": {
+    "mode": "people",
+    "limit": 25
+   }
+  },
+  {
+   "area": "outbound",
+   "method": "POST",
+   "path": "/api/a/outbound.saveFound",
+   "body": {
+    "name": "Clinic owners Dec"
+   }
+  },
+  {
+   "area": "linkedin",
+   "method": "POST",
+   "path": "/api/a/linkedin.writePost",
+   "body": {
+    "about": "Our new pricing"
+   }
+  },
+  {
+   "area": "creatives",
+   "method": "POST",
+   "path": "/api/a/creatives.tool.adlib",
+   "body": {
+    "q": "security",
+    "stage": "Any"
+   }
+  },
+  {
+   "area": "creatives",
+   "method": "POST",
+   "path": "/api/a/creatives.tool.resize",
+   "body": {
+    "pic": "SOC 2 in a day, not a quarter"
+   }
+  },
+  {
+   "area": "pr",
+   "method": "POST",
+   "path": "/api/a/pr.tool.news",
+   "body": {
+    "q": "contract AI"
+   }
+  },
+  {
+   "area": "ads",
+   "method": "POST",
+   "path": "/api/a/ads.tool.ideas",
+   "body": {
+    "seed": "contract management software"
+   }
+  },
+  {
+   "area": "ads",
+   "method": "POST",
+   "path": "/api/a/ads.tool.bids",
+   "body": {
+    "site": "ironclad.com"
+   }
+  },
+  {
+   "area": "ads",
+   "method": "POST",
+   "path": "/api/a/ads.tool.volume",
+   "body": {
+    "kws": "clm software, clause library software"
+   }
+  }
+ ],
+ "noSample": [
+  "action frame.addCustomAgent",
+  "action frame.updateCustomAgent",
+  "action frame.removeCustomAgent",
+  "action frame.createTeamChat",
+  "action frame.postInChat",
+  "action frame.updateChat",
+  "action frame.approveInChat",
+  "action frame.markChatRead",
+  "action frame.askInChat",
+  "action frame.tool.news",
+  "action frame.addMoney",
+  "action frame.saveSchedule",
+  "action chief.ask",
+  "action chief.askDone",
+  "action chief.delegate",
+  "action table.save",
+  "action chief.updatePlaybook",
+  "action chief.setPlaybookTrigger",
+  "action chief.testPlaybookTrigger",
+  "action chief.checkPlaybookPage",
+  "action chief.sendTestHook",
+  "action chief.newHookAddress",
+  "action chief.removePlaybookTrigger",
+  "action chief.saveAgentTrigger",
+  "action chief.setTriggerOn",
+  "action chief.testPlaybook",
+  "action chief.deletePlaybook",
+  "action chief.askForStep",
+  "action chief.finderStep",
+  "action chief.logGoal",
+  "action chief.editSteps",
+  "action chief.planGoal",
+  "action chief.approvePlan",
+  "action frame.decideWork",
+  "action frame.updateSchedule",
+  "action frame.runSchedule",
+  "action frame.scheduleBudget",
+  "action search.act",
+  "action search.readCompetitors",
+  "action search.write",
+  "action search.run",
+  "action search.live.wallet",
+  "action search.live.topup",
+  "action search.live.ask",
+  "action search.live.askThread",
+  "action search.live.trackCompetitor",
+  "action search.live.performance",
+  "action search.live.planImport",
+  "action search.live.promptSuggest",
+  "action search.live.aiVisibility",
+  "action search.live.aiVisibilityRun",
+  "action search.live.wordpress",
+  "action search.live.wordpressSave",
+  "action search.live.wordpressRemove",
+  "action search.live.members",
+  "action search.live.creditsHistory",
+  "action search.live.schedules",
+  "action search.live.scheduleSave",
+  "action search.live.setupIcps",
+  "action search.live.account",
+  "action search.live.creditsMe",
+  "action search.live.activity",
+  "action search.live.competitors",
+  "action abm.importHubspot",
+  "action abm.findBuyingGroup",
+  "action outbound.enrich",
+  "action outbound.approveDrafts",
+  "action outbound.send",
+  "action outbound.pollReplies",
+  "action outbound.saveCampaignPlan",
+  "action outbound.approveCampaignPlan",
+  "action outbound.tool.people",
+  "action outbound.tool.email",
+  "action outbound.tool.company",
+  "action outbound.tool.tech",
+  "action outbound.tool.hiring",
+  "action outbound.tool.research",
+  "action outbound.tool.engagers",
+  "action outbound.tool.maps",
+  "action outbound.tool.lookalikes",
+  "action linkedin.planWeek",
+  "action linkedin.postSearch",
+  "action linkedin.approvePost",
+  "action linkedin.publishDue",
+  "action linkedin.savePost",
+  "action newsletter.plan",
+  "action newsletter.send",
+  "action creatives.approve",
+  "action pr.findIdeas",
+  "action pr.findJournalists",
+  "action pr.findPodcasts",
+  "action pr.dismissIdea",
+  "action pr.restoreIdea",
+  "action pr.checkCoverage"
+ ]
+}

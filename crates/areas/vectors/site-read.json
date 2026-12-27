@@ -1,0 +1,855 @@
+{
+ "pick": [
+  {
+   "urls": [
+    "/pricing",
+    "/Pricing/",
+    "https://www.fernway.com/customers",
+    "/blog",
+    "/blog/post-1",
+    "/privacy",
+    "/de/preise",
+    "/en-gb/x",
+    "/logo.png",
+    "https://other.com/a",
+    "/a/b/c/d",
+    "/a/b/c",
+    "/about-us",
+    "/solutions/close",
+    "/integrations",
+    "/very-long-path-name-for-nothing",
+    "/x",
+    "mailto:hi@fernway.com",
+    "ftp://fernway.com/x",
+    "/compare/rival",
+    "/use-cases/ap",
+    "/for-finance",
+    "/security",
+    "/feed",
+    "http://fernway.com/plans",
+    "/products",
+    "/careers",
+    "/team",
+    "/contact",
+    "/partners",
+    "/news",
+    "/docs"
+   ],
+   "out": [
+    "https://fernway.com/",
+    "https://fernway.com/pricing",
+    "https://fernway.com/plans",
+    "https://fernway.com/solutions/close",
+    "https://fernway.com/products",
+    "https://fernway.com/customers",
+    "https://fernway.com/about-us",
+    "https://fernway.com/very-long-path-name-for-nothing",
+    "https://fernway.com/use-cases/ap",
+    "https://fernway.com/for-finance",
+    "https://fernway.com/integrations",
+    "https://fernway.com/blog",
+    "https://fernway.com/compare/rival",
+    "https://fernway.com/security",
+    "https://fernway.com/x"
+   ]
+  },
+  {
+   "urls": [
+    "https://fernway.com/",
+    "/",
+    "",
+    "?q=1",
+    "#top"
+   ],
+   "out": [
+    "https://fernway.com/"
+   ]
+  },
+  {
+   "urls": [],
+   "out": [
+    "https://fernway.com/"
+   ]
+  }
+ ],
+ "brand": [
+  {
+   "in": {
+    "brand": {
+     "title": "Fernway <b>Inc</b>",
+     "logos": [
+      {
+       "type": "logo",
+       "mode": "dark",
+       "url": "https://c/d.png"
+      },
+      {
+       "type": "logo",
+       "url": "https://c/l.png"
+      },
+      {
+       "type": "icon",
+       "url": "https://c/i.png"
+      }
+     ],
+     "colors": [
+      "#112233",
+      {
+       "hex": "#abcdef"
+      },
+      "red",
+      "#1234567",
+      {
+       "hex": 5
+      },
+      "#000000",
+      "#FFFFFF",
+      "#123123"
+     ]
+    }
+   },
+   "out": {
+    "company": "Fernway Inc",
+    "logoUrl": "https://c/l.png",
+    "logoDarkUrl": "https://c/d.png",
+    "colors": [
+     "#112233",
+     "#abcdef",
+     "#000000",
+     "#FFFFFF"
+    ]
+   }
+  },
+  {
+   "in": {
+    "output": {
+     "brand": {
+      "logos": [
+       {
+        "type": "icon",
+        "url": "https://c/i.png"
+       }
+      ],
+      "colors": []
+     }
+    }
+   },
+   "out": {
+    "logoUrl": "https://c/i.png",
+    "colors": []
+   }
+  },
+  {
+   "in": {
+    "raw": {
+     "brand": {
+      "title": "",
+      "logos": [
+       {
+        "type": "logo",
+        "mode": "dark",
+        "url": "https://c/d.png"
+       }
+      ]
+     }
+    }
+   },
+   "out": {
+    "logoUrl": "https://c/d.png",
+    "colors": []
+   }
+  },
+  {
+   "in": {
+    "brand": {
+     "logos": [
+      {
+       "type": "logo",
+       "url": "javascript:x"
+      },
+      {
+       "type": "logo",
+       "mode": "dark",
+       "url": "https://c/d.png"
+      }
+     ]
+    }
+   },
+   "out": {
+    "logoDarkUrl": "https://c/d.png",
+    "colors": []
+   }
+  },
+  {
+   "in": {
+    "brand": {
+     "logos": [
+      {
+       "type": "logo",
+       "url": "https://c/same.png"
+      },
+      {
+       "type": "logo",
+       "mode": "dark",
+       "url": "https://c/same.png"
+      }
+     ]
+    }
+   },
+   "out": {
+    "logoUrl": "https://c/same.png",
+    "colors": []
+   }
+  },
+  {
+   "in": null,
+   "out": {
+    "colors": []
+   }
+  },
+  {
+   "in": {},
+   "out": {
+    "colors": []
+   }
+  },
+  {
+   "in": {
+    "brand": {
+     "logos": "x",
+     "colors": "y"
+    }
+   },
+   "out": {
+    "colors": []
+   }
+  }
+ ],
+ "comp": [
+  {
+   "in": {
+    "result": {
+     "data": [
+      {
+       "domain": "Rival.com",
+       "common": 12
+      },
+      {
+       "domain": "www.linkedin.com",
+       "common": 5
+      },
+      {
+       "domain": "fernway.com",
+       "common": 9
+      },
+      {
+       "domain": "closeco.io",
+       "relevance": "3"
+      },
+      {
+       "domain": "",
+       "common": 1
+      },
+      {
+       "domain": "localhost"
+      },
+      {
+       "domain": "g2.com"
+      },
+      {
+       "domain": "docs.google.com"
+      },
+      {
+       "domain": "x.io",
+       "common": "abc"
+      },
+      {
+       "domain": "y.io",
+       "common": null
+      },
+      {
+       "domain": "z.io",
+       "common": true
+      },
+      null
+     ]
+    }
+   },
+   "out": [
+    {
+     "domain": "rival.com",
+     "common": 12
+    },
+    {
+     "domain": "closeco.io",
+     "common": 3
+    },
+    {
+     "domain": "y.io",
+     "common": 0
+    },
+    {
+     "domain": "z.io",
+     "common": 1
+    }
+   ]
+  },
+  {
+   "in": {
+    "output": {
+     "result": {
+      "data": [
+       {
+        "domain": "c0.com",
+        "common": 0
+       },
+       {
+        "domain": "c1.com",
+        "common": 1
+       },
+       {
+        "domain": "c2.com",
+        "common": 2
+       },
+       {
+        "domain": "c3.com",
+        "common": 3
+       },
+       {
+        "domain": "c4.com",
+        "common": 4
+       },
+       {
+        "domain": "c5.com",
+        "common": 5
+       },
+       {
+        "domain": "c6.com",
+        "common": 6
+       },
+       {
+        "domain": "c7.com",
+        "common": 7
+       },
+       {
+        "domain": "c8.com",
+        "common": 8
+       },
+       {
+        "domain": "c9.com",
+        "common": 9
+       },
+       {
+        "domain": "c10.com",
+        "common": 10
+       },
+       {
+        "domain": "c11.com",
+        "common": 11
+       },
+       {
+        "domain": "c12.com",
+        "common": 12
+       },
+       {
+        "domain": "c13.com",
+        "common": 13
+       },
+       {
+        "domain": "c14.com",
+        "common": 14
+       },
+       {
+        "domain": "c15.com",
+        "common": 15
+       },
+       {
+        "domain": "c16.com",
+        "common": 16
+       },
+       {
+        "domain": "c17.com",
+        "common": 17
+       },
+       {
+        "domain": "c18.com",
+        "common": 18
+       },
+       {
+        "domain": "c19.com",
+        "common": 19
+       }
+      ]
+     }
+    }
+   },
+   "out": [
+    {
+     "domain": "c0.com",
+     "common": 0
+    },
+    {
+     "domain": "c1.com",
+     "common": 1
+    },
+    {
+     "domain": "c2.com",
+     "common": 2
+    },
+    {
+     "domain": "c3.com",
+     "common": 3
+    },
+    {
+     "domain": "c4.com",
+     "common": 4
+    },
+    {
+     "domain": "c5.com",
+     "common": 5
+    },
+    {
+     "domain": "c6.com",
+     "common": 6
+    },
+    {
+     "domain": "c7.com",
+     "common": 7
+    },
+    {
+     "domain": "c8.com",
+     "common": 8
+    },
+    {
+     "domain": "c9.com",
+     "common": 9
+    },
+    {
+     "domain": "c10.com",
+     "common": 10
+    },
+    {
+     "domain": "c11.com",
+     "common": 11
+    }
+   ]
+  },
+  {
+   "in": {
+    "data": "nope"
+   },
+   "out": []
+  },
+  {
+   "in": null,
+   "out": []
+  }
+ ],
+ "sell": [
+  {
+   "r": {},
+   "raw": [
+    {
+     "company": "Fernway",
+     "pitch": "Close  software",
+     "offerings": [
+      {
+       "name": "Close Manager | AP Automation | Reports",
+       "line": "x"
+      },
+      {
+       "name": "Solo",
+       "line": "<b>One</b> line"
+      },
+      {
+       "name": ""
+      },
+      "str",
+      {
+       "name": "A"
+      },
+      {
+       "name": "B"
+      },
+      {
+       "name": "C"
+      }
+     ],
+     "buyers": "Controllers",
+     "proof": [
+      "Used by 400 teams",
+      "",
+      5
+     ],
+     "tone": "Calm"
+    }
+   ],
+   "out": {
+    "company": "Fernway",
+    "pitch": "Close software",
+    "offerings": [
+     {
+      "name": "Close Manager",
+      "line": "",
+      "url": "https://fernway.com/"
+     },
+     {
+      "name": "AP Automation",
+      "line": "",
+      "url": "https://fernway.com/"
+     },
+     {
+      "name": "Reports",
+      "line": "",
+      "url": "https://fernway.com/"
+     },
+     {
+      "name": "Solo",
+      "line": "One line",
+      "url": "https://fernway.com/"
+     },
+     {
+      "name": "A",
+      "line": "",
+      "url": "https://fernway.com/"
+     },
+     {
+      "name": "B",
+      "line": "",
+      "url": "https://fernway.com/"
+     }
+    ],
+    "buyers": "Controllers",
+    "proof": [
+     {
+      "text": "Used by 400 teams",
+      "url": "https://fernway.com/"
+     }
+    ],
+    "tone": "Calm"
+   }
+  },
+  {
+   "r": {
+    "company": "Kept"
+   },
+   "raw": {
+    "company": "New",
+    "pitch": "",
+    "offerings": "no",
+    "proof": []
+   },
+   "out": {
+    "company": "Kept",
+    "proof": []
+   }
+  },
+  {
+   "r": {},
+   "raw": "just text",
+   "out": {}
+  },
+  {
+   "r": {},
+   "raw": [
+    null,
+    3,
+    {
+     "pitch": "From the second"
+    }
+   ],
+   "out": {
+    "pitch": "From the second"
+   }
+  },
+  {
+   "r": {},
+   "raw": null,
+   "out": {}
+  }
+ ],
+ "fallback": [
+  {
+   "r": {},
+   "pages": [
+    {
+     "url": "https://fernway.com/",
+     "title": "Fernway | Close software"
+    },
+    {
+     "url": "https://fernway.com/product/close",
+     "title": "Close – fast"
+    },
+    {
+     "url": "https://fernway.com/features",
+     "title": ""
+    }
+   ],
+   "domain": "fernway.com",
+   "out": {
+    "company": "Fernway",
+    "offerings": [
+     {
+      "name": "Close",
+      "line": "",
+      "url": "https://fernway.com/product/close"
+     }
+    ]
+   }
+  },
+  {
+   "r": {
+    "company": "",
+    "offerings": []
+   },
+   "pages": [],
+   "domain": "acme.co.uk",
+   "out": {
+    "company": "Acme",
+    "offerings": []
+   }
+  },
+  {
+   "r": {
+    "company": "Set",
+    "offerings": [
+     {
+      "name": "X",
+      "line": "",
+      "url": "u"
+     }
+    ]
+   },
+   "pages": [
+    {
+     "url": "https://a.com/platform",
+     "title": "P"
+    }
+   ],
+   "domain": "a.com",
+   "out": {
+    "company": "Set",
+    "offerings": [
+     {
+      "name": "X",
+      "line": "",
+      "url": "u"
+     }
+    ]
+   }
+  }
+ ],
+ "title": [
+  {
+   "text": "# Hello *world* (beta)\nbody",
+   "url": "https://a.com/x",
+   "out": "Hello world"
+  },
+  {
+   "text": "## Hi\n",
+   "url": "https://a.com/y",
+   "out": "Y"
+  },
+  {
+   "text": "no heading",
+   "url": "https://a.com/",
+   "out": "Home"
+  },
+  {
+   "text": "",
+   "url": "https://a.com/use-cases/b2b-saas-crm.html",
+   "out": "B2B SAAS CRM"
+  },
+  {
+   "text": "",
+   "url": "https://a.com/why_fernway--now",
+   "out": "Why Fernway Now"
+  },
+  {
+   "text": "",
+   "url": "https://a.com/xyz-ai-hr",
+   "out": "Xyz AI HR"
+  },
+  {
+   "text": "#\n## ab\n# Real title here",
+   "url": "https://a.com/q",
+   "out": "## ab"
+  },
+  {
+   "text": "text\r\n# Carriage\r\nmore",
+   "url": "https://a.com/c",
+   "out": "Carriage"
+  },
+  {
+   "text": "",
+   "url": "https://a.com/%C3%A9t%C3%A9-plan",
+   "out": "%C3%A9t%C3%A9 Plan"
+  }
+ ],
+ "first": [
+  {
+   "in": {
+    "output": {
+     "pages": [
+      {
+       "markdown": "M",
+       "title": "T",
+       "metadata": {
+        "language": "en",
+        "ogImage": "https://i"
+       }
+      }
+     ]
+    }
+   },
+   "out": {
+    "title": "T",
+    "text": "M",
+    "lang": "en",
+    "image": "https://i"
+   }
+  },
+  {
+   "in": {
+    "pages": [
+     {
+      "content": "C",
+      "metadata": {
+       "title": "MT",
+       "og:image": "https://o"
+      },
+      "lang": "de"
+     }
+    ]
+   },
+   "out": {
+    "title": "MT",
+    "text": "C",
+    "lang": "de",
+    "image": "https://o"
+   }
+  },
+  {
+   "in": {
+    "output": {
+     "text": "X",
+     "image": "https://p"
+    }
+   },
+   "out": {
+    "title": "",
+    "text": "X",
+    "image": "https://p"
+   }
+  },
+  {
+   "in": {
+    "output": "just a string"
+   },
+   "out": {
+    "title": "",
+    "text": "just a string"
+   }
+  },
+  {
+   "in": {
+    "output": {
+     "pages": [
+      {
+       "title": "no text"
+      }
+     ]
+    }
+   },
+   "out": null
+  },
+  {
+   "in": null,
+   "out": null
+  },
+  {
+   "in": {},
+   "out": null
+  },
+  {
+   "in": {
+    "output": {
+     "pages": []
+    },
+    "pages": [
+     {
+      "raw_content": "R"
+     }
+    ]
+   },
+   "out": {
+    "title": "",
+    "text": "R"
+   }
+  }
+ ],
+ "list": [
+  {
+   "in": {
+    "output": {
+     "results": [
+      "a",
+      {
+       "url": "b"
+      },
+      {
+       "link": "c"
+      },
+      {
+       "loc": "d"
+      },
+      5,
+      {
+       "x": 1
+      }
+     ]
+    }
+   },
+   "out": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "in": {
+    "results": [
+     "r"
+    ]
+   },
+   "out": [
+    "r"
+   ]
+  },
+  {
+   "in": {
+    "links": [
+     {
+      "url": "l"
+     }
+    ]
+   },
+   "out": [
+    "l"
+   ]
+  },
+  {
+   "in": {
+    "output": {
+     "results": "no"
+    }
+   },
+   "out": []
+  },
+  {
+   "in": null,
+   "out": []
+  }
+ ]
+}

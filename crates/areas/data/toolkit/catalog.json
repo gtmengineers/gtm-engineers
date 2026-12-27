@@ -1,0 +1,5309 @@
+[
+ {
+  "id": "companies-search",
+  "agent": "outbound",
+  "name": "Find companies",
+  "about": "Search companies by industry, size or tech \u2014 account lists for lead generation",
+  "endpoint": "treg.companies.search",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "q",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Describe the companies",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Company name",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "industry",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Industry",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "technology",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Technology",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "domain",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Website",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "country",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Country",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "q"
+   ],
+   [
+    "name"
+   ],
+   [
+    "industry"
+   ],
+   [
+    "technology"
+   ],
+   [
+    "domain"
+   ]
+  ],
+  "estUsd": 0.0,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "companies",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "companies-similar",
+  "agent": "outbound",
+  "name": "Find lookalike companies",
+  "about": "Find companies similar to a seed company or domain",
+  "endpoint": "treg.companies.similar",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "domain",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Website",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "domain"
+   ]
+  ],
+  "estUsd": 0.0089,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "companies",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "companies-enrich",
+  "agent": "outbound",
+  "name": "Company profile from a website",
+  "about": "Enrich a company from its domain or name",
+  "endpoint": "treg.companies.enrich",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "domain",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Website",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "website",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Website",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Company name",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "linkedin_url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "LinkedIn link",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "linkedin_handle",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "LinkedIn handle",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "email",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Email",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "domain"
+   ],
+   [
+    "website"
+   ],
+   [
+    "name"
+   ],
+   [
+    "linkedin_url"
+   ],
+   [
+    "linkedin_handle"
+   ],
+   [
+    "email"
+   ]
+  ],
+  "estUsd": 0.001,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "name",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "companies-tech-stack",
+  "agent": "outbound",
+  "name": "Tech a company uses",
+  "about": "Get the technologies a company uses",
+  "endpoint": "jobspipe.companies.technologies",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "key",
+    "where": "pathParams",
+    "type": "string",
+    "required": true,
+    "label": "Company website or name",
+    "placeholder": "stripe.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.00588,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "companies-tech-stack-users",
+  "agent": "outbound",
+  "name": "Companies that use a technology",
+  "about": "Find companies that use a given technology",
+  "endpoint": "predictleads.technologies.users",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "technology_id_or_fuzzy_name",
+    "where": "pathParams",
+    "type": "string",
+    "required": true,
+    "label": "Technology",
+    "placeholder": "hubspot",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "queryParams",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": "1",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.04,
+  "maxUsd": 0.12,
+  "perRow": true,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "companies-funding",
+  "agent": "outbound",
+  "name": "A company's funding rounds",
+  "about": "A company's funding rounds & financing events",
+  "endpoint": "predictleads.companies.financing_events",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "company_id_or_domain",
+    "where": "pathParams",
+    "type": "string",
+    "required": true,
+    "label": "Company website",
+    "placeholder": "stripe.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "queryParams",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": "1",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.04,
+  "maxUsd": 0.12,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "companies-headcount-trend",
+  "agent": "outbound",
+  "name": "Headcount growth",
+  "about": "Headcount growth over time & by department",
+  "endpoint": "companyenrich.companies.workforce",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "domain",
+    "where": "queryParams",
+    "type": "string",
+    "required": false,
+    "label": "Website",
+    "placeholder": "stripe.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.049,
+  "maxUsd": 0.147,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "companies-jobs",
+  "agent": "outbound",
+  "name": "A company's open jobs",
+  "about": "A company's open job postings",
+  "endpoint": "treg.companies.jobs",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "domain",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Website",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Company name",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "location",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Location",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "country",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Country",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "ats",
+    "board"
+   ],
+   [
+    "domain"
+   ],
+   [
+    "name"
+   ]
+  ],
+  "estUsd": 0.0,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "jobs",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "companies-jobs-search",
+  "agent": "outbound",
+  "name": "Search job postings",
+  "about": "Search indexed job listings across companies",
+  "endpoint": "treg.companies.jobs.search",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "domain",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Website",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "title",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Job title",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Company name",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "location",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Location",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "country",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Country",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "domain",
+    "title"
+   ],
+   [
+    "name",
+    "title"
+   ],
+   [
+    "title"
+   ],
+   [
+    "name"
+   ],
+   [
+    "domain"
+   ]
+  ],
+  "estUsd": 1.6e-05,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "jobs",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "companies-buying-intents",
+  "agent": "outbound",
+  "name": "Tools a company is hiring for",
+  "about": "Find technologies indicated by a company's recent job postings",
+  "endpoint": "theirstack.companies.buying_intents",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "company_domain",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Company website",
+    "placeholder": "acme.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": 25
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.06,
+  "maxUsd": 0.18,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "companies-news",
+  "agent": "outbound",
+  "name": "Company news",
+  "about": "Recent news & signals about a company",
+  "endpoint": "treg.companies.news",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "domain",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Website",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "domain"
+   ]
+  ],
+  "estUsd": 0.01,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "articles",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "companies-founders",
+  "agent": "outbound",
+  "name": "A company's founders",
+  "about": "List a company's founders",
+  "endpoint": "aviato.companies.founders",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "website",
+    "where": "queryParams",
+    "type": "string",
+    "required": true,
+    "label": "Company website",
+    "placeholder": "acme.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {
+   "page": {
+    "where": "queryParams",
+    "value": 0
+   },
+   "perPage": {
+    "where": "queryParams",
+    "value": 25
+   }
+  },
+  "anyOf": null,
+  "estUsd": 0.01,
+  "maxUsd": 0.03,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "companies-products",
+  "agent": "outbound",
+  "name": "What a company sells",
+  "about": "List the products and services a company sells",
+  "endpoint": "branddev.brand.ai.products",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "domain",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Website",
+    "placeholder": "stripe.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.02534,
+  "maxUsd": 0.076,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "companies-connections",
+  "agent": "outbound",
+  "name": "A company's partners, customers and investors",
+  "about": "Partners, customers, vendors and investors a company is linked to",
+  "endpoint": "predictleads.companies.connections",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "company_id_or_domain",
+    "where": "pathParams",
+    "type": "string",
+    "required": true,
+    "label": "Company website",
+    "placeholder": "stripe.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "queryParams",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": "1",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.04,
+  "maxUsd": 0.12,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "companies-acquisitions",
+  "agent": "outbound",
+  "name": "Acquisitions a company made",
+  "about": "List acquisitions made by a company",
+  "endpoint": "aviato.companies.acquisitions",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "website",
+    "where": "queryParams",
+    "type": "string",
+    "required": true,
+    "label": "Company website",
+    "placeholder": "acme.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {
+   "page": {
+    "where": "queryParams",
+    "value": 0
+   },
+   "perPage": {
+    "where": "queryParams",
+    "value": 25
+   }
+  },
+  "anyOf": null,
+  "estUsd": 0.02,
+  "maxUsd": 0.06,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "companies-investors-search",
+  "agent": "outbound",
+  "name": "Find investors",
+  "about": "Find investor firms by identity, location or portfolio activity",
+  "endpoint": "fundable.investors.resolve",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "domain",
+    "where": "queryParams",
+    "type": "string",
+    "required": false,
+    "label": "Website",
+    "placeholder": "sequoiacap.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.01,
+  "maxUsd": 0.03,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "companies-identify-ip",
+  "agent": "outbound",
+  "name": "Company behind a website visit (IP)",
+  "about": "Identify companies associated with an IP address",
+  "endpoint": "moltsets.companies.identify.ip",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "ip_address",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "IP address",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.01,
+  "maxUsd": 0.03,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "companies-website-evolution",
+  "agent": "outbound",
+  "name": "Changes on a company's website",
+  "about": "Pages appearing on and disappearing from a company's website",
+  "endpoint": "predictleads.companies.website_evolution",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "company_id_or_domain",
+    "where": "pathParams",
+    "type": "string",
+    "required": true,
+    "label": "Company website",
+    "placeholder": "stripe.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "queryParams",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": "1",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.04,
+  "maxUsd": 0.12,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "companies-linkedin-find",
+  "agent": "outbound",
+  "name": "LinkedIn page from a website",
+  "about": "Resolve a company's website domain to its LinkedIn page",
+  "endpoint": "blitzapi.companies.domain-to-linkedin",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "domain",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Website",
+    "placeholder": "blitz-api.ai",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.001,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "companies-domain-find",
+  "agent": "outbound",
+  "name": "Website from a company name",
+  "about": "Find a company's website domain from its name",
+  "endpoint": "hunter.x.domain-finder",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "company",
+    "where": "queryParams",
+    "type": "string",
+    "required": true,
+    "label": "Company",
+    "placeholder": "Stripe",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "queryParams",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": "1",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": true
+ },
+ {
+  "id": "companies-email-pattern",
+  "agent": "outbound",
+  "name": "Email format at a company",
+  "about": "Find a company's work-email format",
+  "endpoint": "thecompaniesapi.companies.email_pattern",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "domain",
+    "where": "pathParams",
+    "type": "string",
+    "required": true,
+    "label": "Website",
+    "placeholder": "apple.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.0019,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "companies-emails-list",
+  "agent": "outbound",
+  "name": "Emails found on a company's website",
+  "about": "List every work email found on a company domain",
+  "endpoint": "tomba.companies.emails.list",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "domain",
+    "where": "queryParams",
+    "type": "string",
+    "required": true,
+    "label": "Website",
+    "placeholder": "stripe.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "queryParams",
+    "type": [
+     "integer",
+     "string"
+    ],
+    "required": false,
+    "label": "How many",
+    "placeholder": "10",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.0089,
+  "maxUsd": 0.0267,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "companies-businesses-search",
+  "agent": "outbound",
+  "name": "Find local businesses",
+  "about": "Search physical business locations.",
+  "endpoint": "openmart.businesses.search",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "query",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Search for",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": 1,
+    "max": 1000,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.00894,
+  "maxUsd": 0.0268,
+  "perRow": true,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "google-serp-maps",
+  "agent": "outbound",
+  "name": "Businesses on Google Maps",
+  "about": "Get Google Maps results for a keyword and location",
+  "endpoint": "treg.google.serp.maps",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "q",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Search for",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "country",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Country",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "q"
+   ]
+  ],
+  "estUsd": 0.00023,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "places",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "people-search",
+  "agent": "outbound",
+  "name": "Find people",
+  "about": "Find people by role, company or location \u2014 lead lists and prospects (sales leads)",
+  "endpoint": "treg.people.search",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "q",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Describe the people",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "company_domain",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Company website",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "title",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Job title",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "full_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Full name",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "location",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Location",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "keywords",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "label": "Keywords",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": 1,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "q"
+   ],
+   [
+    "company_domain"
+   ],
+   [
+    "company_domain",
+    "title"
+   ],
+   [
+    "title"
+   ],
+   [
+    "full_name"
+   ]
+  ],
+  "estUsd": 0.0,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "people",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "people-enrich",
+  "agent": "outbound",
+  "name": "Person profile",
+  "about": "Fill in a person's profile from a LinkedIn URL or other identifier you already hold \u2014 job title, employer, seniority, location",
+  "endpoint": "treg.people.enrich",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "email",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Email",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "linkedin_url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "LinkedIn link",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "linkedin_handle",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "LinkedIn handle",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "domain",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Website",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "full_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Full name",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "first_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "First name",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "email"
+   ],
+   [
+    "linkedin_url"
+   ],
+   [
+    "linkedin_handle"
+   ],
+   [
+    "domain",
+    "full_name"
+   ],
+   [
+    "domain",
+    "first_name",
+    "last_name"
+   ]
+  ],
+  "estUsd": 0.00095,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "full_name",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "linkedin-user-profile",
+  "agent": "outbound",
+  "name": "LinkedIn profile",
+  "about": "Get a member's profile",
+  "endpoint": "treg.linkedin.user.profile",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "linkedin_url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "LinkedIn link",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "linkedin_handle",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "LinkedIn handle",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "linkedin_url"
+   ],
+   [
+    "linkedin_handle"
+   ]
+  ],
+  "estUsd": 0.0012,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "full_name",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "people-email-find",
+  "agent": "outbound",
+  "name": "Find a work email",
+  "about": "Get, find or look up a person's work email address from their name, company domain or LinkedIn profile",
+  "endpoint": "treg.people.email.find",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "domain",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Website",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "full_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Full name",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "first_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "First name",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "last_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Last name",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "linkedin_url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "LinkedIn link",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "linkedin_handle",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "LinkedIn handle",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "domain",
+    "full_name"
+   ],
+   [
+    "domain",
+    "first_name",
+    "last_name"
+   ],
+   [
+    "linkedin_url"
+   ],
+   [
+    "linkedin_handle"
+   ]
+  ],
+  "estUsd": 0.00095,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "email",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "people-email-verify",
+  "agent": "outbound",
+  "name": "Check an email works",
+  "about": "Check an email address you ALREADY have is real and deliverable \u2014 not for finding one",
+  "endpoint": "treg.people.email.verify",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "email",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Email",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "email"
+   ]
+  ],
+  "estUsd": 0.0,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "valid",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "people-phone-find",
+  "agent": "outbound",
+  "name": "Find a phone number",
+  "about": "Find someone's phone number",
+  "endpoint": "treg.people.phone.find",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "linkedin_url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "LinkedIn link",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "linkedin_handle",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "LinkedIn handle",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "email",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Email",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "domain",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Website",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "full_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Full name",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "first_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "First name",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "linkedin_url"
+   ],
+   [
+    "linkedin_handle"
+   ],
+   [
+    "email"
+   ],
+   [
+    "domain",
+    "full_name"
+   ],
+   [
+    "domain",
+    "first_name",
+    "last_name"
+   ]
+  ],
+  "estUsd": 0.001,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "phone",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "people-signals",
+  "agent": "outbound",
+  "name": "Job changes and promotions",
+  "about": "Track job changes & promotions",
+  "endpoint": "leadmagic.x.job-change-detector",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "profile_url",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "LinkedIn link",
+    "placeholder": "https://www.linkedin.com/in/example",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "company_domain",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Their company's website",
+    "placeholder": "gatesfoundation.org",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.075,
+  "maxUsd": 0.225,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "people-profile-url",
+  "agent": "outbound",
+  "name": "LinkedIn link from a name and company",
+  "about": "Find a person's professional profile URL from their name and company",
+  "endpoint": "icypeas.people.profile.url",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "firstname",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "First name",
+    "placeholder": "Patrick",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "lastname",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Last name",
+    "placeholder": "Collison",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.019,
+  "maxUsd": 0.057,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "linkedin-profile-from-email",
+  "agent": "outbound",
+  "name": "LinkedIn profile from an email",
+  "about": "Find a person's LinkedIn profile from their email address",
+  "endpoint": "moltsets.linkedin.profile.from-email",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "email",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Email",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.01,
+  "maxUsd": 0.03,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "people-personality-analyze",
+  "agent": "outbound",
+  "name": "How to write to a person",
+  "about": "Generate DISC, OCEAN and outreach guidance for a profile",
+  "endpoint": "aiark.people.personality.analyze",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "url",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Page address",
+    "placeholder": "https://www.linkedin.com/in/example",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.021068,
+  "maxUsd": 0.0632,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "jobs-salary-benchmark",
+  "agent": "outbound",
+  "name": "Salary for a job title",
+  "about": "Salary range for a job title in a place, from posted pay",
+  "endpoint": "treg.jobs.salary.benchmark",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "title",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Job title",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "location",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Location",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "country",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Country",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "title"
+   ]
+  ],
+  "estUsd": 0.00588,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "p50",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "hackernews-jobs-hiring",
+  "agent": "outbound",
+  "name": "Who's hiring on Hacker News",
+  "about": "Hacker News: who is hiring, by keyword",
+  "endpoint": "crawl4ai.hackernews.jobs.hiring",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "keyword",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Keyword",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.00015,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "google-serp-organic",
+  "agent": "search",
+  "name": "Google results for a keyword",
+  "about": "Get organic search results for a keyword",
+  "endpoint": "treg.google.serp.organic",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "q",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Search for",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "country",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Country",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "q"
+   ],
+   [
+    "ai_overview",
+    "q"
+   ]
+  ],
+  "estUsd": 0.00038,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "results",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "google-keywords-volume",
+  "agent": "search",
+  "name": "Search volume (SV) and CPC",
+  "about": "Keyword volume, CPC & competition",
+  "endpoint": "treg.google.keywords.volume",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "keywords",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "label": "Keywords",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "country",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Country",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "keywords"
+   ]
+  ],
+  "estUsd": 0.00179,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "rows",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "google-keywords-ideas",
+  "agent": "search",
+  "name": "Keyword ideas",
+  "about": "Get related keyword ideas",
+  "endpoint": "treg.google.keywords.ideas",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "keyword",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Keyword",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "country",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Country",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "keyword"
+   ]
+  ],
+  "estUsd": 0.00099,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "keywords",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "google-keywords-trends",
+  "agent": "search",
+  "name": "Keyword trend over time",
+  "about": "Keyword popularity over time (Google Trends or a trends index)",
+  "endpoint": "treg.google.keywords.trends",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "keywords",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "label": "Keywords",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "country",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Country",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "keywords"
+   ]
+  ],
+  "estUsd": 0.0012,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "series",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "google-serp-autocomplete",
+  "agent": "search",
+  "name": "Google suggestions",
+  "about": "Get Google query autocomplete suggestions",
+  "endpoint": "serper.google.serp.autocomplete",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "q",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Search for",
+    "placeholder": "how to build an ai",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "location",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Location",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.001,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "google-domain-overview",
+  "agent": "search",
+  "name": "A site's traffic and keywords",
+  "about": "A domain's traffic, keywords & ad spend",
+  "endpoint": "adyntel.google.domain.keywords.overview",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "company_domain",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Company website",
+    "placeholder": "tesla.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": 1,
+    "max": 1,
+    "default": 1
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.022,
+  "maxUsd": 0.066,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "google-domain-ranked-keywords",
+  "agent": "search",
+  "name": "Keywords a site ranks for",
+  "about": "Keywords a domain already ranks for",
+  "endpoint": "dataforseo.google.domain.ranked_keywords",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "target",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Website or page",
+    "placeholder": "acme.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": "2",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {
+   "location_code": {
+    "where": "body",
+    "value": 2840
+   },
+   "language_code": {
+    "where": "body",
+    "value": "en"
+   }
+  },
+  "anyOf": null,
+  "estUsd": 0.012,
+  "maxUsd": 0.396,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "google-domain-competitors",
+  "agent": "search",
+  "name": "A site's search competitors",
+  "about": "Find a domain's keyword competitors",
+  "endpoint": "seranking.google.domain.competitors",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "domain",
+    "where": "queryParams",
+    "type": "string",
+    "required": true,
+    "label": "Website",
+    "placeholder": "acme.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "queryParams",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": "100",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {
+   "source": {
+    "where": "queryParams",
+    "value": "us"
+   }
+  },
+  "anyOf": null,
+  "estUsd": 0.0179,
+  "maxUsd": 0.0537,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "google-domain-paid-keywords",
+  "agent": "search",
+  "name": "Keywords a site bids on",
+  "about": "Keywords a domain bids on, with CPC",
+  "endpoint": "spyfu.google.domain.paid_keywords",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "query",
+    "where": "queryParams",
+    "type": "string",
+    "required": true,
+    "label": "Search for",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.002,
+  "maxUsd": 1.0,
+  "perRow": true,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "web-backlinks-summary",
+  "agent": "search",
+  "name": "Backlink profile",
+  "about": "Backlink profile of a domain or URL",
+  "endpoint": "treg.web.backlinks.summary",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "target",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Website or page",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "target"
+   ]
+  ],
+  "estUsd": 0.013334,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "summary",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "web-backlinks-list",
+  "agent": "search",
+  "name": "Backlinks to a site",
+  "about": "List individual backlinks to a target",
+  "endpoint": "treg.web.backlinks.list",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "target",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Website or page",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "target"
+   ]
+  ],
+  "estUsd": 0.000179,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "backlinks",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "web-linking-domains-list",
+  "agent": "search",
+  "name": "Referring domains",
+  "about": "List the referring domains",
+  "endpoint": "dataforseo.web.linking_domains.list",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "target",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Website or page",
+    "placeholder": "acme.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": "2",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.024,
+  "maxUsd": 0.072,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "web-backlinks-intersect",
+  "agent": "search",
+  "name": "Link gap against competitors",
+  "about": "Find link gaps across several targets",
+  "endpoint": "moz.web.backlinks.intersect",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "competitors",
+    "where": "body",
+    "type": "array",
+    "required": true,
+    "label": "Competitor websites",
+    "placeholder": "rival.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "yours",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Your website",
+    "placeholder": "acme.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": 25
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.033335,
+  "maxUsd": 0.1,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "web-anchors-list",
+  "agent": "search",
+  "name": "Anchor texts",
+  "about": "List the anchor texts used",
+  "endpoint": "treg.web.anchors.list",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "target",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Website or page",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "target"
+   ]
+  ],
+  "estUsd": 0.000179,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "anchors",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "web-url-metrics",
+  "agent": "search",
+  "name": "Domain authority",
+  "about": "Authority metrics for a URL or domain",
+  "endpoint": "treg.web.url.metrics",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "target",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Website or page",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "target"
+   ]
+  ],
+  "estUsd": 0.002685,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "metrics",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "web-site-top-pages",
+  "agent": "search",
+  "name": "A site's strongest pages",
+  "about": "A site's highest-authority pages",
+  "endpoint": "moz.web.site.top_pages",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "target",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Website or page",
+    "placeholder": "acme.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "label": "How many",
+    "placeholder": "1",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.006667,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "web-page-audit",
+  "agent": "search",
+  "name": "On-page check of a URL",
+  "about": "Run an on-page audit of a URL",
+  "endpoint": "dataforseo.web.page.audit",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "url",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Page address",
+    "placeholder": "https://acme.com/pricing",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.00015,
+  "maxUsd": 0.02,
+  "perRow": true,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "web-map",
+  "agent": "search",
+  "name": "Every page on a site",
+  "about": "Discover the URLs on a website",
+  "endpoint": "treg.web.map",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Page address",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "q",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Search for",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": 1,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "url"
+   ],
+   [
+    "q",
+    "url"
+   ]
+  ],
+  "estUsd": 0.001,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "results",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "web-extract",
+  "agent": "search",
+  "name": "Read a page",
+  "about": "Extract clean content from web pages",
+  "endpoint": "treg.web.extract",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Page address",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "url"
+   ]
+  ],
+  "estUsd": 0.0,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "pages",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "web-screenshot",
+  "agent": "search",
+  "name": "Screenshot a page",
+  "about": "Capture a rendered web page image",
+  "endpoint": "anyapi.web.screenshot",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "url",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Page address",
+    "placeholder": "https://example.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.00174,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "google-serp-ai-overview",
+  "agent": "search",
+  "name": "Google AI Overview for a keyword",
+  "about": "Get the AI Overview panel Google shows above a search result",
+  "endpoint": "anyapi.google.serp.ai_overview",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "prompt",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Prompt",
+    "placeholder": "How does photosynthesis work?",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.0018,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "google-serp-ai-mode",
+  "agent": "search",
+  "name": "Google AI Mode answer",
+  "about": "Get Google AI Mode results for a keyword",
+  "endpoint": "crawl4ai.google.serp.ai_mode",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "q",
+    "where": "queryParams",
+    "type": "string",
+    "required": true,
+    "label": "Search for",
+    "placeholder": "what is a stock split",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {
+   "deep": {
+    "where": "queryParams",
+    "value": "0"
+   }
+  },
+  "anyOf": null,
+  "estUsd": 0.00015,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "ai-search-chatgpt-scrape",
+  "agent": "search",
+  "name": "ChatGPT's answer to a prompt",
+  "about": "Scrape a live ChatGPT answer page for a keyword",
+  "endpoint": "treg.ai-search.chatgpt.scrape",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "q",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Search for",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "prompt",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Prompt",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "country",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Country",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "q"
+   ],
+   [
+    "prompt"
+   ]
+  ],
+  "estUsd": 0.0028,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "answer",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "ai-search-perplexity-answer",
+  "agent": "search",
+  "name": "Perplexity's answer to a prompt",
+  "about": "Get a Perplexity answer",
+  "endpoint": "dataforseo.x.ai-optimization-perplexity-llm-responses-live",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "user_prompt",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Prompt",
+    "placeholder": "provide information on how relevant the amusement park busin",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.005861,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "ai-search-gemini-answer",
+  "agent": "search",
+  "name": "Gemini's answer to a prompt",
+  "about": "Get a Gemini answer",
+  "endpoint": "dataforseo.x.ai-optimization-gemini-llm-responses-live",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "user_prompt",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Prompt",
+    "placeholder": "provide information on how relevant the amusement park busin",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.036256,
+  "maxUsd": 0.1088,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "ai-search-mentions-summary",
+  "agent": "search",
+  "name": "Brand mentions in AI answers",
+  "about": "Aggregate mention metrics for a target",
+  "endpoint": "dataforseo.x.ai-optimization-llm-mentions-target-metrics-lite-live",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "brand_domain",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Your website",
+    "placeholder": "acme.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {
+   "platform": {
+    "where": "body",
+    "value": "chat_gpt"
+   },
+   "location_code": {
+    "where": "body",
+    "value": 2840
+   },
+   "language_code": {
+    "where": "body",
+    "value": "en"
+   }
+  },
+  "anyOf": null,
+  "estUsd": 0.101,
+  "maxUsd": 0.303,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "ai-search-mentions-top-brands",
+  "agent": "search",
+  "name": "Brands AI recommends for a topic",
+  "about": "List top mentioned brands",
+  "endpoint": "dataforseo.x.ai-optimization-llm-mentions-top-mentioned-brands-lite-live",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "topic",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Topic",
+    "placeholder": "contract management software",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": 20
+   }
+  ],
+  "consts": {
+   "platform": {
+    "where": "body",
+    "value": "chat_gpt"
+   },
+   "location_code": {
+    "where": "body",
+    "value": 2840
+   },
+   "language_code": {
+    "where": "body",
+    "value": "en"
+   }
+  },
+  "anyOf": null,
+  "estUsd": 0.103,
+  "maxUsd": 0.309,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "ai-search-mentions-top-pages",
+  "agent": "search",
+  "name": "Pages AI answers cite",
+  "about": "List top mentioned pages",
+  "endpoint": "dataforseo.x.ai-optimization-llm-mentions-top-mentioned-pages-lite-live",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "topic",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Topic",
+    "placeholder": "contract management software",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": 20
+   }
+  ],
+  "consts": {
+   "platform": {
+    "where": "body",
+    "value": "chat_gpt"
+   },
+   "location_code": {
+    "where": "body",
+    "value": 2840
+   },
+   "language_code": {
+    "where": "body",
+    "value": "en"
+   }
+  },
+  "anyOf": null,
+  "estUsd": 0.103,
+  "maxUsd": 0.309,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "ai-search-keywords-volume",
+  "agent": "search",
+  "name": "AI search volume",
+  "about": "Get AI-tool search volume for keywords",
+  "endpoint": "dataforseo.x.ai-optimization-ai-keyword-data-keywords-search-volume-live",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "keywords",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "label": "Keywords",
+    "placeholder": "['iphone', 'seo']",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.0102,
+  "maxUsd": 0.0306,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "google-serp-local",
+  "agent": "search",
+  "name": "Google local pack",
+  "about": "Get Google Local Finder (local pack) results for a keyword",
+  "endpoint": "treg.google.serp.local",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "q",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Search for",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "country",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Country",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "q"
+   ]
+  ],
+  "estUsd": 0.002,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "results",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "google-serp-videos",
+  "agent": "search",
+  "name": "Google video results",
+  "about": "Get Google Videos results for a keyword",
+  "endpoint": "serper.google.serp.videos",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "q",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Search for",
+    "placeholder": "OpenAI developer keynote",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "location",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Location",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.001,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "youtube-search-suggestions",
+  "agent": "search",
+  "name": "YouTube suggestions",
+  "about": "Get keyword search suggestions",
+  "endpoint": "tikhub.x.youtube-web-v2-get-search-suggestions",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "keyword",
+    "where": "queryParams",
+    "type": "string",
+    "required": true,
+    "label": "Keyword",
+    "placeholder": "Rick Astley",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.001,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "meta-ads-library-search",
+  "agent": "creatives",
+  "name": "Search Meta ads",
+  "about": "Search publicly running ads",
+  "endpoint": "crawl4ai.meta-ads.library.search",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "query",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Search for",
+    "placeholder": "running shoes",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "country",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Country",
+    "placeholder": "US",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": "20",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.00165,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "meta-ads-library-advertiser",
+  "agent": "creatives",
+  "name": "A brand's live Meta ads",
+  "about": "Ads a specific Page is running now",
+  "endpoint": "treg.meta-ads.library.advertiser",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "company_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Company name",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "company_domain",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Company website",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "facebook_url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Facebook page link",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "page_id"
+   ],
+   [
+    "company_name"
+   ],
+   [
+    "company_domain"
+   ],
+   [
+    "facebook_url"
+   ]
+  ],
+  "estUsd": 0.0012,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "ads",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "linkedin-search-ads",
+  "agent": "creatives",
+  "name": "Search LinkedIn ads",
+  "about": "Search publicly running ads",
+  "endpoint": "adyntel.linkedin.search.ads.company",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "company_domain",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Company website",
+    "placeholder": "hubspot.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.011,
+  "maxUsd": 0.033,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "linkedin-ad-detail",
+  "agent": "creatives",
+  "name": "One LinkedIn ad in full",
+  "about": "Get an ad's creative & targeting",
+  "endpoint": "harvestapi.linkedin.ads.get",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "url",
+    "where": "queryParams",
+    "type": "string",
+    "required": false,
+    "label": "Page address",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.0016,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "google-ads-transparency",
+  "agent": "creatives",
+  "name": "A brand's live Google ads",
+  "about": "Ads an advertiser is running right now",
+  "endpoint": "serpapi.google.ads.transparency",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "text",
+    "where": "queryParams",
+    "type": "string",
+    "required": false,
+    "label": "Advertiser or website",
+    "placeholder": "coffee",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {
+   "engine": {
+    "where": "queryParams",
+    "value": "google_ads_transparency_center"
+   }
+  },
+  "anyOf": null,
+  "estUsd": 0.015,
+  "maxUsd": 0.045,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "google-domain-ad-history",
+  "agent": "creatives",
+  "name": "A site's ad history",
+  "about": "Ads a domain has run over time",
+  "endpoint": "spyfu.google.domain.ad_history",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "domain",
+    "where": "queryParams",
+    "type": "string",
+    "required": true,
+    "label": "Website",
+    "placeholder": "acme.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.003,
+  "maxUsd": 1.0,
+  "perRow": true,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "tiktok-search-videos",
+  "agent": "creatives",
+  "name": "TikTok videos on a topic",
+  "about": "Search videos by keyword",
+  "endpoint": "treg.tiktok.search.videos",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "q",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Search for",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "q"
+   ]
+  ],
+  "estUsd": 0.001,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "videos",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "tiktok-trends-hashtags",
+  "agent": "creatives",
+  "name": "Trending TikTok hashtags",
+  "about": "List trending hashtags right now",
+  "endpoint": "anyapi.tiktok.trending_hashtags",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": "3",
+    "options": null,
+    "min": 1,
+    "max": 100,
+    "default": 3
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.0012,
+  "maxUsd": 0.33,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "tiktok-trends-searches",
+  "agent": "creatives",
+  "name": "Trending TikTok searches",
+  "about": "List daily trending search terms",
+  "endpoint": "tikhub.x.tiktok-web-fetch-trending-searchwords",
+  "method": "GET",
+  "fields": [],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.001,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "tiktok-video-captions",
+  "agent": "creatives",
+  "name": "TikTok video transcript",
+  "about": "Get a video's captions or transcript",
+  "endpoint": "scrapecreators.x.v1-tiktok-video-transcript",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "url",
+    "where": "queryParams",
+    "type": "string",
+    "required": true,
+    "label": "Page address",
+    "placeholder": "https://www.tiktok.com/@stoolpresidente/video/74992296838594",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.00188,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "tiktok-video-comments",
+  "agent": "creatives",
+  "name": "TikTok video comments",
+  "about": "List a video's comments",
+  "endpoint": "treg.tiktok.video.comments",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Page address",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "video_id"
+   ],
+   [
+    "url"
+   ]
+  ],
+  "estUsd": 0.001,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "comments",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "instagram-search-reels",
+  "agent": "creatives",
+  "name": "Instagram reels on a topic",
+  "about": "Search reels by keyword",
+  "endpoint": "treg.instagram.search.reels",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "q",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Search for",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "q"
+   ]
+  ],
+  "estUsd": 0.0015,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "reels",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "instagram-user-reels",
+  "agent": "creatives",
+  "name": "An account's Instagram reels",
+  "about": "List a user's reels",
+  "endpoint": "treg.instagram.user.reels",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "username",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Account",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "username"
+   ],
+   [
+    "user_id"
+   ]
+  ],
+  "estUsd": 0.0009,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "reels",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "youtube-search-videos",
+  "agent": "creatives",
+  "name": "YouTube videos on a topic",
+  "about": "Search videos by keyword",
+  "endpoint": "treg.youtube.search.videos",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "q",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Search for",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "q"
+   ]
+  ],
+  "estUsd": 0.001,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "videos",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "youtube-search-shorts",
+  "agent": "creatives",
+  "name": "YouTube Shorts on a topic",
+  "about": "Search Shorts by keyword",
+  "endpoint": "tikhub.x.youtube-web-v2-get-shorts-search",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "search_query",
+    "where": "queryParams",
+    "type": "string",
+    "required": true,
+    "label": "Search for",
+    "placeholder": "Python\u7f16\u7a0b",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.001,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "youtube-video-comments",
+  "agent": "creatives",
+  "name": "YouTube video comments",
+  "about": "List a video's comments",
+  "endpoint": "treg.youtube.video.comments",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Page address",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "video_id"
+   ],
+   [
+    "url"
+   ]
+  ],
+  "estUsd": 0.0009,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "comments",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "ugc-clips-search",
+  "agent": "creatives",
+  "name": "Licensable UGC clips",
+  "about": "Search licensable UGC clips",
+  "endpoint": "dansugc.ugc.clips.search",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "location",
+    "where": "queryParams",
+    "type": "string",
+    "required": false,
+    "label": "Location",
+    "placeholder": "Bedroom",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "queryParams",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": 100,
+    "default": 24
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": true
+ },
+ {
+  "id": "creators-search",
+  "agent": "creatives",
+  "name": "Find creators",
+  "about": "Find influencers & creators by niche, country, followers & engagement on Instagram, TikTok, YouTube",
+  "endpoint": "exa.creators.search",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "query",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Search for",
+    "placeholder": "Instagram creators who post their trucks fitted with Nitto t",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {
+   "includeDomains": {
+    "where": "body",
+    "value": [
+     "instagram.com",
+     "tiktok.com",
+     "youtube.com"
+    ]
+   }
+  },
+  "anyOf": null,
+  "estUsd": 0.1,
+  "maxUsd": 0.3,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "creators-profile",
+  "agent": "creatives",
+  "name": "A creator's profile and contacts",
+  "about": "Get a creator's profile, contacts and stats",
+  "endpoint": "influencersclub.creators.enrich.full",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "handle",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Account",
+    "placeholder": "nasa",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "platform",
+    "where": "body",
+    "type": "enum",
+    "required": true,
+    "label": "Platform",
+    "placeholder": "instagram",
+    "options": [
+     "instagram",
+     "tiktok",
+     "youtube"
+    ],
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.598,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "companies-brand-assets",
+  "agent": "creatives",
+  "name": "A brand's logo and colors",
+  "about": "Logos, brand colors and imagery for a company domain",
+  "endpoint": "branddev.brand.retrieve-simplified",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "domain",
+    "where": "queryParams",
+    "type": "string",
+    "required": true,
+    "label": "Website",
+    "placeholder": "stripe.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.02534,
+  "maxUsd": 0.076,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "companies-brand-fonts",
+  "agent": "creatives",
+  "name": "A brand's fonts",
+  "about": "Detect the fonts a company's website uses",
+  "endpoint": "branddev.brand.fonts",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "domain",
+    "where": "queryParams",
+    "type": "string",
+    "required": true,
+    "label": "Website",
+    "placeholder": "stripe.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.01267,
+  "maxUsd": 0.038,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "companies-brand-styleguide",
+  "agent": "creatives",
+  "name": "A site's style guide",
+  "about": "Extract a site's design system \u2014 colors, type scale, spacing, components",
+  "endpoint": "branddev.brand.styleguide",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "domain",
+    "where": "queryParams",
+    "type": "string",
+    "required": true,
+    "label": "Website",
+    "placeholder": "stripe.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.02534,
+  "maxUsd": 0.076,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "web-search-images",
+  "agent": "creatives",
+  "name": "Find images on the web",
+  "about": "Find images across the web",
+  "endpoint": "bravesearch.web.search.images",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "q",
+    "where": "queryParams",
+    "type": "string",
+    "required": true,
+    "label": "Search for",
+    "placeholder": "red panda",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "country",
+    "where": "queryParams",
+    "type": "string",
+    "required": false,
+    "label": "Country",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": "US"
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.005,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "linkedin-search-posts",
+  "agent": "social",
+  "name": "LinkedIn posts on a topic",
+  "about": "Search posts by keyword",
+  "endpoint": "harvestapi.linkedin.post.search",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "search",
+    "where": "queryParams",
+    "type": "string",
+    "required": false,
+    "label": "Keywords",
+    "placeholder": "Microsoft",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.004,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "linkedin-user-posts",
+  "agent": "social",
+  "name": "A person's LinkedIn posts",
+  "about": "List a member's recent posts",
+  "endpoint": "treg.linkedin.user.posts",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "linkedin_url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "LinkedIn link",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "linkedin_handle",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "LinkedIn handle",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "linkedin_url"
+   ],
+   [
+    "linkedin_handle"
+   ]
+  ],
+  "estUsd": 0.0015,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "posts",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "linkedin-company-posts",
+  "agent": "social",
+  "name": "A company's LinkedIn posts",
+  "about": "List a company's recent posts",
+  "endpoint": "tikhub.x.linkedin-web-v2-get-company-posts",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "url",
+    "where": "queryParams",
+    "type": "string",
+    "required": true,
+    "label": "Page address",
+    "placeholder": "https://www.linkedin.com/company/microsoft/",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.001,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "linkedin-post-engagement",
+  "agent": "social",
+  "name": "Who engaged with a LinkedIn post",
+  "about": "List a post's comments and reactions together",
+  "endpoint": "fetchinio.linkedin.post.engagement",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "postUrlOrUrn",
+    "where": "queryParams",
+    "type": "string",
+    "required": true,
+    "label": "Post link",
+    "placeholder": "urn:li:activity:7508596155145043968",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.003,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "linkedin-post-comments",
+  "agent": "social",
+  "name": "Comments on a LinkedIn post",
+  "about": "List a post's comments",
+  "endpoint": "treg.linkedin.post.comments",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "post_urn",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Post link",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "post_urn"
+   ],
+   [
+    "post_id"
+   ]
+  ],
+  "estUsd": 0.0015,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "comments",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "x-search-posts",
+  "agent": "social",
+  "name": "X posts on a topic",
+  "about": "Search posts by keyword",
+  "endpoint": "treg.x.search.posts",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "q",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Search for",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "q"
+   ]
+  ],
+  "estUsd": 0.00075,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "posts",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "x-user-posts",
+  "agent": "social",
+  "name": "An account's X posts",
+  "about": "List a user's recent posts",
+  "endpoint": "treg.x.user.posts",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "username",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Account",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "username"
+   ],
+   [
+    "user_id"
+   ]
+  ],
+  "estUsd": 0.0005,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "posts",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "x-trending-topics",
+  "agent": "social",
+  "name": "Trending on X",
+  "about": "List trending topics",
+  "endpoint": "tikhub.x.twitter-web-fetch-trending",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "country",
+    "where": "queryParams",
+    "type": "string",
+    "required": false,
+    "label": "Country",
+    "placeholder": "UnitedStates",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.001,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "reddit-search-posts",
+  "agent": "social",
+  "name": "Reddit threads on a topic",
+  "about": "Search posts by keyword",
+  "endpoint": "justoneapi.x.reddit-search-v1",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "keyword",
+    "where": "queryParams",
+    "type": "string",
+    "required": true,
+    "label": "Keyword",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.01476,
+  "maxUsd": 0.0443,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "reddit-subreddit-posts",
+  "agent": "social",
+  "name": "Posts in a subreddit",
+  "about": "List a subreddit's posts",
+  "endpoint": "treg.reddit.subreddit.posts",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "subreddit",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Subreddit",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "subreddit"
+   ]
+  ],
+  "estUsd": 0.001,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "posts",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "hackernews-search-stories",
+  "agent": "social",
+  "name": "Hacker News stories on a topic",
+  "about": "Search Hacker News",
+  "endpoint": "crawl4ai.hackernews.search.stories",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "query",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Search for",
+    "placeholder": "rust async",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.00015,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "producthunt-launches-today",
+  "agent": "social",
+  "name": "Today's Product Hunt launches",
+  "about": "Product Hunt: today's launches",
+  "endpoint": "crawl4ai.producthunt.launches.today",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.00015,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "medium-posts-list",
+  "agent": "social",
+  "name": "Medium posts by tag or author",
+  "about": "Posts of a Medium tag, author or publication",
+  "endpoint": "crawl4ai.medium.posts.list",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "tag",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Tag",
+    "placeholder": "saas",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "author",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Author",
+    "placeholder": "a Medium username",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "publication",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Publication",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "tag"
+   ],
+   [
+    "author"
+   ],
+   [
+    "publication"
+   ]
+  ],
+  "estUsd": 0.00015,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "substack-publication-posts",
+  "agent": "social",
+  "name": "A Substack's latest posts",
+  "about": "A Substack publication's latest posts",
+  "endpoint": "crawl4ai.substack.publication.posts",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "publication",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Publication",
+    "placeholder": "lennysnewsletter.com",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.00015,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "youtube-trending-videos",
+  "agent": "social",
+  "name": "Trending on YouTube",
+  "about": "List trending videos",
+  "endpoint": "scrapecreators.x.v1-youtube-shorts-trending",
+  "method": "GET",
+  "fields": [],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.00188,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "web-search-news",
+  "agent": "pr",
+  "name": "News on a topic",
+  "about": "Search recent news articles by topic",
+  "endpoint": "treg.web.search.news",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "q",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Search for",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "q"
+   ]
+  ],
+  "estUsd": 0.0,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "results",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "google-serp-news",
+  "agent": "pr",
+  "name": "Google News for a keyword",
+  "about": "Get Google News results for a keyword",
+  "endpoint": "treg.google.serp.news",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "q",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Search for",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "country",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Country",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "q"
+   ]
+  ],
+  "estUsd": 0.00015,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "results",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "companies-news-feed",
+  "agent": "pr",
+  "name": "Latest company news",
+  "about": "Browse the latest company news events across all companies",
+  "endpoint": "predictleads.news.discover",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "limit",
+    "where": "queryParams",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": "1",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.04,
+  "maxUsd": 0.12,
+  "perRow": true,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "research-papers-search",
+  "agent": "pr",
+  "name": "Academic papers",
+  "about": "Search scholarly publications and preprints",
+  "endpoint": "valyu.research.papers.search",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "query",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Search for",
+    "placeholder": "quantum error correction research",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "max_num_results",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": "1",
+    "options": null,
+    "min": 1,
+    "max": 10,
+    "default": 10
+   }
+  ],
+  "consts": {
+   "search_type": {
+    "where": "body",
+    "value": "proprietary"
+   },
+   "max_price": {
+    "where": "body",
+    "value": 5
+   },
+   "response_length": {
+    "where": "body",
+    "value": "short"
+   },
+   "included_sources": {
+    "where": "body",
+    "value": [
+     "valyu/valyu-arxiv",
+     "valyu/valyu-pubmed",
+     "valyu/valyu-medrxiv",
+     "valyu/valyu-biorxiv",
+     "valyu/valyu-chemrxiv"
+    ]
+   }
+  },
+  "anyOf": null,
+  "estUsd": 0.05,
+  "maxUsd": 0.15,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "google-serp-scholar",
+  "agent": "pr",
+  "name": "Google Scholar",
+  "about": "Get Google Scholar publications for a query",
+  "endpoint": "serper.google.serp.scholar",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "q",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Search for",
+    "placeholder": "attention is all you need",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "location",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Location",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.001,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "web-search-publications",
+  "agent": "pr",
+  "name": "Research and reports",
+  "about": "Search research papers and publications",
+  "endpoint": "treg.web.search.publications",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "q",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Search for",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "q"
+   ]
+  ],
+  "estUsd": 0.0,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "results",
+  "routed": true,
+  "free": false
+ },
+ {
+  "id": "web-search-podcasts",
+  "agent": "pr",
+  "name": "Podcasts that talked about a topic",
+  "about": "Search podcast episodes by what was said, with full transcripts",
+  "endpoint": "exa.web.search.podcasts",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "query",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Search for",
+    "placeholder": "what Jensen Huang said about inference demand on recent podc",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {
+   "includeDomains": {
+    "where": "body",
+    "value": [
+     "exa.ai/library/podcast"
+    ]
+   }
+  },
+  "anyOf": null,
+  "estUsd": 0.1,
+  "maxUsd": 0.3,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "spotify-search",
+  "agent": "pr",
+  "name": "Podcasts on Spotify",
+  "about": "Search tracks, artists, albums, podcasts, episodes and audiobooks",
+  "endpoint": "scrapecreators.x.v1-spotify-search",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "query",
+    "where": "queryParams",
+    "type": "string",
+    "required": true,
+    "label": "Search for",
+    "placeholder": "my first million",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.00188,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "spotify-podcast-episodes",
+  "agent": "pr",
+  "name": "A podcast's episodes",
+  "about": "List podcast episodes",
+  "endpoint": "scrapecreators.x.v1-spotify-podcast-episodes",
+  "method": "GET",
+  "fields": [
+   {
+    "key": "url",
+    "where": "queryParams",
+    "type": "string",
+    "required": false,
+    "label": "Page address",
+    "placeholder": "https://open.spotify.com/show/4rOoJ6Egrf8K2IrywzwOMk",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.00188,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "web-answer",
+  "agent": "pr",
+  "name": "Answer a question, with sources",
+  "about": "Answer a question from live web research, with cited sources",
+  "endpoint": "exa.web.answer",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "query",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Search for",
+    "placeholder": "What year was the HNSW algorithm paper published and by whom",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.005,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "google-serp-patents",
+  "agent": "pr",
+  "name": "Patents",
+  "about": "Get Google Patents results for a query",
+  "endpoint": "serper.google.serp.patents",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "q",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Search for",
+    "placeholder": "transformer neural network",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.001,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "glassdoor-company-reviews",
+  "agent": "pr",
+  "name": "Glassdoor reviews",
+  "about": "Reviews of a company on Glassdoor",
+  "endpoint": "crawl4ai.glassdoor.company.reviews",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "company",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Company",
+    "placeholder": "Microsoft-Reviews-E1651",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": "5",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.00015,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "web-feed-read",
+  "agent": "pr",
+  "name": "Read an RSS feed",
+  "about": "Any RSS or Atom feed",
+  "endpoint": "crawl4ai.web.feed.read",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "url",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Page address",
+    "placeholder": "https://blog.rust-lang.org/feed.xml",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.00015,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "web-search",
+  "agent": "pr",
+  "name": "Search the web",
+  "about": "Search the open web by meaning or keyword",
+  "endpoint": "treg.web.search",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "q",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "label": "Search for",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": [
+   [
+    "q"
+   ]
+  ],
+  "estUsd": 0.0,
+  "maxUsd": 1.0,
+  "perRow": false,
+  "rowsKey": "results",
+  "routed": true,
+  "free": false
+ }
+]

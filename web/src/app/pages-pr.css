@@ -1,0 +1,45 @@
+/* PR & Media · Same tokens as every agent; calm, compact. */
+.prmeter { display: inline-block; width: 120px; height: 6px; border-radius: var(--r-xs); background: var(--n100); overflow: hidden; vertical-align: middle; }
+.prmeter i { display: block; height: 100%; border-radius: var(--r-xs); }
+
+.prgrid { display: grid; grid-template-columns: 240px minmax(0, 1fr) 280px; gap: 16px; align-items: start; }
+.prgrid > * { min-width: 0; }
+.prwho { display: flex; flex-direction: column; background: var(--n0); border-radius: var(--r-lg); box-shadow: var(--ring), var(--lift); overflow: hidden; }
+.prwho button { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; text-align: left; border: 0; background: transparent; padding: 8px 12px; border-bottom: 1px solid var(--line); cursor: pointer; font: inherit; color: var(--ink); }
+.prwho button:last-child { border-bottom: 0; }
+.prwho button:hover { background: var(--n50); }
+.prwho button.on { background: var(--acc-bg); }
+.prwho button.off { color: var(--dim); }
+.prwho .lmeta { font-size: var(--t-sm); color: var(--dim); }
+.preditor { display: flex; flex-direction: column; gap: 12px; }
+.prfield { display: flex; flex-direction: column; gap: 4px; }
+.prfield > span:first-child { font-size: var(--t-sm); color: var(--dim); display: flex; justify-content: space-between; gap: 8px; }
+.propen { box-shadow: 0 0 0 1px color-mix(in srgb, var(--ag-pr) 45%, transparent) !important; background: color-mix(in srgb, var(--ag-pr) 4%, var(--n0)) !important; }
+.prfoot { font-size: var(--t-sm); color: var(--dim); border-top: 1px dashed var(--n200); padding-top: 8px; display: flex; gap: 6px; align-items: center; }
+.prnotes { display: flex; flex-direction: column; gap: 12px; }
+.prnotes .card { padding: 12px 16px; }
+.prnotes h3 { font-size: var(--t-md); margin: 0 0 6px; color: var(--ink2); }
+.prquote { border-left: 3px solid var(--ag-pr); padding: 4px 12px; color: var(--ink2); font-size: var(--t-md); background: var(--n50); border-radius: 0 var(--r-sm) var(--r-sm) 0; white-space: pre-wrap; }
+
+/* Two panes: a feed on the left, the one you picked on the right (Qwoted's request feed). */
+.prpane { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; align-items: start; }
+.prpane > * { min-width: 0; }
+.prpane .lrow.on { background: var(--acc-bg); }
+.prsheet { display: flex; flex-direction: column; gap: 8px; font-size: var(--t-md); }
+.prsheet dl { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 6px 12px; margin: 0; }
+.prsheet dt { color: var(--dim); }
+.prsheet dd { margin: 0; }
+.prcheck { display: flex; flex-direction: column; }
+.prcheck label { display: flex; gap: 8px; align-items: center; padding: 6px 0; font-size: var(--t-md); cursor: pointer; border-bottom: 1px solid var(--line); }
+.prcheck label:last-child { border-bottom: 0; }
+.prcheck label.done span { color: var(--dim); text-decoration: line-through; }
+.dt tr.prsub td { background: var(--n50); white-space: normal; }
+
+@media (max-width: 1100px) {
+  .prgrid { grid-template-columns: 200px minmax(0, 1fr); }
+  .prnotes { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .prgrid, .prpane { grid-template-columns: minmax(0, 1fr); }
+}
+.dt tr.on td { background: var(--acc-bg); }

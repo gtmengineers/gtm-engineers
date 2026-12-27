@@ -1,0 +1,29 @@
+[package]
+name = "gtm-tools"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+chrono = "0.4"
+getrandom = "0.4"
+gtm-ai = { version = "0.1.0", path = "../ai" }
+gtm-areas = { version = "0.1.0", path = "../areas" }
+gtm-engine = { version = "0.1.0", path = "../engine" }
+gtm-providers = { version = "0.1.0", path = "../providers" }
+regex = "1"
+rust-embed = "8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.8", default-features = false, features = ["postgres", "json", "uuid", "chrono"] }
+tokio = { version = "1", features = ["time"] }
+uuid = "1"
+
+[dev-dependencies]
+gtm-db = { path = "../db" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util"] }

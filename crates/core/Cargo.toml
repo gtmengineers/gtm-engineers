@@ -1,0 +1,18 @@
+[package]
+name = "gtm-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+regex = "1"
+serde_json = "1"
+jiff = { version = "=1.0.3", default-features = false, features = ["std", "tzdb-zoneinfo"] }
+
+[dev-dependencies]
+serde_json = "1"

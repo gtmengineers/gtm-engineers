@@ -1,0 +1,16 @@
+{
+  "name": "gtm-engineers",
+  "owner": {
+    "name": "GTM Engineers"
+  },
+  "plugins": [
+    {
+      "name": "gtm-engineers",
+      "source": "./gtm-engineers",
+      "description": "Your GTM Engineers company inside Claude Code: build and enrich lists, and set up plays, with your own data and connections."
+    }
+  ],
+  "metadata": {
+    "description": "GTM Engineers for Claude Code: your company's lists, enrichment and plays."
+  }
+}

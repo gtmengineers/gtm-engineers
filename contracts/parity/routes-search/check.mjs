@@ -1,0 +1,121 @@
+// The changed Search routes (step 4): new ones (Ask the AIs, pull request status, test page, ask a teammate,
+// WordPress) and changed ones (the two review gates on jobs, publish and the saved workspace; not connected as a state),
+// as owner, editor, viewer and signed out, with good and bad input.
+export { people, redirect, mask } from "../routes/common.mjs";
+import { norm as base } from "../routes/common.mjs";
+export const norm = (s) => base(s).replace(/"at":"<time>"/g, '"at":"<time>"');
+const Q = "What is the best contract software?";
+const page = (id, state, extra = {}) => ({ id, keyword: "k", state, outline: ["x"], ...extra });
+const doc = (pages, extra = {}) => ({ context: { site: "https://act.example", company: "Act" }, competitors: [{ domain: "rival.io" }], pages, ...extra });
+const okPages = [page("p1", "brief", { briefOk: false }), page("p2", "review", { briefOk: true }), page("p3", "approved", { briefOk: true })];
+const pub = (pageId, extra = {}) => ({ pageId, kind: "github", title: "A title", meta: "Meta", slug: "a-title", markdown: "# Hi\n\nSome words here.", html: "<p>Hi</p>", settings: {}, ...extra });
+export const presses = () => [
+  // Ask the AIs
+  ["o", "/api/search/ai-probe", undefined, null, "GET"],
+  ["v", "/api/search/ai-probe", undefined, null, "GET"],
+  ["x", "/api/search/ai-probe", undefined, null, "GET"],
+  ["o", "/api/search/ai-probe", {}, null, "POST"],
+  ["o", "/api/search/ai-probe", { question: "short" }, null, "POST"],
+  ["o", "/api/search/ai-probe", { question: Q, engines: ["Nope"] }, null, "POST"],
+  ["o", "/api/search/ai-probe", { question: `  ${Q.toUpperCase()}  `, engines: ["ChatGPT", "Gemini", "ChatGPT"] }, null, "POST"],
+  ["v", "/api/search/ai-probe", { question: Q, engines: ["ChatGPT"] }, null, "POST"],
+  ["o", "/api/search/ai-probe", "not json", null, "POST"],
+  // Pull request status, test page
+  ["o", "/api/search/publish/pr", undefined, null, "GET"],
+  ["o", "/api/search/publish/pr?url=https://github.com/a/b/issues/1", undefined, null, "GET"],
+  ["o", "/api/search/publish/pr?url=https://github.com/acme/site/pull/12", undefined, null, "GET"],
+  ["v", "/api/search/publish/pr?url=https://github.com/acme/site/pull/12", undefined, null, "GET"],
+  ["x", "/api/search/publish/pr?url=https://github.com/acme/site/pull/12", undefined, null, "GET"],
+  ["o", "/api/search/publish/test", {}, null, "POST"],
+  ["e", "/api/search/publish/test", {}, null, "POST"],
+  ["v", "/api/search/publish/test", {}, null, "POST"],
+  // WordPress
+  ["o", "/api/search/wordpress", undefined, null, "GET"],
+  ["v", "/api/search/wordpress", undefined, null, "GET"],
+  ["x", "/api/search/wordpress", undefined, null, "GET"],
+  ["o", "/api/search/wordpress", {}, null, "POST"],
+  ["o", "/api/search/wordpress", { site: "localhost:8080", user: "a", password: "x".repeat(24) }, null, "POST"],
+  ["o", "/api/search/wordpress", { site: "blog.acme.com", user: "", password: "short" }, null, "POST"],
+  ["o", "/api/search/wordpress", "bad", null, "POST"],
+  ["v", "/api/search/wordpress", { site: "blog.acme.com", user: "a", password: "x".repeat(24) }, null, "POST"],
+  ["o", "/api/search/wordpress", undefined, null, "DELETE"],
+  ["v", "/api/search/wordpress", undefined, null, "DELETE"],
+  // Ask a teammate
+  ["o", "/api/search/review-ask", {}, null, "POST"],
+  ["o", "/api/search/review-ask", { pageId: "p1", email: "owner@example.com", title: "T" }, null, "POST"],
+  ["o", "/api/search/review-ask", { email: "new-r@example.com", title: "T" }, null, "POST"],
+  ["o", "/api/search/review-ask", { pageId: "p1", what: "draft", email: "Editor-R@example.com", title: "Contract software" }, null, "POST"],
+  ["o", "/api/search/review-ask", { pageId: "p1", what: "draft", email: "editor-r@example.com", title: "Contract software" }, null, "POST"],
+  ["e", "/api/search/review-ask", { pageId: "p2", email: "viewer-r@example.com", title: "" }, null, "POST"],
+  ["e", "/api/search/review-ask", { pageId: "p2", email: "new-r@example.com", title: "CLM" }, null, "POST"],
+  ["v", "/api/search/review-ask", { pageId: "p2", email: "new-r@example.com", title: "CLM" }, null, "POST"],
+  ["x", "/api/search/review-ask", { pageId: "p2", email: "new-r@example.com", title: "CLM" }, null, "POST"],
+  // Jobs: the outline gate on a draft
+  ["o", "/api/search/jobs", { kind: "nope" }, null, "POST"],
+  ["o", "/api/search/jobs", { kind: "draft", ref: "p1", input: {} }, null, "POST"],
+  ["e", "/api/search/jobs", { kind: "draft", ref: "p1", input: {} }, null, "POST"],
+  ["v", "/api/search/jobs", { kind: "draft", ref: "p1", input: {} }, null, "POST"],
+  ["o", "/api/search/jobs?kind=serp", undefined, null, "GET"],
+  ["o", "/api/search/jobs?kind=nope", undefined, null, "GET"],
+  // Publish: the draft gate, preview, WordPress
+  ["o", "/api/search/publish", pub("p1"), null, "POST"],
+  ["o", "/api/search/publish", pub("p2"), null, "POST"],
+  ["o", "/api/search/publish", pub("p3"), null, "POST"],
+  ["o", "/api/search/publish", pub("p9", { kind: "wordpress" }), null, "POST"],
+  ["o", "/api/search/publish", pub("p9", { kind: "wordpress", html: "" }), null, "POST"],
+  ["o", "/api/search/publish", pub("p9", { kind: "ftp" }), null, "POST"],
+  ["o", "/api/search/publish", pub("p1", { preview: true }), null, "POST"],
+  ["o", "/api/search/publish", pub("p1", { preview: true, settings: { folder: "/posts/" } }), null, "POST"],
+  ["o", "/api/search/publish", pub("p3", { markdown: "Hello [Company name] here" }), null, "POST"],
+  ["o", "/api/search/publish", pub("p3", { replaceUrl: "/pricing/", replaceOk: true }), null, "POST"],
+  ["o", "/api/search/publish", pub("p3", { replaceUrl: "/blog/old-post/" }), null, "POST"],
+  ["e", "/api/search/publish", pub("p3"), null, "POST"],
+  ["v", "/api/search/publish", pub("p3"), null, "POST"],
+  ["v", "/api/search/publish", pub("p3", { preview: true }), null, "POST"],
+  // Where pages go
+  ["o", "/api/search/publish/detect?kind=github", undefined, null, "GET"],
+  ["o", "/api/search/publish/detect", { kind: "github", domain: "act.example" }, null, "POST"],
+  ["o", "/api/search/publish/github", undefined, null, "GET"],
+  ["o", "/api/search/publish/github?rank=1&domain=act.example", undefined, null, "GET"],
+  // Not connected is a state
+  ["o", "/api/search/performance?domain=act.example", undefined, null, "GET"],
+  ["o", "/api/search/bing?domain=act.example", undefined, null, "GET"],
+  ["v", "/api/search/performance?domain=act.example", undefined, null, "GET"],
+  // Plan import, white paper, suggest, AI visibility, competitors
+  ["o", "/api/search/plan-import", {}, null, "POST"],
+  ["o", "/api/search/plan-import", { text: "Keyword,Title\ncontract software,Best contract software\nclm,What is CLM" }, null, "POST"],
+  ["o", "/api/search/plan-import", { text: "- How to pick contract software\n- Why CLM matters for legal teams" }, null, "POST"],
+  ["v", "/api/search/plan-import", { text: "x" }, null, "POST"],
+  ["o", "/api/search/white-paper", { title: "T", text: "short" }, null, "POST"],
+  ["v", "/api/search/white-paper", { title: "T", text: "short" }, null, "POST"],
+  ["o", "/api/search/suggest", undefined, null, "GET"],
+  ["v", "/api/search/suggest", {}, null, "POST"],
+  ["o", "/api/search/ai-visibility", undefined, null, "GET"],
+  ["v", "/api/search/ai-visibility", {}, null, "POST"],
+  ["o", "/api/search/competitors", undefined, null, "GET"],
+  ["v", "/api/search/competitors", {}, null, "POST"],
+  ["o", "/api/search/keywords", {}, null, "POST"],
+  ["o", "/api/search/serp", {}, null, "POST"],
+  ["o", "/api/search/page-check", {}, null, "POST"],
+  // The saved workspace: the review gates, a viewer, LinkedIn posts waiting for approval on Work
+  ["v", "/api/state?key=search", undefined, null, "GET"],
+  ["x", "/api/state?key=search", undefined, null, "GET"],
+  ["o", "/api/state", { key: "search", version: 1, doc: doc([page("p1", "writing", { briefOk: false }), okPages[1], okPages[2]]) }, null, "PUT"],
+  ["o", "/api/state", { key: "search", version: 1, doc: doc([okPages[0], okPages[1], page("p3", "published", { briefOk: true }), page("p9", "approved")]) }, null, "PUT"],
+  ["v", "/api/state", { key: "search", version: 1, doc: doc([page("p1", "brief", { briefOk: true }), okPages[1], okPages[2]]) }, null, "PUT"],
+  ["v", "/api/state", { key: "search", version: 1, doc: doc(okPages, { checks: { outline: false } }) }, null, "PUT"],
+  ["e", "/api/state", { key: "search", version: 1, doc: doc([okPages[0], page("p2", "approved", { briefOk: true }), okPages[2]]) }, null, "PUT"],
+  ["o", "/api/state", { key: "search", version: 2, doc: doc([page("p1", "brief", { briefOk: true }), page("p2", "approved", { briefOk: true }), okPages[2]]) }, null, "PUT"],
+  ["o", "/api/state", { key: "search", version: 3, doc: doc([page("p1", "writing", { briefOk: true }), page("p2", "approved", { briefOk: true }), okPages[2]]) }, null, "PUT"],
+  ["v", "/api/state", { key: "search", version: 4, doc: doc([page("p1", "writing", { briefOk: true, notes: "x" }), page("p2", "approved", { briefOk: true }), okPages[2]]) }, null, "PUT"],
+  ["o", "/api/state", { key: "gtm", version: 1, doc: { social: { posts: [{ id: "s1", state: "review", title: "Old one", day: "Mon", time: "9:00" }, { id: "s2", state: "review" }, { id: "s3", state: "draft" }] } } }, null, "PUT"],
+  ["o", "/api/state", { key: "gtm", version: 2, doc: { social: { posts: [{ id: "s1", state: "scheduled", title: "Old one" }, { id: "s3", state: "draft" }] } } }, null, "PUT"],
+];
+export const tables = {
+  state: `select key, doc, version from company_state where company_id = '$C' order by key`,
+  needs: `select id, agent, grp, title, sub, primary_action, source from needs_attention where company_id = '$C' order by id`,
+  asks: `select page_id, what, email, asked_by, invited, email_error is not null as failed from review_asks where workspace_id = '$C' order by sent_at, email`,
+  invites: `select email, role, access, created_by, revoked, email_error from invites where workspace_id = '$C' order by created_at, email`,
+  probes: `select question, qkey, market, engine, cost_usd::float from ai_probes where company_id = '$C' order by engine, created_at`,
+  jobs: `select kind, ref from search_jobs where company_id = '$C' order by created_at`,
+};

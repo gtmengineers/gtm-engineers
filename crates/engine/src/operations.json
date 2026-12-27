@@ -1,0 +1,1062 @@
+[
+  {
+    "id": "wf.find",
+    "label": "Find (one provider)",
+    "ttl": 60,
+    "usd": 0.02,
+    "fields": {
+      "type": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "provider": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "linkedin_url": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "email": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "full_name": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "domain": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "company": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "company_linkedin": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "people.at_company",
+    "label": "Find people",
+    "ttl": 30,
+    "usd": 0.005,
+    "fields": {
+      "domain": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "titles": {
+        "type": "array",
+        "optional": true,
+        "nullable": false
+      },
+      "limit": {
+        "type": "number",
+        "optional": true,
+        "nullable": false,
+        "min": 1,
+        "max": 100,
+        "int": true
+      }
+    },
+    "returnsList": true
+  },
+  {
+    "id": "people.find",
+    "label": "Find people",
+    "ttl": 3,
+    "usd": 0.01,
+    "fields": {
+      "q": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "domain": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "limit": {
+        "type": "number",
+        "optional": true,
+        "nullable": false,
+        "min": 1,
+        "max": 100,
+        "int": true
+      },
+      "exclude": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "count_only": {
+        "type": "boolean",
+        "optional": true,
+        "nullable": false
+      }
+    },
+    "returnsList": true
+  },
+  {
+    "id": "companies.find",
+    "label": "Find companies",
+    "ttl": 3,
+    "usd": 0.01,
+    "fields": {
+      "q": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "limit": {
+        "type": "number",
+        "optional": true,
+        "nullable": false,
+        "min": 1,
+        "max": 100,
+        "int": true
+      },
+      "offset": {
+        "type": "number",
+        "optional": true,
+        "nullable": false,
+        "min": 0,
+        "int": true
+      },
+      "exclude": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "count_only": {
+        "type": "boolean",
+        "optional": true,
+        "nullable": false
+      }
+    },
+    "returnsList": true
+  },
+  {
+    "id": "web.search",
+    "label": "Web search",
+    "ttl": 7,
+    "usd": 0.002,
+    "fields": {
+      "q": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "limit": {
+        "type": "number",
+        "optional": true,
+        "nullable": false,
+        "min": 1,
+        "max": 20,
+        "int": true
+      },
+      "country": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      }
+    },
+    "returnsList": true
+  },
+  {
+    "id": "web.list",
+    "label": "Read a list page",
+    "ttl": 7,
+    "usd": 0.01,
+    "fields": {
+      "url": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "hint": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "maps.search",
+    "label": "Google Maps places",
+    "ttl": 7,
+    "usd": 0.002,
+    "fields": {
+      "q": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "country": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "limit": {
+        "type": "number",
+        "optional": true,
+        "nullable": false,
+        "min": 1,
+        "max": 200,
+        "int": true
+      }
+    },
+    "returnsList": true
+  },
+  {
+    "id": "companies.hiring",
+    "label": "Companies hiring for a role",
+    "ttl": 1,
+    "usd": 0.04,
+    "fields": {
+      "role": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "country": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "days": {
+        "type": "number",
+        "optional": true,
+        "nullable": false,
+        "min": 1,
+        "max": 365,
+        "int": true
+      },
+      "limit": {
+        "type": "number",
+        "optional": true,
+        "nullable": false,
+        "min": 1,
+        "max": 200,
+        "int": true
+      }
+    },
+    "returnsList": true
+  },
+  {
+    "id": "crm.list",
+    "label": "A CRM list",
+    "ttl": 0,
+    "usd": 0,
+    "fields": {
+      "app": {
+        "type": "enum",
+        "optional": false,
+        "nullable": false,
+        "enum": [
+          "hubspot",
+          "salesforce"
+        ]
+      },
+      "list": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "limit": {
+        "type": "number",
+        "optional": true,
+        "nullable": false,
+        "min": 1,
+        "max": 1000,
+        "int": true
+      }
+    },
+    "returnsList": true
+  },
+  {
+    "id": "wf.check",
+    "label": "Check a phone (one provider)",
+    "ttl": 30,
+    "usd": 0.01,
+    "fields": {
+      "provider": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "phone": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "social.posts",
+    "label": "Recent posts",
+    "ttl": 0.5,
+    "usd": 0.004,
+    "fields": {
+      "platform": {
+        "type": "enum",
+        "optional": false,
+        "nullable": false,
+        "enum": [
+          "linkedin",
+          "x"
+        ]
+      },
+      "account": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      }
+    },
+    "returnsList": true
+  },
+  {
+    "id": "social.engagers",
+    "label": "Who engaged",
+    "ttl": 0.5,
+    "usd": 0.003,
+    "fields": {
+      "platform": {
+        "type": "enum",
+        "optional": false,
+        "nullable": false,
+        "enum": [
+          "linkedin",
+          "x"
+        ]
+      },
+      "post": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      }
+    },
+    "returnsList": true
+  },
+  {
+    "id": "person.profile",
+    "label": "Person profile",
+    "ttl": 30,
+    "usd": 0.002,
+    "fields": {
+      "linkedin_url": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "companies.similar",
+    "label": "Similar companies",
+    "ttl": 14,
+    "usd": 0.01,
+    "fields": {
+      "domain": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "company.headcount",
+    "label": "Headcount growth",
+    "ttl": 30,
+    "usd": 0.049,
+    "fields": {
+      "domain": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "domain.traffic",
+    "label": "Web traffic",
+    "ttl": 30,
+    "usd": 0.002,
+    "fields": {
+      "domain": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "country": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "web.scrape",
+    "label": "Read a web page",
+    "ttl": 7,
+    "usd": 0.003,
+    "fields": {
+      "url": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "domain.emails",
+    "label": "Emails at a domain",
+    "ttl": 30,
+    "usd": 0.01,
+    "fields": {
+      "domain": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "department": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "company.jobs",
+    "label": "Open roles",
+    "ttl": 3,
+    "usd": 0.01,
+    "fields": {
+      "domain": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "company": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "social.latest",
+    "label": "Latest posts",
+    "ttl": 1,
+    "usd": 0.004,
+    "fields": {
+      "platform": {
+        "type": "enum",
+        "optional": false,
+        "nullable": false,
+        "enum": [
+          "linkedin",
+          "x"
+        ]
+      },
+      "account": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "instagram.search",
+    "label": "Instagram accounts",
+    "ttl": 1,
+    "usd": 0.002,
+    "fields": {
+      "q": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "place": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "language": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      }
+    },
+    "returnsList": true
+  },
+  {
+    "id": "meta_ads.search",
+    "label": "Meta ads",
+    "ttl": 1,
+    "usd": 0.002,
+    "fields": {
+      "q": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "page": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "country": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "status": {
+        "type": "enum",
+        "optional": true,
+        "nullable": false,
+        "enum": [
+          "ACTIVE",
+          "INACTIVE",
+          "ALL"
+        ]
+      },
+      "start": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "end": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "sort": {
+        "type": "enum",
+        "optional": true,
+        "nullable": false,
+        "enum": [
+          "total_impressions",
+          "relevancy_monthly_grouped"
+        ]
+      },
+      "per": {
+        "type": "enum",
+        "optional": true,
+        "nullable": false,
+        "enum": [
+          "advertiser",
+          "ad"
+        ]
+      },
+      "limit": {
+        "type": "number",
+        "optional": true,
+        "nullable": false,
+        "int": true
+      }
+    },
+    "returnsList": true
+  },
+  {
+    "id": "company.search",
+    "label": "Find companies",
+    "ttl": 7,
+    "usd": 0.6,
+    "fields": {
+      "describe": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "industries": {
+        "type": "array",
+        "optional": true,
+        "nullable": false
+      },
+      "keywords": {
+        "type": "array",
+        "optional": true,
+        "nullable": false
+      },
+      "countries": {
+        "type": "array",
+        "optional": true,
+        "nullable": false
+      },
+      "employees_min": {
+        "type": "number",
+        "optional": true,
+        "nullable": false
+      },
+      "employees_max": {
+        "type": "number",
+        "optional": true,
+        "nullable": false
+      },
+      "limit": {
+        "type": "number",
+        "optional": true,
+        "nullable": false,
+        "max": 100
+      },
+      "offset": {
+        "type": "number",
+        "optional": true,
+        "nullable": false,
+        "min": 0,
+        "int": true
+      },
+      "count_only": {
+        "type": "boolean",
+        "optional": true,
+        "nullable": false
+      }
+    },
+    "returnsList": true
+  },
+  {
+    "id": "company.details",
+    "label": "Company details",
+    "ttl": 30,
+    "usd": 0.003,
+    "fields": {
+      "domain": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "name": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "hiring.signals",
+    "label": "Hiring signal",
+    "ttl": 3,
+    "usd": 0.02,
+    "fields": {
+      "domain": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "roles": {
+        "type": "any",
+        "optional": true,
+        "nullable": false
+      },
+      "keywords": {
+        "type": "any",
+        "optional": true,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "decision_maker",
+    "label": "Decision maker",
+    "ttl": 30,
+    "usd": 0.02,
+    "fields": {
+      "domain": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "titles": {
+        "type": "any",
+        "optional": true,
+        "nullable": false
+      },
+      "country": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "email.find",
+    "label": "Work email",
+    "ttl": 90,
+    "usd": 0.03,
+    "fields": {
+      "full_name": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "domain": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "linkedin_url": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "email.find.via",
+    "label": "Work email (one provider)",
+    "ttl": 90,
+    "usd": 0.02,
+    "fields": {
+      "provider": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "full_name": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "domain": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "linkedin_url": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "email.verify.via",
+    "label": "Verify email (one provider)",
+    "ttl": 30,
+    "usd": 0.005,
+    "fields": {
+      "provider": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "email": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "signal.funding",
+    "label": "Funding",
+    "ttl": 7,
+    "usd": 0.01,
+    "fields": {
+      "domain": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "signal.news",
+    "label": "News",
+    "ttl": 3,
+    "usd": 0.04,
+    "fields": {
+      "domain": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "signal.job_change",
+    "label": "Job change",
+    "ttl": 7,
+    "usd": 0.075,
+    "fields": {
+      "full_name": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "company": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "linkedin": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "email.pattern",
+    "label": "Work email from pattern",
+    "ttl": 90,
+    "usd": 0.01,
+    "fields": {
+      "full_name": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "domain": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "email.verify",
+    "label": "Verify email",
+    "ttl": 30,
+    "usd": 0.005,
+    "fields": {
+      "email": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "web.people",
+    "label": "People on their site",
+    "ttl": 30,
+    "usd": 0.02,
+    "fields": {
+      "domain": {
+        "type": "string",
+        "optional": false,
+        "nullable": false,
+        "min": 3
+      },
+      "titles": {
+        "type": "array",
+        "optional": true,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "email.guess",
+    "label": "Email from their name",
+    "ttl": 30,
+    "usd": 0,
+    "fields": {
+      "domain": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "shape": {
+        "type": "enum",
+        "optional": false,
+        "nullable": false,
+        "enum": [
+          "given",
+          "first.last",
+          "first",
+          "flast",
+          "firstlast",
+          "generic"
+        ]
+      },
+      "full_name": {
+        "type": "string",
+        "optional": true,
+        "nullable": true
+      },
+      "email": {
+        "type": "string",
+        "optional": true,
+        "nullable": true
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "tech.stack",
+    "label": "Tech stack",
+    "ttl": 30,
+    "usd": 0.04,
+    "fields": {
+      "domain": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "signal.words",
+    "label": "Signal: words found",
+    "ttl": 3,
+    "usd": 0.02,
+    "fields": {
+      "domain": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "company": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "words": {
+        "type": "array",
+        "optional": false,
+        "nullable": false,
+        "min": 1
+      },
+      "where": {
+        "type": "array",
+        "optional": false,
+        "nullable": false,
+        "min": 1,
+        "enum": [
+          "jobs",
+          "news",
+          "web",
+          "site"
+        ]
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "signal.sec",
+    "label": "Signal: SEC filing mentions",
+    "ttl": 14,
+    "usd": 0.04,
+    "fields": {
+      "domain": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "words": {
+        "type": "array",
+        "optional": false,
+        "nullable": false,
+        "min": 1
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "signal.complaints",
+    "label": "Signal: posts about a competitor",
+    "ttl": 7,
+    "usd": 0.004,
+    "fields": {
+      "company": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "competitor": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "words": {
+        "type": "array",
+        "optional": true,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "signal.ads",
+    "label": "Signal: ads running",
+    "ttl": 7,
+    "usd": 0.022,
+    "fields": {
+      "domain": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "min": {
+        "type": "number",
+        "optional": true,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  },
+  {
+    "id": "signal.traffic",
+    "label": "Signal: traffic change",
+    "ttl": 14,
+    "usd": 0.003,
+    "fields": {
+      "domain": {
+        "type": "string",
+        "optional": false,
+        "nullable": false
+      },
+      "country": {
+        "type": "string",
+        "optional": true,
+        "nullable": false
+      },
+      "change": {
+        "type": "number",
+        "optional": true,
+        "nullable": false
+      }
+    },
+    "returnsList": false
+  }
+]

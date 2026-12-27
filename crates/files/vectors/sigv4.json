@@ -1,0 +1,5 @@
+{
+ "presign": "https://acct123.r2.cloudflarestorage.com/bucket/ads/co_1/pic%20one.png?X-Amz-Expires=7200&X-Amz-Date=20261218T090000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261218%2Fauto%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=a9c8ee0644b8af7951d1520795246fd8131f0435f4fdd4bf741af0ea166dd5f9",
+ "put_auth": "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20261218/auto/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date, Signature=5df65371ae7f5ddaf2b66d30f8c4ee776555892813e6f92e21ce2d2e0035e5b0",
+ "put_sha": "UNSIGNED-PAYLOAD"
+}

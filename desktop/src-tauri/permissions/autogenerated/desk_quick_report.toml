@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-desk-quick-report"
+description = "Enables the desk_quick_report command without any pre-configured scope."
+commands.allow = ["desk_quick_report"]
+
+[[permission]]
+identifier = "deny-desk-quick-report"
+description = "Denies the desk_quick_report command without any pre-configured scope."
+commands.deny = ["desk_quick_report"]

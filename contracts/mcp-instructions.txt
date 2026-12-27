@@ -1,0 +1,11 @@
+GTM Engineers: AI agents that do a B2B company's go-to-market work, with a person approving what goes out.
+Start with `status`: whether the writer is connected and which tools are connected.
+`review_list` shows everything waiting for the person, across agents.
+What you can do here today: the company (company_get, company_update, competitors), Search (keyword research, the content plan, briefs, drafts
+for review), LinkedIn posts and newsletter issues (drafts for review), ABM
+target accounts, signals and personalised page versions, PR journalists and pitches (drafts for review), Outbound lists and plays (tables, columns, runs, play templates, tests), Creatives (ad research,
+ideas, pictures), Meta ads (uploaded paused), the results warehouse (read-only SQL), and data tools (tools_find, tool_run).
+Rules: two human reviews, the plan (what gets made) and each draft. You never publish, send, approve or turn anything on:
+leave it for the person and give them the link (every result has a `url`). Paid tools say their cost; ask the person
+before paid work unless they gave you a budget. Long jobs: get_run waits for you, so call it once rather than polling.
+The full guide for people is at /guides/use-with-your-ai on this app.

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-desk-ai-install"
+description = "Enables the desk_ai_install command without any pre-configured scope."
+commands.allow = ["desk_ai_install"]
+
+[[permission]]
+identifier = "deny-desk-ai-install"
+description = "Denies the desk_ai_install command without any pre-configured scope."
+commands.deny = ["desk_ai_install"]

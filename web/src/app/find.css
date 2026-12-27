@@ -1,0 +1,72 @@
+/* Find people / Find companies extras: the title match, the industry picker, min–max ranges, list links, the linked-table banner, lines under the results, skeleton rows and the small toasts. */
+.fd-with { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 6px; }
+.lf-filter .fd-with .input { width: 100%; }
+.fd-match { padding-right: 22px; }
+.lf-page .lf-filter select.input.ob-select, .lf-page .fd-pickbtn { width: 100%; min-width: 0; height: 38px; font-size: var(--t-md); padding-left: 12px; }
+.fd-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+.fd-range { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; align-items: center; }
+.fd-range .input { width: 100%; min-width: 0; }
+.fd-pick { position: relative; }
+.fd-pickbtn { width: 100%; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 6px; color: var(--ink); }
+.fd-pickbtn svg { flex: none; color: var(--n450); }
+.lf-exc.fd-exlink { color: var(--acc-ink); } .lf-exc.fd-exlink:hover { color: var(--acc); }
+.fd-menu { position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; right: 0; background: var(--n0); border-radius: var(--r-md); box-shadow: var(--e3, 0 8px 24px rgba(0,0,0,.12)), var(--ring); padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+.fd-menu > .input { width: 100%; }
+.fd-opts { max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; }
+.fd-opt { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: var(--r-sm); font-size: var(--t-sm); color: var(--ink); cursor: pointer; border: 0; background: none; text-align: left; font-family: inherit; }
+.fd-opt:hover { background: var(--n50); }
+.fd-opt input { margin: 0; accent-color: var(--acc); }
+.fd-opt span:first-of-type { flex: 1; }
+.fd-links { display: flex; align-items: center; gap: 6px; }
+.fd-links .linkbtn { font-size: var(--t-xs); }
+.fd-uselist { position: relative; display: inline-flex; }
+.fd-uselist select { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.fd-exbox { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; align-items: center; }
+.fd-exbox .input { width: 100%; min-width: 0; }
+.fd-banner { display: flex; gap: 8px; align-items: flex-start; margin: 12px 16px 0; padding: 10px 12px; border-radius: var(--r-md); background: var(--info-bg); color: var(--ink); font-size: var(--t-sm); line-height: 1.45; }
+.fd-banner svg { flex: none; margin-top: 2px; color: var(--info); }
+.fd-under { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-top: 1px solid var(--n150); }
+.fd-skel { height: 10px; border-radius: 4px; }
+.ftoasts { position: fixed; right: 20px; bottom: 20px; z-index: 70; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; max-width: min(440px, calc(100vw - 40px)); }
+.ftoast { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: var(--r-lg); background: var(--n0); color: var(--ink); box-shadow: var(--e3, 0 8px 24px rgba(0,0,0,.12)), var(--ring); font-size: var(--t-sm); line-height: 1.4; }
+.ftoast-ic { flex: none; width: 18px; height: 18px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--n0); background: var(--ok); }
+.ftoast.info .ftoast-ic { background: var(--info); font-style: italic; font-family: Georgia, serif; }
+.ftoast button { border: 0; background: none; color: var(--n450); cursor: pointer; font-size: 15px; line-height: 1; padding: 0 0 0 4px; }
+@media (max-width: 760px) { .ftoasts { left: 12px; right: 12px; bottom: 56px; max-width: none; } }
+.fd-with .fd-menu { left: auto; right: 0; width: 268px; }
+
+/* Find › chat box: describe who you want; the filters fill in. */
+.fd-start { margin: 48px auto; max-width: 680px; width: 100%; display: flex; flex-direction: column; gap: 14px; align-items: stretch; text-align: center; padding: 0 16px; }
+.fd-hello { font-size: 22px; font-weight: 600; color: var(--ink); }
+.fd-ask { display: flex; flex-direction: column; gap: 10px; }
+.fd-askbox { position: relative; }
+.fd-askbox textarea { width: 100%; resize: none; padding: 12px 52px 12px 14px; border-radius: var(--r-lg); font-size: var(--t-md); line-height: 1.45; }
+.fd-ask.big .fd-askbox textarea { box-shadow: var(--ring), var(--lift); }
+.fd-askbox .lp-send { position: absolute; right: 8px; bottom: 8px; }
+.fd-askex { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.fd-askex button { border: 0; background: var(--n50); box-shadow: var(--ring); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: var(--t-sm); color: var(--ink2); cursor: pointer; }
+.fd-askex button:hover { background: var(--n100); }
+.fd-chatline { margin: 12px 16px 0; display: flex; flex-direction: column; gap: 8px; }
+.fd-said { display: flex; flex-direction: column; gap: 6px; }
+.fd-you { align-self: flex-end; background: var(--acc-soft, var(--n100)); padding: 6px 12px; border-radius: 14px; font-size: var(--t-sm); max-width: 80%; }
+.fd-said .small { display: inline-flex; gap: 6px; align-items: flex-start; color: var(--ink2); }
+.fd-said svg { color: var(--acc); margin-top: 2px; flex: none; }
+/* Long lists: first few chips, then "+N more" opens them all; the match line stays two lines. */
+.lf-chips .lf-chipmore { border: 0; background: none; color: var(--acc); font: inherit; font-size: var(--t-xs); font-weight: 500; cursor: pointer; padding: 2px 4px; }
+.lf-chipsall { max-height: 50vh; overflow-y: auto; align-content: flex-start; }
+.lf-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 640px; }
+
+/* Find › Add N to a table: one split button, the count in its menu. */
+.fd-add { position: relative; display: inline-flex; }
+.fd-add .fd-addgo { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.fd-add .fd-addmore { border-top-left-radius: 0; border-bottom-left-radius: 0; border-left: 1px solid rgba(255, 255, 255, .35); padding: 0 8px; }
+.fd-addmenu { top: calc(100% + 4px); right: 0; left: auto; min-width: 220px; z-index: 40; }
+.fd-addmenu button { display: flex; align-items: center; gap: 8px; }
+.fd-fromicp { white-space: nowrap; }
+/*: Find's People / Companies switch lives in the filter column's header. */
+.lf-kind a { display: inline-flex; align-items: center; gap: 6px; border-radius: var(--r-md); padding: 4px 10px; font-size: var(--t-sm); font-weight: 500; color: var(--n600); text-decoration: none; white-space: nowrap; }
+.lf-kind a:hover { color: var(--ink); }
+.lf-kind a.on { background: var(--n0); color: var(--ink); box-shadow: var(--ring); }
+/*: Search at the foot of the filters; nothing runs until it's pressed. */
+.lf-go { position: sticky; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-top: 1px solid var(--n150); background: var(--n0); }
+.lf-go .btn { flex: 1; justify-content: center; }

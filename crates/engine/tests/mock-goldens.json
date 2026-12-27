@@ -1,0 +1,653 @@
+[
+  {
+    "op": "company.search",
+    "input": {
+      "keywords": [
+        "software"
+      ],
+      "countries": [
+        "US"
+      ],
+      "employees_min": 11,
+      "employees_max": 200,
+      "limit": 5
+    },
+    "expected": {
+      "kind": "hit",
+      "data": [
+        {
+          "company": "Clover Systems",
+          "domain": "cloversystems.com",
+          "employees": 68,
+          "country": "US",
+          "is_agency": false
+        },
+        {
+          "company": "Lumen Logistics",
+          "domain": "lumenlogistics.com",
+          "employees": 160,
+          "country": "US",
+          "is_agency": false
+        },
+        {
+          "company": "Salt Logistics",
+          "domain": "saltlogistics.com",
+          "employees": 5,
+          "country": "US",
+          "is_agency": false
+        },
+        {
+          "company": "Ember Group",
+          "domain": "embergroup.com",
+          "employees": 111,
+          "country": "US",
+          "is_agency": false
+        },
+        {
+          "company": "Vela Capital",
+          "domain": "velacapital.com",
+          "employees": 13,
+          "country": "US",
+          "is_agency": false
+        }
+      ],
+      "costUsd": 0,
+      "provider": "mock-search"
+    }
+  },
+  {
+    "op": "company.search",
+    "input": {},
+    "expected": {
+      "kind": "hit",
+      "data": [
+        {
+          "company": "Pebble Works",
+          "domain": "pebbleworks.com",
+          "employees": 352,
+          "country": "United States",
+          "is_agency": false
+        },
+        {
+          "company": "Nova Health",
+          "domain": "novahealth.com",
+          "employees": 385,
+          "country": "United States",
+          "is_agency": false
+        },
+        {
+          "company": "Juniper Capital",
+          "domain": "junipercapital.com",
+          "employees": 341,
+          "country": "United States",
+          "is_agency": false
+        },
+        {
+          "company": "Lumen Labs",
+          "domain": "lumenlabs.com",
+          "employees": 343,
+          "country": "United States",
+          "is_agency": false
+        },
+        {
+          "company": "Pebble Logistics",
+          "domain": "pebblelogistics.com",
+          "employees": 80,
+          "country": "United States",
+          "is_agency": false
+        },
+        {
+          "company": "Pebble Studio",
+          "domain": "pebblestudio.com",
+          "employees": 396,
+          "country": "United States",
+          "is_agency": false
+        },
+        {
+          "company": "Ember Partners",
+          "domain": "emberpartners.com",
+          "employees": 485,
+          "country": "United States",
+          "is_agency": false
+        },
+        {
+          "company": "Ridge Labs",
+          "domain": "ridgelabs.com",
+          "employees": 223,
+          "country": "United States",
+          "is_agency": true
+        },
+        {
+          "company": "Fern Works",
+          "domain": "fernworks.com",
+          "employees": 284,
+          "country": "United States",
+          "is_agency": false
+        },
+        {
+          "company": "Ridge Health",
+          "domain": "ridgehealth.com",
+          "employees": 257,
+          "country": "United States",
+          "is_agency": true
+        },
+        {
+          "company": "Clover Capital",
+          "domain": "clovercapital.com",
+          "employees": 251,
+          "country": "United States",
+          "is_agency": false
+        },
+        {
+          "company": "Ember Software",
+          "domain": "embersoftware.com",
+          "employees": 267,
+          "country": "United States",
+          "is_agency": false
+        },
+        {
+          "company": "Ember Works",
+          "domain": "emberworks.com",
+          "employees": 125,
+          "country": "United States",
+          "is_agency": false
+        },
+        {
+          "company": "Glow Capital",
+          "domain": "glowcapital.com",
+          "employees": 100,
+          "country": "United States",
+          "is_agency": false
+        },
+        {
+          "company": "Tide Works",
+          "domain": "tideworks.com",
+          "employees": 14,
+          "country": "United States",
+          "is_agency": false
+        },
+        {
+          "company": "Willow Group",
+          "domain": "willowgroup.com",
+          "employees": 5,
+          "country": "United States",
+          "is_agency": false
+        },
+        {
+          "company": "Halo Studio",
+          "domain": "halostudio.com",
+          "employees": 157,
+          "country": "United States",
+          "is_agency": false
+        },
+        {
+          "company": "Clover Systems",
+          "domain": "cloversystems.com",
+          "employees": 265,
+          "country": "United States",
+          "is_agency": false
+        },
+        {
+          "company": "Pebble Software",
+          "domain": "pebblesoftware.com",
+          "employees": 238,
+          "country": "United States",
+          "is_agency": true
+        },
+        {
+          "company": "Copper Logistics",
+          "domain": "copperlogistics.com",
+          "employees": 210,
+          "country": "United States",
+          "is_agency": false
+        },
+        {
+          "company": "Vela Systems",
+          "domain": "velasystems.com",
+          "employees": 286,
+          "country": "United States",
+          "is_agency": false
+        },
+        {
+          "company": "Salt Health",
+          "domain": "salthealth.com",
+          "employees": 244,
+          "country": "United States",
+          "is_agency": true
+        },
+        {
+          "company": "Copper Works",
+          "domain": "copperworks.com",
+          "employees": 362,
+          "country": "United States",
+          "is_agency": false
+        },
+        {
+          "company": "Vela Software",
+          "domain": "velasoftware.com",
+          "employees": 208,
+          "country": "United States",
+          "is_agency": false
+        },
+        {
+          "company": "Copper Group",
+          "domain": "coppergroup.com",
+          "employees": 18,
+          "country": "United States",
+          "is_agency": false
+        }
+      ],
+      "costUsd": 0,
+      "provider": "mock-search"
+    }
+  },
+  {
+    "op": "hiring.signals",
+    "input": {
+      "domain": "fernway.com"
+    },
+    "expected": {
+      "kind": "hit",
+      "data": {
+        "title": "Operations Manager",
+        "posted": "2026-10-02",
+        "source": "careers page"
+      },
+      "costUsd": 0.02,
+      "provider": "mock-jobs"
+    }
+  },
+  {
+    "op": "hiring.signals",
+    "input": {
+      "domain": "skinbeauty.com"
+    },
+    "expected": {
+      "kind": "miss",
+      "costUsd": 0,
+      "provider": "mock-jobs"
+    }
+  },
+  {
+    "op": "decision_maker",
+    "input": {
+      "domain": "fernway.com",
+      "titles": [
+        "COO"
+      ]
+    },
+    "expected": {
+      "kind": "hit",
+      "data": {
+        "name": "Marcus P.",
+        "first_name": "Marcus",
+        "title": "COO"
+      },
+      "costUsd": 0.02,
+      "provider": "mock-people"
+    }
+  },
+  {
+    "op": "email.find",
+    "input": {
+      "domain": "example.com",
+      "full_name": "Jane Doe"
+    },
+    "expected": {
+      "kind": "hit",
+      "data": {
+        "email": "jane@example.com"
+      },
+      "costUsd": 0.03,
+      "provider": "mock-email-a"
+    }
+  },
+  {
+    "op": "email.find.via",
+    "input": {
+      "domain": "example.com",
+      "full_name": "Jane Doe",
+      "provider": "blitzapi"
+    },
+    "expected": {
+      "kind": "hit",
+      "data": {
+        "email": "jane@example.com"
+      },
+      "costUsd": 0.005,
+      "provider": "blitzapi"
+    }
+  },
+  {
+    "op": "email.pattern",
+    "input": {
+      "domain": "example.com",
+      "full_name": "Jane Doe"
+    },
+    "expected": {
+      "kind": "hit",
+      "data": {
+        "email": "jane.doe@example.com",
+        "pattern": true
+      },
+      "costUsd": 0.01,
+      "provider": "mock-pattern"
+    }
+  },
+  {
+    "op": "email.verify",
+    "input": {
+      "email": "jane@example.com"
+    },
+    "expected": {
+      "kind": "hit",
+      "data": {
+        "email": "jane@example.com",
+        "status": "valid"
+      },
+      "costUsd": 0.005,
+      "provider": "mock-verify"
+    }
+  },
+  {
+    "op": "email.verify.via",
+    "input": {
+      "email": "jane@example.com",
+      "provider": "filtrat"
+    },
+    "expected": {
+      "kind": "hit",
+      "data": {
+        "email": "jane@example.com",
+        "status": "catch_all"
+      },
+      "costUsd": 0.00125,
+      "provider": "filtrat"
+    }
+  },
+  {
+    "op": "signal.funding",
+    "input": {
+      "domain": "example.com"
+    },
+    "expected": {
+      "kind": "miss",
+      "costUsd": 0.01,
+      "provider": "mock-funding"
+    }
+  },
+  {
+    "op": "signal.news",
+    "input": {
+      "domain": "example.com"
+    },
+    "expected": {
+      "kind": "hit",
+      "data": {
+        "title": "Example hires a new CMO",
+        "date": "2026-10-23",
+        "url": "https://news.example/example"
+      },
+      "costUsd": 0.04,
+      "provider": "mock-news"
+    }
+  },
+  {
+    "op": "people.at_company",
+    "input": {
+      "domain": "example.com",
+      "titles": [
+        "COO"
+      ],
+      "limit": 3
+    },
+    "expected": {
+      "kind": "hit",
+      "data": [
+        {
+          "name": "Sam Okafor",
+          "first_name": "Sam",
+          "title": "COO",
+          "linkedin_url": "https://www.linkedin.com/in/sam-okafor-562"
+        },
+        {
+          "name": "Elena Turner",
+          "first_name": "Elena",
+          "title": "COO",
+          "linkedin_url": "https://www.linkedin.com/in/elena-turner-723"
+        },
+        {
+          "name": "Elena Varga",
+          "first_name": "Elena",
+          "title": "COO",
+          "linkedin_url": "https://www.linkedin.com/in/elena-varga-819"
+        }
+      ],
+      "costUsd": 0.003,
+      "provider": "mock-people"
+    }
+  },
+  {
+    "op": "people.find",
+    "input": {
+      "q": "COO",
+      "domain": "example.com",
+      "limit": 3
+    },
+    "expected": {
+      "kind": "hit",
+      "data": {
+        "rows": [
+          {
+            "full_name": "Ivy Brennan",
+            "first_name": "Ivy",
+            "title": "COO",
+            "linkedin": "https://www.linkedin.com/in/ivy-brennan-239816",
+            "company": "River Engineering",
+            "domain": "example.com",
+            "location": "Atlanta, GA"
+          },
+          {
+            "full_name": "Maya Clarke",
+            "first_name": "Maya",
+            "title": "COO",
+            "linkedin": "https://www.linkedin.com/in/maya-clarke-923993",
+            "company": "Lake Legal",
+            "domain": "example.com",
+            "location": "Denver, CO"
+          },
+          {
+            "full_name": "Leo Morgan",
+            "first_name": "Leo",
+            "title": "COO",
+            "linkedin": "https://www.linkedin.com/in/leo-morgan-903501",
+            "company": "Lake Software",
+            "domain": "example.com",
+            "location": "Seattle, WA"
+          }
+        ],
+        "count": 16
+      },
+      "costUsd": 0.003,
+      "provider": "mock-search-a"
+    }
+  },
+  {
+    "op": "companies.find",
+    "input": {
+      "q": "legal teams",
+      "limit": 3
+    },
+    "expected": {
+      "kind": "hit",
+      "data": {
+        "rows": [
+          {
+            "company": "Bright Health Group",
+            "domain": "brighthealthgroup.com",
+            "industry": "Health services",
+            "employees": 35,
+            "country": "US"
+          },
+          {
+            "company": "Summit Advisory Labs",
+            "domain": "summitadvisorylabs.com",
+            "industry": "Advisory services",
+            "employees": 396,
+            "country": "US"
+          },
+          {
+            "company": "Cedar Health Labs",
+            "domain": "cedarhealthlabs.com",
+            "industry": "Health services",
+            "employees": 186,
+            "country": "GB"
+          }
+        ],
+        "count": 1249
+      },
+      "costUsd": 0,
+      "provider": "mock-search-a"
+    }
+  },
+  {
+    "op": "maps.search",
+    "input": {
+      "q": "dentists in Austin",
+      "limit": 3
+    },
+    "expected": {
+      "kind": "hit",
+      "costUsd": 0.00015,
+      "provider": "mock-maps",
+      "data": [
+        {
+          "company": "Bright Dentist",
+          "domain": "brightdentist.com",
+          "phone": "+1 512 555 1000",
+          "address": "100 Main St, Austin",
+          "rating": "4.1",
+          "reviews": 303,
+          "category": "Dentist"
+        },
+        {
+          "company": "Cedar Dentist",
+          "domain": "cedardentist.com",
+          "phone": "+1 512 555 1001",
+          "address": "107 Main St, Austin",
+          "rating": "4.9",
+          "reviews": 175,
+          "category": "Dentist"
+        },
+        {
+          "company": "Harbor Dentist",
+          "domain": "harbordentist.com",
+          "phone": "+1 512 555 1002",
+          "address": "114 Main St, Austin",
+          "rating": "3.9",
+          "reviews": 81,
+          "category": "Dentist"
+        }
+      ]
+    }
+  },
+  {
+    "op": "companies.hiring",
+    "input": {
+      "role": "COO",
+      "limit": 3
+    },
+    "expected": {
+      "kind": "hit",
+      "costUsd": 0.001485,
+      "provider": "mock-jobs",
+      "data": [
+        {
+          "company": "Union Labs",
+          "domain": "unionlabs.com",
+          "hiring_for": "COO",
+          "posted": "2026-12-18"
+        },
+        {
+          "company": "Pine Group",
+          "domain": "pinegroup.com",
+          "hiring_for": "COO",
+          "posted": "2026-12-17"
+        },
+        {
+          "company": "Smile Partners",
+          "domain": "smilepartners.com",
+          "hiring_for": "COO",
+          "posted": "2026-12-16"
+        }
+      ]
+    }
+  },
+  {
+    "op": "crm.list",
+    "input": {
+      "app": "hubspot",
+      "limit": 3
+    },
+    "expected": {
+      "kind": "hit",
+      "costUsd": 0,
+      "provider": "hubspot",
+      "data": [
+        {
+          "full_name": "Paige Shah",
+          "email": "paige@smilelegal.com",
+          "company": "Smile Legal",
+          "domain": "smilelegal.com",
+          "title": "COO"
+        },
+        {
+          "full_name": "Marcus Patel",
+          "email": "marcus@brightdental.com",
+          "company": "Bright Dental",
+          "domain": "brightdental.com",
+          "title": "Head of Operations"
+        },
+        {
+          "full_name": "Dana Okafor",
+          "email": "dana@cedaradvisory.com",
+          "company": "Cedar Advisory",
+          "domain": "cedaradvisory.com",
+          "title": "Office Manager"
+        }
+      ]
+    }
+  },
+  {
+    "op": "web.people",
+    "input": {
+      "domain": "example.com",
+      "titles": [
+        "COO"
+      ]
+    },
+    "expected": {
+      "kind": "hit",
+      "costUsd": 0.02,
+      "provider": "mock-extract",
+      "data": {
+        "name": "Ryan Patel",
+        "first_name": "Ryan",
+        "title": "COO",
+        "email": null,
+        "generic_email": null,
+        "people": [
+          {
+            "name": "Ryan Patel",
+            "title": "COO"
+          },
+          {
+            "name": "Ivy Okafor",
+            "title": "Office Manager"
+          }
+        ],
+        "source_url": "https://example.com/about"
+      }
+    }
+  }
+]

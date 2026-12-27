@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-desk-set-lang"
+description = "Enables the desk_set_lang command without any pre-configured scope."
+commands.allow = ["desk_set_lang"]
+
+[[permission]]
+identifier = "deny-desk-set-lang"
+description = "Denies the desk_set_lang command without any pre-configured scope."
+commands.deny = ["desk_set_lang"]

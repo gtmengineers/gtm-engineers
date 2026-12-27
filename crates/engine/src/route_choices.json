@@ -1,0 +1,416 @@
+{
+  "companies.search": [
+    "akta",
+    "hunter",
+    "tomba",
+    "icypeas",
+    "aiark",
+    "leadocean",
+    "blitzapi",
+    "dropleads",
+    "thecompaniesapi",
+    "aviato",
+    "quickenrich",
+    "parallel",
+    "crustdata",
+    "companyenrich",
+    "wiza",
+    "contactout",
+    "fiber-ai",
+    "prospeo",
+    "leadmagic",
+    "theirstack",
+    "pdl",
+    "exa",
+    "lusha",
+    "oceanio",
+    "enrichlayer"
+  ],
+  "companies.similar": [
+    "tomba",
+    "oceanio",
+    "companyenrich"
+  ],
+  "companies.enrich": [
+    "blitzapi",
+    "crawl4ai",
+    "dropleads",
+    "thecompaniesapi",
+    "filtrat-finder",
+    "harvestapi",
+    "hunter",
+    "leadocean",
+    "orbisearch",
+    "tomba",
+    "icypeas",
+    "companyenrich",
+    "findymail",
+    "contactout",
+    "limadata",
+    "datagma",
+    "prospeo",
+    "leadmagic",
+    "branddev",
+    "apollo",
+    "sumble",
+    "fiber-ai",
+    "predictleads",
+    "wiza",
+    "pdl",
+    "enrichlayer",
+    "aviato",
+    "lusha"
+  ],
+  "companies.jobs": [
+    "greenhouse",
+    "ashby",
+    "lever",
+    "workable",
+    "smartrecruiters",
+    "hirebase",
+    "theirstack",
+    "predictleads"
+  ],
+  "companies.jobs.search": [
+    "mobiusengine-jobs",
+    "hirebase",
+    "jobspipe",
+    "crustdata",
+    "theirstack",
+    "leadmagic",
+    "predictleads"
+  ],
+  "companies.news": [
+    "akta",
+    "predictleads"
+  ],
+  "google.serp.maps": [
+    "crawl4ai",
+    "anyapi",
+    "dataforseo",
+    "serpapi",
+    "apify"
+  ],
+  "people.search": [
+    "quickenrich",
+    "leadsforge",
+    "dropleads",
+    "icypeas",
+    "crawl4ai",
+    "leadocean",
+    "blitzapi",
+    "leadmagic",
+    "aviato",
+    "aiark",
+    "parallel",
+    "crustdata",
+    "companyenrich",
+    "findymail",
+    "fiber-ai",
+    "hunter",
+    "prospeo",
+    "exa",
+    "harvestapi",
+    "lusha",
+    "oceanio"
+  ],
+  "people.enrich": [
+    "crawl4ai",
+    "blitzapi",
+    "aiark",
+    "dropleads",
+    "quickenrich",
+    "hunter",
+    "leadocean",
+    "harvestapi",
+    "oceanio",
+    "tomba",
+    "moltsets",
+    "datagma",
+    "prospeo",
+    "leadmagic",
+    "apollo",
+    "icypeas",
+    "fiber-ai",
+    "companyenrich",
+    "aviato",
+    "enrichlayer",
+    "sixtyfour",
+    "lusha",
+    "pdl"
+  ],
+  "linkedin.user.profile": [
+    "anyapi",
+    "brightdata",
+    "fetchinio",
+    "scrapecreators",
+    "harvestapi",
+    "justoneapi",
+    "fiber-ai"
+  ],
+  "people.email.find": [
+    "crawl4ai",
+    "blitzapi",
+    "filtrat-finder",
+    "quickenrich",
+    "leadocean",
+    "trykitt",
+    "aiark",
+    "orbisearch",
+    "enrow",
+    "tomba",
+    "moltsets",
+    "dropleads",
+    "findymail",
+    "limadata",
+    "anymailfinder",
+    "harvestapi",
+    "datagma",
+    "prospeo",
+    "hunter",
+    "leadsforge",
+    "leadmagic",
+    "dropcontact",
+    "fiber-ai",
+    "wiza",
+    "aviato",
+    "contactout",
+    "sixtyfour"
+  ],
+  "people.email.verify": [
+    "contactout",
+    "filtrat",
+    "orbisearch",
+    "crawl4ai",
+    "trykitt",
+    "millionverifier",
+    "dropleads",
+    "enrow",
+    "anymailfinder",
+    "bounceban",
+    "limadata",
+    "leadmagic",
+    "scrubby",
+    "tomba",
+    "hunter",
+    "zerobounce",
+    "sixtyfour",
+    "dropcontact"
+  ],
+  "people.phone.find": [
+    "blitzapi",
+    "quickenrich",
+    "leadocean",
+    "aiark",
+    "tomba",
+    "dropleads",
+    "aviato",
+    "leadmagic",
+    "wiza",
+    "findymail",
+    "limadata",
+    "prospeo",
+    "leadsforge",
+    "contactout",
+    "enrow",
+    "lusha",
+    "sixtyfour"
+  ],
+  "jobs.salary.benchmark": [
+    "jobspipe",
+    "hirebase"
+  ],
+  "google.serp.organic": [
+    "crawl4ai",
+    "anyapi",
+    "scrapecreators",
+    "dataforseo",
+    "serpapi"
+  ],
+  "google.keywords.volume": [
+    "seranking",
+    "dataforseo"
+  ],
+  "google.keywords.ideas": [
+    "anyapi",
+    "seranking",
+    "dataforseo",
+    "serpapi"
+  ],
+  "google.keywords.trends": [
+    "dataforseo",
+    "serpapi"
+  ],
+  "web.backlinks.summary": [
+    "moz",
+    "seranking",
+    "dataforseo"
+  ],
+  "web.backlinks.list": [
+    "seranking",
+    "moz",
+    "dataforseo"
+  ],
+  "web.anchors.list": [
+    "seranking",
+    "moz",
+    "dataforseo"
+  ],
+  "web.url.metrics": [
+    "seranking",
+    "moz",
+    "dataforseo"
+  ],
+  "web.map": [
+    "search1api",
+    "anyapi",
+    "tavily",
+    "olostep",
+    "branddev",
+    "firecrawl"
+  ],
+  "web.extract": [
+    "tinyfish",
+    "crawl4ai",
+    "anyapi",
+    "parallel",
+    "search1api",
+    "exa",
+    "you",
+    "olostep",
+    "branddev",
+    "tavily",
+    "keenable",
+    "scrapegraphai",
+    "firecrawl",
+    "serper",
+    "linkup"
+  ],
+  "ai-search.chatgpt.scrape": [
+    "cloro",
+    "dataforseo"
+  ],
+  "google.serp.local": [
+    "dataforseo",
+    "serpapi"
+  ],
+  "meta-ads.library.advertiser": [
+    "anyapi",
+    "crawl4ai",
+    "scrapecreators",
+    "adyntel"
+  ],
+  "tiktok.search.videos": [
+    "tikhub",
+    "anyapi",
+    "scrapecreators",
+    "justoneapi"
+  ],
+  "tiktok.video.comments": [
+    "tikhub",
+    "scrapecreators",
+    "anyapi",
+    "justoneapi"
+  ],
+  "instagram.search.reels": [
+    "anyapi",
+    "scrapecreators",
+    "tikhub",
+    "justoneapi"
+  ],
+  "instagram.user.reels": [
+    "crawl4ai",
+    "tikhub",
+    "scrapecreators",
+    "anyapi"
+  ],
+  "youtube.search.videos": [
+    "tikhub",
+    "justoneapi",
+    "serpapi"
+  ],
+  "youtube.video.comments": [
+    "crawl4ai",
+    "tikhub",
+    "scrapecreators"
+  ],
+  "linkedin.user.posts": [
+    "fetchinio",
+    "harvestapi"
+  ],
+  "linkedin.post.comments": [
+    "fetchinio",
+    "justoneapi"
+  ],
+  "x.search.posts": [
+    "anyapi",
+    "tikhub",
+    "justoneapi"
+  ],
+  "x.user.posts": [
+    "anyapi",
+    "tikhub",
+    "scrapecreators",
+    "justoneapi"
+  ],
+  "reddit.subreddit.posts": [
+    "tikhub",
+    "scrapecreators"
+  ],
+  "web.search.news": [
+    "tinyfish",
+    "search1api",
+    "bravesearch",
+    "tavily",
+    "exa"
+  ],
+  "google.serp.news": [
+    "litescrape",
+    "anyapi",
+    "serper",
+    "dataforseo",
+    "cloro",
+    "serpapi"
+  ],
+  "web.search.publications": [
+    "tinyfish",
+    "exa"
+  ],
+  "web.search": [
+    "tinyfish",
+    "crawl4ai",
+    "spidercloud",
+    "search1api",
+    "perplexity",
+    "parallel",
+    "serper",
+    "diffbot",
+    "branddev",
+    "keenable",
+    "you",
+    "octen",
+    "bravesearch",
+    "firecrawl",
+    "olostep",
+    "valyu",
+    "tavily",
+    "linkup",
+    "exa",
+    "scrapegraphai"
+  ],
+  "web.extract.structured": [
+    "crawl4ai",
+    "search1api",
+    "linkup"
+  ],
+  "instagram.search.users": [
+    "scrapecreators",
+    "tikhub",
+    "exa"
+  ],
+  "x.post.comments": [
+    "anyapi",
+    "tikhub",
+    "justoneapi"
+  ]
+}

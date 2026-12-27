@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "gtm-engineers": { "type": "http", "url": "${GTME_APP:-http://localhost:3300}/api/mcp" }
+  }
+}

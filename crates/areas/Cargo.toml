@@ -1,0 +1,56 @@
+[package]
+name = "gtm-areas"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+gtm-db = { path = "../db" }
+ab_glyph = "0.2"
+base64 = "0.22"
+chrono = "0.4"
+fancy-regex = "0.14"
+flate2 = "1"
+futures = "0.3"
+getrandom = "0.4"
+gtm-ai = { version = "0.1.0", path = "../ai" }
+gtm-auth = { version = "0.1.0", path = "../auth" }
+gtm-connections = { version = "0.1.0", path = "../connections" }
+gtm-core = { version = "0.1.0", path = "../core" }
+gtm-engine = { version = "0.1.0", path = "../engine" }
+gtm-files = { version = "0.1.0", path = "../files" }
+gtm-jobs = { version = "0.1.0", path = "../jobs" }
+gtm-providers = { version = "0.1.0", path = "../providers" }
+hex = "0.4"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+jiff = { version = "=1.0.3", default-features = false, features = ["std", "tzdb-zoneinfo"] }
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls-native-roots"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+gtm-lp-render = { version = "0.1.0", path = "../lp_render" }
+hmac = "0.12"
+md-5 = "0.10"
+percent-encoding = "2"
+sha1 = "0.10.6"
+sha2 = "0.10"
+sqlx = { version = "0.8", default-features = false, features = ["postgres", "json", "chrono", "uuid"] }
+tokio = { version = "1", features = ["macros", "net", "time", "rt", "process", "io-util", "fs", "sync"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+rustls-native-certs = "0.8"
+toml = "0.8"
+unicode-normalization = "0.1"
+url = "2"
+uuid = "1"
+
+[dev-dependencies]
+gtm-db = { path = "../db" }
+gtm-files = { path = "../files" }
+jiff = { version = "=1.0.3", default-features = false, features = ["std", "tzdb-zoneinfo"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+wiremock = "0.6"

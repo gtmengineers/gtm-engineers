@@ -1,0 +1,738 @@
+{
+ "plays": [
+  {
+   "id": "chief.review",
+   "agent": "chief",
+   "name": "Weekly review",
+   "line": "3 moves and 1 bet, every Monday"
+  },
+  {
+   "id": "chief.results",
+   "agent": "chief",
+   "name": "How are we doing?",
+   "line": "Pipeline, meetings, won, cost per opportunity"
+  },
+  {
+   "id": "chief.spend",
+   "agent": "chief",
+   "name": "What did we spend?",
+   "line": "Wallet, team budgets, runs"
+  },
+  {
+   "id": "chief.board",
+   "agent": "chief",
+   "name": "Plan on the board",
+   "line": "Ideas → Planned → In progress → Your turn → Live"
+  },
+  {
+   "id": "chief.invite",
+   "agent": "chief",
+   "name": "Invite a teammate",
+   "line": "Email, role, what they can approve"
+  },
+  {
+   "id": "chief.connect",
+   "agent": "chief",
+   "name": "Connect a tool",
+   "line": "CRM, Search Console, LinkedIn, your AI…"
+  },
+  {
+   "id": "chief.tool",
+   "agent": "chief",
+   "name": "Run a data tool",
+   "line": "One-off lookups with their price",
+   "cost": "From $0.02"
+  },
+  {
+   "id": "search.article",
+   "agent": "search",
+   "name": "Write an article",
+   "line": "Keyword → brief → your AI writes → you review → publish",
+   "cost": "$0.04"
+  },
+  {
+   "id": "search.import",
+   "agent": "search",
+   "name": "Bring in an article",
+   "line": "Paste, upload or link → Content Score → fix → publish"
+  },
+  {
+   "id": "search.refresh",
+   "agent": "search",
+   "name": "Refresh a page",
+   "line": "A page losing clicks → what changed → rewrite → review",
+   "cost": "$0.04"
+  },
+  {
+   "id": "search.repurpose",
+   "agent": "search",
+   "name": "Repurpose",
+   "line": "An approved page → LinkedIn, carousel, X thread, newsletter"
+  },
+  {
+   "id": "search.grow",
+   "agent": "search",
+   "name": "Improve an existing page",
+   "line": "A page on positions 4–20 in Search Console → a rewrite you approve → 28-day watch",
+   "cost": "$0.04"
+  },
+  {
+   "id": "search.keywords",
+   "agent": "search",
+   "name": "Keyword plan",
+   "line": "What to write next, ranked by traffic you can win",
+   "cost": "$0.20"
+  },
+  {
+   "id": "search.competitors",
+   "agent": "search",
+   "name": "Check competitors",
+   "line": "Who beats you, on what, and turning gaps into briefs",
+   "cost": "$0.22 a site"
+  },
+  {
+   "id": "search.rankings",
+   "agent": "search",
+   "name": "Rankings check",
+   "line": "Clicks, positions and what moved, from Search Console"
+  },
+  {
+   "id": "search.ai",
+   "agent": "search",
+   "name": "AI answers check",
+   "line": "Where ChatGPT, Gemini and AI Overview name you, or don't",
+   "cost": "From $0.02"
+  },
+  {
+   "id": "search.setup",
+   "agent": "search",
+   "name": "Set up Search",
+   "line": "Your site, market, Search Console, your AI, where pages go"
+  },
+  {
+   "id": "abm.setup",
+   "agent": "abm",
+   "name": "Set up ABM",
+   "line": "ICPs, target accounts, reps, website visits, then the plan"
+  },
+  {
+   "id": "abm.icp",
+   "agent": "abm",
+   "name": "Pick an ICP",
+   "line": "Patterns in your won and lost deals, TAM per ICP"
+  },
+  {
+   "id": "abm.accounts",
+   "agent": "abm",
+   "name": "Pick target accounts",
+   "line": "From HubSpot, a spreadsheet, or found from your ICP",
+   "cost": "$0.76"
+  },
+  {
+   "id": "abm.plan",
+   "agent": "abm",
+   "name": "Make the plan",
+   "line": "Goal, tiers, plays, budget, hand-off rule; then the first run",
+   "cost": "$18/month"
+  },
+  {
+   "id": "abm.ads",
+   "agent": "abm",
+   "name": "Make ads",
+   "line": "From the ad library: format, ads per cluster, audience, budget",
+   "cost": "$0.07 a picture"
+  },
+  {
+   "id": "abm.page",
+   "agent": "abm",
+   "name": "Landing page",
+   "line": "Pick a look or start with a prompt; your AI writes"
+  },
+  {
+   "id": "abm.emails",
+   "agent": "abm",
+   "name": "Rep emails and gifts",
+   "line": "One email per person; gifts on your own Goody account"
+  },
+  {
+   "id": "abm.group",
+   "agent": "abm",
+   "name": "Buying group",
+   "line": "Roles, people, gaps; emails only for the people who matter",
+   "cost": "$0.40 a person"
+  },
+  {
+   "id": "abm.handoff",
+   "agent": "abm",
+   "name": "Hand an account to sales",
+   "line": "Why now, who, what to say; the rep takes it or says Not now"
+  },
+  {
+   "id": "abm.monday",
+   "agent": "abm",
+   "name": "Monday review",
+   "line": "What moved, spend, three next moves with prices"
+  },
+  {
+   "id": "abm.results",
+   "agent": "abm",
+   "name": "Results",
+   "line": "Pipeline, opportunities, engagement, spend"
+  },
+  {
+   "id": "abm.scoring",
+   "agent": "abm",
+   "name": "Scoring & stages",
+   "line": "Points, email, decay, stage rules; preview and undo"
+  },
+  {
+   "id": "abm.visits",
+   "agent": "abm",
+   "name": "Website visits",
+   "line": "Your own tool, or a company visitor tag with a cap"
+  },
+  {
+   "id": "abm.account",
+   "agent": "abm",
+   "name": "One account",
+   "line": "Stage and why, buying group, what's running, next move"
+  },
+  {
+   "id": "outbound.find",
+   "agent": "outbound",
+   "name": "Find leads",
+   "line": "People or companies from your ICP, counted before you pay",
+   "cost": "$0.01 a person"
+  },
+  {
+   "id": "outbound.plan",
+   "agent": "outbound",
+   "name": "Plan a list",
+   "line": "Your AI finds where they're listed, then fit, facts, people",
+   "cost": "$3 to pull"
+  },
+  {
+   "id": "outbound.import",
+   "agent": "outbound",
+   "name": "Import a list",
+   "line": "CSV, Excel, paste or a LinkedIn tool"
+  },
+  {
+   "id": "outbound.source",
+   "agent": "outbound",
+   "name": "Leads from a source",
+   "line": "Post engagers, hiring, local businesses, events, ads",
+   "cost": "From $0.002"
+  },
+  {
+   "id": "outbound.emails",
+   "agent": "outbound",
+   "name": "Find people & emails",
+   "line": "Decision makers, then a waterfall of email tools",
+   "cost": "$0.03 a found email"
+  },
+  {
+   "id": "outbound.enrich",
+   "agent": "outbound",
+   "name": "Enrich a list",
+   "line": "Add a column, test on a row, run on the list",
+   "cost": "From $0.003 a row"
+  },
+  {
+   "id": "outbound.segments",
+   "agent": "outbound",
+   "name": "Segments & list score",
+   "line": "Split a list by angle, see what's weak",
+   "cost": "Free (your AI)"
+  },
+  {
+   "id": "outbound.records",
+   "agent": "outbound",
+   "name": "Accounts & People",
+   "line": "Everyone you kept, with their timeline"
+  },
+  {
+   "id": "outbound.lists",
+   "agent": "outbound",
+   "name": "Manage lists",
+   "line": "Rename, share, export, trash, templates"
+  },
+  {
+   "id": "outbound.saved",
+   "agent": "outbound",
+   "name": "Saved AI columns",
+   "line": "Columns and recipes you reuse across lists"
+  },
+  {
+   "id": "outbound.campaign",
+   "agent": "outbound",
+   "name": "Write a campaign",
+   "line": "The plan first; your AI writes after you approve",
+   "cost": "Free (your AI)"
+  },
+  {
+   "id": "outbound.review",
+   "agent": "outbound",
+   "name": "Review & send",
+   "line": "Each email checked; approve, edit or skip"
+  },
+  {
+   "id": "outbound.play",
+   "agent": "outbound",
+   "name": "Run a play",
+   "line": "16 ready plays: hiring, funding, job changes, engagers…",
+   "cost": "Test from $0.62"
+  },
+  {
+   "id": "outbound.ask-play",
+   "agent": "outbound",
+   "name": "Ask for a play",
+   "line": "Our team builds the ones that don't exist yet"
+  },
+  {
+   "id": "outbound.replies",
+   "agent": "outbound",
+   "name": "Replies",
+   "line": "Sorted by intent, answers drafted by your AI"
+  },
+  {
+   "id": "outbound.meetings",
+   "agent": "outbound",
+   "name": "Meetings",
+   "line": "Bookings, reminders, show rate"
+  },
+  {
+   "id": "outbound.results",
+   "agent": "outbound",
+   "name": "Results & rules",
+   "line": "The one thing to fix, then numbers"
+  },
+  {
+   "id": "outbound.sending",
+   "agent": "outbound",
+   "name": "Sending health",
+   "line": "Mailbox planner, domain checks, warm-up"
+  },
+  {
+   "id": "outbound.setup",
+   "agent": "outbound",
+   "name": "Set up Outbound",
+   "line": "ICPs, offer, never contact, first list"
+  },
+  {
+   "id": "outbound.autonomy",
+   "agent": "outbound",
+   "name": "What Outbound may do",
+   "line": "What it does by itself, what it asks"
+  },
+  {
+   "id": "outbound.ask",
+   "agent": "outbound",
+   "name": "Ask anything",
+   "line": "Free questions about your lists and outbound"
+  },
+  {
+   "id": "outbound.operators",
+   "agent": "outbound",
+   "name": "Operators (our team)",
+   "line": "Clients, play requests, build from Claude Code",
+   "cost": "Staff only"
+  },
+  {
+   "id": "linkedin.plan",
+   "agent": "linkedin",
+   "name": "Plan my week",
+   "line": "Ideas for each posting slot → you approve → your AI writes"
+  },
+  {
+   "id": "linkedin.post",
+   "agent": "linkedin",
+   "name": "Write a post",
+   "line": "Topic → your AI writes → checks → you approve → posted"
+  },
+  {
+   "id": "linkedin.carousel",
+   "agent": "linkedin",
+   "name": "Make a carousel",
+   "line": "8–12 slides in your main style, made by Creatives",
+   "cost": "$0.28"
+  },
+  {
+   "id": "linkedin.infographic",
+   "agent": "linkedin",
+   "name": "Make an infographic",
+   "line": "One picture for a post, made by Creatives in your main style",
+   "cost": "$0.06"
+  },
+  {
+   "id": "linkedin.talk",
+   "agent": "linkedin",
+   "name": "Turn a talk into posts",
+   "line": "A webinar or podcast transcript → 5–10 posts"
+  },
+  {
+   "id": "linkedin.release",
+   "agent": "linkedin",
+   "name": "Turn release notes into a post",
+   "line": "What you shipped, as a post (and a newsletter section)"
+  },
+  {
+   "id": "linkedin.trending",
+   "agent": "linkedin",
+   "name": "Find what to post about",
+   "line": "Trending posts on LinkedIn and X, then talking points",
+   "cost": "$0.003 a topic"
+  },
+  {
+   "id": "linkedin.points",
+   "agent": "linkedin",
+   "name": "Talking points",
+   "line": "Points from trending posts, in your voice"
+  },
+  {
+   "id": "linkedin.comment",
+   "agent": "linkedin",
+   "name": "Comment today",
+   "line": "Up to 10 posts worth a comment, each with a draft"
+  },
+  {
+   "id": "linkedin.results",
+   "agent": "linkedin",
+   "name": "How my posts did",
+   "line": "Impressions, followers, what to post again"
+  },
+  {
+   "id": "linkedin.review",
+   "agent": "linkedin",
+   "name": "Review my last 8 weeks",
+   "line": "What worked and 3 changes for next month"
+  },
+  {
+   "id": "linkedin.setup",
+   "agent": "linkedin",
+   "name": "Set up LinkedIn",
+   "line": "Voice, posting days, first week"
+  },
+  {
+   "id": "linkedin.invite",
+   "agent": "linkedin",
+   "name": "Invite a teammate to post",
+   "line": "They connect their own LinkedIn from a link"
+  },
+  {
+   "id": "newsletter.plan",
+   "agent": "newsletter",
+   "name": "Plan the next issue",
+   "line": "What you shipped, wrote and got covered → a plan to approve",
+   "cost": "$0.015"
+  },
+  {
+   "id": "newsletter.review",
+   "agent": "newsletter",
+   "name": "Review issue #8",
+   "line": "Read it, pick a subject, send a test, schedule"
+  },
+  {
+   "id": "newsletter.another",
+   "agent": "newsletter",
+   "name": "Start another newsletter",
+   "line": "A second list, cadence and sections",
+   "cost": "$0.015"
+  },
+  {
+   "id": "newsletter.report",
+   "agent": "newsletter",
+   "name": "How the last issue did",
+   "line": "Click rate, best links, click map"
+  },
+  {
+   "id": "newsletter.subscribers",
+   "agent": "newsletter",
+   "name": "Count subscribers",
+   "line": "Count today, by month, segments"
+  },
+  {
+   "id": "newsletter.setup",
+   "agent": "newsletter",
+   "name": "Set up the newsletter",
+   "line": "Your tool, list, rhythm, sections"
+  },
+  {
+   "id": "creatives.ads",
+   "agent": "creatives",
+   "name": "Make ads",
+   "line": "From the ad library, your site, your words, or one message in every size",
+   "cost": "$0.01 a picture"
+  },
+  {
+   "id": "creatives.carousel",
+   "agent": "creatives",
+   "name": "Make a carousel",
+   "line": "8–12 slides in your main style · posts on LinkedIn · 10–15 min",
+   "cost": "$0.28"
+  },
+  {
+   "id": "creatives.infographic",
+   "agent": "creatives",
+   "name": "Make an infographic",
+   "line": "One 4:5 picture from a post, your text or an idea · lands in LinkedIn",
+   "cost": "$0.04"
+  },
+  {
+   "id": "creatives.recreate",
+   "agent": "creatives",
+   "name": "Recreate a video ad",
+   "line": "A library video's shots, made for your brand",
+   "cost": "$3.60"
+  },
+  {
+   "id": "creatives.presenter",
+   "agent": "creatives",
+   "name": "Presenter video",
+   "line": "A presenter reads your script · you pay what it costs",
+   "cost": "$3.10"
+  },
+  {
+   "id": "creatives.short",
+   "agent": "creatives",
+   "name": "Make a short video",
+   "line": "Your clip, edited like a reel you love · no music",
+   "cost": "$0.08"
+  },
+  {
+   "id": "creatives.video15",
+   "agent": "creatives",
+   "name": "15-second video ad",
+   "line": "3 scenes of 5 seconds, made and joined · no footage needed",
+   "cost": "$0.66"
+  },
+  {
+   "id": "creatives.webinar",
+   "agent": "creatives",
+   "name": "Webinar clips",
+   "line": "4–8 short clips from a recording"
+  },
+  {
+   "id": "creatives.library",
+   "agent": "creatives",
+   "name": "Find ad ideas",
+   "line": "1,067 LinkedIn ads from 92 B2B companies, by stage"
+  },
+  {
+   "id": "creatives.swipe",
+   "agent": "creatives",
+   "name": "Browse swipe files",
+   "line": "Ads and posts you saved, with why they work"
+  },
+  {
+   "id": "creatives.approved",
+   "agent": "creatives",
+   "name": "Approved creatives",
+   "line": "Everything approved, with where it runs"
+  },
+  {
+   "id": "creatives.styles",
+   "agent": "creatives",
+   "name": "Our styles",
+   "line": "Your main style and the others"
+  },
+  {
+   "id": "creatives.brand",
+   "agent": "creatives",
+   "name": "Brand check",
+   "line": "Logo, colours, fonts from your site"
+  },
+  {
+   "id": "creatives.pays",
+   "agent": "creatives",
+   "name": "Who pays",
+   "line": "Wallet, or your own fal or Higgsfield key"
+  },
+  {
+   "id": "pr.ideas",
+   "agent": "pr",
+   "name": "Today's story ideas",
+   "line": "Today's news that fits your topics, with an angle each",
+   "cost": "$0.01 a day"
+  },
+  {
+   "id": "pr.journalists",
+   "agent": "pr",
+   "name": "Find journalists",
+   "line": "Who wrote on your topic in the last 90 days",
+   "cost": "$0.03"
+  },
+  {
+   "id": "pr.podcasts",
+   "agent": "pr",
+   "name": "Get on podcasts",
+   "line": "Shows your buyers listen to, the host's email, a pitch",
+   "cost": "$0.012"
+  },
+  {
+   "id": "pr.lists",
+   "agent": "pr",
+   "name": "Get on best-of lists",
+   "line": "Lists that leave you out, and who writes them",
+   "cost": "$0.025"
+  },
+  {
+   "id": "pr.guest",
+   "agent": "pr",
+   "name": "Guest-post sites",
+   "line": "Sites that take guest posts, editor named, 3 topics each",
+   "cost": "$0.05"
+  },
+  {
+   "id": "pr.pitch",
+   "agent": "pr",
+   "name": "Draft a pitch",
+   "line": "One opening per journalist, approved one by one"
+  },
+  {
+   "id": "pr.write-guest",
+   "agent": "pr",
+   "name": "Write a guest post",
+   "line": "In the article editor with Content Score",
+   "cost": "$0.06"
+  },
+  {
+   "id": "pr.reviews",
+   "agent": "pr",
+   "name": "Ask for reviews",
+   "line": "G2 and Capterra counts, and an email to happy customers",
+   "cost": "$0.006"
+  },
+  {
+   "id": "pr.coverage",
+   "agent": "pr",
+   "name": "Check coverage",
+   "line": "Mentions, the pitch that won each, AI answers",
+   "cost": "$0.02"
+  },
+  {
+   "id": "pr.setup",
+   "agent": "pr",
+   "name": "Set up PR",
+   "line": "Topics, spokespeople, sending rules"
+  },
+  {
+   "id": "pr.requests",
+   "agent": "pr",
+   "name": "Answer press requests",
+   "line": "Journalists asking for sources, fit-scored daily"
+  },
+  {
+   "id": "ads.keywords",
+   "agent": "ads",
+   "name": "Plan Google Ads keywords",
+   "line": "What competitors bid on → fit check → campaigns and ad groups",
+   "cost": "$0.90"
+  },
+  {
+   "id": "ads.brand",
+   "agent": "ads",
+   "name": "Protect my brand name",
+   "line": "A brand campaign when competitors bid on your name"
+  },
+  {
+   "id": "ads.ads",
+   "agent": "ads",
+   "name": "Ads and pages for my plan",
+   "line": "Your AI writes ads for every ad group; a page for each"
+  },
+  {
+   "id": "ads.create",
+   "agent": "ads",
+   "name": "Create paused campaigns",
+   "line": "Check with Google → create paused → start is its own decision"
+  },
+  {
+   "id": "ads.meta",
+   "agent": "ads",
+   "name": "Put ads live on Meta",
+   "line": "Approved creatives uploaded paused, started with a daily budget"
+  },
+  {
+   "id": "ads.campaigns",
+   "agent": "ads",
+   "name": "How my campaigns are doing",
+   "line": "Cost, clicks, conversions in Google's own columns"
+  },
+  {
+   "id": "ads.metaresults",
+   "agent": "ads",
+   "name": "Meta results",
+   "line": "Spend, leads, cost per lead by week; every change"
+  },
+  {
+   "id": "ads.buyer",
+   "agent": "ads",
+   "name": "Media buyer check",
+   "line": "Check Meta ads against your target cost per lead now"
+  },
+  {
+   "id": "ads.gads",
+   "agent": "ads",
+   "name": "Connect Google Ads",
+   "line": "Free keyword ideas and forecast; read-only until you create"
+  },
+  {
+   "id": "ads.metaconnect",
+   "agent": "ads",
+   "name": "Connect Meta",
+   "line": "Paste a key from your Meta Business account (admins)"
+  }
+ ],
+ "tools": [
+  {
+   "id": "tool.linkedin.posts",
+   "agent": "linkedin",
+   "name": "LinkedIn post search",
+   "line": "Recent posts on a topic, with reactions",
+   "cost": "$0.003 a search"
+  },
+  {
+   "id": "tool.creatives.adlib",
+   "agent": "creatives",
+   "name": "Ad library search",
+   "line": "1,067 LinkedIn B2B ads by company, stage and hook",
+   "cost": "Included"
+  },
+  {
+   "id": "tool.creatives.resize",
+   "agent": "creatives",
+   "name": "Resize to every size",
+   "line": "One approved picture in LinkedIn, Meta and Google sizes",
+   "cost": "$0.01 a size"
+  },
+  {
+   "id": "tool.pr.news",
+   "agent": "pr",
+   "name": "News search",
+   "line": "Articles from the last 30 days, with the journalist",
+   "cost": "$0.01 a search"
+  },
+  {
+   "id": "tool.ads.ideas",
+   "agent": "ads",
+   "name": "Keyword ideas (Google Keyword Planner)",
+   "line": "Ideas, volumes and top-of-page bids from your account",
+   "cost": "Included"
+  },
+  {
+   "id": "tool.ads.bids",
+   "agent": "ads",
+   "name": "Competitor bids (SpyFu)",
+   "line": "Keywords a competitor buys on Google",
+   "cost": "$0.30 a competitor"
+  },
+  {
+   "id": "tool.ads.volume",
+   "agent": "ads",
+   "name": "Search volume (DataForSEO)",
+   "line": "Monthly searches for a list of keywords",
+   "cost": "$0.002 a keyword"
+  }
+ ]
+}

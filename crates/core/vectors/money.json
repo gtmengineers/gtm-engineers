@@ -1,0 +1,6662 @@
+[
+  {
+    "fn": "money",
+    "input": 0,
+    "per": "row",
+    "output": "$0/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0,
+    "per": "",
+    "output": "$0"
+  },
+  {
+    "fn": "about",
+    "input": 0,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0,
+    "per": "row",
+    "output": "$0/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0,
+    "per": "row",
+    "output": "$0/row"
+  },
+  {
+    "fn": "about",
+    "input": 0,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 1,
+    "per": "",
+    "output": "$1"
+  },
+  {
+    "fn": "cents",
+    "input": 1,
+    "per": "",
+    "output": "$0.01"
+  },
+  {
+    "fn": "about",
+    "input": 1,
+    "per": "",
+    "output": "about $0.01"
+  },
+  {
+    "fn": "money",
+    "input": -1,
+    "per": "",
+    "output": "−$1"
+  },
+  {
+    "fn": "cents",
+    "input": -1,
+    "per": "row",
+    "output": "−$0.01/row"
+  },
+  {
+    "fn": "about",
+    "input": -1,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 1.005,
+    "per": "",
+    "output": "$1.01"
+  },
+  {
+    "fn": "cents",
+    "input": 1.005,
+    "per": "row",
+    "output": "$0.01/row"
+  },
+  {
+    "fn": "about",
+    "input": 1.005,
+    "per": "row",
+    "output": "about $0.01/row"
+  },
+  {
+    "fn": "money",
+    "input": 1.015,
+    "per": "",
+    "output": "$1.02"
+  },
+  {
+    "fn": "cents",
+    "input": 1.015,
+    "per": "row",
+    "output": "$0.01/row"
+  },
+  {
+    "fn": "about",
+    "input": 1.015,
+    "per": "",
+    "output": "about $0.01"
+  },
+  {
+    "fn": "money",
+    "input": 0.125,
+    "per": "",
+    "output": "$0.13"
+  },
+  {
+    "fn": "cents",
+    "input": 0.125,
+    "per": "row",
+    "output": "$0.0013/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.125,
+    "per": "row",
+    "output": "about $0.0013/row"
+  },
+  {
+    "fn": "money",
+    "input": 0.145,
+    "per": "",
+    "output": "$0.14"
+  },
+  {
+    "fn": "cents",
+    "input": 0.145,
+    "per": "",
+    "output": "$0.0014"
+  },
+  {
+    "fn": "about",
+    "input": 0.145,
+    "per": "row",
+    "output": "about $0.0014/row"
+  },
+  {
+    "fn": "money",
+    "input": 0.375,
+    "per": "",
+    "output": "$0.38"
+  },
+  {
+    "fn": "cents",
+    "input": 0.375,
+    "per": "row",
+    "output": "$0.0037/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.375,
+    "per": "row",
+    "output": "about $0.0037/row"
+  },
+  {
+    "fn": "money",
+    "input": 0.625,
+    "per": "",
+    "output": "$0.63"
+  },
+  {
+    "fn": "cents",
+    "input": 0.625,
+    "per": "",
+    "output": "$0.0063"
+  },
+  {
+    "fn": "about",
+    "input": 0.625,
+    "per": "row",
+    "output": "about $0.0063/row"
+  },
+  {
+    "fn": "money",
+    "input": 0.875,
+    "per": "row",
+    "output": "$0.88/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.875,
+    "per": "row",
+    "output": "$0.0088/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.875,
+    "per": "",
+    "output": "about $0.0088"
+  },
+  {
+    "fn": "money",
+    "input": 0.1,
+    "per": "",
+    "output": "$0.10"
+  },
+  {
+    "fn": "cents",
+    "input": 0.1,
+    "per": "row",
+    "output": "$0.001/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.1,
+    "per": "",
+    "output": "about $0.001"
+  },
+  {
+    "fn": "money",
+    "input": 0.09999,
+    "per": "",
+    "output": "$0.1"
+  },
+  {
+    "fn": "cents",
+    "input": 0.09999,
+    "per": "",
+    "output": "$0.001"
+  },
+  {
+    "fn": "about",
+    "input": 0.09999,
+    "per": "",
+    "output": "about $0.001"
+  },
+  {
+    "fn": "money",
+    "input": 1e-8,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": 1e-8,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 1e-8,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": 100000000000000000000,
+    "per": "",
+    "output": "$100,000,000,000,000,000,000"
+  },
+  {
+    "fn": "cents",
+    "input": 100000000000000000000,
+    "per": "",
+    "output": "$1,000,000,000,000,000,000"
+  },
+  {
+    "fn": "about",
+    "input": 100000000000000000000,
+    "per": "row",
+    "output": "about $1,000,000,000,000,000,000/row"
+  },
+  {
+    "fn": "money",
+    "input": 1e+30,
+    "per": "row",
+    "output": "$1,000,000,000,000,000,000,000,000,000,000/row"
+  },
+  {
+    "fn": "cents",
+    "input": 1e+30,
+    "per": "row",
+    "output": "$10,000,000,000,000,000,000,000,000,000/row"
+  },
+  {
+    "fn": "about",
+    "input": 1e+30,
+    "per": "",
+    "output": "about $10,000,000,000,000,000,000,000,000,000"
+  },
+  {
+    "fn": "money",
+    "input": -1e+30,
+    "per": "row",
+    "output": "−$1,000,000,000,000,000,000,000,000,000,000/row"
+  },
+  {
+    "fn": "cents",
+    "input": -1e+30,
+    "per": "row",
+    "output": "−$10,000,000,000,000,000,000,000,000,000/row"
+  },
+  {
+    "fn": "about",
+    "input": -1e+30,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.0000019550527492538093,
+    "per": "",
+    "output": "$0.000002"
+  },
+  {
+    "fn": "cents",
+    "input": 0.0000019550527492538093,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.0000019550527492538093,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": -44280.85396066308,
+    "per": "",
+    "output": "−$44,280.85"
+  },
+  {
+    "fn": "cents",
+    "input": -44280.85396066308,
+    "per": "row",
+    "output": "−$442.81/row"
+  },
+  {
+    "fn": "about",
+    "input": -44280.85396066308,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 1325.3093091771007,
+    "per": "row",
+    "output": "$1,325.31/row"
+  },
+  {
+    "fn": "cents",
+    "input": 1325.3093091771007,
+    "per": "",
+    "output": "$13.25"
+  },
+  {
+    "fn": "about",
+    "input": 1325.3093091771007,
+    "per": "",
+    "output": "about $13.25"
+  },
+  {
+    "fn": "money",
+    "input": -6044.54018175602,
+    "per": "row",
+    "output": "−$6,044.54/row"
+  },
+  {
+    "fn": "cents",
+    "input": -6044.54018175602,
+    "per": "",
+    "output": "−$60.45"
+  },
+  {
+    "fn": "about",
+    "input": -6044.54018175602,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.7610648078843951,
+    "per": "",
+    "output": "−$0.76"
+  },
+  {
+    "fn": "cents",
+    "input": -0.7610648078843951,
+    "per": "row",
+    "output": "−$0.0076/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.7610648078843951,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 9.226360358297824e-7,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": 9.226360358297824e-7,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 9.226360358297824e-7,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": -0.23842731351032853,
+    "per": "row",
+    "output": "−$0.24/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.23842731351032853,
+    "per": "",
+    "output": "−$0.0024"
+  },
+  {
+    "fn": "about",
+    "input": -0.23842731351032853,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.00009040570817887783,
+    "per": "row",
+    "output": "$0.00009/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.00009040570817887783,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.00009040570817887783,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": 3.441284322179854e-7,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": 3.441284322179854e-7,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 3.441284322179854e-7,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": 99839.97326344252,
+    "per": "row",
+    "output": "$99,839.97/row"
+  },
+  {
+    "fn": "cents",
+    "input": 99839.97326344252,
+    "per": "",
+    "output": "$998.40"
+  },
+  {
+    "fn": "about",
+    "input": 99839.97326344252,
+    "per": "",
+    "output": "about $998.40"
+  },
+  {
+    "fn": "money",
+    "input": 0.02100140969268978,
+    "per": "",
+    "output": "$0.021"
+  },
+  {
+    "fn": "cents",
+    "input": 0.02100140969268978,
+    "per": "",
+    "output": "$0.00021"
+  },
+  {
+    "fn": "about",
+    "input": 0.02100140969268978,
+    "per": "",
+    "output": "about $0.00021"
+  },
+  {
+    "fn": "money",
+    "input": 0.0000642198771238327,
+    "per": "",
+    "output": "$0.000064"
+  },
+  {
+    "fn": "cents",
+    "input": 0.0000642198771238327,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.0000642198771238327,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": -13.516533700749278,
+    "per": "",
+    "output": "−$13.52"
+  },
+  {
+    "fn": "cents",
+    "input": -13.516533700749278,
+    "per": "row",
+    "output": "−$0.14/row"
+  },
+  {
+    "fn": "about",
+    "input": -13.516533700749278,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.00018566763680428268,
+    "per": "row",
+    "output": "−$0.00019/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.00018566763680428268,
+    "per": "",
+    "output": "−$0.000002"
+  },
+  {
+    "fn": "about",
+    "input": -0.00018566763680428268,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.02193246320821345,
+    "per": "",
+    "output": "−$0.022"
+  },
+  {
+    "fn": "cents",
+    "input": -0.02193246320821345,
+    "per": "row",
+    "output": "−$0.00022/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.02193246320821345,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 59096.24136984348,
+    "per": "",
+    "output": "$59,096.24"
+  },
+  {
+    "fn": "cents",
+    "input": 59096.24136984348,
+    "per": "row",
+    "output": "$590.96/row"
+  },
+  {
+    "fn": "about",
+    "input": 59096.24136984348,
+    "per": "",
+    "output": "about $590.96"
+  },
+  {
+    "fn": "money",
+    "input": -0.40437436988577247,
+    "per": "",
+    "output": "−$0.40"
+  },
+  {
+    "fn": "cents",
+    "input": -0.40437436988577247,
+    "per": "",
+    "output": "−$0.004"
+  },
+  {
+    "fn": "about",
+    "input": -0.40437436988577247,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.0000029260564502328634,
+    "per": "row",
+    "output": "$0.000003/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.0000029260564502328634,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 0.0000029260564502328634,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": 916232.8718230128,
+    "per": "row",
+    "output": "$916,232.87/row"
+  },
+  {
+    "fn": "cents",
+    "input": 916232.8718230128,
+    "per": "row",
+    "output": "$9,162.33/row"
+  },
+  {
+    "fn": "about",
+    "input": 916232.8718230128,
+    "per": "row",
+    "output": "about $9,162.33/row"
+  },
+  {
+    "fn": "money",
+    "input": 2.3730630055069924e-8,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": 2.3730630055069924e-8,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 2.3730630055069924e-8,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": -22125.58533065021,
+    "per": "row",
+    "output": "−$22,125.59/row"
+  },
+  {
+    "fn": "cents",
+    "input": -22125.58533065021,
+    "per": "row",
+    "output": "−$221.26/row"
+  },
+  {
+    "fn": "about",
+    "input": -22125.58533065021,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.000022357039060443637,
+    "per": "",
+    "output": "−$0.000022"
+  },
+  {
+    "fn": "cents",
+    "input": -0.000022357039060443637,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -0.000022357039060443637,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 1640.6184947118163,
+    "per": "",
+    "output": "$1,640.62"
+  },
+  {
+    "fn": "cents",
+    "input": 1640.6184947118163,
+    "per": "row",
+    "output": "$16.41/row"
+  },
+  {
+    "fn": "about",
+    "input": 1640.6184947118163,
+    "per": "row",
+    "output": "about $16.41/row"
+  },
+  {
+    "fn": "money",
+    "input": -421.190457418561,
+    "per": "",
+    "output": "−$421.19"
+  },
+  {
+    "fn": "cents",
+    "input": -421.190457418561,
+    "per": "",
+    "output": "−$4.21"
+  },
+  {
+    "fn": "about",
+    "input": -421.190457418561,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 3.3203045371919867e-9,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": 3.3203045371919867e-9,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 3.3203045371919867e-9,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": -1.307926522567868e-7,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": -1.307926522567868e-7,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -1.307926522567868e-7,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 3.2272288156673314e-8,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": 3.2272288156673314e-8,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 3.2272288156673314e-8,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": 0.000047269068658351896,
+    "per": "row",
+    "output": "$0.000047/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.000047269068658351896,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.000047269068658351896,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": 0.00041142580332234504,
+    "per": "row",
+    "output": "$0.00041/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.00041142580332234504,
+    "per": "row",
+    "output": "$0.000004/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.00041142580332234504,
+    "per": "",
+    "output": "about $0.000004"
+  },
+  {
+    "fn": "money",
+    "input": 0.0010824087727814913,
+    "per": "row",
+    "output": "$0.0011/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.0010824087727814913,
+    "per": "",
+    "output": "$0.000011"
+  },
+  {
+    "fn": "about",
+    "input": 0.0010824087727814913,
+    "per": "",
+    "output": "about $0.000011"
+  },
+  {
+    "fn": "money",
+    "input": -91243.33271756768,
+    "per": "row",
+    "output": "−$91,243.33/row"
+  },
+  {
+    "fn": "cents",
+    "input": -91243.33271756768,
+    "per": "",
+    "output": "−$912.43"
+  },
+  {
+    "fn": "about",
+    "input": -91243.33271756768,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.6856721825897694,
+    "per": "row",
+    "output": "$0.69/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.6856721825897694,
+    "per": "",
+    "output": "$0.0069"
+  },
+  {
+    "fn": "about",
+    "input": 0.6856721825897694,
+    "per": "row",
+    "output": "about $0.0069/row"
+  },
+  {
+    "fn": "money",
+    "input": 268387.1672488749,
+    "per": "",
+    "output": "$268,387.17"
+  },
+  {
+    "fn": "cents",
+    "input": 268387.1672488749,
+    "per": "",
+    "output": "$2,683.87"
+  },
+  {
+    "fn": "about",
+    "input": 268387.1672488749,
+    "per": "",
+    "output": "about $2,683.87"
+  },
+  {
+    "fn": "money",
+    "input": -0.0015050323400646447,
+    "per": "row",
+    "output": "−$0.0015/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.0015050323400646447,
+    "per": "row",
+    "output": "−$0.000015/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.0015050323400646447,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.0019487742753699422,
+    "per": "",
+    "output": "−$0.0019"
+  },
+  {
+    "fn": "cents",
+    "input": -0.0019487742753699422,
+    "per": "row",
+    "output": "−$0.000019/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.0019487742753699422,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.0000032182119414210317,
+    "per": "row",
+    "output": "$0.000003/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.0000032182119414210317,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 0.0000032182119414210317,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": -0.000005674622161313891,
+    "per": "row",
+    "output": "−$0.000006/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.000005674622161313891,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -0.000005674622161313891,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.004648717576637864,
+    "per": "",
+    "output": "$0.0046"
+  },
+  {
+    "fn": "cents",
+    "input": 0.004648717576637864,
+    "per": "",
+    "output": "$0.000046"
+  },
+  {
+    "fn": "about",
+    "input": 0.004648717576637864,
+    "per": "",
+    "output": "about $0.000046"
+  },
+  {
+    "fn": "money",
+    "input": -0.22552033001556993,
+    "per": "row",
+    "output": "−$0.23/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.22552033001556993,
+    "per": "row",
+    "output": "−$0.0023/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.22552033001556993,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -157.10131265223026,
+    "per": "row",
+    "output": "−$157.10/row"
+  },
+  {
+    "fn": "cents",
+    "input": -157.10131265223026,
+    "per": "",
+    "output": "−$1.57"
+  },
+  {
+    "fn": "about",
+    "input": -157.10131265223026,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 2.535247975029051e-7,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": 2.535247975029051e-7,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 2.535247975029051e-7,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": -1480.4160315543413,
+    "per": "row",
+    "output": "−$1,480.42/row"
+  },
+  {
+    "fn": "cents",
+    "input": -1480.4160315543413,
+    "per": "row",
+    "output": "−$14.80/row"
+  },
+  {
+    "fn": "about",
+    "input": -1480.4160315543413,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.39042263524606824,
+    "per": "",
+    "output": "−$0.39"
+  },
+  {
+    "fn": "cents",
+    "input": -0.39042263524606824,
+    "per": "row",
+    "output": "−$0.0039/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.39042263524606824,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.00044043350219726565,
+    "per": "row",
+    "output": "$0.00044/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.00044043350219726565,
+    "per": "row",
+    "output": "$0.000004/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.00044043350219726565,
+    "per": "row",
+    "output": "about $0.000004/row"
+  },
+  {
+    "fn": "money",
+    "input": -198.3274701051414,
+    "per": "row",
+    "output": "−$198.33/row"
+  },
+  {
+    "fn": "cents",
+    "input": -198.3274701051414,
+    "per": "row",
+    "output": "−$1.98/row"
+  },
+  {
+    "fn": "about",
+    "input": -198.3274701051414,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.00002563106538727879,
+    "per": "row",
+    "output": "$0.000026/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.00002563106538727879,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 0.00002563106538727879,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": 9.61460187099874e-7,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": 9.61460187099874e-7,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 9.61460187099874e-7,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": 0.000042434118129312986,
+    "per": "",
+    "output": "$0.000042"
+  },
+  {
+    "fn": "cents",
+    "input": 0.000042434118129312986,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 0.000042434118129312986,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": 0.000009428305039182304,
+    "per": "row",
+    "output": "$0.000009/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.000009428305039182304,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.000009428305039182304,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": 406.2095498666167,
+    "per": "",
+    "output": "$406.21"
+  },
+  {
+    "fn": "cents",
+    "input": 406.2095498666167,
+    "per": "row",
+    "output": "$4.06/row"
+  },
+  {
+    "fn": "about",
+    "input": 406.2095498666167,
+    "per": "row",
+    "output": "about $4.06/row"
+  },
+  {
+    "fn": "money",
+    "input": -2.1171242417767642e-7,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": -2.1171242417767642e-7,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -2.1171242417767642e-7,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.0000035316536948084827,
+    "per": "row",
+    "output": "−$0.000004/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.0000035316536948084827,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.0000035316536948084827,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 4736968.283541501,
+    "per": "row",
+    "output": "$4,736,968.28/row"
+  },
+  {
+    "fn": "cents",
+    "input": 4736968.283541501,
+    "per": "",
+    "output": "$47,369.68"
+  },
+  {
+    "fn": "about",
+    "input": 4736968.283541501,
+    "per": "",
+    "output": "about $47,369.68"
+  },
+  {
+    "fn": "money",
+    "input": -4.0071218274533745e-7,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": -4.0071218274533745e-7,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -4.0071218274533745e-7,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.000004036338129080832,
+    "per": "row",
+    "output": "−$0.000004/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.000004036338129080832,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.000004036338129080832,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -14406.025595963001,
+    "per": "",
+    "output": "−$14,406.03"
+  },
+  {
+    "fn": "cents",
+    "input": -14406.025595963001,
+    "per": "row",
+    "output": "−$144.06/row"
+  },
+  {
+    "fn": "about",
+    "input": -14406.025595963001,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -137850.64732655883,
+    "per": "",
+    "output": "−$137,850.65"
+  },
+  {
+    "fn": "cents",
+    "input": -137850.64732655883,
+    "per": "row",
+    "output": "−$1,378.51/row"
+  },
+  {
+    "fn": "about",
+    "input": -137850.64732655883,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 265.5003471300006,
+    "per": "row",
+    "output": "$265.50/row"
+  },
+  {
+    "fn": "cents",
+    "input": 265.5003471300006,
+    "per": "",
+    "output": "$2.66"
+  },
+  {
+    "fn": "about",
+    "input": 265.5003471300006,
+    "per": "",
+    "output": "about $2.66"
+  },
+  {
+    "fn": "money",
+    "input": 1873.9883555099368,
+    "per": "row",
+    "output": "$1,873.99/row"
+  },
+  {
+    "fn": "cents",
+    "input": 1873.9883555099368,
+    "per": "",
+    "output": "$18.74"
+  },
+  {
+    "fn": "about",
+    "input": 1873.9883555099368,
+    "per": "row",
+    "output": "about $18.74/row"
+  },
+  {
+    "fn": "money",
+    "input": 361511.0293030739,
+    "per": "row",
+    "output": "$361,511.03/row"
+  },
+  {
+    "fn": "cents",
+    "input": 361511.0293030739,
+    "per": "",
+    "output": "$3,615.11"
+  },
+  {
+    "fn": "about",
+    "input": 361511.0293030739,
+    "per": "",
+    "output": "about $3,615.11"
+  },
+  {
+    "fn": "money",
+    "input": 3.1841175677254795e-8,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": 3.1841175677254795e-8,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 3.1841175677254795e-8,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": 4.329801695421338e-8,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": 4.329801695421338e-8,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 4.329801695421338e-8,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": 1979.4596126303077,
+    "per": "",
+    "output": "$1,979.46"
+  },
+  {
+    "fn": "cents",
+    "input": 1979.4596126303077,
+    "per": "row",
+    "output": "$19.79/row"
+  },
+  {
+    "fn": "about",
+    "input": 1979.4596126303077,
+    "per": "row",
+    "output": "about $19.79/row"
+  },
+  {
+    "fn": "money",
+    "input": 0.00013747232034802437,
+    "per": "",
+    "output": "$0.00014"
+  },
+  {
+    "fn": "cents",
+    "input": 0.00013747232034802437,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 0.00013747232034802437,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": 0.000406931443605572,
+    "per": "row",
+    "output": "$0.00041/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.000406931443605572,
+    "per": "row",
+    "output": "$0.000004/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.000406931443605572,
+    "per": "",
+    "output": "about $0.000004"
+  },
+  {
+    "fn": "money",
+    "input": -2807862.7679497004,
+    "per": "",
+    "output": "−$2,807,862.77"
+  },
+  {
+    "fn": "cents",
+    "input": -2807862.7679497004,
+    "per": "row",
+    "output": "−$28,078.63/row"
+  },
+  {
+    "fn": "about",
+    "input": -2807862.7679497004,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.025950208632275464,
+    "per": "row",
+    "output": "$0.026/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.025950208632275464,
+    "per": "",
+    "output": "$0.00026"
+  },
+  {
+    "fn": "about",
+    "input": 0.025950208632275464,
+    "per": "row",
+    "output": "about $0.00026/row"
+  },
+  {
+    "fn": "money",
+    "input": 4.942069612443447,
+    "per": "",
+    "output": "$4.94"
+  },
+  {
+    "fn": "cents",
+    "input": 4.942069612443447,
+    "per": "row",
+    "output": "$0.049/row"
+  },
+  {
+    "fn": "about",
+    "input": 4.942069612443447,
+    "per": "",
+    "output": "about $0.049"
+  },
+  {
+    "fn": "money",
+    "input": 3.794727106578648,
+    "per": "row",
+    "output": "$3.79/row"
+  },
+  {
+    "fn": "cents",
+    "input": 3.794727106578648,
+    "per": "row",
+    "output": "$0.038/row"
+  },
+  {
+    "fn": "about",
+    "input": 3.794727106578648,
+    "per": "row",
+    "output": "about $0.038/row"
+  },
+  {
+    "fn": "money",
+    "input": 2.2510165814310312e-7,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": 2.2510165814310312e-7,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 2.2510165814310312e-7,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": -163613.5601438582,
+    "per": "row",
+    "output": "−$163,613.56/row"
+  },
+  {
+    "fn": "cents",
+    "input": -163613.5601438582,
+    "per": "row",
+    "output": "−$1,636.14/row"
+  },
+  {
+    "fn": "about",
+    "input": -163613.5601438582,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -8.067568577826022e-9,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": -8.067568577826022e-9,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -8.067568577826022e-9,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 169257.374946028,
+    "per": "row",
+    "output": "$169,257.37/row"
+  },
+  {
+    "fn": "cents",
+    "input": 169257.374946028,
+    "per": "",
+    "output": "$1,692.57"
+  },
+  {
+    "fn": "about",
+    "input": 169257.374946028,
+    "per": "row",
+    "output": "about $1,692.57/row"
+  },
+  {
+    "fn": "money",
+    "input": -9.463457483798265e-8,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": -9.463457483798265e-8,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -9.463457483798265e-8,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -1238664.1697958112,
+    "per": "row",
+    "output": "−$1,238,664.17/row"
+  },
+  {
+    "fn": "cents",
+    "input": -1238664.1697958112,
+    "per": "row",
+    "output": "−$12,386.64/row"
+  },
+  {
+    "fn": "about",
+    "input": -1238664.1697958112,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.00002435754984617233,
+    "per": "row",
+    "output": "−$0.000024/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.00002435754984617233,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -0.00002435754984617233,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 19760.53980179131,
+    "per": "",
+    "output": "$19,760.54"
+  },
+  {
+    "fn": "cents",
+    "input": 19760.53980179131,
+    "per": "row",
+    "output": "$197.61/row"
+  },
+  {
+    "fn": "about",
+    "input": 19760.53980179131,
+    "per": "row",
+    "output": "about $197.61/row"
+  },
+  {
+    "fn": "money",
+    "input": -1.091870991513133e-7,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": -1.091870991513133e-7,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -1.091870991513133e-7,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 2723.840340040624,
+    "per": "row",
+    "output": "$2,723.84/row"
+  },
+  {
+    "fn": "cents",
+    "input": 2723.840340040624,
+    "per": "",
+    "output": "$27.24"
+  },
+  {
+    "fn": "about",
+    "input": 2723.840340040624,
+    "per": "row",
+    "output": "about $27.24/row"
+  },
+  {
+    "fn": "money",
+    "input": 5.223947204649448,
+    "per": "row",
+    "output": "$5.22/row"
+  },
+  {
+    "fn": "cents",
+    "input": 5.223947204649448,
+    "per": "",
+    "output": "$0.052"
+  },
+  {
+    "fn": "about",
+    "input": 5.223947204649448,
+    "per": "row",
+    "output": "about $0.052/row"
+  },
+  {
+    "fn": "money",
+    "input": -69.24489047378302,
+    "per": "",
+    "output": "−$69.24"
+  },
+  {
+    "fn": "cents",
+    "input": -69.24489047378302,
+    "per": "row",
+    "output": "−$0.69/row"
+  },
+  {
+    "fn": "about",
+    "input": -69.24489047378302,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.012310401257127524,
+    "per": "row",
+    "output": "$0.012/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.012310401257127524,
+    "per": "row",
+    "output": "$0.00012/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.012310401257127524,
+    "per": "row",
+    "output": "about $0.00012/row"
+  },
+  {
+    "fn": "money",
+    "input": 14027.489302679896,
+    "per": "",
+    "output": "$14,027.49"
+  },
+  {
+    "fn": "cents",
+    "input": 14027.489302679896,
+    "per": "row",
+    "output": "$140.27/row"
+  },
+  {
+    "fn": "about",
+    "input": 14027.489302679896,
+    "per": "row",
+    "output": "about $140.27/row"
+  },
+  {
+    "fn": "money",
+    "input": -2607.6462119817734,
+    "per": "",
+    "output": "−$2,607.65"
+  },
+  {
+    "fn": "cents",
+    "input": -2607.6462119817734,
+    "per": "",
+    "output": "−$26.08"
+  },
+  {
+    "fn": "about",
+    "input": -2607.6462119817734,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -3768941.6063949466,
+    "per": "",
+    "output": "−$3,768,941.61"
+  },
+  {
+    "fn": "cents",
+    "input": -3768941.6063949466,
+    "per": "",
+    "output": "−$37,689.42"
+  },
+  {
+    "fn": "about",
+    "input": -3768941.6063949466,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.302016363479197,
+    "per": "",
+    "output": "$0.30"
+  },
+  {
+    "fn": "cents",
+    "input": 0.302016363479197,
+    "per": "row",
+    "output": "$0.003/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.302016363479197,
+    "per": "row",
+    "output": "about $0.003/row"
+  },
+  {
+    "fn": "money",
+    "input": -0.009566953266039492,
+    "per": "",
+    "output": "−$0.0096"
+  },
+  {
+    "fn": "cents",
+    "input": -0.009566953266039492,
+    "per": "",
+    "output": "−$0.000096"
+  },
+  {
+    "fn": "about",
+    "input": -0.009566953266039492,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.0033743100054562094,
+    "per": "row",
+    "output": "−$0.0034/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.0033743100054562094,
+    "per": "",
+    "output": "−$0.000034"
+  },
+  {
+    "fn": "about",
+    "input": -0.0033743100054562094,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.00618454716168344,
+    "per": "",
+    "output": "−$0.0062"
+  },
+  {
+    "fn": "cents",
+    "input": -0.00618454716168344,
+    "per": "row",
+    "output": "−$0.000062/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.00618454716168344,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 14521.085750311613,
+    "per": "",
+    "output": "$14,521.09"
+  },
+  {
+    "fn": "cents",
+    "input": 14521.085750311613,
+    "per": "row",
+    "output": "$145.21/row"
+  },
+  {
+    "fn": "about",
+    "input": 14521.085750311613,
+    "per": "",
+    "output": "about $145.21"
+  },
+  {
+    "fn": "money",
+    "input": 0.0019885289622470735,
+    "per": "row",
+    "output": "$0.002/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.0019885289622470735,
+    "per": "",
+    "output": "$0.00002"
+  },
+  {
+    "fn": "about",
+    "input": 0.0019885289622470735,
+    "per": "",
+    "output": "about $0.00002"
+  },
+  {
+    "fn": "money",
+    "input": 0.00399221770465374,
+    "per": "row",
+    "output": "$0.004/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.00399221770465374,
+    "per": "row",
+    "output": "$0.00004/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.00399221770465374,
+    "per": "row",
+    "output": "about $0.00004/row"
+  },
+  {
+    "fn": "money",
+    "input": -3716596.3230654597,
+    "per": "",
+    "output": "−$3,716,596.32"
+  },
+  {
+    "fn": "cents",
+    "input": -3716596.3230654597,
+    "per": "",
+    "output": "−$37,165.96"
+  },
+  {
+    "fn": "about",
+    "input": -3716596.3230654597,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.39502675645053387,
+    "per": "row",
+    "output": "−$0.40/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.39502675645053387,
+    "per": "",
+    "output": "−$0.004"
+  },
+  {
+    "fn": "about",
+    "input": -0.39502675645053387,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -4.191872240044176e-7,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": -4.191872240044176e-7,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -4.191872240044176e-7,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 8.339700289070605e-8,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": 8.339700289070605e-8,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 8.339700289070605e-8,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": 9.258341649547218e-7,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": 9.258341649547218e-7,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 9.258341649547218e-7,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": -4693998.554721475,
+    "per": "",
+    "output": "−$4,693,998.55"
+  },
+  {
+    "fn": "cents",
+    "input": -4693998.554721475,
+    "per": "row",
+    "output": "−$46,939.99/row"
+  },
+  {
+    "fn": "about",
+    "input": -4693998.554721475,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 552.3978499695659,
+    "per": "",
+    "output": "$552.40"
+  },
+  {
+    "fn": "cents",
+    "input": 552.3978499695659,
+    "per": "row",
+    "output": "$5.52/row"
+  },
+  {
+    "fn": "about",
+    "input": 552.3978499695659,
+    "per": "",
+    "output": "about $5.52"
+  },
+  {
+    "fn": "money",
+    "input": 240947.11989164352,
+    "per": "",
+    "output": "$240,947.12"
+  },
+  {
+    "fn": "cents",
+    "input": 240947.11989164352,
+    "per": "",
+    "output": "$2,409.47"
+  },
+  {
+    "fn": "about",
+    "input": 240947.11989164352,
+    "per": "",
+    "output": "about $2,409.47"
+  },
+  {
+    "fn": "money",
+    "input": 1.2024562852457166,
+    "per": "",
+    "output": "$1.20"
+  },
+  {
+    "fn": "cents",
+    "input": 1.2024562852457166,
+    "per": "row",
+    "output": "$0.012/row"
+  },
+  {
+    "fn": "about",
+    "input": 1.2024562852457166,
+    "per": "",
+    "output": "about $0.012"
+  },
+  {
+    "fn": "money",
+    "input": 3.1042387429624794e-8,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": 3.1042387429624794e-8,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 3.1042387429624794e-8,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": 0.000004131133086048067,
+    "per": "",
+    "output": "$0.000004"
+  },
+  {
+    "fn": "cents",
+    "input": 0.000004131133086048067,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 0.000004131133086048067,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": 0.00004331540130078793,
+    "per": "",
+    "output": "$0.000043"
+  },
+  {
+    "fn": "cents",
+    "input": 0.00004331540130078793,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.00004331540130078793,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": 3852.71477047354,
+    "per": "row",
+    "output": "$3,852.71/row"
+  },
+  {
+    "fn": "cents",
+    "input": 3852.71477047354,
+    "per": "row",
+    "output": "$38.53/row"
+  },
+  {
+    "fn": "about",
+    "input": 3852.71477047354,
+    "per": "",
+    "output": "about $38.53"
+  },
+  {
+    "fn": "money",
+    "input": -6.318112928420305e-7,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": -6.318112928420305e-7,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -6.318112928420305e-7,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.00003817530642263591,
+    "per": "",
+    "output": "$0.000038"
+  },
+  {
+    "fn": "cents",
+    "input": 0.00003817530642263591,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.00003817530642263591,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": -1.0792431235313416e-8,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": -1.0792431235313416e-8,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -1.0792431235313416e-8,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -247.17142013832927,
+    "per": "row",
+    "output": "−$247.17/row"
+  },
+  {
+    "fn": "cents",
+    "input": -247.17142013832927,
+    "per": "",
+    "output": "−$2.47"
+  },
+  {
+    "fn": "about",
+    "input": -247.17142013832927,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 50.84691662341356,
+    "per": "row",
+    "output": "$50.85/row"
+  },
+  {
+    "fn": "cents",
+    "input": 50.84691662341356,
+    "per": "row",
+    "output": "$0.51/row"
+  },
+  {
+    "fn": "about",
+    "input": 50.84691662341356,
+    "per": "",
+    "output": "about $0.51"
+  },
+  {
+    "fn": "money",
+    "input": -0.00041229027369990947,
+    "per": "",
+    "output": "−$0.00041"
+  },
+  {
+    "fn": "cents",
+    "input": -0.00041229027369990947,
+    "per": "",
+    "output": "−$0.000004"
+  },
+  {
+    "fn": "about",
+    "input": -0.00041229027369990947,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -2.1076073870062827e-8,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": -2.1076073870062827e-8,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -2.1076073870062827e-8,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 398448.32429662347,
+    "per": "",
+    "output": "$398,448.32"
+  },
+  {
+    "fn": "cents",
+    "input": 398448.32429662347,
+    "per": "row",
+    "output": "$3,984.48/row"
+  },
+  {
+    "fn": "about",
+    "input": 398448.32429662347,
+    "per": "row",
+    "output": "about $3,984.48/row"
+  },
+  {
+    "fn": "money",
+    "input": 4325.468456372619,
+    "per": "row",
+    "output": "$4,325.47/row"
+  },
+  {
+    "fn": "cents",
+    "input": 4325.468456372619,
+    "per": "",
+    "output": "$43.25"
+  },
+  {
+    "fn": "about",
+    "input": 4325.468456372619,
+    "per": "",
+    "output": "about $43.25"
+  },
+  {
+    "fn": "money",
+    "input": 3321555.512957275,
+    "per": "",
+    "output": "$3,321,555.51"
+  },
+  {
+    "fn": "cents",
+    "input": 3321555.512957275,
+    "per": "row",
+    "output": "$33,215.56/row"
+  },
+  {
+    "fn": "about",
+    "input": 3321555.512957275,
+    "per": "row",
+    "output": "about $33,215.56/row"
+  },
+  {
+    "fn": "money",
+    "input": 4109558.3513379097,
+    "per": "row",
+    "output": "$4,109,558.35/row"
+  },
+  {
+    "fn": "cents",
+    "input": 4109558.3513379097,
+    "per": "row",
+    "output": "$41,095.58/row"
+  },
+  {
+    "fn": "about",
+    "input": 4109558.3513379097,
+    "per": "",
+    "output": "about $41,095.58"
+  },
+  {
+    "fn": "money",
+    "input": -2.6033350778743626e-7,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": -2.6033350778743626e-7,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -2.6033350778743626e-7,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 4.482001671567559e-7,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": 4.482001671567559e-7,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 4.482001671567559e-7,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": 0.000001787750027142465,
+    "per": "",
+    "output": "$0.000002"
+  },
+  {
+    "fn": "cents",
+    "input": 0.000001787750027142465,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 0.000001787750027142465,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": 0.034733012132346634,
+    "per": "row",
+    "output": "$0.035/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.034733012132346634,
+    "per": "row",
+    "output": "$0.00035/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.034733012132346634,
+    "per": "row",
+    "output": "about $0.00035/row"
+  },
+  {
+    "fn": "money",
+    "input": 1.8016388500109314e-8,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": 1.8016388500109314e-8,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 1.8016388500109314e-8,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": -189903.3086374402,
+    "per": "row",
+    "output": "−$189,903.31/row"
+  },
+  {
+    "fn": "cents",
+    "input": -189903.3086374402,
+    "per": "row",
+    "output": "−$1,899.03/row"
+  },
+  {
+    "fn": "about",
+    "input": -189903.3086374402,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.000035415537608787415,
+    "per": "",
+    "output": "$0.000035"
+  },
+  {
+    "fn": "cents",
+    "input": 0.000035415537608787415,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.000035415537608787415,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": -3347.1589535474777,
+    "per": "row",
+    "output": "−$3,347.16/row"
+  },
+  {
+    "fn": "cents",
+    "input": -3347.1589535474777,
+    "per": "",
+    "output": "−$33.47"
+  },
+  {
+    "fn": "about",
+    "input": -3347.1589535474777,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -3335.930514149368,
+    "per": "",
+    "output": "−$3,335.93"
+  },
+  {
+    "fn": "cents",
+    "input": -3335.930514149368,
+    "per": "row",
+    "output": "−$33.36/row"
+  },
+  {
+    "fn": "about",
+    "input": -3335.930514149368,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -35119.984578341246,
+    "per": "row",
+    "output": "−$35,119.98/row"
+  },
+  {
+    "fn": "cents",
+    "input": -35119.984578341246,
+    "per": "",
+    "output": "−$351.20"
+  },
+  {
+    "fn": "about",
+    "input": -35119.984578341246,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.00003932257601991296,
+    "per": "row",
+    "output": "−$0.000039/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.00003932257601991296,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -0.00003932257601991296,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -6.135065667331218e-9,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": -6.135065667331218e-9,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -6.135065667331218e-9,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.005678839841857553,
+    "per": "row",
+    "output": "$0.0057/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.005678839841857553,
+    "per": "row",
+    "output": "$0.000057/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.005678839841857553,
+    "per": "row",
+    "output": "about $0.000057/row"
+  },
+  {
+    "fn": "money",
+    "input": -1020.8615753799677,
+    "per": "row",
+    "output": "−$1,020.86/row"
+  },
+  {
+    "fn": "cents",
+    "input": -1020.8615753799677,
+    "per": "row",
+    "output": "−$10.21/row"
+  },
+  {
+    "fn": "about",
+    "input": -1020.8615753799677,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.0000019059809856116772,
+    "per": "row",
+    "output": "$0.000002/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.0000019059809856116772,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 0.0000019059809856116772,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": -0.2711327411234379,
+    "per": "row",
+    "output": "−$0.27/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.2711327411234379,
+    "per": "",
+    "output": "−$0.0027"
+  },
+  {
+    "fn": "about",
+    "input": -0.2711327411234379,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 30.326784448698163,
+    "per": "row",
+    "output": "$30.33/row"
+  },
+  {
+    "fn": "cents",
+    "input": 30.326784448698163,
+    "per": "row",
+    "output": "$0.30/row"
+  },
+  {
+    "fn": "about",
+    "input": 30.326784448698163,
+    "per": "row",
+    "output": "about $0.30/row"
+  },
+  {
+    "fn": "money",
+    "input": -0.000008653781376779079,
+    "per": "row",
+    "output": "−$0.000009/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.000008653781376779079,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.000008653781376779079,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.000002204805887304246,
+    "per": "",
+    "output": "$0.000002"
+  },
+  {
+    "fn": "cents",
+    "input": 0.000002204805887304246,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 0.000002204805887304246,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": 18.85047610849142,
+    "per": "",
+    "output": "$18.85"
+  },
+  {
+    "fn": "cents",
+    "input": 18.85047610849142,
+    "per": "",
+    "output": "$0.19"
+  },
+  {
+    "fn": "about",
+    "input": 18.85047610849142,
+    "per": "row",
+    "output": "about $0.19/row"
+  },
+  {
+    "fn": "money",
+    "input": 0.00044551241630688313,
+    "per": "row",
+    "output": "$0.00045/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.00044551241630688313,
+    "per": "",
+    "output": "$0.000004"
+  },
+  {
+    "fn": "about",
+    "input": 0.00044551241630688313,
+    "per": "row",
+    "output": "about $0.000004/row"
+  },
+  {
+    "fn": "money",
+    "input": -0.12692345399409533,
+    "per": "row",
+    "output": "−$0.13/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.12692345399409533,
+    "per": "row",
+    "output": "−$0.0013/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.12692345399409533,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -251493.8791282475,
+    "per": "row",
+    "output": "−$251,493.88/row"
+  },
+  {
+    "fn": "cents",
+    "input": -251493.8791282475,
+    "per": "row",
+    "output": "−$2,514.94/row"
+  },
+  {
+    "fn": "about",
+    "input": -251493.8791282475,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -22730.126976966858,
+    "per": "row",
+    "output": "−$22,730.13/row"
+  },
+  {
+    "fn": "cents",
+    "input": -22730.126976966858,
+    "per": "",
+    "output": "−$227.30"
+  },
+  {
+    "fn": "about",
+    "input": -22730.126976966858,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.000004175373879261314,
+    "per": "",
+    "output": "$0.000004"
+  },
+  {
+    "fn": "cents",
+    "input": 0.000004175373879261314,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.000004175373879261314,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": 0.0000031942051369696853,
+    "per": "row",
+    "output": "$0.000003/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.0000031942051369696853,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 0.0000031942051369696853,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": -4.2955659190192816e-8,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": -4.2955659190192816e-8,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -4.2955659190192816e-8,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 4905.27356043458,
+    "per": "",
+    "output": "$4,905.27"
+  },
+  {
+    "fn": "cents",
+    "input": 4905.27356043458,
+    "per": "",
+    "output": "$49.05"
+  },
+  {
+    "fn": "about",
+    "input": 4905.27356043458,
+    "per": "",
+    "output": "about $49.05"
+  },
+  {
+    "fn": "money",
+    "input": -333153.19707617164,
+    "per": "",
+    "output": "−$333,153.20"
+  },
+  {
+    "fn": "cents",
+    "input": -333153.19707617164,
+    "per": "row",
+    "output": "−$3,331.53/row"
+  },
+  {
+    "fn": "about",
+    "input": -333153.19707617164,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.0004262041384354234,
+    "per": "row",
+    "output": "−$0.00043/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.0004262041384354234,
+    "per": "",
+    "output": "−$0.000004"
+  },
+  {
+    "fn": "about",
+    "input": -0.0004262041384354234,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -201.50013687089086,
+    "per": "row",
+    "output": "−$201.50/row"
+  },
+  {
+    "fn": "cents",
+    "input": -201.50013687089086,
+    "per": "row",
+    "output": "−$2.02/row"
+  },
+  {
+    "fn": "about",
+    "input": -201.50013687089086,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 4003143.347799778,
+    "per": "",
+    "output": "$4,003,143.35"
+  },
+  {
+    "fn": "cents",
+    "input": 4003143.347799778,
+    "per": "",
+    "output": "$40,031.43"
+  },
+  {
+    "fn": "about",
+    "input": 4003143.347799778,
+    "per": "",
+    "output": "about $40,031.43"
+  },
+  {
+    "fn": "money",
+    "input": -413.9259005896747,
+    "per": "row",
+    "output": "−$413.93/row"
+  },
+  {
+    "fn": "cents",
+    "input": -413.9259005896747,
+    "per": "",
+    "output": "−$4.14"
+  },
+  {
+    "fn": "about",
+    "input": -413.9259005896747,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 2.9398800525814294e-7,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": 2.9398800525814294e-7,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 2.9398800525814294e-7,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": -0.023947989428415896,
+    "per": "",
+    "output": "−$0.024"
+  },
+  {
+    "fn": "cents",
+    "input": -0.023947989428415896,
+    "per": "",
+    "output": "−$0.00024"
+  },
+  {
+    "fn": "about",
+    "input": -0.023947989428415896,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.000004911440778523683,
+    "per": "row",
+    "output": "−$0.000005/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.000004911440778523683,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.000004911440778523683,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.024287726497277617,
+    "per": "row",
+    "output": "−$0.024/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.024287726497277617,
+    "per": "row",
+    "output": "−$0.00024/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.024287726497277617,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -18.80843387916684,
+    "per": "row",
+    "output": "−$18.81/row"
+  },
+  {
+    "fn": "cents",
+    "input": -18.80843387916684,
+    "per": "",
+    "output": "−$0.19"
+  },
+  {
+    "fn": "about",
+    "input": -18.80843387916684,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -9.962341235950589e-8,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": -9.962341235950589e-8,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -9.962341235950589e-8,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.008541915565729141,
+    "per": "",
+    "output": "−$0.0085"
+  },
+  {
+    "fn": "cents",
+    "input": -0.008541915565729141,
+    "per": "",
+    "output": "−$0.000085"
+  },
+  {
+    "fn": "about",
+    "input": -0.008541915565729141,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.00007806811947375536,
+    "per": "row",
+    "output": "$0.000078/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.00007806811947375536,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.00007806811947375536,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": -2.9410352837294338e-8,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": -2.9410352837294338e-8,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -2.9410352837294338e-8,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 49086.02177165449,
+    "per": "row",
+    "output": "$49,086.02/row"
+  },
+  {
+    "fn": "cents",
+    "input": 49086.02177165449,
+    "per": "row",
+    "output": "$490.86/row"
+  },
+  {
+    "fn": "about",
+    "input": 49086.02177165449,
+    "per": "",
+    "output": "about $490.86"
+  },
+  {
+    "fn": "money",
+    "input": 0.004906370658427477,
+    "per": "row",
+    "output": "$0.0049/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.004906370658427477,
+    "per": "row",
+    "output": "$0.000049/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.004906370658427477,
+    "per": "row",
+    "output": "about $0.000049/row"
+  },
+  {
+    "fn": "money",
+    "input": 0.0280991701874882,
+    "per": "",
+    "output": "$0.028"
+  },
+  {
+    "fn": "cents",
+    "input": 0.0280991701874882,
+    "per": "row",
+    "output": "$0.00028/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.0280991701874882,
+    "per": "row",
+    "output": "about $0.00028/row"
+  },
+  {
+    "fn": "money",
+    "input": -0.000003145873704925179,
+    "per": "row",
+    "output": "−$0.000003/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.000003145873704925179,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -0.000003145873704925179,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.001590709867887199,
+    "per": "row",
+    "output": "$0.0016/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.001590709867887199,
+    "per": "row",
+    "output": "$0.000016/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.001590709867887199,
+    "per": "row",
+    "output": "about $0.000016/row"
+  },
+  {
+    "fn": "money",
+    "input": -0.324092585593462,
+    "per": "row",
+    "output": "−$0.32/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.324092585593462,
+    "per": "",
+    "output": "−$0.0032"
+  },
+  {
+    "fn": "about",
+    "input": -0.324092585593462,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.00003162346710450947,
+    "per": "",
+    "output": "$0.000032"
+  },
+  {
+    "fn": "cents",
+    "input": 0.00003162346710450947,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.00003162346710450947,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": -0.0000021162349637597797,
+    "per": "row",
+    "output": "−$0.000002/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.0000021162349637597797,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -0.0000021162349637597797,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 2243085.9273299575,
+    "per": "row",
+    "output": "$2,243,085.93/row"
+  },
+  {
+    "fn": "cents",
+    "input": 2243085.9273299575,
+    "per": "",
+    "output": "$22,430.86"
+  },
+  {
+    "fn": "about",
+    "input": 2243085.9273299575,
+    "per": "row",
+    "output": "about $22,430.86/row"
+  },
+  {
+    "fn": "money",
+    "input": -0.042147479392588144,
+    "per": "",
+    "output": "−$0.042"
+  },
+  {
+    "fn": "cents",
+    "input": -0.042147479392588144,
+    "per": "row",
+    "output": "−$0.00042/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.042147479392588144,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.0014392550522461533,
+    "per": "",
+    "output": "$0.0014"
+  },
+  {
+    "fn": "cents",
+    "input": 0.0014392550522461533,
+    "per": "",
+    "output": "$0.000014"
+  },
+  {
+    "fn": "about",
+    "input": 0.0014392550522461533,
+    "per": "row",
+    "output": "about $0.000014/row"
+  },
+  {
+    "fn": "money",
+    "input": -10910.373646765947,
+    "per": "row",
+    "output": "−$10,910.37/row"
+  },
+  {
+    "fn": "cents",
+    "input": -10910.373646765947,
+    "per": "row",
+    "output": "−$109.10/row"
+  },
+  {
+    "fn": "about",
+    "input": -10910.373646765947,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -151.536934543401,
+    "per": "",
+    "output": "−$151.54"
+  },
+  {
+    "fn": "cents",
+    "input": -151.536934543401,
+    "per": "",
+    "output": "−$1.52"
+  },
+  {
+    "fn": "about",
+    "input": -151.536934543401,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.00003918898701667785,
+    "per": "",
+    "output": "$0.000039"
+  },
+  {
+    "fn": "cents",
+    "input": 0.00003918898701667785,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.00003918898701667785,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": 0.000039192713471129534,
+    "per": "row",
+    "output": "$0.000039/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.000039192713471129534,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 0.000039192713471129534,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": -47045.84954306483,
+    "per": "row",
+    "output": "−$47,045.85/row"
+  },
+  {
+    "fn": "cents",
+    "input": -47045.84954306483,
+    "per": "row",
+    "output": "−$470.46/row"
+  },
+  {
+    "fn": "about",
+    "input": -47045.84954306483,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -10.946081019937992,
+    "per": "row",
+    "output": "−$10.95/row"
+  },
+  {
+    "fn": "cents",
+    "input": -10.946081019937992,
+    "per": "",
+    "output": "−$0.11"
+  },
+  {
+    "fn": "about",
+    "input": -10.946081019937992,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.000012318257428705692,
+    "per": "row",
+    "output": "$0.000012/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.000012318257428705692,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.000012318257428705692,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": 4.0471625933423636e-7,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": 4.0471625933423636e-7,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 4.0471625933423636e-7,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": 3610.887285321951,
+    "per": "row",
+    "output": "$3,610.89/row"
+  },
+  {
+    "fn": "cents",
+    "input": 3610.887285321951,
+    "per": "",
+    "output": "$36.11"
+  },
+  {
+    "fn": "about",
+    "input": 3610.887285321951,
+    "per": "",
+    "output": "about $36.11"
+  },
+  {
+    "fn": "money",
+    "input": 0.22387814102694392,
+    "per": "",
+    "output": "$0.22"
+  },
+  {
+    "fn": "cents",
+    "input": 0.22387814102694392,
+    "per": "row",
+    "output": "$0.0022/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.22387814102694392,
+    "per": "row",
+    "output": "about $0.0022/row"
+  },
+  {
+    "fn": "money",
+    "input": -0.000003656181506812572,
+    "per": "row",
+    "output": "−$0.000004/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.000003656181506812572,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -0.000003656181506812572,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.17502397345378995,
+    "per": "row",
+    "output": "$0.18/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.17502397345378995,
+    "per": "row",
+    "output": "$0.0018/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.17502397345378995,
+    "per": "row",
+    "output": "about $0.0018/row"
+  },
+  {
+    "fn": "money",
+    "input": -15112.309716641903,
+    "per": "row",
+    "output": "−$15,112.31/row"
+  },
+  {
+    "fn": "cents",
+    "input": -15112.309716641903,
+    "per": "row",
+    "output": "−$151.12/row"
+  },
+  {
+    "fn": "about",
+    "input": -15112.309716641903,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.0024038608884438873,
+    "per": "row",
+    "output": "$0.0024/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.0024038608884438873,
+    "per": "",
+    "output": "$0.000024"
+  },
+  {
+    "fn": "about",
+    "input": 0.0024038608884438873,
+    "per": "",
+    "output": "about $0.000024"
+  },
+  {
+    "fn": "money",
+    "input": -4.220785573124885e-9,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": -4.220785573124885e-9,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -4.220785573124885e-9,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 8.797639096155763,
+    "per": "",
+    "output": "$8.80"
+  },
+  {
+    "fn": "cents",
+    "input": 8.797639096155763,
+    "per": "",
+    "output": "$0.088"
+  },
+  {
+    "fn": "about",
+    "input": 8.797639096155763,
+    "per": "row",
+    "output": "about $0.088/row"
+  },
+  {
+    "fn": "money",
+    "input": -47574.4204595685,
+    "per": "",
+    "output": "−$47,574.42"
+  },
+  {
+    "fn": "cents",
+    "input": -47574.4204595685,
+    "per": "row",
+    "output": "−$475.74/row"
+  },
+  {
+    "fn": "about",
+    "input": -47574.4204595685,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 334586.84338256717,
+    "per": "",
+    "output": "$334,586.84"
+  },
+  {
+    "fn": "cents",
+    "input": 334586.84338256717,
+    "per": "row",
+    "output": "$3,345.87/row"
+  },
+  {
+    "fn": "about",
+    "input": 334586.84338256717,
+    "per": "row",
+    "output": "about $3,345.87/row"
+  },
+  {
+    "fn": "money",
+    "input": 151994.80205774307,
+    "per": "",
+    "output": "$151,994.80"
+  },
+  {
+    "fn": "cents",
+    "input": 151994.80205774307,
+    "per": "",
+    "output": "$1,519.95"
+  },
+  {
+    "fn": "about",
+    "input": 151994.80205774307,
+    "per": "",
+    "output": "about $1,519.95"
+  },
+  {
+    "fn": "money",
+    "input": 4.777352702803909e-8,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": 4.777352702803909e-8,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 4.777352702803909e-8,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": -4102.059109136462,
+    "per": "",
+    "output": "−$4,102.06"
+  },
+  {
+    "fn": "cents",
+    "input": -4102.059109136462,
+    "per": "row",
+    "output": "−$41.02/row"
+  },
+  {
+    "fn": "about",
+    "input": -4102.059109136462,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.04253185302950442,
+    "per": "",
+    "output": "−$0.043"
+  },
+  {
+    "fn": "cents",
+    "input": -0.04253185302950442,
+    "per": "row",
+    "output": "−$0.00043/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.04253185302950442,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -9950.701706111431,
+    "per": "row",
+    "output": "−$9,950.70/row"
+  },
+  {
+    "fn": "cents",
+    "input": -9950.701706111431,
+    "per": "row",
+    "output": "−$99.51/row"
+  },
+  {
+    "fn": "about",
+    "input": -9950.701706111431,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -3.3613606356084347,
+    "per": "row",
+    "output": "−$3.36/row"
+  },
+  {
+    "fn": "cents",
+    "input": -3.3613606356084347,
+    "per": "",
+    "output": "−$0.034"
+  },
+  {
+    "fn": "about",
+    "input": -3.3613606356084347,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 7.354318164288997e-8,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": 7.354318164288997e-8,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 7.354318164288997e-8,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": -0.16369488509371877,
+    "per": "row",
+    "output": "−$0.16/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.16369488509371877,
+    "per": "row",
+    "output": "−$0.0016/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.16369488509371877,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 18.259799107909203,
+    "per": "",
+    "output": "$18.26"
+  },
+  {
+    "fn": "cents",
+    "input": 18.259799107909203,
+    "per": "",
+    "output": "$0.18"
+  },
+  {
+    "fn": "about",
+    "input": 18.259799107909203,
+    "per": "row",
+    "output": "about $0.18/row"
+  },
+  {
+    "fn": "money",
+    "input": -0.000020315857930108904,
+    "per": "",
+    "output": "−$0.00002"
+  },
+  {
+    "fn": "cents",
+    "input": -0.000020315857930108904,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.000020315857930108904,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 4.720225417986512e-8,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": 4.720225417986512e-8,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 4.720225417986512e-8,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": -359582.36688748,
+    "per": "",
+    "output": "−$359,582.37"
+  },
+  {
+    "fn": "cents",
+    "input": -359582.36688748,
+    "per": "row",
+    "output": "−$3,595.82/row"
+  },
+  {
+    "fn": "about",
+    "input": -359582.36688748,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.0003129904512315989,
+    "per": "row",
+    "output": "−$0.00031/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.0003129904512315989,
+    "per": "",
+    "output": "−$0.000003"
+  },
+  {
+    "fn": "about",
+    "input": -0.0003129904512315989,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -4755439.436994493,
+    "per": "row",
+    "output": "−$4,755,439.44/row"
+  },
+  {
+    "fn": "cents",
+    "input": -4755439.436994493,
+    "per": "row",
+    "output": "−$47,554.39/row"
+  },
+  {
+    "fn": "about",
+    "input": -4755439.436994493,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.0004170358357951045,
+    "per": "",
+    "output": "$0.00042"
+  },
+  {
+    "fn": "cents",
+    "input": 0.0004170358357951045,
+    "per": "",
+    "output": "$0.000004"
+  },
+  {
+    "fn": "about",
+    "input": 0.0004170358357951045,
+    "per": "",
+    "output": "about $0.000004"
+  },
+  {
+    "fn": "money",
+    "input": -19630.578951910138,
+    "per": "row",
+    "output": "−$19,630.58/row"
+  },
+  {
+    "fn": "cents",
+    "input": -19630.578951910138,
+    "per": "row",
+    "output": "−$196.31/row"
+  },
+  {
+    "fn": "about",
+    "input": -19630.578951910138,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -2341.815084218979,
+    "per": "row",
+    "output": "−$2,341.82/row"
+  },
+  {
+    "fn": "cents",
+    "input": -2341.815084218979,
+    "per": "",
+    "output": "−$23.42"
+  },
+  {
+    "fn": "about",
+    "input": -2341.815084218979,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.0012619313271716238,
+    "per": "",
+    "output": "$0.0013"
+  },
+  {
+    "fn": "cents",
+    "input": 0.0012619313271716238,
+    "per": "row",
+    "output": "$0.000013/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.0012619313271716238,
+    "per": "row",
+    "output": "about $0.000013/row"
+  },
+  {
+    "fn": "money",
+    "input": -0.000023578229825943707,
+    "per": "row",
+    "output": "−$0.000024/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.000023578229825943707,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -0.000023578229825943707,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -9.858400980010627e-7,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": -9.858400980010627e-7,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -9.858400980010627e-7,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -3.36977606639266e-7,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": -3.36977606639266e-7,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -3.36977606639266e-7,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 4.6850200602784754e-8,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": 4.6850200602784754e-8,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 4.6850200602784754e-8,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": -4.412563079968095,
+    "per": "",
+    "output": "−$4.41"
+  },
+  {
+    "fn": "cents",
+    "input": -4.412563079968095,
+    "per": "row",
+    "output": "−$0.044/row"
+  },
+  {
+    "fn": "about",
+    "input": -4.412563079968095,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -4571393.025107682,
+    "per": "",
+    "output": "−$4,571,393.03"
+  },
+  {
+    "fn": "cents",
+    "input": -4571393.025107682,
+    "per": "row",
+    "output": "−$45,713.93/row"
+  },
+  {
+    "fn": "about",
+    "input": -4571393.025107682,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.005554119125008583,
+    "per": "row",
+    "output": "$0.0056/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.005554119125008583,
+    "per": "row",
+    "output": "$0.000056/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.005554119125008583,
+    "per": "row",
+    "output": "about $0.000056/row"
+  },
+  {
+    "fn": "money",
+    "input": -0.0023078857315704227,
+    "per": "",
+    "output": "−$0.0023"
+  },
+  {
+    "fn": "cents",
+    "input": -0.0023078857315704227,
+    "per": "",
+    "output": "−$0.000023"
+  },
+  {
+    "fn": "about",
+    "input": -0.0023078857315704227,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -8.359296526759862e-7,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": -8.359296526759862e-7,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -8.359296526759862e-7,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.04591932645998895,
+    "per": "",
+    "output": "$0.046"
+  },
+  {
+    "fn": "cents",
+    "input": 0.04591932645998895,
+    "per": "",
+    "output": "$0.00046"
+  },
+  {
+    "fn": "about",
+    "input": 0.04591932645998895,
+    "per": "row",
+    "output": "about $0.00046/row"
+  },
+  {
+    "fn": "money",
+    "input": -9.326718933880329e-7,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": -9.326718933880329e-7,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -9.326718933880329e-7,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -1583.2983469590545,
+    "per": "",
+    "output": "−$1,583.30"
+  },
+  {
+    "fn": "cents",
+    "input": -1583.2983469590545,
+    "per": "row",
+    "output": "−$15.83/row"
+  },
+  {
+    "fn": "about",
+    "input": -1583.2983469590545,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 283384.25885885954,
+    "per": "row",
+    "output": "$283,384.26/row"
+  },
+  {
+    "fn": "cents",
+    "input": 283384.25885885954,
+    "per": "row",
+    "output": "$2,833.84/row"
+  },
+  {
+    "fn": "about",
+    "input": 283384.25885885954,
+    "per": "",
+    "output": "about $2,833.84"
+  },
+  {
+    "fn": "money",
+    "input": 403856.45581409335,
+    "per": "row",
+    "output": "$403,856.46/row"
+  },
+  {
+    "fn": "cents",
+    "input": 403856.45581409335,
+    "per": "row",
+    "output": "$4,038.56/row"
+  },
+  {
+    "fn": "about",
+    "input": 403856.45581409335,
+    "per": "",
+    "output": "about $4,038.56"
+  },
+  {
+    "fn": "money",
+    "input": -3675912.097096443,
+    "per": "",
+    "output": "−$3,675,912.10"
+  },
+  {
+    "fn": "cents",
+    "input": -3675912.097096443,
+    "per": "",
+    "output": "−$36,759.12"
+  },
+  {
+    "fn": "about",
+    "input": -3675912.097096443,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.000015138763608410952,
+    "per": "",
+    "output": "$0.000015"
+  },
+  {
+    "fn": "cents",
+    "input": 0.000015138763608410952,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 0.000015138763608410952,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": 0.08500819094479084,
+    "per": "",
+    "output": "$0.085"
+  },
+  {
+    "fn": "cents",
+    "input": 0.08500819094479084,
+    "per": "",
+    "output": "$0.00085"
+  },
+  {
+    "fn": "about",
+    "input": 0.08500819094479084,
+    "per": "",
+    "output": "about $0.00085"
+  },
+  {
+    "fn": "money",
+    "input": -1.345385075546801e-8,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": -1.345385075546801e-8,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -1.345385075546801e-8,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.000004206500928848981,
+    "per": "",
+    "output": "−$0.000004"
+  },
+  {
+    "fn": "cents",
+    "input": -0.000004206500928848981,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.000004206500928848981,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -31482.547661289573,
+    "per": "row",
+    "output": "−$31,482.55/row"
+  },
+  {
+    "fn": "cents",
+    "input": -31482.547661289573,
+    "per": "",
+    "output": "−$314.83"
+  },
+  {
+    "fn": "about",
+    "input": -31482.547661289573,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 2279967.2093242407,
+    "per": "",
+    "output": "$2,279,967.21"
+  },
+  {
+    "fn": "cents",
+    "input": 2279967.2093242407,
+    "per": "row",
+    "output": "$22,799.67/row"
+  },
+  {
+    "fn": "about",
+    "input": 2279967.2093242407,
+    "per": "",
+    "output": "about $22,799.67"
+  },
+  {
+    "fn": "money",
+    "input": -0.4068213221617043,
+    "per": "",
+    "output": "−$0.41"
+  },
+  {
+    "fn": "cents",
+    "input": -0.4068213221617043,
+    "per": "",
+    "output": "−$0.0041"
+  },
+  {
+    "fn": "about",
+    "input": -0.4068213221617043,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -1836.7819860577583,
+    "per": "row",
+    "output": "−$1,836.78/row"
+  },
+  {
+    "fn": "cents",
+    "input": -1836.7819860577583,
+    "per": "row",
+    "output": "−$18.37/row"
+  },
+  {
+    "fn": "about",
+    "input": -1836.7819860577583,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -3.672165940515697,
+    "per": "",
+    "output": "−$3.67"
+  },
+  {
+    "fn": "cents",
+    "input": -3.672165940515697,
+    "per": "row",
+    "output": "−$0.037/row"
+  },
+  {
+    "fn": "about",
+    "input": -3.672165940515697,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 6279.2145647108555,
+    "per": "",
+    "output": "$6,279.21"
+  },
+  {
+    "fn": "cents",
+    "input": 6279.2145647108555,
+    "per": "row",
+    "output": "$62.79/row"
+  },
+  {
+    "fn": "about",
+    "input": 6279.2145647108555,
+    "per": "row",
+    "output": "about $62.79/row"
+  },
+  {
+    "fn": "money",
+    "input": -0.006537197763100267,
+    "per": "row",
+    "output": "−$0.0065/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.006537197763100267,
+    "per": "",
+    "output": "−$0.000065"
+  },
+  {
+    "fn": "about",
+    "input": -0.006537197763100267,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.000023759060166776178,
+    "per": "row",
+    "output": "$0.000024/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.000023759060166776178,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 0.000023759060166776178,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": -0.011895061796531083,
+    "per": "",
+    "output": "−$0.012"
+  },
+  {
+    "fn": "cents",
+    "input": -0.011895061796531083,
+    "per": "",
+    "output": "−$0.00012"
+  },
+  {
+    "fn": "about",
+    "input": -0.011895061796531083,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.000001282530752941966,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": 0.000001282530752941966,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.000001282530752941966,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": -0.13730131555348635,
+    "per": "row",
+    "output": "−$0.14/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.13730131555348635,
+    "per": "row",
+    "output": "−$0.0014/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.13730131555348635,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.0021061450242996216,
+    "per": "",
+    "output": "−$0.0021"
+  },
+  {
+    "fn": "cents",
+    "input": -0.0021061450242996216,
+    "per": "",
+    "output": "−$0.000021"
+  },
+  {
+    "fn": "about",
+    "input": -0.0021061450242996216,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 3.205306944437325e-7,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": 3.205306944437325e-7,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 3.205306944437325e-7,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": 0.0000035645691771060227,
+    "per": "",
+    "output": "$0.000004"
+  },
+  {
+    "fn": "cents",
+    "input": 0.0000035645691771060227,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.0000035645691771060227,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": -0.44370448449626565,
+    "per": "row",
+    "output": "−$0.44/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.44370448449626565,
+    "per": "",
+    "output": "−$0.0044"
+  },
+  {
+    "fn": "about",
+    "input": -0.44370448449626565,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.0014617962576448918,
+    "per": "row",
+    "output": "$0.0015/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.0014617962576448918,
+    "per": "",
+    "output": "$0.000015"
+  },
+  {
+    "fn": "about",
+    "input": 0.0014617962576448918,
+    "per": "row",
+    "output": "about $0.000015/row"
+  },
+  {
+    "fn": "money",
+    "input": -35.3506444953382,
+    "per": "row",
+    "output": "−$35.35/row"
+  },
+  {
+    "fn": "cents",
+    "input": -35.3506444953382,
+    "per": "row",
+    "output": "−$0.35/row"
+  },
+  {
+    "fn": "about",
+    "input": -35.3506444953382,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 13095.813151448965,
+    "per": "",
+    "output": "$13,095.81"
+  },
+  {
+    "fn": "cents",
+    "input": 13095.813151448965,
+    "per": "row",
+    "output": "$130.96/row"
+  },
+  {
+    "fn": "about",
+    "input": 13095.813151448965,
+    "per": "",
+    "output": "about $130.96"
+  },
+  {
+    "fn": "money",
+    "input": -599821.5498402715,
+    "per": "",
+    "output": "−$599,821.55"
+  },
+  {
+    "fn": "cents",
+    "input": -599821.5498402715,
+    "per": "",
+    "output": "−$5,998.22"
+  },
+  {
+    "fn": "about",
+    "input": -599821.5498402715,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -143.82482692599297,
+    "per": "row",
+    "output": "−$143.82/row"
+  },
+  {
+    "fn": "cents",
+    "input": -143.82482692599297,
+    "per": "",
+    "output": "−$1.44"
+  },
+  {
+    "fn": "about",
+    "input": -143.82482692599297,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.11866822792217135,
+    "per": "",
+    "output": "−$0.12"
+  },
+  {
+    "fn": "cents",
+    "input": -0.11866822792217135,
+    "per": "",
+    "output": "−$0.0012"
+  },
+  {
+    "fn": "about",
+    "input": -0.11866822792217135,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -265.94614889472723,
+    "per": "row",
+    "output": "−$265.95/row"
+  },
+  {
+    "fn": "cents",
+    "input": -265.94614889472723,
+    "per": "",
+    "output": "−$2.66"
+  },
+  {
+    "fn": "about",
+    "input": -265.94614889472723,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.000004922380545176565,
+    "per": "",
+    "output": "−$0.000005"
+  },
+  {
+    "fn": "cents",
+    "input": -0.000004922380545176565,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.000004922380545176565,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.0004096504766494036,
+    "per": "",
+    "output": "−$0.00041"
+  },
+  {
+    "fn": "cents",
+    "input": -0.0004096504766494036,
+    "per": "",
+    "output": "−$0.000004"
+  },
+  {
+    "fn": "about",
+    "input": -0.0004096504766494036,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.00006285062944516539,
+    "per": "row",
+    "output": "−$0.000063/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.00006285062944516539,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -0.00006285062944516539,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 1.065495116636157e-8,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": 1.065495116636157e-8,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 1.065495116636157e-8,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": 1.0525573743507266,
+    "per": "row",
+    "output": "$1.05/row"
+  },
+  {
+    "fn": "cents",
+    "input": 1.0525573743507266,
+    "per": "row",
+    "output": "$0.011/row"
+  },
+  {
+    "fn": "about",
+    "input": 1.0525573743507266,
+    "per": "row",
+    "output": "about $0.011/row"
+  },
+  {
+    "fn": "money",
+    "input": -1392.9437845945358,
+    "per": "row",
+    "output": "−$1,392.94/row"
+  },
+  {
+    "fn": "cents",
+    "input": -1392.9437845945358,
+    "per": "row",
+    "output": "−$13.93/row"
+  },
+  {
+    "fn": "about",
+    "input": -1392.9437845945358,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 353.95922185853124,
+    "per": "row",
+    "output": "$353.96/row"
+  },
+  {
+    "fn": "cents",
+    "input": 353.95922185853124,
+    "per": "row",
+    "output": "$3.54/row"
+  },
+  {
+    "fn": "about",
+    "input": 353.95922185853124,
+    "per": "row",
+    "output": "about $3.54/row"
+  },
+  {
+    "fn": "money",
+    "input": -0.07997552584856749,
+    "per": "",
+    "output": "−$0.08"
+  },
+  {
+    "fn": "cents",
+    "input": -0.07997552584856749,
+    "per": "row",
+    "output": "−$0.0008/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.07997552584856749,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 2665205.984376371,
+    "per": "",
+    "output": "$2,665,205.98"
+  },
+  {
+    "fn": "cents",
+    "input": 2665205.984376371,
+    "per": "",
+    "output": "$26,652.06"
+  },
+  {
+    "fn": "about",
+    "input": 2665205.984376371,
+    "per": "row",
+    "output": "about $26,652.06/row"
+  },
+  {
+    "fn": "money",
+    "input": 0.01883406508713961,
+    "per": "",
+    "output": "$0.019"
+  },
+  {
+    "fn": "cents",
+    "input": 0.01883406508713961,
+    "per": "",
+    "output": "$0.00019"
+  },
+  {
+    "fn": "about",
+    "input": 0.01883406508713961,
+    "per": "",
+    "output": "about $0.00019"
+  },
+  {
+    "fn": "money",
+    "input": 7.80446664430201e-9,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": 7.80446664430201e-9,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 7.80446664430201e-9,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": -3.840234968811274e-9,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": -3.840234968811274e-9,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -3.840234968811274e-9,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.00023926198808476329,
+    "per": "row",
+    "output": "$0.00024/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.00023926198808476329,
+    "per": "",
+    "output": "$0.000002"
+  },
+  {
+    "fn": "about",
+    "input": 0.00023926198808476329,
+    "per": "",
+    "output": "about $0.000002"
+  },
+  {
+    "fn": "money",
+    "input": 3.944616578519344e-8,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": 3.944616578519344e-8,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 3.944616578519344e-8,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": -0.38244060706347227,
+    "per": "row",
+    "output": "−$0.38/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.38244060706347227,
+    "per": "row",
+    "output": "−$0.0038/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.38244060706347227,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.16880687233060598,
+    "per": "row",
+    "output": "−$0.17/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.16880687233060598,
+    "per": "row",
+    "output": "−$0.0017/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.16880687233060598,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.01772399269975722,
+    "per": "",
+    "output": "−$0.018"
+  },
+  {
+    "fn": "cents",
+    "input": -0.01772399269975722,
+    "per": "row",
+    "output": "−$0.00018/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.01772399269975722,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.002039011772722006,
+    "per": "",
+    "output": "$0.002"
+  },
+  {
+    "fn": "cents",
+    "input": 0.002039011772722006,
+    "per": "",
+    "output": "$0.00002"
+  },
+  {
+    "fn": "about",
+    "input": 0.002039011772722006,
+    "per": "",
+    "output": "about $0.00002"
+  },
+  {
+    "fn": "money",
+    "input": -0.02423492050729692,
+    "per": "",
+    "output": "−$0.024"
+  },
+  {
+    "fn": "cents",
+    "input": -0.02423492050729692,
+    "per": "row",
+    "output": "−$0.00024/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.02423492050729692,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -4.869420547038317e-9,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": -4.869420547038317e-9,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -4.869420547038317e-9,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.18260351847857237,
+    "per": "",
+    "output": "$0.18"
+  },
+  {
+    "fn": "cents",
+    "input": 0.18260351847857237,
+    "per": "row",
+    "output": "$0.0018/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.18260351847857237,
+    "per": "row",
+    "output": "about $0.0018/row"
+  },
+  {
+    "fn": "money",
+    "input": 0.01611328572034836,
+    "per": "",
+    "output": "$0.016"
+  },
+  {
+    "fn": "cents",
+    "input": 0.01611328572034836,
+    "per": "",
+    "output": "$0.00016"
+  },
+  {
+    "fn": "about",
+    "input": 0.01611328572034836,
+    "per": "row",
+    "output": "about $0.00016/row"
+  },
+  {
+    "fn": "money",
+    "input": -0.00007486486760899424,
+    "per": "",
+    "output": "−$0.000075"
+  },
+  {
+    "fn": "cents",
+    "input": -0.00007486486760899424,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.00007486486760899424,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -11073.303502053022,
+    "per": "row",
+    "output": "−$11,073.30/row"
+  },
+  {
+    "fn": "cents",
+    "input": -11073.303502053022,
+    "per": "",
+    "output": "−$110.73"
+  },
+  {
+    "fn": "about",
+    "input": -11073.303502053022,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 4.918642803095281e-7,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": 4.918642803095281e-7,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 4.918642803095281e-7,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": -0.00014121291600167752,
+    "per": "row",
+    "output": "−$0.00014/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.00014121291600167752,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -0.00014121291600167752,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.000024960362026467918,
+    "per": "row",
+    "output": "$0.000025/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.000024960362026467918,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.000024960362026467918,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": -7.98999611288309e-8,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": -7.98999611288309e-8,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -7.98999611288309e-8,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -15.0080103892833,
+    "per": "",
+    "output": "−$15.01"
+  },
+  {
+    "fn": "cents",
+    "input": -15.0080103892833,
+    "per": "",
+    "output": "−$0.15"
+  },
+  {
+    "fn": "about",
+    "input": -15.0080103892833,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.0004786666072905064,
+    "per": "",
+    "output": "$0.00048"
+  },
+  {
+    "fn": "cents",
+    "input": 0.0004786666072905064,
+    "per": "row",
+    "output": "$0.000005/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.0004786666072905064,
+    "per": "row",
+    "output": "about $0.000005/row"
+  },
+  {
+    "fn": "money",
+    "input": 0.00027408032165840266,
+    "per": "row",
+    "output": "$0.00027/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.00027408032165840266,
+    "per": "row",
+    "output": "$0.000003/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.00027408032165840266,
+    "per": "row",
+    "output": "about $0.000003/row"
+  },
+  {
+    "fn": "money",
+    "input": 3333.359519019723,
+    "per": "row",
+    "output": "$3,333.36/row"
+  },
+  {
+    "fn": "cents",
+    "input": 3333.359519019723,
+    "per": "",
+    "output": "$33.33"
+  },
+  {
+    "fn": "about",
+    "input": 3333.359519019723,
+    "per": "row",
+    "output": "about $33.33/row"
+  },
+  {
+    "fn": "money",
+    "input": -273.0875560082495,
+    "per": "row",
+    "output": "−$273.09/row"
+  },
+  {
+    "fn": "cents",
+    "input": -273.0875560082495,
+    "per": "",
+    "output": "−$2.73"
+  },
+  {
+    "fn": "about",
+    "input": -273.0875560082495,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -3547.3783500492573,
+    "per": "",
+    "output": "−$3,547.38"
+  },
+  {
+    "fn": "cents",
+    "input": -3547.3783500492573,
+    "per": "",
+    "output": "−$35.47"
+  },
+  {
+    "fn": "about",
+    "input": -3547.3783500492573,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -456640.6807862222,
+    "per": "row",
+    "output": "−$456,640.68/row"
+  },
+  {
+    "fn": "cents",
+    "input": -456640.6807862222,
+    "per": "",
+    "output": "−$4,566.41"
+  },
+  {
+    "fn": "about",
+    "input": -456640.6807862222,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -2.6320849545300007e-9,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": -2.6320849545300007e-9,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -2.6320849545300007e-9,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.3141449992544949,
+    "per": "",
+    "output": "−$0.31"
+  },
+  {
+    "fn": "cents",
+    "input": -0.3141449992544949,
+    "per": "row",
+    "output": "−$0.0031/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.3141449992544949,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -4.082318916916847,
+    "per": "row",
+    "output": "−$4.08/row"
+  },
+  {
+    "fn": "cents",
+    "input": -4.082318916916847,
+    "per": "row",
+    "output": "−$0.041/row"
+  },
+  {
+    "fn": "about",
+    "input": -4.082318916916847,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.03393546598963439,
+    "per": "",
+    "output": "−$0.034"
+  },
+  {
+    "fn": "cents",
+    "input": -0.03393546598963439,
+    "per": "row",
+    "output": "−$0.00034/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.03393546598963439,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -467.62713324278593,
+    "per": "",
+    "output": "−$467.63"
+  },
+  {
+    "fn": "cents",
+    "input": -467.62713324278593,
+    "per": "",
+    "output": "−$4.68"
+  },
+  {
+    "fn": "about",
+    "input": -467.62713324278593,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -6.8820899818092585,
+    "per": "",
+    "output": "−$6.88"
+  },
+  {
+    "fn": "cents",
+    "input": -6.8820899818092585,
+    "per": "",
+    "output": "−$0.069"
+  },
+  {
+    "fn": "about",
+    "input": -6.8820899818092585,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -3.6140197329223156e-7,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": -3.6140197329223156e-7,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -3.6140197329223156e-7,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.015669438103213907,
+    "per": "",
+    "output": "$0.016"
+  },
+  {
+    "fn": "cents",
+    "input": 0.015669438103213907,
+    "per": "row",
+    "output": "$0.00016/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.015669438103213907,
+    "per": "row",
+    "output": "about $0.00016/row"
+  },
+  {
+    "fn": "money",
+    "input": 7.241491880267858e-7,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": 7.241491880267858e-7,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 7.241491880267858e-7,
+    "per": "row",
+    "output": "about $0.000001/row"
+  },
+  {
+    "fn": "money",
+    "input": -0.000016587464185431597,
+    "per": "row",
+    "output": "−$0.000017/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.000016587464185431597,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.000016587464185431597,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -155.99627047777176,
+    "per": "row",
+    "output": "−$156.00/row"
+  },
+  {
+    "fn": "cents",
+    "input": -155.99627047777176,
+    "per": "row",
+    "output": "−$1.56/row"
+  },
+  {
+    "fn": "about",
+    "input": -155.99627047777176,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 1714.5433323457837,
+    "per": "row",
+    "output": "$1,714.54/row"
+  },
+  {
+    "fn": "cents",
+    "input": 1714.5433323457837,
+    "per": "row",
+    "output": "$17.15/row"
+  },
+  {
+    "fn": "about",
+    "input": 1714.5433323457837,
+    "per": "",
+    "output": "about $17.15"
+  },
+  {
+    "fn": "money",
+    "input": 0.000029773330036550756,
+    "per": "row",
+    "output": "$0.00003/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.000029773330036550756,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 0.000029773330036550756,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": 2706340.975128114,
+    "per": "",
+    "output": "$2,706,340.98"
+  },
+  {
+    "fn": "cents",
+    "input": 2706340.975128114,
+    "per": "row",
+    "output": "$27,063.41/row"
+  },
+  {
+    "fn": "about",
+    "input": 2706340.975128114,
+    "per": "",
+    "output": "about $27,063.41"
+  },
+  {
+    "fn": "money",
+    "input": -1.904259119182825e-8,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": -1.904259119182825e-8,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -1.904259119182825e-8,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -51.79439252242446,
+    "per": "row",
+    "output": "−$51.79/row"
+  },
+  {
+    "fn": "cents",
+    "input": -51.79439252242446,
+    "per": "",
+    "output": "−$0.52"
+  },
+  {
+    "fn": "about",
+    "input": -51.79439252242446,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.6295180600136518,
+    "per": "",
+    "output": "$0.63"
+  },
+  {
+    "fn": "cents",
+    "input": 0.6295180600136518,
+    "per": "row",
+    "output": "$0.0063/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.6295180600136518,
+    "per": "",
+    "output": "about $0.0063"
+  },
+  {
+    "fn": "money",
+    "input": -2.2826402680948377,
+    "per": "row",
+    "output": "−$2.28/row"
+  },
+  {
+    "fn": "cents",
+    "input": -2.2826402680948377,
+    "per": "row",
+    "output": "−$0.023/row"
+  },
+  {
+    "fn": "about",
+    "input": -2.2826402680948377,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.0000030771577358245845,
+    "per": "row",
+    "output": "−$0.000003/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.0000030771577358245845,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.0000030771577358245845,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 1.4020175905898213e-7,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": 1.4020175905898213e-7,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 1.4020175905898213e-7,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": 0.1956556560471654,
+    "per": "row",
+    "output": "$0.20/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.1956556560471654,
+    "per": "row",
+    "output": "$0.002/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.1956556560471654,
+    "per": "",
+    "output": "about $0.002"
+  },
+  {
+    "fn": "money",
+    "input": 48.6442597117275,
+    "per": "row",
+    "output": "$48.64/row"
+  },
+  {
+    "fn": "cents",
+    "input": 48.6442597117275,
+    "per": "row",
+    "output": "$0.49/row"
+  },
+  {
+    "fn": "about",
+    "input": 48.6442597117275,
+    "per": "",
+    "output": "about $0.49"
+  },
+  {
+    "fn": "money",
+    "input": 0.0033697758056223394,
+    "per": "",
+    "output": "$0.0034"
+  },
+  {
+    "fn": "cents",
+    "input": 0.0033697758056223394,
+    "per": "",
+    "output": "$0.000034"
+  },
+  {
+    "fn": "about",
+    "input": 0.0033697758056223394,
+    "per": "",
+    "output": "about $0.000034"
+  },
+  {
+    "fn": "money",
+    "input": -70189.88719210029,
+    "per": "",
+    "output": "−$70,189.89"
+  },
+  {
+    "fn": "cents",
+    "input": -70189.88719210029,
+    "per": "row",
+    "output": "−$701.90/row"
+  },
+  {
+    "fn": "about",
+    "input": -70189.88719210029,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -3.688428783789277,
+    "per": "",
+    "output": "−$3.69"
+  },
+  {
+    "fn": "cents",
+    "input": -3.688428783789277,
+    "per": "row",
+    "output": "−$0.037/row"
+  },
+  {
+    "fn": "about",
+    "input": -3.688428783789277,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.04286283673718572,
+    "per": "row",
+    "output": "−$0.043/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.04286283673718572,
+    "per": "",
+    "output": "−$0.00043"
+  },
+  {
+    "fn": "about",
+    "input": -0.04286283673718572,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -38.46016936004162,
+    "per": "",
+    "output": "−$38.46"
+  },
+  {
+    "fn": "cents",
+    "input": -38.46016936004162,
+    "per": "",
+    "output": "−$0.38"
+  },
+  {
+    "fn": "about",
+    "input": -38.46016936004162,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -0.0003984761191532016,
+    "per": "",
+    "output": "−$0.0004"
+  },
+  {
+    "fn": "cents",
+    "input": -0.0003984761191532016,
+    "per": "row",
+    "output": "−$0.000004/row"
+  },
+  {
+    "fn": "about",
+    "input": -0.0003984761191532016,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -14.023885037750006,
+    "per": "row",
+    "output": "−$14.02/row"
+  },
+  {
+    "fn": "cents",
+    "input": -14.023885037750006,
+    "per": "row",
+    "output": "−$0.14/row"
+  },
+  {
+    "fn": "about",
+    "input": -14.023885037750006,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -2.9253492737188932e-8,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": -2.9253492737188932e-8,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -2.9253492737188932e-8,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -7.989645190536976e-8,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": -7.989645190536976e-8,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -7.989645190536976e-8,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.7924532378092408,
+    "per": "",
+    "output": "$0.79"
+  },
+  {
+    "fn": "cents",
+    "input": 0.7924532378092408,
+    "per": "",
+    "output": "$0.0079"
+  },
+  {
+    "fn": "about",
+    "input": 0.7924532378092408,
+    "per": "",
+    "output": "about $0.0079"
+  },
+  {
+    "fn": "money",
+    "input": -313.4690122678876,
+    "per": "",
+    "output": "−$313.47"
+  },
+  {
+    "fn": "cents",
+    "input": -313.4690122678876,
+    "per": "row",
+    "output": "−$3.13/row"
+  },
+  {
+    "fn": "about",
+    "input": -313.4690122678876,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -35727.544175460935,
+    "per": "",
+    "output": "−$35,727.54"
+  },
+  {
+    "fn": "cents",
+    "input": -35727.544175460935,
+    "per": "",
+    "output": "−$357.28"
+  },
+  {
+    "fn": "about",
+    "input": -35727.544175460935,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -169520.93690633774,
+    "per": "row",
+    "output": "−$169,520.94/row"
+  },
+  {
+    "fn": "cents",
+    "input": -169520.93690633774,
+    "per": "",
+    "output": "−$1,695.21"
+  },
+  {
+    "fn": "about",
+    "input": -169520.93690633774,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -10.3358696680516,
+    "per": "",
+    "output": "−$10.34"
+  },
+  {
+    "fn": "cents",
+    "input": -10.3358696680516,
+    "per": "row",
+    "output": "−$0.10/row"
+  },
+  {
+    "fn": "about",
+    "input": -10.3358696680516,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 30.355380941182375,
+    "per": "row",
+    "output": "$30.36/row"
+  },
+  {
+    "fn": "cents",
+    "input": 30.355380941182375,
+    "per": "",
+    "output": "$0.30"
+  },
+  {
+    "fn": "about",
+    "input": 30.355380941182375,
+    "per": "",
+    "output": "about $0.30"
+  },
+  {
+    "fn": "money",
+    "input": 26275.731017813087,
+    "per": "",
+    "output": "$26,275.73"
+  },
+  {
+    "fn": "cents",
+    "input": 26275.731017813087,
+    "per": "row",
+    "output": "$262.76/row"
+  },
+  {
+    "fn": "about",
+    "input": 26275.731017813087,
+    "per": "",
+    "output": "about $262.76"
+  },
+  {
+    "fn": "money",
+    "input": 91.25484712421894,
+    "per": "row",
+    "output": "$91.25/row"
+  },
+  {
+    "fn": "cents",
+    "input": 91.25484712421894,
+    "per": "row",
+    "output": "$0.91/row"
+  },
+  {
+    "fn": "about",
+    "input": 91.25484712421894,
+    "per": "row",
+    "output": "about $0.91/row"
+  },
+  {
+    "fn": "money",
+    "input": 15.256897965446115,
+    "per": "",
+    "output": "$15.26"
+  },
+  {
+    "fn": "cents",
+    "input": 15.256897965446115,
+    "per": "row",
+    "output": "$0.15/row"
+  },
+  {
+    "fn": "about",
+    "input": 15.256897965446115,
+    "per": "row",
+    "output": "about $0.15/row"
+  },
+  {
+    "fn": "money",
+    "input": -0.00032529366109520196,
+    "per": "",
+    "output": "−$0.00033"
+  },
+  {
+    "fn": "cents",
+    "input": -0.00032529366109520196,
+    "per": "",
+    "output": "−$0.000003"
+  },
+  {
+    "fn": "about",
+    "input": -0.00032529366109520196,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -31266.089947894216,
+    "per": "",
+    "output": "−$31,266.09"
+  },
+  {
+    "fn": "cents",
+    "input": -31266.089947894216,
+    "per": "row",
+    "output": "−$312.66/row"
+  },
+  {
+    "fn": "about",
+    "input": -31266.089947894216,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -9.647924080491066,
+    "per": "row",
+    "output": "−$9.65/row"
+  },
+  {
+    "fn": "cents",
+    "input": -9.647924080491066,
+    "per": "row",
+    "output": "−$0.096/row"
+  },
+  {
+    "fn": "about",
+    "input": -9.647924080491066,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -1004260.997287929,
+    "per": "row",
+    "output": "−$1,004,261.00/row"
+  },
+  {
+    "fn": "cents",
+    "input": -1004260.997287929,
+    "per": "",
+    "output": "−$10,042.61"
+  },
+  {
+    "fn": "about",
+    "input": -1004260.997287929,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 232.9204762354493,
+    "per": "row",
+    "output": "$232.92/row"
+  },
+  {
+    "fn": "cents",
+    "input": 232.9204762354493,
+    "per": "row",
+    "output": "$2.33/row"
+  },
+  {
+    "fn": "about",
+    "input": 232.9204762354493,
+    "per": "row",
+    "output": "about $2.33/row"
+  },
+  {
+    "fn": "money",
+    "input": 0.0004940704084001482,
+    "per": "row",
+    "output": "$0.00049/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.0004940704084001482,
+    "per": "",
+    "output": "$0.000005"
+  },
+  {
+    "fn": "about",
+    "input": 0.0004940704084001482,
+    "per": "row",
+    "output": "about $0.000005/row"
+  },
+  {
+    "fn": "money",
+    "input": -4717578.534036875,
+    "per": "row",
+    "output": "−$4,717,578.53/row"
+  },
+  {
+    "fn": "cents",
+    "input": -4717578.534036875,
+    "per": "",
+    "output": "−$47,175.79"
+  },
+  {
+    "fn": "about",
+    "input": -4717578.534036875,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.0004966591321863234,
+    "per": "",
+    "output": "$0.0005"
+  },
+  {
+    "fn": "cents",
+    "input": 0.0004966591321863234,
+    "per": "row",
+    "output": "$0.000005/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.0004966591321863234,
+    "per": "row",
+    "output": "about $0.000005/row"
+  },
+  {
+    "fn": "money",
+    "input": -1100510.7779055834,
+    "per": "row",
+    "output": "−$1,100,510.78/row"
+  },
+  {
+    "fn": "cents",
+    "input": -1100510.7779055834,
+    "per": "",
+    "output": "−$11,005.11"
+  },
+  {
+    "fn": "about",
+    "input": -1100510.7779055834,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 368.76704497262836,
+    "per": "",
+    "output": "$368.77"
+  },
+  {
+    "fn": "cents",
+    "input": 368.76704497262836,
+    "per": "",
+    "output": "$3.69"
+  },
+  {
+    "fn": "about",
+    "input": 368.76704497262836,
+    "per": "row",
+    "output": "about $3.69/row"
+  },
+  {
+    "fn": "money",
+    "input": 0.00020227546989917756,
+    "per": "",
+    "output": "$0.0002"
+  },
+  {
+    "fn": "cents",
+    "input": 0.00020227546989917756,
+    "per": "row",
+    "output": "$0.000002/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.00020227546989917756,
+    "per": "",
+    "output": "about $0.000002"
+  },
+  {
+    "fn": "money",
+    "input": 4159.258869476616,
+    "per": "",
+    "output": "$4,159.26"
+  },
+  {
+    "fn": "cents",
+    "input": 4159.258869476616,
+    "per": "",
+    "output": "$41.59"
+  },
+  {
+    "fn": "about",
+    "input": 4159.258869476616,
+    "per": "row",
+    "output": "about $41.59/row"
+  },
+  {
+    "fn": "money",
+    "input": 358.63080341368914,
+    "per": "",
+    "output": "$358.63"
+  },
+  {
+    "fn": "cents",
+    "input": 358.63080341368914,
+    "per": "row",
+    "output": "$3.59/row"
+  },
+  {
+    "fn": "about",
+    "input": 358.63080341368914,
+    "per": "row",
+    "output": "about $3.59/row"
+  },
+  {
+    "fn": "money",
+    "input": -43164.9221573025,
+    "per": "row",
+    "output": "−$43,164.92/row"
+  },
+  {
+    "fn": "cents",
+    "input": -43164.9221573025,
+    "per": "row",
+    "output": "−$431.65/row"
+  },
+  {
+    "fn": "about",
+    "input": -43164.9221573025,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.00003668839279562235,
+    "per": "",
+    "output": "$0.000037"
+  },
+  {
+    "fn": "cents",
+    "input": 0.00003668839279562235,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": 0.00003668839279562235,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": -0.13828585436567664,
+    "per": "row",
+    "output": "−$0.14/row"
+  },
+  {
+    "fn": "cents",
+    "input": -0.13828585436567664,
+    "per": "",
+    "output": "−$0.0014"
+  },
+  {
+    "fn": "about",
+    "input": -0.13828585436567664,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -2123427.027836442,
+    "per": "",
+    "output": "−$2,123,427.03"
+  },
+  {
+    "fn": "cents",
+    "input": -2123427.027836442,
+    "per": "row",
+    "output": "−$21,234.27/row"
+  },
+  {
+    "fn": "about",
+    "input": -2123427.027836442,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 1.9623995898291466e-8,
+    "per": "",
+    "output": "$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": 1.9623995898291466e-8,
+    "per": "row",
+    "output": "$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": 1.9623995898291466e-8,
+    "per": "",
+    "output": "about $0.000001"
+  },
+  {
+    "fn": "money",
+    "input": 0.02087530829012394,
+    "per": "",
+    "output": "$0.021"
+  },
+  {
+    "fn": "cents",
+    "input": 0.02087530829012394,
+    "per": "",
+    "output": "$0.00021"
+  },
+  {
+    "fn": "about",
+    "input": 0.02087530829012394,
+    "per": "",
+    "output": "about $0.00021"
+  },
+  {
+    "fn": "money",
+    "input": 2022.4328385666013,
+    "per": "row",
+    "output": "$2,022.43/row"
+  },
+  {
+    "fn": "cents",
+    "input": 2022.4328385666013,
+    "per": "",
+    "output": "$20.22"
+  },
+  {
+    "fn": "about",
+    "input": 2022.4328385666013,
+    "per": "row",
+    "output": "about $20.22/row"
+  },
+  {
+    "fn": "money",
+    "input": -2.9116274323314425e-7,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": -2.9116274323314425e-7,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -2.9116274323314425e-7,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 290.24014389142394,
+    "per": "",
+    "output": "$290.24"
+  },
+  {
+    "fn": "cents",
+    "input": 290.24014389142394,
+    "per": "",
+    "output": "$2.90"
+  },
+  {
+    "fn": "about",
+    "input": 290.24014389142394,
+    "per": "",
+    "output": "about $2.90"
+  },
+  {
+    "fn": "money",
+    "input": -4.864935148507356e-7,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "cents",
+    "input": -4.864935148507356e-7,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "about",
+    "input": -4.864935148507356e-7,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 0.02137526967562735,
+    "per": "",
+    "output": "$0.021"
+  },
+  {
+    "fn": "cents",
+    "input": 0.02137526967562735,
+    "per": "",
+    "output": "$0.00021"
+  },
+  {
+    "fn": "about",
+    "input": 0.02137526967562735,
+    "per": "",
+    "output": "about $0.00021"
+  },
+  {
+    "fn": "money",
+    "input": 0.0029686283599585296,
+    "per": "row",
+    "output": "$0.003/row"
+  },
+  {
+    "fn": "cents",
+    "input": 0.0029686283599585296,
+    "per": "row",
+    "output": "$0.00003/row"
+  },
+  {
+    "fn": "about",
+    "input": 0.0029686283599585296,
+    "per": "",
+    "output": "about $0.00003"
+  },
+  {
+    "fn": "money",
+    "input": -27.706527756527066,
+    "per": "row",
+    "output": "−$27.71/row"
+  },
+  {
+    "fn": "cents",
+    "input": -27.706527756527066,
+    "per": "row",
+    "output": "−$0.28/row"
+  },
+  {
+    "fn": "about",
+    "input": -27.706527756527066,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": -16.827870160341263,
+    "per": "",
+    "output": "−$16.83"
+  },
+  {
+    "fn": "cents",
+    "input": -16.827870160341263,
+    "per": "row",
+    "output": "−$0.17/row"
+  },
+  {
+    "fn": "about",
+    "input": -16.827870160341263,
+    "per": "",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": 137.14242400601506,
+    "per": "row",
+    "output": "$137.14/row"
+  },
+  {
+    "fn": "cents",
+    "input": 137.14242400601506,
+    "per": "",
+    "output": "$1.37"
+  },
+  {
+    "fn": "about",
+    "input": 137.14242400601506,
+    "per": "",
+    "output": "about $1.37"
+  },
+  {
+    "fn": "money",
+    "input": -5.842488538473844e-9,
+    "per": "row",
+    "output": "−$0.000001/row"
+  },
+  {
+    "fn": "cents",
+    "input": -5.842488538473844e-9,
+    "per": "",
+    "output": "−$0.000001"
+  },
+  {
+    "fn": "about",
+    "input": -5.842488538473844e-9,
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": "NaN",
+    "per": "row",
+    "output": "$0/row"
+  },
+  {
+    "fn": "cents",
+    "input": "NaN",
+    "per": "row",
+    "output": "$0/row"
+  },
+  {
+    "fn": "about",
+    "input": "NaN",
+    "per": "row",
+    "output": "free"
+  },
+  {
+    "fn": "money",
+    "input": "Infinity",
+    "per": "row",
+    "output": "$0/row"
+  },
+  {
+    "fn": "cents",
+    "input": "Infinity",
+    "per": "row",
+    "output": "$0/row"
+  },
+  {
+    "fn": "about",
+    "input": "Infinity",
+    "per": "row",
+    "output": "about $0/row"
+  },
+  {
+    "fn": "money",
+    "input": "-Infinity",
+    "per": "row",
+    "output": "$0/row"
+  },
+  {
+    "fn": "cents",
+    "input": "-Infinity",
+    "per": "row",
+    "output": "$0/row"
+  },
+  {
+    "fn": "about",
+    "input": "-Infinity",
+    "per": "row",
+    "output": "free"
+  }
+]

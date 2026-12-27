@@ -1,0 +1,39 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/core",
+    "crates/db",
+    "crates/auth",
+    "crates/providers",
+    "crates/ai",
+    "crates/jobs",
+    "crates/telemetry",
+    "crates/engine",
+    "crates/connections",
+    "crates/files",
+    "crates/tools",
+    "crates/areas",
+    "crates/lp_render",
+    "crates/server",
+    "crates/mcp",
+    "crates/cli",
+    "xtask",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+rust-version = "1.94"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

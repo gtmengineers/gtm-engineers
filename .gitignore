@@ -1,0 +1,23 @@
+.dev/
+.pgdata/
+target/
+.oss-ref/
+contracts/capture-*/
+contracts/screens/
+contracts/requests-out/
+contracts/replay/*/failures.jsonl
+contracts/walk/node_modules/
+contracts/rec-*/
+contracts/replay/*/build.log
+contracts/db-check/*.log
+web/node_modules/
+web/dist/
+.pa-ref/
+.uploads/
+
+# Walk answers from a real run (local only)
+tools/chat-walk/results.json
+
+# Screen walk output (web/e2e)
+web/e2e-results/
+tools/memory-test/results*.json

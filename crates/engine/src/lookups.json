@@ -1,0 +1,107 @@
+[
+  {
+    "endpoint": "treg.people.search",
+    "name": "Search people by title, seniority, company or location",
+    "inputs": "titles, domain, seniority, countries, limit",
+    "method": "POST",
+    "usd": 0.02
+  },
+  {
+    "endpoint": "treg.people.enrich",
+    "name": "Enrich a person from email or LinkedIn URL",
+    "inputs": "email or linkedin_url",
+    "method": "POST",
+    "usd": 0.03
+  },
+  {
+    "endpoint": "treg.people.email.find",
+    "name": "Find a work email",
+    "inputs": "full_name, domain",
+    "method": "POST",
+    "usd": 0.03
+  },
+  {
+    "endpoint": "treg.people.phone.find",
+    "name": "Find a direct phone",
+    "inputs": "linkedin_url or full_name + domain",
+    "method": "POST",
+    "usd": 0.08
+  },
+  {
+    "endpoint": "treg.linkedin.user.profile",
+    "name": "LinkedIn profile by URL",
+    "inputs": "url",
+    "method": "GET",
+    "usd": 0.002
+  },
+  {
+    "endpoint": "treg.companies.news",
+    "name": "A company's recent news",
+    "inputs": "domain",
+    "method": "GET",
+    "usd": 0.04
+  },
+  {
+    "endpoint": "treg.companies.jobs.search",
+    "name": "A company's open jobs",
+    "inputs": "domain, titles",
+    "method": "POST",
+    "usd": 0.04
+  },
+  {
+    "endpoint": "aviato.companies.funding_rounds",
+    "name": "A company's funding rounds",
+    "inputs": "domain",
+    "method": "GET",
+    "usd": 0.01
+  },
+  {
+    "endpoint": "predictleads.companies.technology_detections",
+    "name": "A company's tech stack",
+    "inputs": "domain",
+    "method": "GET",
+    "usd": 0.04
+  },
+  {
+    "endpoint": "leadmagic.x.job-change-detector",
+    "name": "Has a person changed jobs",
+    "inputs": "profile_url, company",
+    "method": "POST",
+    "usd": 0.075
+  },
+  {
+    "endpoint": "exa.companies.search",
+    "name": "Find companies by description (lookalikes)",
+    "inputs": "query, numResults",
+    "method": "POST",
+    "usd": 0.007
+  },
+  {
+    "endpoint": "exa.people.search",
+    "name": "Find people by description",
+    "inputs": "query, numResults",
+    "method": "POST",
+    "usd": 0.007
+  },
+  {
+    "endpoint": "exa.web.search",
+    "name": "Search the web",
+    "inputs": "query, numResults",
+    "method": "POST",
+    "usd": 0.007
+  },
+  {
+    "endpoint": "exa.web.contents.get",
+    "name": "Read a web page",
+    "inputs": "urls",
+    "method": "POST",
+    "usd": 0.001
+  },
+  {
+    "endpoint": "exa.web.answer",
+    "name": "Answer a question from the web, with sources",
+    "inputs": "query, outputSchema?",
+    "method": "POST",
+    "usd": 0.005
+  }
+]

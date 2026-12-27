@@ -1,0 +1,2 @@
+# Narrow, documented exceptions to replay comparison. Each entry needs a reason.
+rules = []

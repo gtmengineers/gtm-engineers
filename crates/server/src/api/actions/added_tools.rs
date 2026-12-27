@@ -1,0 +1,744 @@
+//! Tools a company adds itself (Settings › Connections › Add a tool): any MCP server by URL (with a
+//! key or headers, kept sealed) or, in the Mac app, a local command. Test it to list its tools with a read/change
+//! label (a read only when the server marks it read-only; no label asks), switch it on per agent, flip a label, remove it. In chat, an agent may use a read tool freely; a change asks
+//! first and runs only after a yes (`tools.runCall`). Every call is logged (`added_tool_calls`).
+use super::{AErr, AR, Cx, bad, g, sv};
+use gtm_areas::b::chief::AGENT_KEYS;
+use gtm_areas::toolkit::js;
+use gtm_connections::mcp::{self, Kind, Transport};
+use gtm_connections::mcp_store as store;
+use gtm_db::effects::{self, Act, Fail, Key, Who};
+use serde_json::{Value, json};
+use std::future::Future;
+
+pub const NAMES: &[&str] = &[
+    "tools.added",
+    "tools.test",
+    "tools.add",
+    "tools.remove",
+    "tools.setAgents",
+    "tools.setKind",
+    "tools.runCall",
+    "tools.declineCall",
+];
+
+/// One-click tools: (id, name, address). Instantly's own hosted MCP takes the API key as a bearer header
+/// (developer.instantly.ai/mcp/authentication).
+pub const PRESETS: &[(&str, &str, &str)] =
+    &[("instantly", "Instantly", "https://mcp.instantly.ai/mcp")];
+
+/// The company's saved Instantly key (Outbound › connect Instantly keeps it as INSTANTLY_API_KEY; Settings › Keys as
+/// key:instantly). Read without rewriting the row: the sender reads it as stored.
+async fn instantly_key(db: &gtm_db::PgPool, co: &str) -> Result<Option<String>, sqlx::Error> {
+    for name in ["INSTANTLY_API_KEY", "key:instantly"] {
+        let raw: Option<String> = sqlx::query_scalar(
+            "select value from client_secrets where workspace_id::text = $1 and name = $2",
+        )
+        .bind(co)
+        .bind(name)
+        .fetch_optional(db)
+        .await?;
+        if let Some(k) = raw
+            .as_deref()
+            .and_then(|r| gtm_connections::keys::secrets::read(co, name, r))
+        {
+            return Ok(Some(k));
+        }
+    }
+    Ok(None)
+}
+
+/// A command line split into words ("quoted words" kept whole).
+pub fn split_command(s: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let (mut cur, mut quote, mut any) = (String::new(), None::<char>, false);
+    for c in s.chars() {
+        match (quote, c) {
+            (Some(q), c) if c == q => quote = None,
+            (Some(_), c) => cur.push(c),
+            (None, '"' | '\'') => {
+                quote = Some(c);
+                any = true;
+            }
+            (None, c) if c.is_whitespace() => {
+                if any || !cur.is_empty() {
+                    out.push(std::mem::take(&mut cur));
+                }
+                any = false;
+            }
+            (None, c) => cur.push(c),
+        }
+    }
+    if any || !cur.is_empty() {
+        out.push(cur);
+    }
+    out
+}
+
+fn pairs_of(v: &Value) -> Vec<(String, String)> {
+    v.as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|p| {
+            let k = js::trim(&sv(g(p, "name"))).to_owned();
+            let v = js::trim(&sv(g(p, "value"))).to_owned();
+            (!k.is_empty() && !v.is_empty()).then_some((k, v))
+        })
+        .collect()
+}
+
+/// What the form describes: its place, the sealed part, and how to reach it.
+struct Form {
+    name: String,
+    transport: &'static str,
+    url: Option<String>,
+    command: Option<String>,
+    args: Vec<String>,
+    preset: Option<String>,
+    secret: store::Secret,
+}
+
+async fn form_of(cx: &Cx<'_>, b: &Value) -> Result<Form, AErr> {
+    let preset = g(b, "preset")
+        .as_str()
+        .filter(|p| PRESETS.iter().any(|x| x.0 == *p))
+        .map(str::to_owned);
+    let pre = preset
+        .as_deref()
+        .and_then(|p| PRESETS.iter().find(|x| x.0 == p));
+    let mut name = js::slice(js::trim(&sv(g(b, "name"))), 60);
+    if name.is_empty()
+        && let Some(p) = pre
+    {
+        name = p.1.to_owned();
+    }
+    if name.is_empty() {
+        return Err(bad(cx.tr("Name the tool", &[])));
+    }
+    let mut secret = store::Secret {
+        headers: pairs_of(g(b, "headers")),
+        env: pairs_of(g(b, "env")),
+    };
+    let mut key = js::trim(&sv(g(b, "key"))).to_owned();
+    if key.is_empty() && preset.as_deref() == Some("instantly") {
+        key = instantly_key(cx.db(), cx.co()).await?.unwrap_or_default();
+        if key.is_empty() {
+            return Err(bad(cx.tr(
+                "Paste your Instantly API key (Instantly › Settings › Integrations › API Keys)",
+                &[],
+            )));
+        }
+    }
+    if !key.is_empty()
+        && !secret
+            .headers
+            .iter()
+            .any(|(k, _)| k.eq_ignore_ascii_case("authorization"))
+    {
+        let v = if key.to_lowercase().starts_with("bearer ") {
+            key
+        } else {
+            format!("Bearer {key}")
+        };
+        secret.headers.push(("Authorization".into(), v));
+    }
+    let url = pre
+        .map(|p| p.2.to_owned())
+        .or_else(|| Some(js::trim(&sv(g(b, "url"))).to_owned()).filter(|u| !u.is_empty()));
+    let command_line = js::trim(&sv(g(b, "command"))).to_owned();
+    if let Some(u) = url {
+        mcp::check_url(&u).await.map_err(bad)?;
+        return Ok(Form {
+            name,
+            transport: "http",
+            url: Some(u),
+            command: None,
+            args: vec![],
+            preset,
+            secret,
+        });
+    }
+    if command_line.is_empty() {
+        return Err(bad(cx.tr(
+            "Paste the tool's address (https://…) or, in the Mac app, its command",
+            &[],
+        )));
+    }
+    if !mcp::stdio_allowed() {
+        return Err(bad(cx.tr(
+            "A tool that runs on this computer works only in the Mac app.",
+            &[],
+        )));
+    }
+    let mut words = split_command(&command_line);
+    let command = words.remove(0);
+    Ok(Form {
+        name,
+        transport: "stdio",
+        url: None,
+        command: Some(command),
+        args: words,
+        preset,
+        secret,
+    })
+}
+
+fn transport_of(f: &Form) -> Transport {
+    match f.transport {
+        "stdio" => Transport::Stdio {
+            command: f.command.clone().unwrap_or_default(),
+            args: f.args.clone(),
+            env: f.secret.env.clone(),
+        },
+        _ => Transport::Http {
+            url: f.url.clone().unwrap_or_default(),
+            headers: f.secret.headers.clone(),
+        },
+    }
+}
+
+fn tools_shown(found: &[mcp::ToolInfo]) -> Vec<Value> {
+    found
+        .iter()
+        .map(|t| json!({ "name": t.name, "title": t.title, "description": t.description, "kind": t.kind.as_str() }))
+        .collect()
+}
+
+fn agents_of(b: &Value) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    for a in g(b, "agents")
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(Value::as_str)
+    {
+        if AGENT_KEYS.contains(&a) && !out.iter().any(|x| x == a) {
+            out.push(a.to_owned());
+        }
+    }
+    out
+}
+
+async fn view_all(cx: &Cx<'_>) -> AR {
+    let (db, co) = (cx.db(), cx.co());
+    let mut tools = Vec::new();
+    for a in store::list(db, co).await? {
+        let s = store::secret(db, co, &a.id).await?;
+        tools.push(store::view(&a, &s));
+    }
+    let has_instantly = instantly_key(db, co).await?.is_some();
+    let presets: Vec<Value> = PRESETS
+        .iter()
+        .map(|(id, name, url)| json!({ "id": id, "name": name, "url": url, "hasKey": *id == "instantly" && has_instantly }))
+        .collect();
+    Ok(
+        json!({ "tools": tools, "calls": store::recent_calls(db, co, 20).await?, "presets": presets, "desktop": mcp::desktop() }),
+    )
+}
+
+pub async fn run(cx: &Cx<'_>, name: &str, b: &Value) -> AR {
+    let (db, co) = (cx.db(), cx.co());
+    let id = sv(g(b, "id"));
+    match name {
+        "tools.added" => view_all(cx).await,
+        "tools.test" => {
+            // A saved tool by id (its list refreshed and kept), or the form before saving (nothing kept).
+            if !id.is_empty() {
+                let a = store::get(db, co, &id)
+                    .await?
+                    .ok_or_else(|| bad(cx.tr("That tool is gone", &[])))?;
+                let t = store::transport(db, co, &a).await?;
+                return match mcp::list_tools(&t).await {
+                    Ok(found) => {
+                        store::set_tools(db, co, &id, &found).await?;
+                        Ok(json!({ "ok": true, "tools": tools_shown(&found) }))
+                    }
+                    Err(e) => {
+                        store::set_failed(db, co, &id, &e).await?;
+                        Ok(json!({ "ok": false, "error": e }))
+                    }
+                };
+            }
+            let f = form_of(cx, b).await?;
+            match mcp::list_tools(&transport_of(&f)).await {
+                Ok(found) => Ok(json!({ "ok": true, "tools": tools_shown(&found) })),
+                Err(e) => Ok(json!({ "ok": false, "error": e })),
+            }
+        }
+        "tools.add" => {
+            let f = form_of(cx, b).await?;
+            let found = mcp::list_tools(&transport_of(&f)).await.map_err(bad)?;
+            let agents = agents_of(b);
+            let place = store::Place {
+                id: None,
+                name: &f.name,
+                transport: f.transport,
+                url: f.url.as_deref(),
+                command: f.command.as_deref(),
+                args: &f.args,
+                preset: f.preset.as_deref(),
+                agents: &agents,
+                by: cx.user_id(),
+            };
+            let new_id = match store::save(db, co, &place).await {
+                Ok(i) => i,
+                Err(sqlx::Error::Database(d)) if d.is_unique_violation() => {
+                    return Err(bad(cx.tr(
+                        "You already have a tool called {name}",
+                        &[("name", &f.name)],
+                    )));
+                }
+                Err(e) => return Err(e.into()),
+            };
+            store::put_secret(db, co, &new_id, &f.secret).await?;
+            store::set_tools(db, co, &new_id, &found).await?;
+            let a = store::get(db, co, &new_id)
+                .await?
+                .ok_or_else(|| bad("That tool is gone"))?;
+            Ok(json!({ "ok": true, "tool": store::view(&a, &f.secret) }))
+        }
+        "tools.remove" => {
+            if !store::remove(db, co, &id).await? {
+                return Err(bad(cx.tr("That tool is gone", &[])));
+            }
+            Ok(json!({ "ok": true }))
+        }
+        "tools.setAgents" => {
+            if !store::set_agents(db, co, &id, &agents_of(b)).await? {
+                return Err(bad(cx.tr("That tool is gone", &[])));
+            }
+            Ok(json!({ "ok": true }))
+        }
+        "tools.setKind" => {
+            let kind = Kind::parse(&sv(g(b, "kind"))).ok_or_else(|| bad("Pick read or change"))?;
+            if !store::set_kind(db, co, &id, &sv(g(b, "tool")), kind).await? {
+                return Err(bad(cx.tr("That tool is gone", &[])));
+            }
+            Ok(json!({ "ok": true }))
+        }
+        "tools.runCall" => run_call(cx, &sv(g(b, "callId"))).await,
+        "tools.declineCall" => decline_call(cx, &sv(g(b, "callId"))).await,
+        _ => Err(AErr::Other(format!("no action {name}"))),
+    }
+}
+
+// ---- in chat -------------------------------------------------------------------------------------------------------
+
+/// What a chat turn with added tools came to.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Turn {
+    /// A read tool ran (or failed): the answer to show.
+    Answer(String),
+    /// A change: logged as asked, waiting for a yes.
+    Asked {
+        call_id: String,
+        title: String,
+        line: String,
+        text: String,
+    },
+}
+
+/// Where the chat turn is.
+pub struct TurnAt<'a> {
+    pub db: &'a gtm_db::PgPool,
+    pub company: &'a str,
+    pub agent: &'a str,
+    pub agent_name: &'a str,
+    pub ask: &'a str,
+    pub user: Option<&'a str>,
+    /// The chief.ask job, or the team chat message, the answer goes in.
+    pub ask_id: Option<&'a str>,
+    /// Set for a team chat.
+    pub chat_id: Option<&'a str>,
+}
+
+/// The first {...} in an AI reply.
+fn json_in(s: &str) -> Option<Value> {
+    let start = s.find('{')?;
+    let end = s.rfind('}')?;
+    (end > start)
+        .then(|| serde_json::from_str(&s[start..=end]).ok())
+        .flatten()
+}
+
+fn args_line(args: &Value) -> String {
+    let parts: Vec<String> = args
+        .as_object()
+        .into_iter()
+        .flatten()
+        .map(|(k, v)| {
+            format!(
+                "{k}: {}",
+                v.as_str().map_or_else(|| v.to_string(), str::to_owned)
+            )
+        })
+        .collect();
+    mcp::cut(&parts.join(" · "), 240)
+}
+
+/// Offer the agent the tools switched on for it: None when it has none or none fits (the chat answers as before).
+/// `decide(system, prompt)` is the company AI.
+pub async fn chat_turn<F, Fut>(t: &TurnAt<'_>, decide: F) -> Result<Option<Turn>, String>
+where
+    F: Fn(String, String) -> Fut,
+    Fut: Future<Output = Result<String, String>>,
+{
+    let tools = store::for_agent(t.db, t.company, t.agent)
+        .await
+        .map_err(|e| e.to_string())?;
+    if tools.is_empty() {
+        return Ok(None);
+    }
+    let tools: Vec<_> = tools.into_iter().take(60).collect();
+    let mut list = String::new();
+    for (i, (a, tool)) in tools.iter().enumerate() {
+        let schema = mcp::cut(&tool["schema"].to_string(), 600);
+        list.push_str(&format!(
+            "T{}: {} › {} ({}) {}\n   inputs: {schema}\n",
+            i + 1,
+            a.name,
+            tool["name"].as_str().unwrap_or(""),
+            tool["kind"].as_str().unwrap_or("change"),
+            mcp::cut(tool["description"].as_str().unwrap_or(""), 300),
+        ));
+    }
+    let system = format!(
+        "You are the {} agent of a B2B marketing team. The team added these tools for you:\n{list}\nIf one of them helps \
+         answer or do what the person asks, reply with only JSON {{\"use\": \"T<number>\", \"args\": {{the tool's inputs}}}}. \
+         If none helps, reply with only {{\"use\": null}}. A change tool asks the person before it runs.",
+        t.agent_name
+    );
+    let picked = decide(system, t.ask.to_owned()).await?;
+    let Some(p) = json_in(&picked) else {
+        return Ok(None);
+    };
+    let Some(n) = p["use"]
+        .as_str()
+        .and_then(|u| u.trim_start_matches(['T', 't']).parse::<usize>().ok())
+    else {
+        return Ok(None);
+    };
+    let Some((a, tool)) = n.checked_sub(1).and_then(|i| tools.get(i)) else {
+        return Ok(None);
+    };
+    let tool_name = tool["name"].as_str().unwrap_or("").to_owned();
+    let kind = Kind::parse(tool["kind"].as_str().unwrap_or("")).unwrap_or(Kind::Change);
+    let args = if p["args"].is_object() {
+        p["args"].clone()
+    } else {
+        json!({})
+    };
+    let log = |state: &'static str| store::NewCall {
+        tool_id: &a.id,
+        server_name: &a.name,
+        tool: &tool_name,
+        agent: t.agent,
+        kind,
+        args: &args,
+        state,
+        ask_id: t.ask_id,
+        chat_id: t.chat_id,
+        asked_by: t.user,
+    };
+    let e = |x: sqlx::Error| x.to_string();
+    if kind == Kind::Change {
+        let call_id = store::log_call(t.db, t.company, &log("asked"))
+            .await
+            .map_err(e)?;
+        super::runs::replace_older_call(t.db, t.company, &call_id).await;
+        return Ok(Some(Turn::Asked {
+            call_id,
+            title: format!("Run {tool_name} in {}", a.name),
+            line: args_line(&args),
+            text: format!(
+                "I can do that with {} › {tool_name}. It changes something there, so it needs your yes.",
+                a.name
+            ),
+        }));
+    }
+    let call_id = store::log_call(t.db, t.company, &log("running"))
+        .await
+        .map_err(e)?;
+    let tr = store::transport(t.db, t.company, a).await.map_err(e)?;
+    let out = mcp::call_tool(&tr, &tool_name, &args).await;
+    let used = format!("Used {} › {tool_name}", a.name);
+    match out {
+        Ok(o) if !o.is_error => {
+            store::finish_call(t.db, t.company, &call_id, "done", Some(&o.text), None, None)
+                .await
+                .map_err(e)?;
+            let system = format!(
+                "You are the {} agent of a B2B marketing team. Answer the person's ask from what the tool gave back. \
+                 Two to four short sentences, plain words. Say only what the tool's answer shows.",
+                t.agent_name
+            );
+            let prompt = format!(
+                "Ask: {}\n\nWhat {} › {tool_name} gave back:\n{}",
+                t.ask,
+                a.name,
+                mcp::cut(&o.text, 12_000)
+            );
+            let answer = decide(system, prompt).await?;
+            Ok(Some(Turn::Answer(format!("{}\n\n{used}", answer.trim()))))
+        }
+        Ok(o) => {
+            let why = mcp::cut(&o.text, 300);
+            store::finish_call(t.db, t.company, &call_id, "failed", None, Some(&why), None)
+                .await
+                .map_err(e)?;
+            Ok(Some(Turn::Answer(format!(
+                "I tried {} › {tool_name}, but it said: {why}",
+                a.name
+            ))))
+        }
+        Err(mcp::CallErr { why, .. }) => {
+            store::finish_call(t.db, t.company, &call_id, "failed", None, Some(&why), None)
+                .await
+                .map_err(e)?;
+            Ok(Some(Turn::Answer(format!(
+                "I tried {} › {tool_name}, but it didn't work: {why}",
+                a.name
+            ))))
+        }
+    }
+}
+
+/// After a decision: the chat's answer gets the outcome, and the per-agent chat's card its state.
+async fn tell_chat(
+    db: &gtm_db::PgPool,
+    co: &str,
+    call: &Value,
+    state: &str,
+    line: &str,
+) -> Result<(), sqlx::Error> {
+    let (ask_id, chat_id) = (call["askId"].as_str(), call["chatId"].as_str());
+    match (ask_id, chat_id) {
+        (Some(msg), Some(chat)) => {
+            sqlx::query("update chat_messages set text = text || $4 where company_id = $1::uuid and chat_id = $2 and id = $3")
+                .bind(co)
+                .bind(chat)
+                .bind(msg)
+                .bind(format!("\n\n{line}"))
+                .execute(db)
+                .await?;
+        }
+        (Some(job), None) => {
+            sqlx::query(
+                "update jobs set progress = jsonb_set(coalesce(progress, '{}'::jsonb) || jsonb_build_object('text', coalesce(progress->>'text', '') || $3),
+                   '{approve,state}', to_jsonb($4::text)) where company_id = $1::uuid and id::text = $2 and kind = 'chief.ask'",
+            )
+            .bind(co)
+            .bind(job)
+            .bind(format!("\n\n{line}"))
+            .bind(state)
+            .execute(db)
+            .await?;
+            // A plan step waiting on this card moves on, or stops, with it.
+            super::goal::finished(db, job).await;
+        }
+        _ => {}
+    }
+    Ok(())
+}
+
+/// A change made through a tool the team added.
+pub const TOOL_KIND: &str = gtm_areas::sent::TOOL_KIND;
+
+async fn run_call(cx: &Cx<'_>, call_id: &str) -> AR {
+    let (db, co) = (cx.db(), cx.co());
+    // A late yes: the tool is still there and on, and the plan still allows it, else the card says so.
+    if let Some(why) = super::recheck::tool_before_yes(cx, call_id).await? {
+        return Ok(json!({ "ok": true, "changed": why }));
+    }
+    // A plan step's card: only its current attempt, only while the plan runs and has limit left,
+    // checked and claimed in ONE transaction that holds the plan's row: a Stop or a retry commits
+    // before it (then this is refused) or after the claim (then the call is already running, as for built-in cards).
+    // Nothing reaches the tool until the claim has committed.
+    let asked: Option<(Option<String>, Option<String>)> = sqlx::query_as(
+        "select ask_id, chat_id from added_tool_calls where company_id = $1::uuid and id::text = $2 and state = 'asked'",
+    )
+    .bind(co)
+    .bind(call_id)
+    .fetch_optional(db)
+    .await?;
+    let mut tx = db.begin().await?;
+    if let Some((Some(job), None)) = &asked {
+        match super::goal::approval_allowed_in(&mut tx, co, job, 0.0).await? {
+            Ok(()) => {}
+            Err(super::goal::Refused::Superseded) => {
+                drop(tx);
+                sqlx::query("update added_tool_calls set state = 'declined', error = 'No longer current', done_at = now() where company_id = $1::uuid and id::text = $2 and state = 'asked'")
+                    .bind(co)
+                    .bind(call_id)
+                    .execute(db)
+                    .await?;
+                super::goal::supersede_answer(db, co, job).await;
+                return Err(bad(cx.tr(
+                    "No longer current: this step was started again, so this card won't run. Approve the newer one.",
+                    &[],
+                )));
+            }
+            Err(super::goal::Refused::Other(m)) => return Err(bad(m)),
+        }
+    }
+    let claimed = store::claim_call_in(&mut tx, co, call_id, cx.user_id()).await?;
+    let Some(call) = claimed else {
+        drop(tx);
+        return match store::call_state(db, co, call_id).await? {
+            Some(s) if s == "expired" => Err(bad(
+                cx.tr("Nobody answered in 30 days, so it didn't run", &[])
+            )),
+            Some(s) => Err(bad(cx.tr("Already decided: {state}", &[("state", &s)]))),
+            None => Err(bad(cx.tr("Nothing to approve there", &[]))),
+        };
+    };
+    tx.commit().await?;
+    let tool = sv(&call["tool"]);
+    let server = sv(&call["server"]);
+    let added = match call["toolId"].as_str() {
+        Some(t) => store::get(db, co, t).await?,
+        None => None,
+    };
+    let Some(a) = added.filter(|a| {
+        a.agents
+            .iter()
+            .any(|x| Some(x.as_str()) == call["agent"].as_str())
+    }) else {
+        let why = cx.tr("That tool was removed or switched off for this agent", &[]);
+        store::finish_call(db, co, call_id, "failed", None, Some(&why), cx.user_id()).await?;
+        tell_chat(db, co, &call, "failed", &why).await?;
+        return Err(bad(why));
+    };
+    let t = store::transport(db, co, &a).await?;
+    // Claimed by what it does there: the same tool with the same inputs can't go again while an earlier one may have run.
+    let key = Key::new(
+        co,
+        TOOL_KIND,
+        format!("{}:{tool}:{}", a.id, Key::content_revision(&call["args"])),
+        call_id,
+    );
+    let mut went = false;
+    let ran = effects::act(
+        db,
+        &key,
+        &Who::approval(cx.user_id(), call_id),
+        &format!("{server} › {tool}"),
+        &call["args"],
+        |_| {
+            went = true;
+            async {
+                match mcp::call_tool(&t, &tool, &call["args"]).await {
+                    Ok(o) if !o.is_error => Ok((None, json!({ "text": o.text }))),
+                    Ok(o) => Err(Fail::Refused(format!("said: {}", mcp::cut(&o.text, 300)))),
+                    Err(e) if e.unsure => Err(Fail::Uncertain(e.why)),
+                    Err(e) => Err(Fail::Refused(format!("didn't work: {}", e.why))),
+                }
+            }
+        },
+    )
+    .await?;
+    let (state, line, out) = match &ran {
+        Act::Did(_, v) | Act::Already(effects::Saved { result: v, .. }) => {
+            let text = v["text"].as_str().unwrap_or("");
+            store::finish_call(db, co, call_id, "done", Some(text), None, cx.user_id()).await?;
+            let shown = mcp::cut(text, 600);
+            (
+                "done",
+                format!("Done in {server} › {tool}: {shown}"),
+                json!({ "ok": true, "result": shown }),
+            )
+        }
+        Act::Uncertain(why) if went => {
+            store::finish_call(db, co, call_id, "unknown", None, Some(why), cx.user_id()).await?;
+            let said = cx.tr("It may have run there: {why} Check it first, then say what happened on the card in Work.", &[("why", why)]);
+            (
+                "unknown",
+                format!("{server} › {tool}: {said}"),
+                json!({ "ok": true, "unknown": true, "failed": said }),
+            )
+        }
+        other => {
+            let why = match other {
+                Act::Refused(w) => w.clone(),
+                // Not sent: the same call from before is still open.
+                _ => cx.tr("Not run: the same call may already have run there. Check it first: Work has the card.", &[]),
+            };
+            store::finish_call(db, co, call_id, "failed", None, Some(&why), cx.user_id()).await?;
+            (
+                "failed",
+                format!("{server} › {tool} {why}"),
+                json!({ "ok": true, "failed": why }),
+            )
+        }
+    };
+    tell_chat(db, co, &call, state, &line).await?;
+    Ok(out)
+}
+
+async fn decline_call(cx: &Cx<'_>, call_id: &str) -> AR {
+    let (db, co) = (cx.db(), cx.co());
+    // The call and its answer's card change in one commit; the minute sweep mends any older
+    // mismatch from the call's own record (`runs::reconcile_outcomes`).
+    let mut tx = db.begin().await?;
+    let r: Option<(Option<String>, Option<String>)> = sqlx::query_as(
+        "update added_tool_calls set state = 'declined', decided_by = $3::uuid, done_at = now()
+          where company_id = $1::uuid and id::text = $2 and state = 'asked' returning ask_id, chat_id",
+    )
+    .bind(co)
+    .bind(call_id)
+    .bind(cx.user_id())
+    .fetch_optional(&mut *tx)
+    .await?;
+    let Some((ask_id, chat_id)) = r else {
+        return Err(bad(cx.tr("Nothing to approve there", &[])));
+    };
+    match (&ask_id, &chat_id) {
+        (Some(msg), Some(chat)) => {
+            sqlx::query("update chat_messages set text = text || $4 where company_id = $1::uuid and chat_id = $2 and id = $3")
+                .bind(co)
+                .bind(chat)
+                .bind(msg)
+                .bind("\n\nNot run.")
+                .execute(&mut *tx)
+                .await?;
+        }
+        (Some(job), None) => {
+            sqlx::query(
+                "update jobs set progress = jsonb_set(coalesce(progress, '{}'::jsonb) || jsonb_build_object('text', coalesce(progress->>'text', '') || $3),
+                   '{approve,state}', '\"declined\"') where company_id = $1::uuid and id::text = $2 and kind = 'chief.ask'",
+            )
+            .bind(co)
+            .bind(job)
+            .bind("\n\nNot run.")
+            .execute(&mut *tx)
+            .await?;
+        }
+        _ => {}
+    }
+    tx.commit().await?;
+    if let (Some(job), None) = (&ask_id, &chat_id) {
+        // A plan step waiting on this card moves on with it.
+        super::goal::finished(db, job).await;
+    }
+    Ok(json!({ "ok": true }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn command_words() {
+        assert_eq!(
+            split_command("npx -y @acme/mcp --dir \"My Files\""),
+            vec!["npx", "-y", "@acme/mcp", "--dir", "My Files"]
+        );
+        assert_eq!(
+            split_command("  node  server.js "),
+            vec!["node", "server.js"]
+        );
+        assert_eq!(
+            json_in("Sure: {\"use\": \"T2\", \"args\": {}} ok").expect("json")["use"],
+            "T2"
+        );
+    }
+}

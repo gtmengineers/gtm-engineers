@@ -1,0 +1,2079 @@
+{
+ "markdown": [
+  {
+   "md": "# Title\n\n## Why it matters\nFirst line under it.\n\nSecond para\nwraps here.\n\n- one\n- two\n* three\n\n1. a\n2) b\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\nQ: What?\nA: That.\n\n### Deep\n\n## Head only",
+   "title": "T",
+   "blocks": [
+    {
+     "kind": "h1",
+     "text": "T"
+    },
+    {
+     "kind": "h2",
+     "text": "Why it matters"
+    },
+    {
+     "kind": "p",
+     "text": "First line under it."
+    },
+    {
+     "kind": "p",
+     "text": "Second para wraps here."
+    },
+    {
+     "kind": "list",
+     "text": "one\ntwo\nthree"
+    },
+    {
+     "kind": "list",
+     "text": "1. a\n2. b"
+    },
+    {
+     "kind": "table",
+     "text": "| a | b |\n|---|---|\n| 1 | 2 |"
+    },
+    {
+     "kind": "faq",
+     "text": "Q: What?\nA: That."
+    },
+    {
+     "kind": "h2",
+     "text": "Deep"
+    },
+    {
+     "kind": "h2",
+     "text": "Head only"
+    }
+   ]
+  },
+  {
+   "md": "\r\nPlain text only.\r\n\r\n\r\n## H\n- x\n- y\n\nQ: no answer here",
+   "title": "T",
+   "blocks": [
+    {
+     "kind": "h1",
+     "text": "T"
+    },
+    {
+     "kind": "p",
+     "text": "Plain text only."
+    },
+    {
+     "kind": "h2",
+     "text": "H"
+    },
+    {
+     "kind": "list",
+     "text": "x\ny"
+    },
+    {
+     "kind": "p",
+     "text": "Q: no answer here"
+    }
+   ]
+  },
+  {
+   "md": "",
+   "title": "T",
+   "blocks": [
+    {
+     "kind": "h1",
+     "text": "T"
+    }
+   ]
+  },
+  {
+   "md": "## Heading\n## Another directly\n\n-not a list\n\n  - indented item\n  - next",
+   "title": "T",
+   "blocks": [
+    {
+     "kind": "h1",
+     "text": "T"
+    },
+    {
+     "kind": "h2",
+     "text": "Heading"
+    },
+    {
+     "kind": "h2",
+     "text": "Another directly"
+    },
+    {
+     "kind": "p",
+     "text": "-not a list"
+    },
+    {
+     "kind": "list",
+     "text": "indented item\nnext"
+    }
+   ]
+  },
+  {
+   "md": "Ünïcode — dash’s line\n\n## Café “quotes”\n\n|only one row|",
+   "title": "T",
+   "blocks": [
+    {
+     "kind": "h1",
+     "text": "T"
+    },
+    {
+     "kind": "p",
+     "text": "Ünïcode — dash’s line"
+    },
+    {
+     "kind": "h2",
+     "text": "Café “quotes”"
+    },
+    {
+     "kind": "p",
+     "text": "|only one row|"
+    }
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "md": "# Title\n\n## Why it matters\nFirst line under it.\n\nSecond para\nwraps here.\n\n- one\n- two\n* three\n\n1. a\n2) b\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\nQ: What?\nA: That.\n\n### Deep\n\n## Head only",
+   "blocks": [
+    {
+     "kind": "heading",
+     "text": "Title"
+    },
+    {
+     "kind": "heading",
+     "text": "Why it matters"
+    },
+    {
+     "kind": "text",
+     "text": "First line under it."
+    },
+    {
+     "kind": "text",
+     "text": "Second para\nwraps here."
+    },
+    {
+     "kind": "text",
+     "text": "- one\n- two\n* three"
+    },
+    {
+     "kind": "text",
+     "text": "1. a\n2) b"
+    },
+    {
+     "kind": "text",
+     "text": "| a | b |\n|---|---|\n| 1 | 2 |"
+    },
+    {
+     "kind": "text",
+     "text": "Q: What?\nA: That."
+    },
+    {
+     "kind": "heading",
+     "text": "Deep"
+    },
+    {
+     "kind": "heading",
+     "text": "Head only"
+    }
+   ]
+  },
+  {
+   "md": "\r\nPlain text only.\r\n\r\n\r\n## H\n- x\n- y\n\nQ: no answer here",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Plain text only."
+    },
+    {
+     "kind": "heading",
+     "text": "H"
+    },
+    {
+     "kind": "text",
+     "text": "- x\n- y"
+    },
+    {
+     "kind": "text",
+     "text": "Q: no answer here"
+    }
+   ]
+  },
+  {
+   "md": "",
+   "blocks": []
+  },
+  {
+   "md": "## Heading\n## Another directly\n\n-not a list\n\n  - indented item\n  - next",
+   "blocks": [
+    {
+     "kind": "heading",
+     "text": "Heading"
+    },
+    {
+     "kind": "text",
+     "text": "## Another directly"
+    },
+    {
+     "kind": "text",
+     "text": "-not a list"
+    },
+    {
+     "kind": "text",
+     "text": "- indented item\n  - next"
+    }
+   ]
+  },
+  {
+   "md": "Ünïcode — dash’s line\n\n## Café “quotes”\n\n|only one row|",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Ünïcode — dash’s line"
+    },
+    {
+     "kind": "heading",
+     "text": "Café “quotes”"
+    },
+    {
+     "kind": "text",
+     "text": "|only one row|"
+    }
+   ]
+  },
+  {
+   "md": "## Hello\nBody under heading\n\n---\n\n[Read more](https://acme.com/x)\n\nPlain para\n\n[Not a button](ftp://x)\n\n#### Small\n\n-----",
+   "blocks": [
+    {
+     "kind": "heading",
+     "text": "Hello"
+    },
+    {
+     "kind": "text",
+     "text": "Body under heading"
+    },
+    {
+     "kind": "divider",
+     "text": ""
+    },
+    {
+     "kind": "button",
+     "text": "Read more",
+     "href": "https://acme.com/x"
+    },
+    {
+     "kind": "text",
+     "text": "Plain para"
+    },
+    {
+     "kind": "text",
+     "text": "[Not a button](ftp://x)"
+    },
+    {
+     "kind": "heading",
+     "text": "Small"
+    },
+    {
+     "kind": "divider",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "md": "\r\n\r\nJust text\n\n[Two](https://a.io) [links](https://b.io)",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Just text"
+    },
+    {
+     "kind": "text",
+     "text": "[Two](https://a.io) [links](https://b.io)"
+    }
+   ]
+  }
+ ],
+ "scores": [
+  {
+   "page": {
+    "keyword": "contract renewal reminders",
+    "research": {
+     "serp": [
+      {
+       "pos": 1,
+       "url": "https://s0.com/p",
+       "title": "T0",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 900,
+       "headings": 3,
+       "score": 60
+      },
+      {
+       "pos": 2,
+       "url": "https://s1.com/p",
+       "title": "T1",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 1037,
+       "headings": 4,
+       "score": 61
+      },
+      {
+       "pos": 3,
+       "url": "https://s2.com/p",
+       "title": "T2",
+       "readable": false,
+       "excluded": false,
+       "mine": false,
+       "words": 1174,
+       "headings": 5,
+       "score": 62
+      },
+      {
+       "pos": 4,
+       "url": "https://s3.com/p",
+       "title": "T3",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 1311,
+       "headings": 6,
+       "score": 63
+      },
+      {
+       "pos": 5,
+       "url": "https://s4.com/p",
+       "title": "T4",
+       "readable": true,
+       "excluded": true,
+       "mine": false,
+       "words": 1448,
+       "headings": 7,
+       "score": 64
+      },
+      {
+       "pos": 6,
+       "url": "https://s5.com/p",
+       "title": "T5",
+       "readable": true,
+       "excluded": false,
+       "mine": true,
+       "words": 1585,
+       "headings": 3,
+       "score": 65
+      },
+      {
+       "pos": 7,
+       "url": "https://s6.com/p",
+       "title": "T6",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 1722,
+       "headings": 4,
+       "score": 66
+      },
+      {
+       "pos": 8,
+       "url": "https://s7.com/p",
+       "title": "T7",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 1859,
+       "headings": 5,
+       "score": 67
+      }
+     ],
+     "terms": [
+      {
+       "term": "contract renewal",
+       "min": 2,
+       "max": 6
+      },
+      {
+       "term": "reminder",
+       "min": 3,
+       "max": 9
+      },
+      {
+       "term": "notice period",
+       "min": 1,
+       "max": 3
+      },
+      {
+       "term": "c++",
+       "min": 1,
+       "max": 2
+      }
+     ],
+     "headings": [],
+     "questions": [],
+     "wordRange": [
+      0,
+      0
+     ],
+     "contentType": "Explainer"
+    },
+    "outline": {
+     "meta": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   },
+   "markdown": "## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.",
+   "title": "How contract renewal reminders works",
+   "score": {
+    "total": 62,
+    "seo": 62,
+    "words": 54,
+    "headings": 3,
+    "paragraphs": 4,
+    "images": 0,
+    "ranges": {
+     "words": [
+      1000,
+      1700
+     ],
+     "headings": [
+      4,
+      6
+     ],
+     "paragraphs": [
+      6,
+      12
+     ],
+     "images": [
+      2,
+      5
+     ]
+    },
+    "terms": [
+     {
+      "term": "contract renewal",
+      "count": 3,
+      "min": 1,
+      "max": 2,
+      "state": "high"
+     },
+     {
+      "term": "reminder",
+      "count": 7,
+      "min": 1,
+      "max": 2,
+      "state": "high"
+     },
+     {
+      "term": "notice period",
+      "count": 2,
+      "min": 1,
+      "max": 2,
+      "state": "ok"
+     },
+     {
+      "term": "c++",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     }
+    ],
+    "keywordInTitle": true,
+    "keywordInHeadings": 2
+   }
+  },
+  {
+   "page": {
+    "keyword": "contract renewal reminders",
+    "research": {
+     "serp": [
+      {
+       "pos": 1,
+       "url": "https://s0.com/p",
+       "title": "T0",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 900,
+       "headings": 3,
+       "score": 60
+      },
+      {
+       "pos": 2,
+       "url": "https://s1.com/p",
+       "title": "T1",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 1037,
+       "headings": 4,
+       "score": 61
+      },
+      {
+       "pos": 3,
+       "url": "https://s2.com/p",
+       "title": "T2",
+       "readable": false,
+       "excluded": false,
+       "mine": false,
+       "words": 1174,
+       "headings": 5,
+       "score": 62
+      },
+      {
+       "pos": 4,
+       "url": "https://s3.com/p",
+       "title": "T3",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 1311,
+       "headings": 6,
+       "score": 63
+      },
+      {
+       "pos": 5,
+       "url": "https://s4.com/p",
+       "title": "T4",
+       "readable": true,
+       "excluded": true,
+       "mine": false,
+       "words": 1448,
+       "headings": 7,
+       "score": 64
+      },
+      {
+       "pos": 6,
+       "url": "https://s5.com/p",
+       "title": "T5",
+       "readable": true,
+       "excluded": false,
+       "mine": true,
+       "words": 1585,
+       "headings": 3,
+       "score": 65
+      },
+      {
+       "pos": 7,
+       "url": "https://s6.com/p",
+       "title": "T6",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 1722,
+       "headings": 4,
+       "score": 66
+      },
+      {
+       "pos": 8,
+       "url": "https://s7.com/p",
+       "title": "T7",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 1859,
+       "headings": 5,
+       "score": 67
+      }
+     ],
+     "terms": [
+      {
+       "term": "contract renewal",
+       "min": 2,
+       "max": 6
+      },
+      {
+       "term": "reminder",
+       "min": 3,
+       "max": 9
+      },
+      {
+       "term": "notice period",
+       "min": 1,
+       "max": 3
+      },
+      {
+       "term": "c++",
+       "min": 1,
+       "max": 2
+      }
+     ],
+     "headings": [],
+     "questions": [],
+     "wordRange": [
+      0,
+      0
+     ],
+     "contentType": "Explainer"
+    },
+    "outline": {
+     "meta": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   },
+   "markdown": "## Only\n\nShort.",
+   "title": "How contract renewal reminders works",
+   "score": {
+    "total": 18,
+    "seo": 18,
+    "words": 2,
+    "headings": 1,
+    "paragraphs": 1,
+    "images": 0,
+    "ranges": {
+     "words": [
+      1000,
+      1700
+     ],
+     "headings": [
+      4,
+      6
+     ],
+     "paragraphs": [
+      6,
+      12
+     ],
+     "images": [
+      2,
+      5
+     ]
+    },
+    "terms": [
+     {
+      "term": "contract renewal",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     },
+     {
+      "term": "reminder",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     },
+     {
+      "term": "notice period",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     },
+     {
+      "term": "c++",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     }
+    ],
+    "keywordInTitle": true,
+    "keywordInHeadings": 0
+   }
+  },
+  {
+   "page": {
+    "keyword": "contract renewal reminders",
+    "research": {
+     "serp": [
+      {
+       "pos": 1,
+       "url": "https://s0.com/p",
+       "title": "T0",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 900,
+       "headings": 3,
+       "score": 60
+      },
+      {
+       "pos": 2,
+       "url": "https://s1.com/p",
+       "title": "T1",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 1037,
+       "headings": 4,
+       "score": 61
+      },
+      {
+       "pos": 3,
+       "url": "https://s2.com/p",
+       "title": "T2",
+       "readable": false,
+       "excluded": false,
+       "mine": false,
+       "words": 1174,
+       "headings": 5,
+       "score": 62
+      },
+      {
+       "pos": 4,
+       "url": "https://s3.com/p",
+       "title": "T3",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 1311,
+       "headings": 6,
+       "score": 63
+      },
+      {
+       "pos": 5,
+       "url": "https://s4.com/p",
+       "title": "T4",
+       "readable": true,
+       "excluded": true,
+       "mine": false,
+       "words": 1448,
+       "headings": 7,
+       "score": 64
+      },
+      {
+       "pos": 6,
+       "url": "https://s5.com/p",
+       "title": "T5",
+       "readable": true,
+       "excluded": false,
+       "mine": true,
+       "words": 1585,
+       "headings": 3,
+       "score": 65
+      },
+      {
+       "pos": 7,
+       "url": "https://s6.com/p",
+       "title": "T6",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 1722,
+       "headings": 4,
+       "score": 66
+      },
+      {
+       "pos": 8,
+       "url": "https://s7.com/p",
+       "title": "T7",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 1859,
+       "headings": 5,
+       "score": 67
+      }
+     ],
+     "terms": [
+      {
+       "term": "contract renewal",
+       "min": 2,
+       "max": 6
+      },
+      {
+       "term": "reminder",
+       "min": 3,
+       "max": 9
+      },
+      {
+       "term": "notice period",
+       "min": 1,
+       "max": 3
+      },
+      {
+       "term": "c++",
+       "min": 1,
+       "max": 2
+      }
+     ],
+     "headings": [],
+     "questions": [],
+     "wordRange": [
+      0,
+      0
+     ],
+     "contentType": "Explainer"
+    },
+    "outline": {
+     "meta": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   },
+   "markdown": "## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.",
+   "title": "How contract renewal reminders works",
+   "score": {
+    "total": 55,
+    "seo": 55,
+    "words": 216,
+    "headings": 9,
+    "paragraphs": 16,
+    "images": 0,
+    "ranges": {
+     "words": [
+      1000,
+      1700
+     ],
+     "headings": [
+      4,
+      6
+     ],
+     "paragraphs": [
+      6,
+      12
+     ],
+     "images": [
+      2,
+      5
+     ]
+    },
+    "terms": [
+     {
+      "term": "contract renewal",
+      "count": 12,
+      "min": 1,
+      "max": 2,
+      "state": "high"
+     },
+     {
+      "term": "reminder",
+      "count": 28,
+      "min": 1,
+      "max": 2,
+      "state": "high"
+     },
+     {
+      "term": "notice period",
+      "count": 8,
+      "min": 1,
+      "max": 2,
+      "state": "high"
+     },
+     {
+      "term": "c++",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     }
+    ],
+    "keywordInTitle": true,
+    "keywordInHeadings": 5
+   }
+  },
+  {
+   "page": {
+    "keyword": "Contract Renewals Software",
+    "research": {
+     "serp": [
+      {
+       "pos": 1,
+       "url": "https://s0.com/p",
+       "title": "T0",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 400,
+       "headings": 3,
+       "score": 60
+      },
+      {
+       "pos": 2,
+       "url": "https://s1.com/p",
+       "title": "T1",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 537,
+       "headings": 4,
+       "score": 61
+      },
+      {
+       "pos": 3,
+       "url": "https://s2.com/p",
+       "title": "T2",
+       "readable": false,
+       "excluded": false,
+       "mine": false,
+       "words": 674,
+       "headings": 5,
+       "score": 62
+      }
+     ],
+     "terms": [
+      {
+       "term": "contract renewal",
+       "min": 2,
+       "max": 6
+      },
+      {
+       "term": "reminder",
+       "min": 3,
+       "max": 9
+      },
+      {
+       "term": "notice period",
+       "min": 1,
+       "max": 3
+      },
+      {
+       "term": "c++",
+       "min": 1,
+       "max": 2
+      }
+     ],
+     "headings": [],
+     "questions": [],
+     "wordRange": [
+      0,
+      0
+     ],
+     "contentType": "Explainer"
+    },
+    "outline": {
+     "meta": "short"
+    }
+   },
+   "markdown": "## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.",
+   "title": "How Contract Renewals Software works",
+   "score": {
+    "total": 57,
+    "seo": 57,
+    "words": 54,
+    "headings": 3,
+    "paragraphs": 4,
+    "images": 0,
+    "ranges": {
+     "words": [
+      400,
+      500
+     ],
+     "headings": [
+      3,
+      5
+     ],
+     "paragraphs": [
+      3,
+      5
+     ],
+     "images": [
+      2,
+      5
+     ]
+    },
+    "terms": [
+     {
+      "term": "contract renewal",
+      "count": 3,
+      "min": 1,
+      "max": 2,
+      "state": "high"
+     },
+     {
+      "term": "reminder",
+      "count": 7,
+      "min": 1,
+      "max": 2,
+      "state": "high"
+     },
+     {
+      "term": "notice period",
+      "count": 2,
+      "min": 1,
+      "max": 2,
+      "state": "ok"
+     },
+     {
+      "term": "c++",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     }
+    ],
+    "keywordInTitle": true,
+    "keywordInHeadings": 1
+   }
+  },
+  {
+   "page": {
+    "keyword": "Contract Renewals Software",
+    "research": {
+     "serp": [
+      {
+       "pos": 1,
+       "url": "https://s0.com/p",
+       "title": "T0",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 400,
+       "headings": 3,
+       "score": 60
+      },
+      {
+       "pos": 2,
+       "url": "https://s1.com/p",
+       "title": "T1",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 537,
+       "headings": 4,
+       "score": 61
+      },
+      {
+       "pos": 3,
+       "url": "https://s2.com/p",
+       "title": "T2",
+       "readable": false,
+       "excluded": false,
+       "mine": false,
+       "words": 674,
+       "headings": 5,
+       "score": 62
+      }
+     ],
+     "terms": [
+      {
+       "term": "contract renewal",
+       "min": 2,
+       "max": 6
+      },
+      {
+       "term": "reminder",
+       "min": 3,
+       "max": 9
+      },
+      {
+       "term": "notice period",
+       "min": 1,
+       "max": 3
+      },
+      {
+       "term": "c++",
+       "min": 1,
+       "max": 2
+      }
+     ],
+     "headings": [],
+     "questions": [],
+     "wordRange": [
+      0,
+      0
+     ],
+     "contentType": "Explainer"
+    },
+    "outline": {
+     "meta": "short"
+    }
+   },
+   "markdown": "## Only\n\nShort.",
+   "title": "How Contract Renewals Software works",
+   "score": {
+    "total": 12,
+    "seo": 12,
+    "words": 2,
+    "headings": 1,
+    "paragraphs": 1,
+    "images": 0,
+    "ranges": {
+     "words": [
+      400,
+      500
+     ],
+     "headings": [
+      3,
+      5
+     ],
+     "paragraphs": [
+      3,
+      5
+     ],
+     "images": [
+      2,
+      5
+     ]
+    },
+    "terms": [
+     {
+      "term": "contract renewal",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     },
+     {
+      "term": "reminder",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     },
+     {
+      "term": "notice period",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     },
+     {
+      "term": "c++",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     }
+    ],
+    "keywordInTitle": true,
+    "keywordInHeadings": 0
+   }
+  },
+  {
+   "page": {
+    "keyword": "Contract Renewals Software",
+    "research": {
+     "serp": [
+      {
+       "pos": 1,
+       "url": "https://s0.com/p",
+       "title": "T0",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 400,
+       "headings": 3,
+       "score": 60
+      },
+      {
+       "pos": 2,
+       "url": "https://s1.com/p",
+       "title": "T1",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 537,
+       "headings": 4,
+       "score": 61
+      },
+      {
+       "pos": 3,
+       "url": "https://s2.com/p",
+       "title": "T2",
+       "readable": false,
+       "excluded": false,
+       "mine": false,
+       "words": 674,
+       "headings": 5,
+       "score": 62
+      }
+     ],
+     "terms": [
+      {
+       "term": "contract renewal",
+       "min": 2,
+       "max": 6
+      },
+      {
+       "term": "reminder",
+       "min": 3,
+       "max": 9
+      },
+      {
+       "term": "notice period",
+       "min": 1,
+       "max": 3
+      },
+      {
+       "term": "c++",
+       "min": 1,
+       "max": 2
+      }
+     ],
+     "headings": [],
+     "questions": [],
+     "wordRange": [
+      0,
+      0
+     ],
+     "contentType": "Explainer"
+    },
+    "outline": {
+     "meta": "short"
+    }
+   },
+   "markdown": "## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.",
+   "title": "How Contract Renewals Software works",
+   "score": {
+    "total": 47,
+    "seo": 47,
+    "words": 216,
+    "headings": 9,
+    "paragraphs": 16,
+    "images": 0,
+    "ranges": {
+     "words": [
+      400,
+      500
+     ],
+     "headings": [
+      3,
+      5
+     ],
+     "paragraphs": [
+      3,
+      5
+     ],
+     "images": [
+      2,
+      5
+     ]
+    },
+    "terms": [
+     {
+      "term": "contract renewal",
+      "count": 12,
+      "min": 1,
+      "max": 3,
+      "state": "high"
+     },
+     {
+      "term": "reminder",
+      "count": 28,
+      "min": 1,
+      "max": 4,
+      "state": "high"
+     },
+     {
+      "term": "notice period",
+      "count": 8,
+      "min": 1,
+      "max": 2,
+      "state": "high"
+     },
+     {
+      "term": "c++",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     }
+    ],
+    "keywordInTitle": true,
+    "keywordInHeadings": 1
+   }
+  },
+  {
+   "page": {
+    "keyword": "notice period",
+    "research": {
+     "serp": [],
+     "terms": [
+      {
+       "term": "contract renewal",
+       "min": 2,
+       "max": 6
+      },
+      {
+       "term": "reminder",
+       "min": 3,
+       "max": 9
+      },
+      {
+       "term": "notice period",
+       "min": 1,
+       "max": 3
+      },
+      {
+       "term": "c++",
+       "min": 1,
+       "max": 2
+      }
+     ],
+     "headings": [],
+     "questions": [],
+     "wordRange": [
+      0,
+      0
+     ],
+     "contentType": "Explainer"
+    },
+    "outline": null
+   },
+   "markdown": "## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.",
+   "title": "How notice period works",
+   "score": {
+    "total": 51,
+    "seo": 51,
+    "words": 54,
+    "headings": 3,
+    "paragraphs": 4,
+    "images": 0,
+    "ranges": {
+     "words": [
+      0,
+      0
+     ],
+     "headings": [
+      3,
+      5
+     ],
+     "paragraphs": [
+      9,
+      18
+     ],
+     "images": [
+      2,
+      4
+     ]
+    },
+    "terms": [
+     {
+      "term": "contract renewal",
+      "count": 3,
+      "min": 1,
+      "max": 2,
+      "state": "high"
+     },
+     {
+      "term": "reminder",
+      "count": 7,
+      "min": 1,
+      "max": 2,
+      "state": "high"
+     },
+     {
+      "term": "notice period",
+      "count": 2,
+      "min": 1,
+      "max": 2,
+      "state": "ok"
+     },
+     {
+      "term": "c++",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     }
+    ],
+    "keywordInTitle": true,
+    "keywordInHeadings": 0
+   }
+  },
+  {
+   "page": {
+    "keyword": "notice period",
+    "research": {
+     "serp": [],
+     "terms": [
+      {
+       "term": "contract renewal",
+       "min": 2,
+       "max": 6
+      },
+      {
+       "term": "reminder",
+       "min": 3,
+       "max": 9
+      },
+      {
+       "term": "notice period",
+       "min": 1,
+       "max": 3
+      },
+      {
+       "term": "c++",
+       "min": 1,
+       "max": 2
+      }
+     ],
+     "headings": [],
+     "questions": [],
+     "wordRange": [
+      0,
+      0
+     ],
+     "contentType": "Explainer"
+    },
+    "outline": null
+   },
+   "markdown": "## Only\n\nShort.",
+   "title": "How notice period works",
+   "score": {
+    "total": 12,
+    "seo": 12,
+    "words": 2,
+    "headings": 1,
+    "paragraphs": 1,
+    "images": 0,
+    "ranges": {
+     "words": [
+      0,
+      0
+     ],
+     "headings": [
+      3,
+      5
+     ],
+     "paragraphs": [
+      9,
+      18
+     ],
+     "images": [
+      2,
+      4
+     ]
+    },
+    "terms": [
+     {
+      "term": "contract renewal",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     },
+     {
+      "term": "reminder",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     },
+     {
+      "term": "notice period",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     },
+     {
+      "term": "c++",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     }
+    ],
+    "keywordInTitle": true,
+    "keywordInHeadings": 0
+   }
+  },
+  {
+   "page": {
+    "keyword": "notice period",
+    "research": {
+     "serp": [],
+     "terms": [
+      {
+       "term": "contract renewal",
+       "min": 2,
+       "max": 6
+      },
+      {
+       "term": "reminder",
+       "min": 3,
+       "max": 9
+      },
+      {
+       "term": "notice period",
+       "min": 1,
+       "max": 3
+      },
+      {
+       "term": "c++",
+       "min": 1,
+       "max": 2
+      }
+     ],
+     "headings": [],
+     "questions": [],
+     "wordRange": [
+      0,
+      0
+     ],
+     "contentType": "Explainer"
+    },
+    "outline": null
+   },
+   "markdown": "## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.",
+   "title": "How notice period works",
+   "score": {
+    "total": 40,
+    "seo": 40,
+    "words": 216,
+    "headings": 9,
+    "paragraphs": 16,
+    "images": 0,
+    "ranges": {
+     "words": [
+      0,
+      0
+     ],
+     "headings": [
+      3,
+      5
+     ],
+     "paragraphs": [
+      9,
+      18
+     ],
+     "images": [
+      2,
+      4
+     ]
+    },
+    "terms": [
+     {
+      "term": "contract renewal",
+      "count": 12,
+      "min": 1,
+      "max": 2,
+      "state": "high"
+     },
+     {
+      "term": "reminder",
+      "count": 28,
+      "min": 1,
+      "max": 2,
+      "state": "high"
+     },
+     {
+      "term": "notice period",
+      "count": 8,
+      "min": 1,
+      "max": 2,
+      "state": "high"
+     },
+     {
+      "term": "c++",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     }
+    ],
+    "keywordInTitle": true,
+    "keywordInHeadings": 0
+   }
+  },
+  {
+   "page": {
+    "keyword": "c++ reminders",
+    "research": {
+     "serp": [
+      {
+       "pos": 1,
+       "url": "https://s0.com/p",
+       "title": "T0",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 1500,
+       "headings": 3,
+       "score": 60
+      },
+      {
+       "pos": 2,
+       "url": "https://s1.com/p",
+       "title": "T1",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 1637,
+       "headings": 4,
+       "score": 61
+      },
+      {
+       "pos": 3,
+       "url": "https://s2.com/p",
+       "title": "T2",
+       "readable": false,
+       "excluded": false,
+       "mine": false,
+       "words": 1774,
+       "headings": 5,
+       "score": 62
+      },
+      {
+       "pos": 4,
+       "url": "https://s3.com/p",
+       "title": "T3",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 1911,
+       "headings": 6,
+       "score": 63
+      },
+      {
+       "pos": 5,
+       "url": "https://s4.com/p",
+       "title": "T4",
+       "readable": true,
+       "excluded": true,
+       "mine": false,
+       "words": 2048,
+       "headings": 7,
+       "score": 64
+      },
+      {
+       "pos": 6,
+       "url": "https://s5.com/p",
+       "title": "T5",
+       "readable": true,
+       "excluded": false,
+       "mine": true,
+       "words": 2185,
+       "headings": 3,
+       "score": 65
+      }
+     ],
+     "terms": [
+      {
+       "term": "contract renewal",
+       "min": 2,
+       "max": 6
+      },
+      {
+       "term": "reminder",
+       "min": 3,
+       "max": 9
+      },
+      {
+       "term": "notice period",
+       "min": 1,
+       "max": 3
+      },
+      {
+       "term": "c++",
+       "min": 1,
+       "max": 2
+      }
+     ],
+     "headings": [],
+     "questions": [],
+     "wordRange": [
+      0,
+      0
+     ],
+     "contentType": "Explainer"
+    }
+   },
+   "markdown": "## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.",
+   "title": "How c++ reminders works",
+   "score": {
+    "total": 57,
+    "seo": 57,
+    "words": 54,
+    "headings": 3,
+    "paragraphs": 4,
+    "images": 0,
+    "ranges": {
+     "words": [
+      1500,
+      1900
+     ],
+     "headings": [
+      3,
+      6
+     ],
+     "paragraphs": [
+      8,
+      15
+     ],
+     "images": [
+      2,
+      4
+     ]
+    },
+    "terms": [
+     {
+      "term": "contract renewal",
+      "count": 3,
+      "min": 1,
+      "max": 2,
+      "state": "high"
+     },
+     {
+      "term": "reminder",
+      "count": 7,
+      "min": 1,
+      "max": 2,
+      "state": "high"
+     },
+     {
+      "term": "notice period",
+      "count": 2,
+      "min": 1,
+      "max": 2,
+      "state": "ok"
+     },
+     {
+      "term": "c++",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     }
+    ],
+    "keywordInTitle": true,
+    "keywordInHeadings": 2
+   }
+  },
+  {
+   "page": {
+    "keyword": "c++ reminders",
+    "research": {
+     "serp": [
+      {
+       "pos": 1,
+       "url": "https://s0.com/p",
+       "title": "T0",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 1500,
+       "headings": 3,
+       "score": 60
+      },
+      {
+       "pos": 2,
+       "url": "https://s1.com/p",
+       "title": "T1",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 1637,
+       "headings": 4,
+       "score": 61
+      },
+      {
+       "pos": 3,
+       "url": "https://s2.com/p",
+       "title": "T2",
+       "readable": false,
+       "excluded": false,
+       "mine": false,
+       "words": 1774,
+       "headings": 5,
+       "score": 62
+      },
+      {
+       "pos": 4,
+       "url": "https://s3.com/p",
+       "title": "T3",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 1911,
+       "headings": 6,
+       "score": 63
+      },
+      {
+       "pos": 5,
+       "url": "https://s4.com/p",
+       "title": "T4",
+       "readable": true,
+       "excluded": true,
+       "mine": false,
+       "words": 2048,
+       "headings": 7,
+       "score": 64
+      },
+      {
+       "pos": 6,
+       "url": "https://s5.com/p",
+       "title": "T5",
+       "readable": true,
+       "excluded": false,
+       "mine": true,
+       "words": 2185,
+       "headings": 3,
+       "score": 65
+      }
+     ],
+     "terms": [
+      {
+       "term": "contract renewal",
+       "min": 2,
+       "max": 6
+      },
+      {
+       "term": "reminder",
+       "min": 3,
+       "max": 9
+      },
+      {
+       "term": "notice period",
+       "min": 1,
+       "max": 3
+      },
+      {
+       "term": "c++",
+       "min": 1,
+       "max": 2
+      }
+     ],
+     "headings": [],
+     "questions": [],
+     "wordRange": [
+      0,
+      0
+     ],
+     "contentType": "Explainer"
+    }
+   },
+   "markdown": "## Only\n\nShort.",
+   "title": "How c++ reminders works",
+   "score": {
+    "total": 12,
+    "seo": 12,
+    "words": 2,
+    "headings": 1,
+    "paragraphs": 1,
+    "images": 0,
+    "ranges": {
+     "words": [
+      1500,
+      1900
+     ],
+     "headings": [
+      3,
+      6
+     ],
+     "paragraphs": [
+      8,
+      15
+     ],
+     "images": [
+      2,
+      4
+     ]
+    },
+    "terms": [
+     {
+      "term": "contract renewal",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     },
+     {
+      "term": "reminder",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     },
+     {
+      "term": "notice period",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     },
+     {
+      "term": "c++",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     }
+    ],
+    "keywordInTitle": true,
+    "keywordInHeadings": 0
+   }
+  },
+  {
+   "page": {
+    "keyword": "c++ reminders",
+    "research": {
+     "serp": [
+      {
+       "pos": 1,
+       "url": "https://s0.com/p",
+       "title": "T0",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 1500,
+       "headings": 3,
+       "score": 60
+      },
+      {
+       "pos": 2,
+       "url": "https://s1.com/p",
+       "title": "T1",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 1637,
+       "headings": 4,
+       "score": 61
+      },
+      {
+       "pos": 3,
+       "url": "https://s2.com/p",
+       "title": "T2",
+       "readable": false,
+       "excluded": false,
+       "mine": false,
+       "words": 1774,
+       "headings": 5,
+       "score": 62
+      },
+      {
+       "pos": 4,
+       "url": "https://s3.com/p",
+       "title": "T3",
+       "readable": true,
+       "excluded": false,
+       "mine": false,
+       "words": 1911,
+       "headings": 6,
+       "score": 63
+      },
+      {
+       "pos": 5,
+       "url": "https://s4.com/p",
+       "title": "T4",
+       "readable": true,
+       "excluded": true,
+       "mine": false,
+       "words": 2048,
+       "headings": 7,
+       "score": 64
+      },
+      {
+       "pos": 6,
+       "url": "https://s5.com/p",
+       "title": "T5",
+       "readable": true,
+       "excluded": false,
+       "mine": true,
+       "words": 2185,
+       "headings": 3,
+       "score": 65
+      }
+     ],
+     "terms": [
+      {
+       "term": "contract renewal",
+       "min": 2,
+       "max": 6
+      },
+      {
+       "term": "reminder",
+       "min": 3,
+       "max": 9
+      },
+      {
+       "term": "notice period",
+       "min": 1,
+       "max": 3
+      },
+      {
+       "term": "c++",
+       "min": 1,
+       "max": 2
+      }
+     ],
+     "headings": [],
+     "questions": [],
+     "wordRange": [
+      0,
+      0
+     ],
+     "contentType": "Explainer"
+    }
+   },
+   "markdown": "## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.",
+   "title": "How c++ reminders works",
+   "score": {
+    "total": 48,
+    "seo": 48,
+    "words": 216,
+    "headings": 9,
+    "paragraphs": 16,
+    "images": 0,
+    "ranges": {
+     "words": [
+      1500,
+      1900
+     ],
+     "headings": [
+      3,
+      6
+     ],
+     "paragraphs": [
+      8,
+      15
+     ],
+     "images": [
+      2,
+      4
+     ]
+    },
+    "terms": [
+     {
+      "term": "contract renewal",
+      "count": 12,
+      "min": 1,
+      "max": 2,
+      "state": "high"
+     },
+     {
+      "term": "reminder",
+      "count": 28,
+      "min": 1,
+      "max": 2,
+      "state": "high"
+     },
+     {
+      "term": "notice period",
+      "count": 8,
+      "min": 1,
+      "max": 2,
+      "state": "high"
+     },
+     {
+      "term": "c++",
+      "count": 0,
+      "min": 1,
+      "max": 2,
+      "state": "missing"
+     }
+    ],
+    "keywordInTitle": true,
+    "keywordInHeadings": 5
+   }
+  },
+  {
+   "page": {
+    "keyword": "nothing",
+    "research": null
+   },
+   "markdown": "## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.",
+   "title": "How nothing works",
+   "score": null
+  },
+  {
+   "page": {
+    "keyword": "nothing",
+    "research": null
+   },
+   "markdown": "## Only\n\nShort.",
+   "title": "How nothing works",
+   "score": null
+  },
+  {
+   "page": {
+    "keyword": "nothing",
+    "research": null
+   },
+   "markdown": "## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.## Contract renewal reminders\n\nContract renewal reminders help you never miss a notice period. Reminders go out early.\n\n## How reminders work\n\nEach reminder lands before the notice period ends. Contract renewal is then easy.\n\n- one reminder\n- two reminders\n\n## Pricing\n\nPlain words here that are long enough to count as a paragraph for the structure check.",
+   "title": "How nothing works",
+   "score": null
+  }
+ ]
+}

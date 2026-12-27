@@ -1,0 +1,168 @@
+{
+ "since": "2026-12-20T00:00:00.000Z",
+ "cases": [
+  {
+   "answer": {
+    "status": "completed",
+    "output": {
+     "success": true,
+     "accounts": [
+      {
+       "company": {
+        "domain": "acme.com",
+        "name": "Acme"
+       },
+       "lastSeen": "2026-12-21T10:00:00Z",
+       "pageVisits": [
+        "/pricing",
+        {
+         "url": "https://acme-site.com/x"
+        },
+        {
+         "path": "demo"
+        },
+        ""
+       ]
+      },
+      {
+       "account": {
+        "website": "https://beta.io/about",
+        "companyName": "Beta"
+       },
+       "last_seen": "2026-12-21T11:00:00Z",
+       "pages": [
+        {
+         "page": "/blog"
+        }
+       ]
+      },
+      {
+       "domain": "old.com",
+       "lastSeen": "2026-12-01T00:00:00Z"
+      },
+      {
+       "company": {
+        "name": "No domain"
+       },
+       "lastSeen": "2026-12-21T00:00:00Z"
+      }
+     ]
+    }
+   },
+   "found": [
+    {
+     "domain": "acme.com",
+     "name": "Acme",
+     "at": "2026-12-21T10:00:00.000Z",
+     "pages": [
+      {
+       "url": "https://acme.com/pricing",
+       "at": "2026-12-21T10:00:00.000Z"
+      },
+      {
+       "url": "https://acme-site.com/x",
+       "at": "2026-12-21T10:00:00.000Z"
+      },
+      {
+       "url": "https://acme.com/demo",
+       "at": "2026-12-21T10:00:00.000Z"
+      }
+     ],
+     "visitorId": null
+    },
+    {
+     "domain": "https://beta.io/about",
+     "name": "Beta",
+     "at": "2026-12-21T11:00:00.000Z",
+     "pages": [
+      {
+       "url": "https://beta.io/blog",
+       "at": "2026-12-21T11:00:00.000Z"
+      }
+     ],
+     "visitorId": null
+    }
+   ]
+  },
+  {
+   "answer": {
+    "status": "done",
+    "output": {
+     "data": {
+      "accounts": [
+       {
+        "companyDomain": "gamma.dev",
+        "seenAt": "2026-12-22T09:30:00.000Z"
+       }
+      ]
+     }
+    }
+   },
+   "found": [
+    {
+     "domain": "gamma.dev",
+     "name": "",
+     "at": "2026-12-22T09:30:00.000Z",
+     "pages": [],
+     "visitorId": null
+    }
+   ]
+  },
+  {
+   "answer": {
+    "status": "done",
+    "output": [
+     {
+      "domain": "delta.co",
+      "Seen At": "2026-12-21"
+     }
+    ]
+   },
+   "found": [
+    {
+     "domain": "delta.co",
+     "name": "",
+     "at": "2026-12-21T00:00:00.000Z",
+     "pages": [],
+     "visitorId": null
+    }
+   ]
+  },
+  {
+   "answer": {
+    "status": "failed",
+    "output": {
+     "success": false,
+     "error": "Organization not found"
+    }
+   },
+   "error": "Warmly said: Organization not found",
+   "status": 422
+  },
+  {
+   "answer": {
+    "status": "completed",
+    "output": {
+     "success": false
+    }
+   },
+   "error": "Warmly said: the request failed",
+   "status": 422
+  },
+  {
+   "http": 401,
+   "error": "Warmly refused the key · check it and connect again",
+   "status": 401
+  },
+  {
+   "http": 429,
+   "error": "Warmly asked us to slow down · we'll try again at the next sync",
+   "status": 429
+  },
+  {
+   "http": 500,
+   "error": "Warmly answered 500 · we'll try again at the next sync",
+   "status": 502
+  }
+ ]
+}

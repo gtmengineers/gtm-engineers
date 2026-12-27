@@ -1,0 +1,24 @@
+Good morning, sources. Here are today's queries. Answer only what you know.
+
+=====
+QUERY: Legal ops leaders on AI contract review
+OUTLET: TechRadar Pro
+REPORTER: Priya Raman
+DEADLINE: November 6, 2026, 12:00 PM ET
+RESPOND TO: priya.raman@techradar.example
+DETAILS:
+I'm looking at how in-house teams use AI to review contracts. What worked, what didn't, and how much time it saved. Happy to do a 15-minute call.
+LOOKING FOR:
+- In-house counsel or legal ops leads at companies over 200 staff
+- Real numbers on time saved
+=====
+QUERY: Pet owners who travel with cats
+OUTLET: The Travel Desk
+REPORTER: Sam Cole
+DEADLINE: Nov 4, 5pm PT
+RESPOND TO: sam@traveldesk.example
+DETAILS:
+Tell me your best tip for flying with a cat.
+=====
+
+Thanks for being a source. Unsubscribe any time.

@@ -1,0 +1,1298 @@
+{
+ "split": [
+  {
+   "text": "Legal ops at mid-market companies, procurement heads at big enterprises in the US and UK, and founders of small startups",
+   "country": "",
+   "out": [
+    {
+     "name": "Legal ops at mid-market companies",
+     "titles": [
+      "Legal ops"
+     ],
+     "employees_min": 201,
+     "employees_max": 1000
+    },
+    {
+     "name": "Procurement heads at big enterprises in the US and UK",
+     "titles": [
+      "Procurement heads"
+     ],
+     "employees_min": 1001,
+     "employees_max": 1000000,
+     "countries": [
+      "United States",
+      "United Kingdom"
+     ]
+    },
+    {
+     "name": "Founders of small startups",
+     "titles": [
+      "Founders"
+     ],
+     "employees_min": 11,
+     "employees_max": 50
+    }
+   ]
+  },
+  {
+   "text": "Legal ops at mid-market companies, procurement heads at big enterprises in the US and UK, and founders of small startups",
+   "country": "United States",
+   "out": [
+    {
+     "name": "Legal ops at mid-market companies",
+     "titles": [
+      "Legal ops"
+     ],
+     "employees_min": 201,
+     "employees_max": 1000,
+     "countries": [
+      "United States"
+     ]
+    },
+    {
+     "name": "Procurement heads at big enterprises in the US and UK",
+     "titles": [
+      "Procurement heads"
+     ],
+     "employees_min": 1001,
+     "employees_max": 1000000,
+     "countries": [
+      "United States",
+      "United Kingdom"
+     ]
+    },
+    {
+     "name": "Founders of small startups",
+     "titles": [
+      "Founders"
+     ],
+     "employees_min": 11,
+     "employees_max": 50,
+     "countries": [
+      "United States"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Legal ops at mid-market companies, procurement heads at big enterprises in the US and UK, and founders of small startups",
+   "country": "Global",
+   "out": [
+    {
+     "name": "Legal ops at mid-market companies",
+     "titles": [
+      "Legal ops"
+     ],
+     "employees_min": 201,
+     "employees_max": 1000
+    },
+    {
+     "name": "Procurement heads at big enterprises in the US and UK",
+     "titles": [
+      "Procurement heads"
+     ],
+     "employees_min": 1001,
+     "employees_max": 1000000,
+     "countries": [
+      "United States",
+      "United Kingdom"
+     ]
+    },
+    {
+     "name": "Founders of small startups",
+     "titles": [
+      "Founders"
+     ],
+     "employees_min": 11,
+     "employees_max": 50
+    }
+   ]
+  },
+  {
+   "text": "Legal ops at mid-market companies, procurement heads at big enterprises in the US and UK, and founders of small startups",
+   "country": "worldwide only",
+   "out": [
+    {
+     "name": "Legal ops at mid-market companies",
+     "titles": [
+      "Legal ops"
+     ],
+     "employees_min": 201,
+     "employees_max": 1000
+    },
+    {
+     "name": "Procurement heads at big enterprises in the US and UK",
+     "titles": [
+      "Procurement heads"
+     ],
+     "employees_min": 1001,
+     "employees_max": 1000000,
+     "countries": [
+      "United States",
+      "United Kingdom"
+     ]
+    },
+    {
+     "name": "Founders of small startups",
+     "titles": [
+      "Founders"
+     ],
+     "employees_min": 11,
+     "employees_max": 50
+    }
+   ]
+  },
+  {
+   "text": "Founders and legal ops at B2B companies",
+   "country": "",
+   "out": [
+    {
+     "name": "Founders and legal ops at B2B companies",
+     "titles": [
+      "Founders",
+      "Legal ops"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Founders and legal ops at B2B companies",
+   "country": "United States",
+   "out": [
+    {
+     "name": "Founders and legal ops at B2B companies",
+     "titles": [
+      "Founders",
+      "Legal ops"
+     ],
+     "countries": [
+      "United States"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Founders and legal ops at B2B companies",
+   "country": "Global",
+   "out": [
+    {
+     "name": "Founders and legal ops at B2B companies",
+     "titles": [
+      "Founders",
+      "Legal ops"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Founders and legal ops at B2B companies",
+   "country": "worldwide only",
+   "out": [
+    {
+     "name": "Founders and legal ops at B2B companies",
+     "titles": [
+      "Founders",
+      "Legal ops"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "We sell to heads of IT at software companies, 50-500 people, in the US",
+   "country": "",
+   "out": [
+    {
+     "name": "Heads of IT at software companies, 50-500 people, in the US",
+     "titles": [
+      "Heads of IT"
+     ],
+     "employees_min": 50,
+     "employees_max": 500,
+     "countries": [
+      "United States"
+     ],
+     "industries": [
+      "Software"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "We sell to heads of IT at software companies, 50-500 people, in the US",
+   "country": "United States",
+   "out": [
+    {
+     "name": "Heads of IT at software companies, 50-500 people, in the US",
+     "titles": [
+      "Heads of IT"
+     ],
+     "employees_min": 50,
+     "employees_max": 500,
+     "countries": [
+      "United States"
+     ],
+     "industries": [
+      "Software"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "We sell to heads of IT at software companies, 50-500 people, in the US",
+   "country": "Global",
+   "out": [
+    {
+     "name": "Heads of IT at software companies, 50-500 people, in the US",
+     "titles": [
+      "Heads of IT"
+     ],
+     "employees_min": 50,
+     "employees_max": 500,
+     "countries": [
+      "United States"
+     ],
+     "industries": [
+      "Software"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "We sell to heads of IT at software companies, 50-500 people, in the US",
+   "country": "worldwide only",
+   "out": [
+    {
+     "name": "Heads of IT at software companies, 50-500 people, in the US",
+     "titles": [
+      "Heads of IT"
+     ],
+     "employees_min": 50,
+     "employees_max": 500,
+     "countries": [
+      "United States"
+     ],
+     "industries": [
+      "Software"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Our customers are mostly CFOs and controllers at manufacturing firms with 200+ employees",
+   "country": "",
+   "out": [
+    {
+     "name": "CFOs and controllers at manufacturing firms with 200+ employees",
+     "titles": [
+      "CFOs",
+      "Controllers"
+     ],
+     "employees_min": 200,
+     "employees_max": 1000000,
+     "industries": [
+      "Manufacturing"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Our customers are mostly CFOs and controllers at manufacturing firms with 200+ employees",
+   "country": "United States",
+   "out": [
+    {
+     "name": "CFOs and controllers at manufacturing firms with 200+ employees",
+     "titles": [
+      "CFOs",
+      "Controllers"
+     ],
+     "employees_min": 200,
+     "employees_max": 1000000,
+     "countries": [
+      "United States"
+     ],
+     "industries": [
+      "Manufacturing"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Our customers are mostly CFOs and controllers at manufacturing firms with 200+ employees",
+   "country": "Global",
+   "out": [
+    {
+     "name": "CFOs and controllers at manufacturing firms with 200+ employees",
+     "titles": [
+      "CFOs",
+      "Controllers"
+     ],
+     "employees_min": 200,
+     "employees_max": 1000000,
+     "industries": [
+      "Manufacturing"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Our customers are mostly CFOs and controllers at manufacturing firms with 200+ employees",
+   "country": "worldwide only",
+   "out": [
+    {
+     "name": "CFOs and controllers at manufacturing firms with 200+ employees",
+     "titles": [
+      "CFOs",
+      "Controllers"
+     ],
+     "employees_min": 200,
+     "employees_max": 1000000,
+     "industries": [
+      "Manufacturing"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "VPs of sales; marketing leaders at SaaS companies in Canada",
+   "country": "",
+   "out": [
+    {
+     "name": "VPs of sales and marketing leaders at SaaS companies in Canada",
+     "titles": [
+      "VPs of sales",
+      "Marketing leaders"
+     ],
+     "countries": [
+      "Canada"
+     ],
+     "industries": [
+      "Software"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "VPs of sales; marketing leaders at SaaS companies in Canada",
+   "country": "United States",
+   "out": [
+    {
+     "name": "VPs of sales and marketing leaders at SaaS companies in Canada",
+     "titles": [
+      "VPs of sales",
+      "Marketing leaders"
+     ],
+     "countries": [
+      "Canada"
+     ],
+     "industries": [
+      "Software"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "VPs of sales; marketing leaders at SaaS companies in Canada",
+   "country": "Global",
+   "out": [
+    {
+     "name": "VPs of sales and marketing leaders at SaaS companies in Canada",
+     "titles": [
+      "VPs of sales",
+      "Marketing leaders"
+     ],
+     "countries": [
+      "Canada"
+     ],
+     "industries": [
+      "Software"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "VPs of sales; marketing leaders at SaaS companies in Canada",
+   "country": "worldwide only",
+   "out": [
+    {
+     "name": "VPs of sales and marketing leaders at SaaS companies in Canada",
+     "titles": [
+      "VPs of sales",
+      "Marketing leaders"
+     ],
+     "countries": [
+      "Canada"
+     ],
+     "industries": [
+      "Software"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Heads of IT",
+   "country": "",
+   "out": [
+    {
+     "name": "Heads of IT",
+     "titles": [
+      "Heads of IT"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Heads of IT",
+   "country": "United States",
+   "out": [
+    {
+     "name": "Heads of IT",
+     "titles": [
+      "Heads of IT"
+     ],
+     "countries": [
+      "United States"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Heads of IT",
+   "country": "Global",
+   "out": [
+    {
+     "name": "Heads of IT",
+     "titles": [
+      "Heads of IT"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Heads of IT",
+   "country": "worldwide only",
+   "out": [
+    {
+     "name": "Heads of IT",
+     "titles": [
+      "Heads of IT"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Operations managers at logistics companies over 1,000 employees in Germany and France",
+   "country": "",
+   "out": [
+    {
+     "name": "Operations managers at logistics companies over 1000 employees in Germany and Fr",
+     "titles": [
+      "Operations managers"
+     ],
+     "employees_min": 1000,
+     "employees_max": 1000000,
+     "countries": [
+      "Germany",
+      "France"
+     ],
+     "industries": [
+      "Transportation and Logistics"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Operations managers at logistics companies over 1,000 employees in Germany and France",
+   "country": "United States",
+   "out": [
+    {
+     "name": "Operations managers at logistics companies over 1000 employees in Germany and Fr",
+     "titles": [
+      "Operations managers"
+     ],
+     "employees_min": 1000,
+     "employees_max": 1000000,
+     "countries": [
+      "Germany",
+      "France"
+     ],
+     "industries": [
+      "Transportation and Logistics"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Operations managers at logistics companies over 1,000 employees in Germany and France",
+   "country": "Global",
+   "out": [
+    {
+     "name": "Operations managers at logistics companies over 1000 employees in Germany and Fr",
+     "titles": [
+      "Operations managers"
+     ],
+     "employees_min": 1000,
+     "employees_max": 1000000,
+     "countries": [
+      "Germany",
+      "France"
+     ],
+     "industries": [
+      "Transportation and Logistics"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Operations managers at logistics companies over 1,000 employees in Germany and France",
+   "country": "worldwide only",
+   "out": [
+    {
+     "name": "Operations managers at logistics companies over 1000 employees in Germany and Fr",
+     "titles": [
+      "Operations managers"
+     ],
+     "employees_min": 1000,
+     "employees_max": 1000000,
+     "countries": [
+      "Germany",
+      "France"
+     ],
+     "industries": [
+      "Transportation and Logistics"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "procurement at enterprise insurance firms, also HR teams at hospitals in India",
+   "country": "",
+   "out": [
+    {
+     "name": "Procurement at enterprise insurance firms",
+     "titles": [
+      "Procurement"
+     ],
+     "employees_min": 1001,
+     "employees_max": 1000000,
+     "industries": [
+      "Insurance"
+     ]
+    },
+    {
+     "name": "HR teams at hospitals in India",
+     "titles": [
+      "HR teams"
+     ],
+     "countries": [
+      "India"
+     ],
+     "industries": [
+      "Health and Pharmaceuticals"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "procurement at enterprise insurance firms, also HR teams at hospitals in India",
+   "country": "United States",
+   "out": [
+    {
+     "name": "Procurement at enterprise insurance firms",
+     "titles": [
+      "Procurement"
+     ],
+     "employees_min": 1001,
+     "employees_max": 1000000,
+     "countries": [
+      "United States"
+     ],
+     "industries": [
+      "Insurance"
+     ]
+    },
+    {
+     "name": "HR teams at hospitals in India",
+     "titles": [
+      "HR teams"
+     ],
+     "countries": [
+      "India"
+     ],
+     "industries": [
+      "Health and Pharmaceuticals"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "procurement at enterprise insurance firms, also HR teams at hospitals in India",
+   "country": "Global",
+   "out": [
+    {
+     "name": "Procurement at enterprise insurance firms",
+     "titles": [
+      "Procurement"
+     ],
+     "employees_min": 1001,
+     "employees_max": 1000000,
+     "industries": [
+      "Insurance"
+     ]
+    },
+    {
+     "name": "HR teams at hospitals in India",
+     "titles": [
+      "HR teams"
+     ],
+     "countries": [
+      "India"
+     ],
+     "industries": [
+      "Health and Pharmaceuticals"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "procurement at enterprise insurance firms, also HR teams at hospitals in India",
+   "country": "worldwide only",
+   "out": [
+    {
+     "name": "Procurement at enterprise insurance firms",
+     "titles": [
+      "Procurement"
+     ],
+     "employees_min": 1001,
+     "employees_max": 1000000,
+     "industries": [
+      "Insurance"
+     ]
+    },
+    {
+     "name": "HR teams at hospitals in India",
+     "titles": [
+      "HR teams"
+     ],
+     "countries": [
+      "India"
+     ],
+     "industries": [
+      "Health and Pharmaceuticals"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Mainly CTOs at fintech startups in Singapore, plus product managers at agencies",
+   "country": "",
+   "out": [
+    {
+     "name": "CTOs at fintech startups in Singapore",
+     "titles": [
+      "CTOs"
+     ],
+     "employees_min": 11,
+     "employees_max": 50,
+     "countries": [
+      "Singapore"
+     ],
+     "industries": [
+      "Finance and Banking"
+     ]
+    },
+    {
+     "name": "Product managers at agencies",
+     "titles": [
+      "Product managers"
+     ],
+     "industries": [
+      "Marketing & Advertising"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Mainly CTOs at fintech startups in Singapore, plus product managers at agencies",
+   "country": "United States",
+   "out": [
+    {
+     "name": "CTOs at fintech startups in Singapore",
+     "titles": [
+      "CTOs"
+     ],
+     "employees_min": 11,
+     "employees_max": 50,
+     "countries": [
+      "Singapore"
+     ],
+     "industries": [
+      "Finance and Banking"
+     ]
+    },
+    {
+     "name": "Product managers at agencies",
+     "titles": [
+      "Product managers"
+     ],
+     "countries": [
+      "United States"
+     ],
+     "industries": [
+      "Marketing & Advertising"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Mainly CTOs at fintech startups in Singapore, plus product managers at agencies",
+   "country": "Global",
+   "out": [
+    {
+     "name": "CTOs at fintech startups in Singapore",
+     "titles": [
+      "CTOs"
+     ],
+     "employees_min": 11,
+     "employees_max": 50,
+     "countries": [
+      "Singapore"
+     ],
+     "industries": [
+      "Finance and Banking"
+     ]
+    },
+    {
+     "name": "Product managers at agencies",
+     "titles": [
+      "Product managers"
+     ],
+     "industries": [
+      "Marketing & Advertising"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Mainly CTOs at fintech startups in Singapore, plus product managers at agencies",
+   "country": "worldwide only",
+   "out": [
+    {
+     "name": "CTOs at fintech startups in Singapore",
+     "titles": [
+      "CTOs"
+     ],
+     "employees_min": 11,
+     "employees_max": 50,
+     "countries": [
+      "Singapore"
+     ],
+     "industries": [
+      "Finance and Banking"
+     ]
+    },
+    {
+     "name": "Product managers at agencies",
+     "titles": [
+      "Product managers"
+     ],
+     "industries": [
+      "Marketing & Advertising"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Attorneys / paralegals at law firms 10-50 staff, the USA",
+   "country": "",
+   "out": [
+    {
+     "name": "Attorneys / paralegals at law firms 10-50 staff, the USA",
+     "titles": [
+      "Attorneys",
+      "Paralegals"
+     ],
+     "employees_min": 10,
+     "employees_max": 50,
+     "countries": [
+      "United States"
+     ],
+     "industries": [
+      "Legal services"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Attorneys / paralegals at law firms 10-50 staff, the USA",
+   "country": "United States",
+   "out": [
+    {
+     "name": "Attorneys / paralegals at law firms 10-50 staff, the USA",
+     "titles": [
+      "Attorneys",
+      "Paralegals"
+     ],
+     "employees_min": 10,
+     "employees_max": 50,
+     "countries": [
+      "United States"
+     ],
+     "industries": [
+      "Legal services"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Attorneys / paralegals at law firms 10-50 staff, the USA",
+   "country": "Global",
+   "out": [
+    {
+     "name": "Attorneys / paralegals at law firms 10-50 staff, the USA",
+     "titles": [
+      "Attorneys",
+      "Paralegals"
+     ],
+     "employees_min": 10,
+     "employees_max": 50,
+     "countries": [
+      "United States"
+     ],
+     "industries": [
+      "Legal services"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Attorneys / paralegals at law firms 10-50 staff, the USA",
+   "country": "worldwide only",
+   "out": [
+    {
+     "name": "Attorneys / paralegals at law firms 10-50 staff, the USA",
+     "titles": [
+      "Attorneys",
+      "Paralegals"
+     ],
+     "employees_min": 10,
+     "employees_max": 50,
+     "countries": [
+      "United States"
+     ],
+     "industries": [
+      "Legal services"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Owners of restaurants and hotels in Australia & New Zealand",
+   "country": "",
+   "out": [
+    {
+     "name": "Owners of restaurants and hotels in Australia and New Zealand",
+     "titles": [
+      "Owners of restaurants",
+      "Hotels"
+     ],
+     "countries": [
+      "Australia",
+      "New Zealand"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Owners of restaurants and hotels in Australia & New Zealand",
+   "country": "United States",
+   "out": [
+    {
+     "name": "Owners of restaurants and hotels in Australia and New Zealand",
+     "titles": [
+      "Owners of restaurants",
+      "Hotels"
+     ],
+     "countries": [
+      "Australia",
+      "New Zealand"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Owners of restaurants and hotels in Australia & New Zealand",
+   "country": "Global",
+   "out": [
+    {
+     "name": "Owners of restaurants and hotels in Australia and New Zealand",
+     "titles": [
+      "Owners of restaurants",
+      "Hotels"
+     ],
+     "countries": [
+      "Australia",
+      "New Zealand"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Owners of restaurants and hotels in Australia & New Zealand",
+   "country": "worldwide only",
+   "out": [
+    {
+     "name": "Owners of restaurants and hotels in Australia and New Zealand",
+     "titles": [
+      "Owners of restaurants",
+      "Hotels"
+     ],
+     "countries": [
+      "Australia",
+      "New Zealand"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "  ",
+   "country": "",
+   "out": []
+  },
+  {
+   "text": "  ",
+   "country": "United States",
+   "out": []
+  },
+  {
+   "text": "  ",
+   "country": "Global",
+   "out": []
+  },
+  {
+   "text": "  ",
+   "country": "worldwide only",
+   "out": []
+  },
+  {
+   "text": "Sales teams",
+   "country": "",
+   "out": [
+    {
+     "name": "Sales teams",
+     "titles": [
+      "Sales teams"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Sales teams",
+   "country": "United States",
+   "out": [
+    {
+     "name": "Sales teams",
+     "titles": [
+      "Sales teams"
+     ],
+     "countries": [
+      "United States"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Sales teams",
+   "country": "Global",
+   "out": [
+    {
+     "name": "Sales teams",
+     "titles": [
+      "Sales teams"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Sales teams",
+   "country": "worldwide only",
+   "out": [
+    {
+     "name": "Sales teams",
+     "titles": [
+      "Sales teams"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Directors at 2k-10k person enterprises in the UAE; IT admins at schools",
+   "country": "",
+   "out": [
+    {
+     "name": "Directors at 2k-10k person enterprises in the UAE",
+     "titles": [
+      "Directors"
+     ],
+     "employees_min": 2000,
+     "employees_max": 10000,
+     "countries": [
+      "United Arab Emirates"
+     ]
+    },
+    {
+     "name": "IT admins at schools",
+     "titles": [
+      "IT admins"
+     ],
+     "industries": [
+      "Education"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Directors at 2k-10k person enterprises in the UAE; IT admins at schools",
+   "country": "United States",
+   "out": [
+    {
+     "name": "Directors at 2k-10k person enterprises in the UAE",
+     "titles": [
+      "Directors"
+     ],
+     "employees_min": 2000,
+     "employees_max": 10000,
+     "countries": [
+      "United Arab Emirates"
+     ]
+    },
+    {
+     "name": "IT admins at schools",
+     "titles": [
+      "IT admins"
+     ],
+     "countries": [
+      "United States"
+     ],
+     "industries": [
+      "Education"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Directors at 2k-10k person enterprises in the UAE; IT admins at schools",
+   "country": "Global",
+   "out": [
+    {
+     "name": "Directors at 2k-10k person enterprises in the UAE",
+     "titles": [
+      "Directors"
+     ],
+     "employees_min": 2000,
+     "employees_max": 10000,
+     "countries": [
+      "United Arab Emirates"
+     ]
+    },
+    {
+     "name": "IT admins at schools",
+     "titles": [
+      "IT admins"
+     ],
+     "industries": [
+      "Education"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Directors at 2k-10k person enterprises in the UAE; IT admins at schools",
+   "country": "worldwide only",
+   "out": [
+    {
+     "name": "Directors at 2k-10k person enterprises in the UAE",
+     "titles": [
+      "Directors"
+     ],
+     "employees_min": 2000,
+     "employees_max": 10000,
+     "countries": [
+      "United Arab Emirates"
+     ]
+    },
+    {
+     "name": "IT admins at schools",
+     "titles": [
+      "IT admins"
+     ],
+     "industries": [
+      "Education"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Growth marketers at early-stage B2C companies in Brazil, Mexico",
+   "country": "",
+   "out": [
+    {
+     "name": "Growth marketers at early-stage B2C companies in Brazil, Mexico",
+     "titles": [
+      "Growth marketers"
+     ],
+     "employees_min": 11,
+     "employees_max": 50,
+     "countries": [
+      "Mexico",
+      "Brazil"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Growth marketers at early-stage B2C companies in Brazil, Mexico",
+   "country": "United States",
+   "out": [
+    {
+     "name": "Growth marketers at early-stage B2C companies in Brazil, Mexico",
+     "titles": [
+      "Growth marketers"
+     ],
+     "employees_min": 11,
+     "employees_max": 50,
+     "countries": [
+      "Mexico",
+      "Brazil"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Growth marketers at early-stage B2C companies in Brazil, Mexico",
+   "country": "Global",
+   "out": [
+    {
+     "name": "Growth marketers at early-stage B2C companies in Brazil, Mexico",
+     "titles": [
+      "Growth marketers"
+     ],
+     "employees_min": 11,
+     "employees_max": 50,
+     "countries": [
+      "Mexico",
+      "Brazil"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Growth marketers at early-stage B2C companies in Brazil, Mexico",
+   "country": "worldwide only",
+   "out": [
+    {
+     "name": "Growth marketers at early-stage B2C companies in Brazil, Mexico",
+     "titles": [
+      "Growth marketers"
+     ],
+     "employees_min": 11,
+     "employees_max": 50,
+     "countries": [
+      "Mexico",
+      "Brazil"
+     ]
+    }
+   ]
+  }
+ ],
+ "onboarding": [
+  {
+   "in": {
+    "buyers": "Founders and legal ops at B2B companies",
+    "offerings": [
+     "Contract review",
+     {
+      "name": "Clause library"
+     },
+     "  ",
+     "Renewals",
+     "Fourth"
+    ],
+    "country": "United States"
+   },
+   "out": [
+    {
+     "name": "Founders and legal ops at B2B companies",
+     "fields": {
+      "offer": "Contract review, Clause library, Renewals",
+      "titles": [
+       "Founders",
+       "Legal ops"
+      ],
+      "countries": [
+       "United States"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "in": {
+    "buyers": "  CFOs   at banks ",
+    "pitch": " We make close faster. "
+   },
+   "out": [
+    {
+     "name": "CFOs at banks",
+     "fields": {
+      "offer": "We make close faster.",
+      "titles": [
+       "CFOs"
+      ],
+      "industries": [
+       "Finance and Banking"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "in": {
+    "buyers": "",
+    "offerings": [
+     "x"
+    ]
+   },
+   "out": []
+  },
+  {
+   "in": {
+    "buyers": "Legal ops at mid-market companies, founders of small startups",
+    "offerings": [],
+    "pitch": 3,
+    "country": "Global"
+   },
+   "out": [
+    {
+     "name": "Legal ops at mid-market companies",
+     "fields": {
+      "titles": [
+       "Legal ops"
+      ],
+      "employees_min": 201,
+      "employees_max": 1000
+     }
+    },
+    {
+     "name": "Founders of small startups",
+     "fields": {
+      "titles": [
+       "Founders"
+      ],
+      "employees_min": 11,
+      "employees_max": 50
+     }
+    }
+   ]
+  }
+ ]
+}

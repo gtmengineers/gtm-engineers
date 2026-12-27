@@ -1,0 +1,753 @@
+{
+ "me": [
+  {
+   "in": {
+    "sub": "abc123",
+    "name": "Ana Diaz",
+    "picture": "https://media.licdn.com/a.jpg",
+    "email": "ana@fernway.com"
+   },
+   "out": {
+    "urn": "urn:li:person:abc123",
+    "name": "Ana Diaz",
+    "photo": "https://media.licdn.com/a.jpg",
+    "email": "ana@fernway.com"
+   }
+  },
+  {
+   "in": {
+    "data": {
+     "sub": "x9",
+     "given_name": "Bo",
+     "family_name": "Li",
+     "picture": "http://insecure/p.jpg"
+    }
+   },
+   "out": {
+    "urn": "urn:li:person:x9",
+    "name": "Bo Li"
+   }
+  },
+  {
+   "in": {
+    "response_data": {
+     "localizedFirstName": {
+      "localized": {
+       "en_US": "Cy"
+      }
+     },
+     "lastName": "Ng",
+     "vanityName": "cy ng",
+     "id": "urn:li:person:Q1"
+    }
+   },
+   "out": {
+    "urn": "urn:li:person:Q1",
+    "name": "Cy Ng",
+    "url": "https://www.linkedin.com/in/cy%20ng"
+   }
+  },
+  {
+   "in": {
+    "data": null,
+    "name": "  ",
+    "author_id": "",
+    "profile": "see urn:li:person:Zed-9 here"
+   },
+   "out": {
+    "urn": "urn:li:person:Zed-9",
+    "name": "LinkedIn member"
+   }
+  },
+  {
+   "in": {
+    "profilePicture": {
+     "displayImage~": {
+      "elements": [
+       {
+        "identifiers": [
+         {
+          "identifier": "https://x/1"
+         }
+        ]
+       },
+       {
+        "identifiers": [
+         {
+          "identifier": "https://x/2"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "person_id": 77,
+    "public_profile_url": "https://www.linkedin.com/in/me"
+   },
+   "out": {
+    "urn": null,
+    "name": "LinkedIn member",
+    "photo": "https://x/2",
+    "url": "https://www.linkedin.com/in/me"
+   }
+  },
+  {
+   "in": null,
+   "out": {
+    "urn": null,
+    "name": "LinkedIn member"
+   }
+  },
+  {
+   "in": "text",
+   "out": {
+    "urn": null,
+    "name": "LinkedIn member"
+   }
+  },
+  {
+   "in": [],
+   "out": {
+    "urn": null,
+    "name": "LinkedIn member"
+   }
+  },
+  {
+   "in": {
+    "response_dict": {
+     "firstName": {
+      "localized": {}
+     },
+     "sub": "s"
+    }
+   },
+   "out": {
+    "urn": "urn:li:person:s",
+    "name": "LinkedIn member"
+   }
+  }
+ ],
+ "orgs": [
+  {
+   "in": {
+    "organization": "urn:li:organization:123",
+    "organization_details": {
+     "localizedName": "Fernway",
+     "vanityName": "fernway",
+     "logo_url": "https://l/1.png"
+    }
+   },
+   "out": {
+    "urn": "urn:li:organization:123",
+    "name": "Fernway",
+    "url": "https://www.linkedin.com/company/fernway",
+    "logo": "https://l/1.png"
+   }
+  },
+  {
+   "in": {
+    "data": {
+     "organizationUrn": "urn:li:organization:9",
+     "organization~": {
+      "name": {
+       "localized": {
+        "en_US": "Nine Inc"
+       }
+      }
+     }
+    }
+   },
+   "out": {
+    "urn": "urn:li:organization:9",
+    "name": "Nine Inc"
+   }
+  },
+  {
+   "in": {
+    "organization": "urn:li:organization:abc"
+   },
+   "out": null
+  },
+  {
+   "in": {
+    "some": {
+     "deep": "urn:li:organization:55"
+    },
+    "localizedName": "Deep Co"
+   },
+   "out": {
+    "urn": "urn:li:organization:55",
+    "name": "Deep Co"
+   }
+  },
+  {
+   "in": {
+    "organization": "urn:li:organization:7",
+    "details": {
+     "name": "Plain",
+     "logoUrl": "http://no"
+    },
+    "vanityName": "a/b"
+   },
+   "out": {
+    "urn": "urn:li:organization:7",
+    "name": "Plain",
+    "url": "https://www.linkedin.com/company/a%2Fb"
+   }
+  },
+  {
+   "in": {},
+   "out": null
+  },
+  {
+   "in": null,
+   "out": null
+  }
+ ],
+ "readers": [
+  {
+   "tool": "github",
+   "run": {
+    "GITHUB_GET_THE_AUTHENTICATED_USER": {
+     "login": "ana"
+    },
+    "GITHUB_LIST_ORGANIZATIONS_FOR_THE_AUTHENTICATED_USER": {
+     "data": [
+      {
+       "login": "fernway"
+      },
+      {
+       "login": "acme"
+      }
+     ]
+    }
+   },
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": {
+     "label": "Connected as ana (2 organisations)",
+     "hover": "Organizations: fernway, acme"
+    }
+   }
+  },
+  {
+   "tool": "github",
+   "run": {
+    "GITHUB_GET_THE_AUTHENTICATED_USER": {
+     "data": {
+      "login": "bo"
+     }
+    },
+    "GITHUB_LIST_ORGANIZATIONS_FOR_THE_AUTHENTICATED_USER": [
+     {
+      "login": "one"
+     }
+    ]
+   },
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": {
+     "label": "Connected as bo (1 organisation)",
+     "hover": "Organizations: one"
+    }
+   }
+  },
+  {
+   "tool": "github",
+   "run": {
+    "GITHUB_GET_THE_AUTHENTICATED_USER": {
+     "name": "x"
+    }
+   },
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": null
+   }
+  },
+  {
+   "tool": "github",
+   "run": {},
+   "ask": "THROW",
+   "got": {
+    "ok": false
+   }
+  },
+  {
+   "tool": "github",
+   "run": {
+    "GITHUB_GET_THE_AUTHENTICATED_USER": {
+     "login": "c"
+    },
+    "GITHUB_LIST_ORGANIZATIONS_FOR_THE_AUTHENTICATED_USER": [
+     {
+      "login": "o0"
+     },
+     {
+      "login": "o1"
+     },
+     {
+      "login": "o2"
+     },
+     {
+      "login": "o3"
+     },
+     {
+      "login": "o4"
+     },
+     {
+      "login": "o5"
+     },
+     {
+      "login": "o6"
+     },
+     {
+      "login": "o7"
+     },
+     {
+      "login": "o8"
+     },
+     {
+      "login": "o9"
+     },
+     {
+      "login": "o10"
+     },
+     {
+      "login": "o11"
+     },
+     {
+      "login": "o12"
+     },
+     {
+      "login": "o13"
+     },
+     {
+      "login": "o14"
+     },
+     {
+      "login": "o15"
+     },
+     {
+      "login": "o16"
+     }
+    ]
+   },
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": {
+     "label": "Connected as c (17 organisations)",
+     "hover": "Organizations: o0, o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o12, o13, o14 and 2 more"
+    }
+   }
+  },
+  {
+   "tool": "search-console",
+   "run": {
+    "GOOGLE_SEARCH_CONSOLE_LIST_SITES": {
+     "siteEntry": [
+      {
+       "siteUrl": "a",
+       "permissionLevel": "siteOwner"
+      },
+      {
+       "siteUrl": "b",
+       "permissionLevel": "siteUnverifiedUser"
+      },
+      {
+       "siteUrl": "c"
+      }
+     ]
+    }
+   },
+   "ask": {
+    "email": "ana@fernway.com"
+   },
+   "got": {
+    "ok": true,
+    "out": {
+     "label": "Connected as ana@fernway.com · 2 properties"
+    }
+   }
+  },
+  {
+   "tool": "search-console",
+   "run": {
+    "GOOGLE_SEARCH_CONSOLE_LIST_SITES": {
+     "siteEntry": [
+      {
+       "siteUrl": "a",
+       "permissionLevel": "siteOwner"
+      }
+     ]
+    }
+   },
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": {
+     "label": "1 property"
+    }
+   }
+  },
+  {
+   "tool": "search-console",
+   "run": {},
+   "ask": {
+    "data": {
+     "email": "x@y.z"
+    }
+   },
+   "got": {
+    "ok": true,
+    "out": {
+     "label": "Connected as x@y.z"
+    }
+   }
+  },
+  {
+   "tool": "search-console",
+   "run": {},
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": null
+   }
+  },
+  {
+   "tool": "analytics",
+   "run": {
+    "GOOGLE_ANALYTICS_LIST_ACCOUNT_SUMMARIES": {
+     "accountSummaries": [
+      {
+       "displayName": "Main",
+       "propertySummaries": [
+        1,
+        2
+       ]
+      },
+      {
+       "propertySummaries": [
+        3
+       ]
+      }
+     ]
+    }
+   },
+   "ask": {
+    "email": "a@b.c"
+   },
+   "got": {
+    "ok": true,
+    "out": {
+     "label": "Connected as a@b.c · 3 properties",
+     "hover": "Accounts: Main (2), Account (1)"
+    }
+   }
+  },
+  {
+   "tool": "analytics",
+   "run": {
+    "GOOGLE_ANALYTICS_LIST_ACCOUNT_SUMMARIES": {
+     "accountSummaries": []
+    }
+   },
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": {
+     "label": "0 properties"
+    }
+   }
+  },
+  {
+   "tool": "analytics",
+   "run": {},
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": null
+   }
+  },
+  {
+   "tool": "slack",
+   "run": {
+    "SLACK_TEST_AUTH": {
+     "ok": true,
+     "team": "Fernway",
+     "user": "ana",
+     "url": "https://fernway.slack.com/"
+    }
+   },
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": {
+     "label": "Connected as ana in Fernway",
+     "hover": "https://fernway.slack.com/"
+    }
+   }
+  },
+  {
+   "tool": "slack",
+   "run": {
+    "SLACK_TEST_AUTH": {
+     "team": "Fernway"
+    }
+   },
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": {
+     "label": "Fernway workspace"
+    }
+   }
+  },
+  {
+   "tool": "slack",
+   "run": {
+    "SLACK_TEST_AUTH": {
+     "user": " bo "
+    }
+   },
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": {
+     "label": "Connected as bo"
+    }
+   }
+  },
+  {
+   "tool": "slack",
+   "run": {
+    "SLACK_TEST_AUTH": {}
+   },
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": null
+   }
+  },
+  {
+   "tool": "hubspot",
+   "run": {
+    "HUBSPOT_WHO_AM_I": {
+     "portalId": 4242,
+     "hub_domain": "fernway.com",
+     "user": "ana@fernway.com"
+    }
+   },
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": {
+     "label": "Connected as ana@fernway.com · Account 4242 · fernway.com"
+    }
+   }
+  },
+  {
+   "tool": "hubspot",
+   "run": {
+    "HUBSPOT_WHO_AM_I": {
+     "data": {
+      "hub_id": "77",
+      "user": "ana"
+     }
+    }
+   },
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": {
+     "label": "Account 77"
+    }
+   }
+  },
+  {
+   "tool": "hubspot",
+   "run": {
+    "HUBSPOT_WHO_AM_I": {
+     "uiDomain": "app.hubspot.com"
+    }
+   },
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": {
+     "label": "app.hubspot.com"
+    }
+   }
+  },
+  {
+   "tool": "hubspot",
+   "run": {
+    "HUBSPOT_WHO_AM_I": {}
+   },
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": null
+   }
+  },
+  {
+   "tool": "salesforce",
+   "run": {
+    "SALESFORCE_WHO_AM_I": {
+     "email": "ana@fernway.com",
+     "organization_name": "Fernway",
+     "instance_url": "https://fernway.my.salesforce.com"
+    }
+   },
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": {
+     "label": "Connected as ana@fernway.com · Fernway",
+     "hover": "fernway.my.salesforce.com"
+    }
+   }
+  },
+  {
+   "tool": "salesforce",
+   "run": {
+    "SALESFORCE_WHO_AM_I": {
+     "preferred_username": "bo@x.com"
+    }
+   },
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": {
+     "label": "Connected as bo@x.com"
+    }
+   }
+  },
+  {
+   "tool": "salesforce",
+   "run": {
+    "SALESFORCE_WHO_AM_I": {
+     "instanceUrl": "https://x"
+    }
+   },
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": null
+   }
+  },
+  {
+   "tool": "webflow",
+   "run": {
+    "WEBFLOW_GET_TOKEN_AUTHORIZED_BY": {
+     "email": "ana@fernway.com"
+    },
+    "WEBFLOW_LIST_WEBFLOW_SITES": {
+     "sites": [
+      {
+       "displayName": "Main"
+      },
+      {
+       "shortName": "blog"
+      },
+      {}
+     ]
+    }
+   },
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": {
+     "label": "Connected as ana@fernway.com · 3 sites",
+     "hover": "Sites: Main, blog, Site"
+    }
+   }
+  },
+  {
+   "tool": "webflow",
+   "run": {
+    "WEBFLOW_GET_TOKEN_AUTHORIZED_BY": {
+     "firstName": "Ana",
+     "lastName": "Diaz"
+    }
+   },
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": {
+     "label": "Connected as Ana Diaz"
+    }
+   }
+  },
+  {
+   "tool": "webflow",
+   "run": {
+    "WEBFLOW_LIST_WEBFLOW_SITES": []
+   },
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": {
+     "label": "0 sites"
+    }
+   }
+  },
+  {
+   "tool": "webflow",
+   "run": {},
+   "ask": "THROW",
+   "got": {
+    "ok": true,
+    "out": null
+   }
+  }
+ ],
+ "publicWho": [
+  {
+   "in": {
+    "label": "Connected as a",
+    "hover": "h",
+    "for": "x",
+    "ok": true
+   },
+   "out": {
+    "label": "Connected as a",
+    "hover": "h"
+   }
+  },
+  {
+   "in": {
+    "label": "Connected as a",
+    "for": null,
+    "ok": false
+   },
+   "out": {
+    "label": "Connected as a",
+    "hover": null
+   }
+  },
+  {
+   "in": {
+    "label": ""
+   },
+   "out": null
+  },
+  {
+   "in": null,
+   "out": null
+  },
+  {
+   "in": {
+    "label": 5
+   },
+   "out": null
+  },
+  {
+   "in": "x",
+   "out": null
+  }
+ ]
+}

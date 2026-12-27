@@ -1,0 +1,2440 @@
+{
+ "jobs": {
+  "companies-search": {
+   "why": "Build a list of accounts that fit",
+   "opens": "screen",
+   "hide": true,
+   "screen": {
+    "label": "Find companies",
+    "href": "/outbound/find/companies?q={q}"
+   },
+   "next": null,
+   "also": []
+  },
+  "companies-similar": {
+   "why": "More accounts like a customer you won",
+   "opens": "table",
+   "next": {
+    "do": "table",
+    "label": "Open as a table"
+   },
+   "also": [
+    {
+     "do": "watch",
+     "label": "Watch for new lookalikes"
+    }
+   ],
+   "never": "Find people before scoring fit"
+  },
+  "companies-enrich": {
+   "why": "Fill in one company you already have",
+   "opens": "column",
+   "next": {
+    "do": "column",
+    "label": "Run on a whole table"
+   },
+   "also": [],
+   "column": "company"
+  },
+  "companies-tech-stack": {
+   "why": "Does this account use a tool you replace or plug into?",
+   "opens": "column",
+   "next": {
+    "do": "column",
+    "label": "Run on a whole table"
+   },
+   "also": [
+    {
+     "do": "copy",
+     "label": "Copy for the first line"
+    }
+   ]
+  },
+  "companies-tech-stack-users": {
+   "why": "Every company on a tool you replace or integrate with",
+   "opens": "table",
+   "next": {
+    "do": "table",
+    "label": "Open as a table"
+   },
+   "also": [
+    {
+     "do": "watch",
+     "label": "Watch for new users"
+    }
+   ]
+  },
+  "companies-funding": {
+   "why": "Why now: did they just raise?",
+   "opens": "column",
+   "next": {
+    "do": "column",
+    "label": "Run on a whole table"
+   },
+   "also": [
+    {
+     "do": "copy",
+     "label": "Copy for the first line"
+    }
+   ],
+   "never": "Find the journalist (PR's job)"
+  },
+  "companies-headcount-trend": {
+   "why": "Are they growing the team you sell to?",
+   "opens": "column",
+   "next": {
+    "do": "column",
+    "label": "Run on a whole table"
+   },
+   "also": []
+  },
+  "companies-jobs": {
+   "why": "Why now: an open role that shows the need",
+   "opens": "column",
+   "next": {
+    "do": "column",
+    "label": "Run on a whole table"
+   },
+   "also": [
+    {
+     "do": "copy",
+     "label": "Copy for the first line"
+    }
+   ]
+  },
+  "companies-jobs-search": {
+   "why": "Find companies hiring for a role that shows the need",
+   "opens": "table",
+   "next": {
+    "do": "table",
+    "label": "Open as a table"
+   },
+   "also": [
+    {
+     "do": "watch",
+     "label": "Watch for new postings"
+    }
+   ]
+  },
+  "companies-buying-intents": {
+   "why": "Which tools a company is hiring people to use",
+   "opens": "column",
+   "next": {
+    "do": "column",
+    "label": "Run on a whole table"
+   },
+   "also": []
+  },
+  "companies-news": {
+   "why": "Why now: something just happened at an account",
+   "opens": "column",
+   "next": {
+    "do": "column",
+    "label": "Run on a whole table"
+   },
+   "also": [
+    {
+     "do": "copy",
+     "label": "Copy for the first line"
+    }
+   ],
+   "never": "Find the journalist (PR's job)"
+  },
+  "companies-founders": {
+   "why": "Who to write to at a startup",
+   "opens": "column",
+   "next": {
+    "do": "column",
+    "label": "Run on a whole table"
+   },
+   "also": [
+    {
+     "do": "table",
+     "label": "Open as a table"
+    }
+   ]
+  },
+  "companies-products": {
+   "why": "What they sell, to judge fit and write the first line",
+   "opens": "column",
+   "next": {
+    "do": "column",
+    "label": "Run on a whole table"
+   },
+   "also": []
+  },
+  "companies-connections": {
+   "why": "Who their customers, partners and investors are",
+   "opens": "table",
+   "next": {
+    "do": "table",
+    "label": "Open as a table"
+   },
+   "also": []
+  },
+  "companies-acquisitions": {
+   "why": "Why now: they just bought a company",
+   "opens": "column",
+   "next": {
+    "do": "column",
+    "label": "Run on a whole table"
+   },
+   "also": []
+  },
+  "companies-identify-ip": {
+   "why": "Who is the visitor behind an IP",
+   "opens": "answer",
+   "next": {
+    "do": "table",
+    "label": "Open as a table"
+   },
+   "also": [
+    {
+     "do": "go",
+     "label": "Turn on visitor look-up",
+     "href": "/outbound/abm"
+    }
+   ]
+  },
+  "companies-website-evolution": {
+   "why": "Why now: they launched or removed pages",
+   "opens": "column",
+   "next": {
+    "do": "column",
+    "label": "Run on a whole table"
+   },
+   "also": []
+  },
+  "companies-linkedin-find": {
+   "why": "Fill in a missing LinkedIn page",
+   "opens": "column",
+   "next": {
+    "do": "column",
+    "label": "Run on a whole table"
+   },
+   "also": []
+  },
+  "companies-domain-find": {
+   "why": "Fill in a missing website",
+   "opens": "column",
+   "next": {
+    "do": "column",
+    "label": "Run on a whole table"
+   },
+   "also": [],
+   "column": "domain"
+  },
+  "companies-email-pattern": {
+   "why": "How emails are written at a company",
+   "opens": "answer",
+   "next": {
+    "do": "copy",
+    "label": "Copy the pattern"
+   },
+   "also": []
+  },
+  "companies-emails-list": {
+   "why": "Every email on a company's site",
+   "opens": "table",
+   "next": {
+    "do": "table",
+    "label": "Open as a table"
+   },
+   "also": [],
+   "never": "Send before the emails are checked"
+  },
+  "companies-businesses-search": {
+   "why": "Local businesses as accounts",
+   "opens": "table",
+   "next": {
+    "do": "table",
+    "label": "Open as a table"
+   },
+   "also": [
+    {
+     "do": "watch",
+     "label": "Watch weekly"
+    }
+   ]
+  },
+  "google-serp-maps": {
+   "why": "Local businesses on Google Maps",
+   "opens": "table",
+   "next": {
+    "do": "table",
+    "label": "Open as a table"
+   },
+   "also": [
+    {
+     "do": "watch",
+     "label": "Watch for new places"
+    }
+   ]
+  },
+  "people-search": {
+   "why": "A list of people by role and company",
+   "opens": "screen",
+   "hide": true,
+   "screen": {
+    "label": "Find people",
+    "href": "/outbound/find/people?q={q}"
+   },
+   "next": null,
+   "also": []
+  },
+  "people-enrich": {
+   "why": "Fill in one person you have",
+   "opens": "column",
+   "next": {
+    "do": "column",
+    "label": "Run on a whole table"
+   },
+   "also": []
+  },
+  "linkedin-user-profile": {
+   "why": "Read one person before writing to them",
+   "opens": "answer",
+   "next": {
+    "do": "table",
+    "label": "Open as a table"
+   },
+   "also": []
+  },
+  "people-email-find": {
+   "why": "A work email",
+   "opens": "column",
+   "next": {
+    "do": "column",
+    "label": "Add the Work email column"
+   },
+   "also": [],
+   "column": "work_email"
+  },
+  "people-email-verify": {
+   "why": "Is this email safe to send to?",
+   "opens": "column",
+   "next": {
+    "do": "column",
+    "label": "Add the Verify email column"
+   },
+   "also": [],
+   "column": "verify_email"
+  },
+  "people-phone-find": {
+   "why": "A direct or mobile number",
+   "opens": "column",
+   "next": {
+    "do": "column",
+    "label": "Add the Mobile phone column"
+   },
+   "also": [],
+   "column": "phone"
+  },
+  "people-signals": {
+   "why": "Why now: a champion changed jobs",
+   "opens": "column",
+   "next": {
+    "do": "column",
+    "label": "Add the Job change column"
+   },
+   "also": [],
+   "column": "job_change"
+  },
+  "people-profile-url": {
+   "why": "Fill in a missing LinkedIn link",
+   "opens": "column",
+   "next": {
+    "do": "column",
+    "label": "Add the LinkedIn URL column"
+   },
+   "also": [],
+   "column": "linkedin"
+  },
+  "linkedin-profile-from-email": {
+   "why": "LinkedIn from an email you have",
+   "opens": "column",
+   "next": {
+    "do": "column",
+    "label": "Add the LinkedIn URL column"
+   },
+   "also": [],
+   "column": "linkedin"
+  },
+  "people-personality-analyze": {
+   "why": "How to write to this person",
+   "opens": "column",
+   "next": {
+    "do": "column",
+    "label": "Run on a whole table"
+   },
+   "also": []
+  },
+  "hackernews-jobs-hiring": {
+   "why": "Startups hiring for a role (Hacker News)",
+   "opens": "table",
+   "next": {
+    "do": "table",
+    "label": "Open as a table"
+   },
+   "also": [
+    {
+     "do": "watch",
+     "label": "Watch monthly"
+    }
+   ]
+  },
+  "google-serp-organic": {
+   "why": "Who ranks for a keyword, and why",
+   "opens": "screen",
+   "hide": true,
+   "screen": {
+    "label": "SERP analyzer",
+    "href": "/tools/serp?q={q}"
+   },
+   "next": null,
+   "also": []
+  },
+  "google-keywords-volume": {
+   "why": "SV, KD and CPC for keywords you have",
+   "opens": "list",
+   "next": {
+    "do": "keywords",
+    "label": "Add to keyword research"
+   },
+   "also": [
+    {
+     "do": "go",
+     "label": "Write a brief",
+     "href": "/tools/serp?q={keyword}"
+    }
+   ]
+  },
+  "google-keywords-ideas": {
+   "why": "New keywords around a topic",
+   "opens": "screen",
+   "hide": true,
+   "screen": {
+    "label": "Keyword research",
+    "href": "/tools/keywords?q={q}"
+   },
+   "next": null,
+   "also": []
+  },
+  "google-keywords-trends": {
+   "why": "Is interest rising or seasonal?",
+   "opens": "answer",
+   "next": {
+    "do": "keywords",
+    "label": "Add to keyword research"
+   },
+   "also": []
+  },
+  "google-serp-autocomplete": {
+   "why": "What people type after a phrase",
+   "opens": "list",
+   "next": {
+    "do": "keywords",
+    "label": "Add to keyword research"
+   },
+   "also": [
+    {
+     "do": "go",
+     "label": "Write a brief",
+     "href": "/tools/serp?q={keyword}"
+    }
+   ]
+  },
+  "google-domain-overview": {
+   "why": "How big a competitor is in search",
+   "opens": "answer",
+   "next": {
+    "do": "go",
+    "label": "Add as a competitor",
+    "href": "/competitors?add={site}"
+   },
+   "also": []
+  },
+  "google-domain-ranked-keywords": {
+   "why": "The keywords a competitor ranks for",
+   "opens": "list",
+   "next": {
+    "do": "keywords",
+    "label": "Add to keyword research"
+   },
+   "also": [
+    {
+     "do": "go",
+     "label": "Write a brief",
+     "href": "/tools/serp?q={keyword}"
+    }
+   ]
+  },
+  "google-domain-competitors": {
+   "why": "Who you really compete with in Google",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Add as a competitor",
+    "href": "/competitors?add={site}"
+   },
+   "also": [],
+   "never": "Find people at them (Outbound's job)"
+  },
+  "google-domain-paid-keywords": {
+   "why": "What a competitor pays to show for",
+   "opens": "list",
+   "next": {
+    "do": "keywords",
+    "label": "Add to keyword research"
+   },
+   "also": []
+  },
+  "web-backlinks-summary": {
+   "why": "How strong a site's links are",
+   "opens": "answer",
+   "next": null,
+   "also": []
+  },
+  "web-backlinks-list": {
+   "why": "Where a competitor gets links",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Add to a link pitch",
+    "href": "/pr/guest-posts"
+   },
+   "also": []
+  },
+  "web-linking-domains-list": {
+   "why": "Sites that link to a competitor",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Add to a link pitch",
+    "href": "/pr/guest-posts"
+   },
+   "also": []
+  },
+  "web-backlinks-intersect": {
+   "why": "Sites that link to your competitors but not you",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Add to a link pitch",
+    "href": "/pr/guest-posts"
+   },
+   "also": []
+  },
+  "web-anchors-list": {
+   "why": "The words sites use when linking",
+   "opens": "list",
+   "next": null,
+   "also": [],
+   "later": true
+  },
+  "web-url-metrics": {
+   "why": "Authority of a URL",
+   "opens": "answer",
+   "next": null,
+   "also": []
+  },
+  "web-site-top-pages": {
+   "why": "A site's strongest pages",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Write a better page",
+    "href": "/tools/serp"
+   },
+   "also": []
+  },
+  "web-page-audit": {
+   "why": "What's wrong on one page",
+   "opens": "answer",
+   "next": {
+    "do": "go",
+    "label": "Fix it in Content audit",
+    "href": "/audit"
+   },
+   "also": []
+  },
+  "web-map": {
+   "why": "Every page on a site",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Audit these pages",
+    "href": "/audit"
+   },
+   "also": []
+  },
+  "web-extract": {
+   "why": "Read a page as text",
+   "opens": "answer",
+   "next": {
+    "do": "copy",
+    "label": "Copy as a source"
+   },
+   "also": []
+  },
+  "web-screenshot": {
+   "why": "See a page as it looks",
+   "opens": "answer",
+   "next": null,
+   "also": []
+  },
+  "google-serp-ai-overview": {
+   "why": "Does Google's AI answer cite you? Read the answer, the brands it names and its sources",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Write a page to get cited",
+    "href": "/tools/serp?q={q}"
+   },
+   "also": [
+    {
+     "do": "go",
+     "label": "Track it in AI visibility",
+     "href": "/ai/prompts"
+    }
+   ]
+  },
+  "google-serp-ai-mode": {
+   "why": "Google AI Mode's answer, the brands it names and its sources",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Write a page to get cited",
+    "href": "/tools/serp?q={q}"
+   },
+   "also": [
+    {
+     "do": "go",
+     "label": "Track it in AI visibility",
+     "href": "/ai/prompts"
+    }
+   ]
+  },
+  "ai-search-chatgpt-scrape": {
+   "why": "ChatGPT's answer: the brands it names and the sources it cites",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Write a page to get cited",
+    "href": "/tools/serp?q={q}"
+   },
+   "also": [
+    {
+     "do": "go",
+     "label": "Track it in AI visibility",
+     "href": "/ai/prompts"
+    }
+   ]
+  },
+  "ai-search-perplexity-answer": {
+   "why": "Perplexity's answer: the brands it names and the sources it cites",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Write a page to get cited",
+    "href": "/tools/serp?q={q}"
+   },
+   "also": [
+    {
+     "do": "go",
+     "label": "Track it in AI visibility",
+     "href": "/ai/prompts"
+    }
+   ]
+  },
+  "ai-search-gemini-answer": {
+   "why": "Gemini's answer: the brands it names and the sources it cites",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Write a page to get cited",
+    "href": "/tools/serp?q={q}"
+   },
+   "also": [
+    {
+     "do": "go",
+     "label": "Track it in AI visibility",
+     "href": "/ai/prompts"
+    }
+   ]
+  },
+  "ai-search-mentions-summary": {
+   "why": "How often AI answers name a brand",
+   "opens": "answer",
+   "next": {
+    "do": "go",
+    "label": "Track it in AI visibility",
+    "href": "/ai/prompts"
+   },
+   "also": []
+  },
+  "ai-search-mentions-top-brands": {
+   "why": "Which brands AI recommends for a topic",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Add as a competitor",
+    "href": "/competitors?add={site}"
+   },
+   "also": []
+  },
+  "ai-search-mentions-top-pages": {
+   "why": "Which pages AI answers cite",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Write a page to beat it",
+    "href": "/tools/serp"
+   },
+   "also": [
+    {
+     "do": "go",
+     "label": "Add to a link pitch",
+     "href": "/pr/guest-posts"
+    }
+   ]
+  },
+  "ai-search-keywords-volume": {
+   "why": "How often a question is asked in AI tools",
+   "opens": "list",
+   "next": {
+    "do": "keywords",
+    "label": "Add to keyword research"
+   },
+   "also": []
+  },
+  "google-serp-local": {
+   "why": "Who shows in the local pack",
+   "opens": "list",
+   "next": null,
+   "also": [],
+   "later": true
+  },
+  "google-serp-videos": {
+   "why": "Which videos rank for a keyword",
+   "opens": "cards",
+   "next": {
+    "do": "swipe",
+    "label": "Save to Swipe files"
+   },
+   "also": []
+  },
+  "youtube-search-suggestions": {
+   "why": "What people search on YouTube",
+   "opens": "list",
+   "next": {
+    "do": "keywords",
+    "label": "Add to keyword research"
+   },
+   "also": []
+  },
+  "meta-ads-library-search": {
+   "why": "Ads others run on a theme",
+   "opens": "cards",
+   "next": {
+    "do": "swipe",
+    "label": "Save to Swipe files"
+   },
+   "also": [
+    {
+     "do": "go",
+     "label": "Make an ad like it",
+     "href": "/creatives/ads"
+    }
+   ],
+   "never": "A text table of ads"
+  },
+  "meta-ads-library-advertiser": {
+   "why": "Every ad one competitor runs on Meta",
+   "opens": "cards",
+   "next": {
+    "do": "swipe",
+    "label": "Save to Swipe files"
+   },
+   "also": [
+    {
+     "do": "go",
+     "label": "Make an ad like it",
+     "href": "/creatives/ads"
+    },
+    {
+     "do": "go",
+     "label": "Watch in Competitors",
+     "href": "/watch?add={site}"
+    }
+   ]
+  },
+  "linkedin-search-ads": {
+   "why": "A competitor's LinkedIn ads",
+   "opens": "cards",
+   "next": {
+    "do": "swipe",
+    "label": "Save to Swipe files"
+   },
+   "also": [
+    {
+     "do": "go",
+     "label": "Make an ad like it",
+     "href": "/creatives/ads"
+    },
+    {
+     "do": "go",
+     "label": "Watch in Competitors",
+     "href": "/watch?add={site}"
+    }
+   ]
+  },
+  "linkedin-ad-detail": {
+   "why": "One LinkedIn ad in full",
+   "opens": "answer",
+   "next": {
+    "do": "swipe",
+    "label": "Save to Swipe files"
+   },
+   "also": [
+    {
+     "do": "go",
+     "label": "Make an ad like it",
+     "href": "/creatives/ads"
+    }
+   ]
+  },
+  "google-ads-transparency": {
+   "why": "A competitor's Google ads",
+   "opens": "cards",
+   "next": {
+    "do": "swipe",
+    "label": "Save to Swipe files"
+   },
+   "also": [
+    {
+     "do": "go",
+     "label": "Watch in Competitors",
+     "href": "/watch?add={site}"
+    }
+   ]
+  },
+  "google-domain-ad-history": {
+   "why": "How long a competitor kept each ad (long means it works)",
+   "opens": "cards",
+   "next": {
+    "do": "swipe",
+    "label": "Save to Swipe files"
+   },
+   "also": [
+    {
+     "do": "go",
+     "label": "Make an ad like it",
+     "href": "/creatives/ads"
+    }
+   ]
+  },
+  "tiktok-search-videos": {
+   "why": "Short videos on your topic, for hooks",
+   "opens": "cards",
+   "next": {
+    "do": "swipe",
+    "label": "Save to Swipe files"
+   },
+   "also": []
+  },
+  "tiktok-trends-hashtags": {
+   "why": "What's trending on TikTok now",
+   "opens": "list",
+   "next": null,
+   "also": [],
+   "later": true
+  },
+  "tiktok-trends-searches": {
+   "why": "What people search on TikTok now",
+   "opens": "list",
+   "next": null,
+   "also": [],
+   "later": true
+  },
+  "tiktok-video-captions": {
+   "why": "A video's words, to study the hook",
+   "opens": "answer",
+   "next": {
+    "do": "copy",
+    "label": "Copy the words"
+   },
+   "also": []
+  },
+  "tiktok-video-comments": {
+   "why": "What viewers say about a video",
+   "opens": "list",
+   "next": {
+    "do": "copy",
+    "label": "Copy their words"
+   },
+   "also": [],
+   "never": "A people table (viewers aren't B2B buyers)"
+  },
+  "instagram-search-reels": {
+   "why": "Reels on your topic",
+   "opens": "cards",
+   "next": {
+    "do": "swipe",
+    "label": "Save to Swipe files"
+   },
+   "also": []
+  },
+  "instagram-user-reels": {
+   "why": "One account's reels",
+   "opens": "cards",
+   "next": {
+    "do": "swipe",
+    "label": "Save to Swipe files"
+   },
+   "also": []
+  },
+  "youtube-search-videos": {
+   "why": "YouTube videos on your topic",
+   "opens": "cards",
+   "next": {
+    "do": "swipe",
+    "label": "Save to Swipe files"
+   },
+   "also": []
+  },
+  "youtube-search-shorts": {
+   "why": "YouTube Shorts on your topic",
+   "opens": "cards",
+   "next": {
+    "do": "swipe",
+    "label": "Save to Swipe files"
+   },
+   "also": []
+  },
+  "youtube-video-comments": {
+   "why": "What viewers ask under a video",
+   "opens": "list",
+   "next": {
+    "do": "copy",
+    "label": "Copy their words"
+   },
+   "also": [
+    {
+     "do": "go",
+     "label": "Turn into our own post",
+     "href": "/social/write"
+    }
+   ],
+   "never": "A people table"
+  },
+  "ugc-clips-search": {
+   "why": "Clips you can license for ads",
+   "opens": "cards",
+   "next": {
+    "do": "swipe",
+    "label": "Save to Swipe files"
+   },
+   "also": []
+  },
+  "creators-search": {
+   "why": "Creators who could talk about you",
+   "opens": "list",
+   "next": {
+    "do": "swipe",
+    "label": "Save to Swipe files"
+   },
+   "also": []
+  },
+  "creators-profile": {
+   "why": "One creator's reach and contact",
+   "opens": "answer",
+   "next": {
+    "do": "copy",
+    "label": "Copy the contact"
+   },
+   "also": []
+  },
+  "companies-brand-assets": {
+   "why": "A brand's logo and colors",
+   "opens": "answer",
+   "next": {
+    "do": "go",
+    "label": "Use for your Brand",
+    "href": "/creatives/brand"
+   },
+   "also": []
+  },
+  "companies-brand-fonts": {
+   "why": "A brand's fonts",
+   "opens": "answer",
+   "next": {
+    "do": "go",
+    "label": "Use for your Brand",
+    "href": "/creatives/brand"
+   },
+   "also": []
+  },
+  "companies-brand-styleguide": {
+   "why": "A site's design system",
+   "opens": "answer",
+   "next": {
+    "do": "go",
+    "label": "Use for your Brand",
+    "href": "/creatives/brand"
+   },
+   "also": []
+  },
+  "web-search-images": {
+   "why": "Images on the web",
+   "opens": "cards",
+   "next": {
+    "do": "swipe",
+    "label": "Save to Swipe files"
+   },
+   "also": [],
+   "never": "Use in ads (rights unknown)"
+  },
+  "linkedin-search-posts": {
+   "why": "Posts on your topic, to learn what works or join in",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Draft a comment",
+    "href": "/social/engage"
+   },
+   "also": [
+    {
+     "do": "go",
+     "label": "Turn into our own post",
+     "href": "/social/write"
+    },
+    {
+     "do": "table",
+     "label": "Open as a table"
+    }
+   ]
+  },
+  "linkedin-user-posts": {
+   "why": "What one person posts: a prospect, or a voice you admire",
+   "opens": "list",
+   "next": null,
+   "also": [
+    {
+     "do": "table",
+     "label": "Open as a table"
+    },
+    {
+     "do": "go",
+     "label": "Turn into our own post",
+     "href": "/social/write"
+    },
+    {
+     "do": "watch",
+     "label": "Watch their new posts"
+    }
+   ]
+  },
+  "linkedin-company-posts": {
+   "why": "What a competitor or account posts",
+   "opens": "list",
+   "next": {
+    "do": "table",
+    "label": "Open as a table"
+   },
+   "also": [
+    {
+     "do": "go",
+     "label": "Turn into our own post",
+     "href": "/social/write"
+    },
+    {
+     "do": "watch",
+     "label": "Watch their new posts"
+    }
+   ]
+  },
+  "linkedin-post-engagement": {
+   "why": "Everyone who reacted or commented on a post",
+   "opens": "table",
+   "next": {
+    "do": "table",
+    "label": "Open as a table"
+   },
+   "also": [
+    {
+     "do": "watch",
+     "label": "Watch for new engagers"
+    }
+   ]
+  },
+  "linkedin-post-comments": {
+   "why": "Only the commenters on a post",
+   "opens": "table",
+   "next": {
+    "do": "table",
+    "label": "Open as a table"
+   },
+   "also": []
+  },
+  "x-search-posts": {
+   "why": "Posts on X on your topic",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Draft a reply",
+    "href": "/social/engage"
+   },
+   "also": [
+    {
+     "do": "go",
+     "label": "Turn into our own post",
+     "href": "/social/write"
+    }
+   ]
+  },
+  "x-user-posts": {
+   "why": "One account's X posts",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Turn into our own post",
+    "href": "/social/write"
+   },
+   "also": []
+  },
+  "x-trending-topics": {
+   "why": "What's trending on X",
+   "opens": "list",
+   "next": null,
+   "also": [],
+   "later": true
+  },
+  "reddit-search-posts": {
+   "why": "Threads where buyers describe the problem",
+   "opens": "list",
+   "next": {
+    "do": "copy",
+    "label": "Copy their words"
+   },
+   "also": [],
+   "never": "A people table (Reddit users are anonymous)"
+  },
+  "reddit-subreddit-posts": {
+   "why": "What a community is talking about",
+   "opens": "list",
+   "next": {
+    "do": "copy",
+    "label": "Copy their words"
+   },
+   "also": []
+  },
+  "hackernews-search-stories": {
+   "why": "What builders say about a topic",
+   "opens": "list",
+   "next": {
+    "do": "copy",
+    "label": "Copy their words"
+   },
+   "also": [
+    {
+     "do": "go",
+     "label": "Turn into our own post",
+     "href": "/social/write"
+    }
+   ]
+  },
+  "producthunt-launches-today": {
+   "why": "New products launching today",
+   "opens": "list",
+   "next": {
+    "do": "table",
+    "label": "Open as a table"
+   },
+   "also": []
+  },
+  "medium-posts-list": {
+   "why": "Posts by a tag or author on Medium",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Turn into our own post",
+    "href": "/social/write"
+   },
+   "also": []
+  },
+  "substack-publication-posts": {
+   "why": "A newsletter's latest posts",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Turn into our own post",
+    "href": "/social/write"
+   },
+   "also": [
+    {
+     "do": "go",
+     "label": "Pitch a guest post",
+     "href": "/pr/guest-posts"
+    }
+   ]
+  },
+  "youtube-trending-videos": {
+   "why": "Trending on YouTube",
+   "opens": "cards",
+   "next": null,
+   "also": [],
+   "later": true
+  },
+  "web-search-news": {
+   "why": "News on your topic, to comment on",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Draft a comment for a journalist",
+    "href": "/pr/story-ideas?story={title}&url={url}&outlet={by}"
+   },
+   "also": []
+  },
+  "google-serp-news": {
+   "why": "Google News on your topic",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Draft a comment for a journalist",
+    "href": "/pr/story-ideas?story={title}&url={url}&outlet={by}"
+   },
+   "also": []
+  },
+  "companies-news-feed": {
+   "why": "News across all companies, today",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Draft a comment for a journalist",
+    "href": "/pr/story-ideas?story={title}&url={url}&outlet={by}"
+   },
+   "also": []
+  },
+  "research-papers-search": {
+   "why": "Studies to cite in your content and pitches",
+   "opens": "list",
+   "next": {
+    "do": "copy",
+    "label": "Copy the citation"
+   },
+   "also": []
+  },
+  "web-search-publications": {
+   "why": "Reports and research",
+   "opens": "list",
+   "next": {
+    "do": "copy",
+    "label": "Copy the citation"
+   },
+   "also": []
+  },
+  "web-search-podcasts": {
+   "why": "Episodes where hosts discussed your topic",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Pitch the show",
+    "href": "/pr/podcasts?q={title}"
+   },
+   "also": []
+  },
+  "spotify-search": {
+   "why": "Podcasts on Spotify",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Pitch the show",
+    "href": "/pr/podcasts?q={title}"
+   },
+   "also": []
+  },
+  "spotify-podcast-episodes": {
+   "why": "A show's recent episodes, before pitching",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Pitch the show",
+    "href": "/pr/podcasts?q={title}"
+   },
+   "also": []
+  },
+  "web-answer": {
+   "why": "A quick answer with sources",
+   "opens": "answer",
+   "next": {
+    "do": "copy",
+    "label": "Copy with sources"
+   },
+   "also": []
+  },
+  "glassdoor-company-reviews": {
+   "why": "What employees say about a company",
+   "opens": "list",
+   "next": {
+    "do": "copy",
+    "label": "Copy the themes"
+   },
+   "also": []
+  },
+  "web-feed-read": {
+   "why": "Any RSS feed",
+   "opens": "list",
+   "next": {
+    "do": "go",
+    "label": "Draft a comment for a journalist",
+    "href": "/pr/story-ideas?story={title}&url={url}&outlet={by}"
+   },
+   "also": []
+  },
+  "web-search": {
+   "why": "Search the web",
+   "opens": "list",
+   "next": null,
+   "also": []
+  }
+ },
+ "dropped": [
+  "jobs-salary-benchmark",
+  "companies-investors-search",
+  "google-serp-patents",
+  "google-serp-scholar",
+  "companies-website-evolution",
+  "producthunt-launches-today",
+  "companies-businesses-search"
+ ],
+ "kinds": {
+  "companies-search": "company",
+  "companies-similar": "company",
+  "companies-enrich": "company",
+  "companies-tech-stack": "tech",
+  "companies-tech-stack-users": "company",
+  "companies-funding": "event",
+  "companies-headcount-trend": "number",
+  "companies-jobs": "job",
+  "companies-jobs-search": "job",
+  "companies-buying-intents": "tech",
+  "companies-news": "article",
+  "companies-founders": "person",
+  "companies-products": "product",
+  "companies-connections": "company",
+  "companies-acquisitions": "event",
+  "companies-investors-search": "company",
+  "companies-identify-ip": "company",
+  "companies-website-evolution": "page",
+  "companies-linkedin-find": "company",
+  "companies-domain-find": "company",
+  "companies-email-pattern": "record",
+  "companies-emails-list": "person",
+  "companies-businesses-search": "place",
+  "google-serp-maps": "place",
+  "people-search": "person",
+  "people-enrich": "person",
+  "linkedin-user-profile": "person",
+  "people-email-find": "person",
+  "people-email-verify": "record",
+  "people-phone-find": "person",
+  "people-signals": "person",
+  "people-profile-url": "person",
+  "linkedin-profile-from-email": "person",
+  "people-personality-analyze": "record",
+  "jobs-salary-benchmark": "number",
+  "hackernews-jobs-hiring": "job",
+  "google-serp-organic": "page",
+  "google-keywords-volume": "keyword",
+  "google-keywords-ideas": "keyword",
+  "google-keywords-trends": "number",
+  "google-serp-autocomplete": "keyword",
+  "google-domain-overview": "number",
+  "google-domain-ranked-keywords": "keyword",
+  "google-domain-competitors": "company",
+  "google-domain-paid-keywords": "keyword",
+  "web-backlinks-summary": "number",
+  "web-backlinks-list": "page",
+  "web-linking-domains-list": "page",
+  "web-backlinks-intersect": "page",
+  "web-anchors-list": "keyword",
+  "web-url-metrics": "number",
+  "web-site-top-pages": "page",
+  "web-page-audit": "record",
+  "web-map": "page",
+  "web-extract": "page",
+  "web-screenshot": "record",
+  "google-serp-ai-overview": "answer",
+  "google-serp-ai-mode": "answer",
+  "ai-search-chatgpt-scrape": "answer",
+  "ai-search-perplexity-answer": "answer",
+  "ai-search-gemini-answer": "answer",
+  "ai-search-mentions-summary": "number",
+  "ai-search-mentions-top-brands": "company",
+  "ai-search-mentions-top-pages": "page",
+  "ai-search-keywords-volume": "keyword",
+  "google-serp-local": "place",
+  "google-serp-videos": "video",
+  "youtube-search-suggestions": "keyword",
+  "meta-ads-library-search": "ad",
+  "meta-ads-library-advertiser": "ad",
+  "linkedin-search-ads": "ad",
+  "linkedin-ad-detail": "ad",
+  "google-ads-transparency": "ad",
+  "google-domain-ad-history": "ad",
+  "tiktok-search-videos": "video",
+  "tiktok-trends-hashtags": "trend",
+  "tiktok-trends-searches": "trend",
+  "tiktok-video-captions": "record",
+  "tiktok-video-comments": "engager",
+  "instagram-search-reels": "video",
+  "instagram-user-reels": "video",
+  "youtube-search-videos": "video",
+  "youtube-search-shorts": "video",
+  "youtube-video-comments": "engager",
+  "ugc-clips-search": "video",
+  "creators-search": "person",
+  "creators-profile": "person",
+  "companies-brand-assets": "record",
+  "companies-brand-fonts": "record",
+  "companies-brand-styleguide": "record",
+  "web-search-images": "record",
+  "linkedin-search-posts": "post",
+  "linkedin-user-posts": "post",
+  "linkedin-company-posts": "post",
+  "linkedin-post-engagement": "engager",
+  "linkedin-post-comments": "engager",
+  "x-search-posts": "post",
+  "x-user-posts": "post",
+  "x-trending-topics": "trend",
+  "reddit-search-posts": "post",
+  "reddit-subreddit-posts": "post",
+  "hackernews-search-stories": "post",
+  "producthunt-launches-today": "product",
+  "medium-posts-list": "post",
+  "substack-publication-posts": "post",
+  "youtube-trending-videos": "video",
+  "web-search-news": "article",
+  "google-serp-news": "article",
+  "companies-news-feed": "article",
+  "research-papers-search": "paper",
+  "google-serp-scholar": "paper",
+  "web-search-publications": "paper",
+  "web-search-podcasts": "episode",
+  "spotify-search": "episode",
+  "spotify-podcast-episodes": "episode",
+  "web-answer": "answer",
+  "google-serp-patents": "paper",
+  "glassdoor-company-reviews": "review",
+  "web-feed-read": "article",
+  "web-search": "page"
+ },
+ "columns": {
+  "person": [
+   [
+    "full_name",
+    "Name"
+   ],
+   [
+    "title",
+    "Title"
+   ],
+   [
+    "company",
+    "Company"
+   ],
+   [
+    "domain",
+    "Domain"
+   ],
+   [
+    "linkedin",
+    "LinkedIn"
+   ],
+   [
+    "location",
+    "Location"
+   ]
+  ],
+  "company": [
+   [
+    "company",
+    "Company"
+   ],
+   [
+    "domain",
+    "Domain"
+   ],
+   [
+    "industry",
+    "Industry"
+   ],
+   [
+    "employees",
+    "Employees"
+   ],
+   [
+    "country",
+    "Country"
+   ],
+   [
+    "linkedin",
+    "LinkedIn"
+   ]
+  ],
+  "post": [
+   [
+    "text",
+    "Post"
+   ],
+   [
+    "author",
+    "Author"
+   ],
+   [
+    "author_title",
+    "Author title"
+   ],
+   [
+    "author_linkedin",
+    "Author LinkedIn"
+   ],
+   [
+    "posted",
+    "Posted"
+   ],
+   [
+    "reactions",
+    "Reactions"
+   ],
+   [
+    "comments",
+    "Comments"
+   ],
+   [
+    "url",
+    "Post link"
+   ]
+  ],
+  "engager": [
+   [
+    "full_name",
+    "Name"
+   ],
+   [
+    "title",
+    "Title"
+   ],
+   [
+    "company",
+    "Company"
+   ],
+   [
+    "linkedin",
+    "LinkedIn"
+   ],
+   [
+    "how",
+    "Engaged"
+   ],
+   [
+    "said",
+    "What they said"
+   ],
+   [
+    "post_url",
+    "Post link"
+   ]
+  ],
+  "ad": [
+   [
+    "advertiser",
+    "Advertiser"
+   ],
+   [
+    "domain",
+    "Domain"
+   ],
+   [
+    "headline",
+    "Headline"
+   ],
+   [
+    "text",
+    "Ad copy"
+   ],
+   [
+    "platform",
+    "Platform"
+   ],
+   [
+    "started",
+    "Running since"
+   ],
+   [
+    "landing_page",
+    "Landing page"
+   ],
+   [
+    "url",
+    "Ad link"
+   ]
+  ],
+  "video": [
+   [
+    "title",
+    "Video"
+   ],
+   [
+    "creator",
+    "Creator"
+   ],
+   [
+    "views",
+    "Views"
+   ],
+   [
+    "likes",
+    "Likes"
+   ],
+   [
+    "posted",
+    "Posted"
+   ],
+   [
+    "url",
+    "Link"
+   ]
+  ],
+  "page": [
+   [
+    "title",
+    "Page"
+   ],
+   [
+    "url",
+    "URL"
+   ],
+   [
+    "domain",
+    "Domain"
+   ],
+   [
+    "authority",
+    "Authority"
+   ],
+   [
+    "position",
+    "Position"
+   ]
+  ],
+  "keyword": [
+   [
+    "keyword",
+    "Keyword"
+   ],
+   [
+    "volume",
+    "SV"
+   ],
+   [
+    "kd",
+    "KD"
+   ],
+   [
+    "cpc",
+    "CPC"
+   ],
+   [
+    "intent",
+    "Intent"
+   ]
+  ],
+  "job": [
+   [
+    "title",
+    "Job"
+   ],
+   [
+    "company",
+    "Company"
+   ],
+   [
+    "domain",
+    "Domain"
+   ],
+   [
+    "location",
+    "Location"
+   ],
+   [
+    "posted",
+    "Posted"
+   ],
+   [
+    "url",
+    "Link"
+   ]
+  ],
+  "article": [
+   [
+    "title",
+    "Headline"
+   ],
+   [
+    "publisher",
+    "Publisher"
+   ],
+   [
+    "author",
+    "Author"
+   ],
+   [
+    "published",
+    "Published"
+   ],
+   [
+    "mentions",
+    "Companies mentioned"
+   ],
+   [
+    "url",
+    "Link"
+   ]
+  ],
+  "event": [
+   [
+    "company",
+    "Company"
+   ],
+   [
+    "domain",
+    "Domain"
+   ],
+   [
+    "what",
+    "What happened"
+   ],
+   [
+    "amount",
+    "Amount"
+   ],
+   [
+    "date",
+    "Date"
+   ],
+   [
+    "with",
+    "With"
+   ]
+  ],
+  "place": [
+   [
+    "company",
+    "Business"
+   ],
+   [
+    "category",
+    "Category"
+   ],
+   [
+    "phone",
+    "Phone"
+   ],
+   [
+    "domain",
+    "Website"
+   ],
+   [
+    "rating",
+    "Rating"
+   ],
+   [
+    "reviews",
+    "Reviews"
+   ],
+   [
+    "address",
+    "Address"
+   ]
+  ],
+  "episode": [
+   [
+    "title",
+    "Episode"
+   ],
+   [
+    "show",
+    "Show"
+   ],
+   [
+    "host",
+    "Host"
+   ],
+   [
+    "published",
+    "Published"
+   ],
+   [
+    "url",
+    "Link"
+   ]
+  ],
+  "paper": [
+   [
+    "title",
+    "Title"
+   ],
+   [
+    "authors",
+    "Authors"
+   ],
+   [
+    "venue",
+    "Published in"
+   ],
+   [
+    "year",
+    "Year"
+   ],
+   [
+    "url",
+    "Link"
+   ]
+  ],
+  "review": [
+   [
+    "title",
+    "Review"
+   ],
+   [
+    "rating",
+    "Rating"
+   ],
+   [
+    "pros",
+    "Pros"
+   ],
+   [
+    "cons",
+    "Cons"
+   ],
+   [
+    "date",
+    "Date"
+   ]
+  ],
+  "product": [
+   [
+    "name",
+    "Product"
+   ],
+   [
+    "company",
+    "Company"
+   ],
+   [
+    "about",
+    "What it is"
+   ],
+   [
+    "url",
+    "Link"
+   ]
+  ],
+  "tech": [
+   [
+    "technology",
+    "Tool"
+   ],
+   [
+    "category",
+    "Category"
+   ],
+   [
+    "company",
+    "Company"
+   ],
+   [
+    "since",
+    "Seen since"
+   ]
+  ],
+  "trend": [
+   [
+    "name",
+    "Trend"
+   ],
+   [
+    "volume",
+    "Volume"
+   ],
+   [
+    "change",
+    "Change"
+   ]
+  ],
+  "answer": [
+   [
+    "question",
+    "Question"
+   ],
+   [
+    "answer",
+    "Answer"
+   ],
+   [
+    "cited",
+    "Cited"
+   ],
+   [
+    "you_cited",
+    "You're cited"
+   ]
+  ],
+  "number": [
+   [
+    "label",
+    "What"
+   ],
+   [
+    "value",
+    "Value"
+   ],
+   [
+    "change",
+    "Change"
+   ]
+  ],
+  "record": [
+   [
+    "label",
+    "What"
+   ],
+   [
+    "value",
+    "Value"
+   ]
+  ]
+ },
+ "home": {
+  "person": "table",
+  "company": "table",
+  "post": "table",
+  "engager": "table",
+  "job": "table",
+  "article": "table",
+  "event": "table",
+  "place": "table",
+  "episode": "table",
+  "paper": "table",
+  "review": "table",
+  "product": "table",
+  "tech": "table",
+  "page": "table",
+  "ad": "swipe",
+  "video": "swipe",
+  "keyword": "keywords",
+  "trend": "here",
+  "answer": "here",
+  "number": "here",
+  "record": "here"
+ },
+ "noun": {
+  "person": [
+   "person",
+   "people"
+  ],
+  "company": [
+   "company",
+   "companies"
+  ],
+  "post": [
+   "post",
+   "posts"
+  ],
+  "engager": [
+   "person who engaged",
+   "people who engaged"
+  ],
+  "ad": [
+   "ad",
+   "ads"
+  ],
+  "video": [
+   "video",
+   "videos"
+  ],
+  "page": [
+   "page",
+   "pages"
+  ],
+  "keyword": [
+   "keyword",
+   "keywords"
+  ],
+  "job": [
+   "job",
+   "jobs"
+  ],
+  "article": [
+   "article",
+   "articles"
+  ],
+  "event": [
+   "event",
+   "events"
+  ],
+  "place": [
+   "business",
+   "businesses"
+  ],
+  "episode": [
+   "episode",
+   "episodes"
+  ],
+  "paper": [
+   "paper",
+   "papers"
+  ],
+  "review": [
+   "review",
+   "reviews"
+  ],
+  "product": [
+   "product",
+   "products"
+  ],
+  "tech": [
+   "tool",
+   "tools"
+  ],
+  "trend": [
+   "trend",
+   "trends"
+  ],
+  "answer": [
+   "answer",
+   "answers"
+  ],
+  "number": [
+   "number",
+   "numbers"
+  ],
+  "record": [
+   "result",
+   "results"
+  ]
+ },
+ "countries": [
+  [
+   "us",
+   "United States"
+  ],
+  [
+   "gb",
+   "United Kingdom"
+  ],
+  [
+   "ca",
+   "Canada"
+  ],
+  [
+   "au",
+   "Australia"
+  ],
+  [
+   "in",
+   "India"
+  ],
+  [
+   "de",
+   "Germany"
+  ],
+  [
+   "fr",
+   "France"
+  ],
+  [
+   "nl",
+   "Netherlands"
+  ],
+  [
+   "es",
+   "Spain"
+  ],
+  [
+   "it",
+   "Italy"
+  ],
+  [
+   "ie",
+   "Ireland"
+  ],
+  [
+   "se",
+   "Sweden"
+  ],
+  [
+   "no",
+   "Norway"
+  ],
+  [
+   "dk",
+   "Denmark"
+  ],
+  [
+   "fi",
+   "Finland"
+  ],
+  [
+   "ch",
+   "Switzerland"
+  ],
+  [
+   "at",
+   "Austria"
+  ],
+  [
+   "be",
+   "Belgium"
+  ],
+  [
+   "pl",
+   "Poland"
+  ],
+  [
+   "pt",
+   "Portugal"
+  ],
+  [
+   "il",
+   "Israel"
+  ],
+  [
+   "ae",
+   "United Arab Emirates"
+  ],
+  [
+   "sa",
+   "Saudi Arabia"
+  ],
+  [
+   "sg",
+   "Singapore"
+  ],
+  [
+   "nz",
+   "New Zealand"
+  ],
+  [
+   "jp",
+   "Japan"
+  ],
+  [
+   "kr",
+   "South Korea"
+  ],
+  [
+   "hk",
+   "Hong Kong"
+  ],
+  [
+   "id",
+   "Indonesia"
+  ],
+  [
+   "my",
+   "Malaysia"
+  ],
+  [
+   "ph",
+   "Philippines"
+  ],
+  [
+   "vn",
+   "Vietnam"
+  ],
+  [
+   "th",
+   "Thailand"
+  ],
+  [
+   "br",
+   "Brazil"
+  ],
+  [
+   "mx",
+   "Mexico"
+  ],
+  [
+   "ar",
+   "Argentina"
+  ],
+  [
+   "cl",
+   "Chile"
+  ],
+  [
+   "co",
+   "Colombia"
+  ],
+  [
+   "za",
+   "South Africa"
+  ],
+  [
+   "ng",
+   "Nigeria"
+  ],
+  [
+   "ke",
+   "Kenya"
+  ],
+  [
+   "eg",
+   "Egypt"
+  ],
+  [
+   "tr",
+   "Turkey"
+  ]
+ ],
+ "pools": {
+  "FIRST": [
+   "Marcus",
+   "Priya",
+   "Owen",
+   "Lena",
+   "Daniel",
+   "Sofia",
+   "Ethan",
+   "Grace",
+   "Noah",
+   "Ava",
+   "Liam",
+   "Maya",
+   "Caleb",
+   "Nora",
+   "Isaac",
+   "Hannah",
+   "Lucas",
+   "Chloe",
+   "Ryan",
+   "Elena",
+   "Jordan",
+   "Tessa",
+   "Aaron",
+   "Mia",
+   "Henry",
+   "Zoe",
+   "Julian",
+   "Leah",
+   "Miles",
+   "Iris"
+  ],
+  "LAST": [
+   "Hale",
+   "Shah",
+   "Brooks",
+   "Ortiz",
+   "Kim",
+   "Reyes",
+   "Walsh",
+   "Chen",
+   "Patel",
+   "Murphy",
+   "Nguyen",
+   "Foster",
+   "Rivera",
+   "Bennett",
+   "Cole",
+   "Price",
+   "Diaz",
+   "Hayes",
+   "Ward",
+   "Lopez"
+  ],
+  "COMPANIES": [
+   [
+    "Northwind Freight",
+    "northwindfreight.com",
+    "Logistics",
+    420,
+    "Chicago, IL"
+   ],
+   [
+    "Lumen Health",
+    "lumenhealth.com",
+    "Healthcare",
+    860,
+    "Boston, MA"
+   ],
+   [
+    "Cobalt Labs",
+    "cobaltlabs.io",
+    "Software",
+    140,
+    "Austin, TX"
+   ],
+   [
+    "Brightline Supply",
+    "brightlinesupply.com",
+    "Wholesale",
+    310,
+    "Atlanta, GA"
+   ],
+   [
+    "Harbor & Pine",
+    "harborandpine.com",
+    "Professional services",
+    95,
+    "Portland, OR"
+   ],
+   [
+    "Vantage Dental Group",
+    "vantagedental.com",
+    "Healthcare",
+    1200,
+    "Phoenix, AZ"
+   ],
+   [
+    "Summit Ridge Capital",
+    "summitridgecap.com",
+    "Financial services",
+    60,
+    "New York, NY"
+   ],
+   [
+    "Greenfield Foods",
+    "greenfieldfoods.com",
+    "Food and beverage",
+    2300,
+    "Minneapolis, MN"
+   ],
+   [
+    "Keystone Builders",
+    "keystonebuilders.com",
+    "Construction",
+    540,
+    "Denver, CO"
+   ],
+   [
+    "Atlas Robotics",
+    "atlasrobotics.ai",
+    "Hardware",
+    210,
+    "San Jose, CA"
+   ],
+   [
+    "Meridian Insurance",
+    "meridianins.com",
+    "Insurance",
+    3100,
+    "Hartford, CT"
+   ],
+   [
+    "Clearwater Analytics Co",
+    "clearwaterco.com",
+    "Software",
+    380,
+    "Seattle, WA"
+   ],
+   [
+    "Redwood Learning",
+    "redwoodlearning.org",
+    "Education",
+    170,
+    "Sacramento, CA"
+   ],
+   [
+    "Pioneer Logistics",
+    "pioneerlogistics.com",
+    "Logistics",
+    690,
+    "Dallas, TX"
+   ],
+   [
+    "Bluebird Payroll",
+    "bluebirdpayroll.com",
+    "Software",
+    120,
+    "Raleigh, NC"
+   ],
+   [
+    "Crescent Hospitality",
+    "crescenthotels.com",
+    "Hospitality",
+    1500,
+    "Miami, FL"
+   ],
+   [
+    "Ironclad Security",
+    "ironcladsec.com",
+    "Security",
+    260,
+    "Arlington, VA"
+   ],
+   [
+    "Oakmont Legal",
+    "oakmontlegal.com",
+    "Legal",
+    85,
+    "Philadelphia, PA"
+   ]
+  ],
+  "TITLES": [
+   "VP Finance",
+   "Controller",
+   "CFO",
+   "FP&A Lead",
+   "Head of Operations",
+   "RevOps Manager",
+   "Director of Accounting",
+   "COO",
+   "Head of Growth",
+   "Marketing Director",
+   "Founder & CEO",
+   "Procurement Lead"
+  ],
+  "SAID": [
+   "We're still closing in Excel. Eight days every month.",
+   "How did you handle intercompany?",
+   "This is exactly where we are right now.",
+   "Would love to see how this works with NetSuite.",
+   "Saving this for our Q1 planning.",
+   "Same problem here, the approvals are the slow part.",
+   "Great breakdown, sharing with my team.",
+   "What did the rollout look like?",
+   "We tried this last year and stalled at the data step.",
+   "Curious what it cost you in hours."
+  ],
+  "POSTS": [
+   "Closing the books took us 8 days. Now it takes 3. Here's the one change that did it.",
+   "The finance stack I'd buy if I started over today.",
+   "Stop reconciling by hand: 4 checks that catch 90% of errors.",
+   "We cut month-end overtime to zero. What changed, step by step.",
+   "Hiring our first controller: what I'd look for now.",
+   "Three questions every CFO should ask before buying software.",
+   "Why our forecasts were wrong for two years.",
+   "Audit season without the panic: our checklist.",
+   "What I learned moving 400 vendors to one approval flow.",
+   "The spreadsheet that ran our company, and why we retired it."
+  ],
+  "KW": [
+   "month end close software",
+   "accounts payable automation",
+   "close checklist template",
+   "reconciliation software",
+   "fp&a tools",
+   "ap automation for small business",
+   "best close management software",
+   "invoice approval workflow",
+   "netsuite reconciliation",
+   "how to speed up month end close",
+   "financial close process",
+   "intercompany accounting software"
+  ]
+ }
+}

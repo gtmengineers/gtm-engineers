@@ -1,0 +1,351 @@
+{
+ "brand": [
+  {
+   "domain": "arcticwolf.com",
+   "extra": [],
+   "out": [
+    [
+     "arctic wolf login",
+     true
+    ],
+    [
+     "arcticwolf pricing",
+     true
+    ],
+    [
+     "wolf security",
+     false
+    ],
+    [
+     "arctic-wolf.com",
+     true
+    ],
+    [
+     "best mdr",
+     false
+    ]
+   ]
+  },
+  {
+   "domain": "sisa.com",
+   "extra": [],
+   "out": [
+    [
+     "sisa careers",
+     true
+    ],
+    [
+     "visa sisal",
+     false
+    ],
+    [
+     "sisa-labs",
+     true
+    ],
+    [
+     "SISA security",
+     true
+    ]
+   ]
+  },
+  {
+   "domain": "www.Expel.io",
+   "extra": [
+    "Expel Inc."
+   ],
+   "out": [
+    [
+     "expel mdr",
+     true
+    ],
+    [
+     "expelled",
+     false
+    ],
+    [
+     "expel inc review",
+     true
+    ],
+    [
+     "expelinc",
+     true
+    ]
+   ]
+  },
+  {
+   "domain": "ab.com",
+   "extra": [
+    "Fernway Co"
+   ],
+   "out": [
+    [
+     "ab testing",
+     false
+    ],
+    [
+     "fernway co pricing",
+     true
+    ],
+    [
+     "fernwayco",
+     true
+    ],
+    [
+     "fern way",
+     false
+    ]
+   ]
+  },
+  {
+   "domain": "fernway.com",
+   "extra": [
+    "",
+    "AB"
+   ],
+   "out": [
+    [
+     "fernway close",
+     true
+    ],
+    [
+     "fern-way",
+     true
+    ],
+    [
+     "abc",
+     false
+    ]
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "items": [],
+   "out": {
+    "ok": true,
+    "usd": 0.001,
+    "posts": [],
+    "metrics": {
+     "followers": null,
+     "posts": 0,
+     "perWeek": null,
+     "avgEng": null,
+     "engPer1k": null,
+     "formats": {}
+    }
+   }
+  },
+  {
+   "items": [
+    {
+     "text": "Hello",
+     "shareUrl": "https://li/1",
+     "createdUtc": 1700000000,
+     "engagement": {
+      "likes": 10,
+      "comments": "2",
+      "shares": "1,200"
+     },
+     "author": {
+      "followers": "12,345 followers"
+     },
+     "postImages": [
+      "x"
+     ]
+    },
+    {
+     "text": 42,
+     "url": "https://li/2",
+     "createdUtc": "1699000000",
+     "postVideo": {
+      "a": 1
+     },
+     "engagement": {
+      "likes": null
+     }
+    },
+    {
+     "text": "𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀",
+     "contentAttributes": [
+      {
+       "type": "DOCUMENT"
+      }
+     ],
+     "createdUtc": 1698000000.5
+    },
+    {
+     "contentAttributes": {
+      "kind": "Poll"
+     },
+     "engagement": {
+      "likes": 3.5,
+      "comments": 1,
+      "shares": 0
+     }
+    }
+   ],
+   "out": {
+    "ok": true,
+    "usd": 0.001,
+    "posts": [
+     {
+      "text": "Hello",
+      "url": "https://li/1",
+      "at": "2023-11-14T22:13:20.000Z",
+      "format": "image",
+      "likes": 10,
+      "comments": 2,
+      "shares": 1200
+     },
+     {
+      "text": "42",
+      "url": "https://li/2",
+      "at": "2023-11-03T08:26:40.000Z",
+      "format": "video",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+     },
+     {
+      "text": "𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀𝐟𝐚𝐧𝐜𝐲 😀",
+      "url": "",
+      "at": "2023-10-22T18:40:00.500Z",
+      "format": "document",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+     },
+     {
+      "text": "",
+      "url": "",
+      "at": "",
+      "format": "poll",
+      "likes": 3.5,
+      "comments": 1,
+      "shares": 0
+     }
+    ],
+    "metrics": {
+     "followers": 12345,
+     "posts": 4,
+     "perWeek": 0.9,
+     "avgEng": 304.1,
+     "engPer1k": 24.63,
+     "formats": {
+      "image": 1,
+      "video": 1,
+      "document": 1,
+      "poll": 1
+     }
+    }
+   }
+  },
+  {
+   "items": [
+    {
+     "text": "only",
+     "createdUtc": 1700000000,
+     "engagement": {
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+     },
+     "author": {
+      "followers": 0
+     }
+    }
+   ],
+   "out": {
+    "ok": true,
+    "usd": 0.001,
+    "posts": [
+     {
+      "text": "only",
+      "url": "",
+      "at": "2023-11-14T22:13:20.000Z",
+      "format": "text",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+     }
+    ],
+    "metrics": {
+     "followers": 0,
+     "posts": 1,
+     "perWeek": null,
+     "avgEng": 0,
+     "engPer1k": null,
+     "formats": {
+      "text": 1
+     }
+    }
+   }
+  },
+  {
+   "items": [
+    {
+     "text": "a",
+     "createdUtc": 1700000000,
+     "author": {
+      "followers": 500
+     }
+    },
+    {
+     "text": "b",
+     "createdUtc": 1700000000
+    }
+   ],
+   "out": {
+    "ok": true,
+    "usd": 0.001,
+    "posts": [
+     {
+      "text": "a",
+      "url": "",
+      "at": "2023-11-14T22:13:20.000Z",
+      "format": "text",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+     },
+     {
+      "text": "b",
+      "url": "",
+      "at": "2023-11-14T22:13:20.000Z",
+      "format": "text",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+     }
+    ],
+    "metrics": {
+     "followers": 500,
+     "posts": 2,
+     "perWeek": null,
+     "avgEng": 0,
+     "engPer1k": 0,
+     "formats": {
+      "text": 2
+     }
+    }
+   }
+  }
+ ],
+ "clip": [
+  {
+   "in": "abc",
+   "n": 2,
+   "out": "ab"
+  },
+  {
+   "in": "𝐟𝐚𝐧𝐜𝐲",
+   "n": 2,
+   "out": "𝐟𝐚"
+  },
+  {
+   "in": "😀😀😀",
+   "n": 2,
+   "out": "😀😀"
+  }
+ ]
+}

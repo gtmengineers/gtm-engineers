@@ -1,0 +1,494 @@
+{
+  "phone": {
+    "cap": 0.3,
+    "providers": [
+      {
+        "key": "blitzapi",
+        "name": "Blitz",
+        "usd": 0.000495,
+        "rate": 0.25,
+        "accepts": [
+          "linkedin_url"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "quickenrich",
+        "name": "QuickEnrich",
+        "usd": 0.004834,
+        "rate": 0.11,
+        "accepts": [
+          "linkedin_url",
+          "name_domain"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "leadocean",
+        "name": "LeadOcean",
+        "usd": 0.005,
+        "rate": 0.36,
+        "accepts": [
+          "linkedin_url"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "aiark",
+        "name": "AI Ark",
+        "usd": 0.026335,
+        "rate": 0.17,
+        "accepts": [
+          "linkedin_url",
+          "name_domain"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "tomba",
+        "name": "Tomba",
+        "usd": 0.0445,
+        "rate": 0.16,
+        "accepts": [
+          "email",
+          "linkedin_url"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "dropleads",
+        "name": "Dropleads",
+        "usd": 0.054,
+        "rate": 0.02,
+        "accepts": [
+          "linkedin_url"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "aviato",
+        "name": "Aviato",
+        "usd": 0.08,
+        "rate": 0.04,
+        "accepts": [
+          "linkedin_url",
+          "email"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "leadmagic",
+        "name": "LeadMagic",
+        "usd": 0.125,
+        "rate": 0.09,
+        "accepts": [
+          "linkedin_url",
+          "email"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "wiza",
+        "name": "Wiza",
+        "usd": 0.15,
+        "rate": 0.17,
+        "accepts": [
+          "linkedin_url",
+          "email",
+          "name_domain"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "findymail",
+        "name": "Findymail",
+        "usd": 0.198,
+        "rate": 0.04,
+        "accepts": [
+          "linkedin_url"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "limadata",
+        "name": "LimaData",
+        "usd": 0.2,
+        "rate": 0.09,
+        "accepts": [
+          "linkedin_url",
+          "name_domain"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "prospeo",
+        "name": "Prospeo",
+        "usd": 0.245,
+        "rate": 0.17,
+        "accepts": [
+          "linkedin_url",
+          "email",
+          "name_domain"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "leadsforge",
+        "name": "Leadsforge",
+        "usd": 0.245,
+        "rate": 0.1,
+        "accepts": [
+          "name_domain",
+          "linkedin_url"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "contactout",
+        "name": "ContactOut",
+        "usd": 0.25,
+        "rate": 0.36,
+        "accepts": [
+          "linkedin_url"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "enrow",
+        "name": "Enrow",
+        "usd": 0.348,
+        "rate": 0.42,
+        "accepts": [
+          "linkedin_url",
+          "name_domain"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "lusha",
+        "name": "Lusha",
+        "usd": 0.7488,
+        "rate": 0.26,
+        "accepts": [
+          "linkedin_url",
+          "email",
+          "name_domain"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "sixtyfour",
+        "name": "Sixtyfour",
+        "usd": 0.9,
+        "rate": 0.14,
+        "accepts": [
+          "linkedin_url",
+          "email",
+          "name_domain"
+        ],
+        "bills_miss": false
+      }
+    ]
+  },
+  "personal_email": {
+    "cap": 0.3,
+    "providers": [
+      {
+        "key": "fiber-ai",
+        "name": "Fiber AI",
+        "usd": 0.04,
+        "rate": 0.35,
+        "accepts": [
+          "linkedin_url"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "aviato",
+        "name": "Aviato",
+        "usd": 0.08,
+        "rate": 0.4,
+        "accepts": [
+          "linkedin_url"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "limadata",
+        "name": "LimaData",
+        "usd": 0.1,
+        "rate": 0.45,
+        "accepts": [
+          "linkedin_url",
+          "email"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "contactout",
+        "name": "ContactOut",
+        "usd": 0.25,
+        "rate": 0.44,
+        "accepts": [
+          "linkedin_url"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "sixtyfour",
+        "name": "Sixtyfour",
+        "usd": 0.6,
+        "rate": 0.26,
+        "accepts": [
+          "linkedin_url"
+        ],
+        "bills_miss": false
+      }
+    ]
+  },
+  "linkedin": {
+    "cap": 0.1,
+    "providers": [
+      {
+        "key": "icypeas-url",
+        "name": "Icypeas",
+        "usd": 0.019,
+        "rate": 0.3,
+        "accepts": [
+          "name_company",
+          "name_domain"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "findymail",
+        "name": "Findymail",
+        "usd": 0.0198,
+        "rate": 0.29,
+        "accepts": [
+          "email"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "fiber-ai",
+        "name": "Fiber AI",
+        "usd": 0.04,
+        "rate": 0.53,
+        "accepts": [
+          "email"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "icypeas",
+        "name": "Icypeas (from email)",
+        "usd": 0.19,
+        "rate": 0.03,
+        "accepts": [
+          "email"
+        ],
+        "bills_miss": false
+      }
+    ]
+  },
+  "domain": {
+    "cap": 0.02,
+    "providers": [
+      {
+        "key": "hunter",
+        "name": "Hunter",
+        "usd": 0.0,
+        "rate": 0.6,
+        "accepts": [
+          "company"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "companyenrich",
+        "name": "CompanyEnrich",
+        "usd": 0.0,
+        "rate": 0.5,
+        "accepts": [
+          "company"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "tomba",
+        "name": "Tomba",
+        "usd": 0.0089,
+        "rate": 0.6,
+        "accepts": [
+          "company"
+        ],
+        "bills_miss": true
+      }
+    ]
+  },
+  "company": {
+    "cap": 0.05,
+    "providers": [
+      {
+        "key": "blitzapi",
+        "name": "Blitz",
+        "usd": 0.000495,
+        "rate": 0.96,
+        "accepts": [
+          "company_linkedin"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "crawl4ai",
+        "name": "Crawl4AI",
+        "usd": 0.0005,
+        "rate": 0.71,
+        "accepts": [
+          "domain",
+          "company_linkedin",
+          "company"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "dropleads",
+        "name": "Dropleads",
+        "usd": 0.0018,
+        "rate": 0.36,
+        "accepts": [
+          "domain",
+          "company"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "thecompaniesapi",
+        "name": "The Companies API",
+        "usd": 0.0019,
+        "rate": 0.62,
+        "accepts": [
+          "domain"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "harvestapi",
+        "name": "HarvestAPI",
+        "usd": 0.004,
+        "rate": 0.87,
+        "accepts": [
+          "company_linkedin"
+        ],
+        "bills_miss": true
+      },
+      {
+        "key": "hunter",
+        "name": "Hunter",
+        "usd": 0.0049,
+        "rate": 0.72,
+        "accepts": [
+          "domain"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "leadocean",
+        "name": "LeadOcean",
+        "usd": 0.005,
+        "rate": 0.54,
+        "accepts": [
+          "domain",
+          "company_linkedin"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "icypeas",
+        "name": "Icypeas",
+        "usd": 0.0095,
+        "rate": 0.75,
+        "accepts": [
+          "company_linkedin"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "companyenrich",
+        "name": "CompanyEnrich",
+        "usd": 0.0098,
+        "rate": 0.89,
+        "accepts": [
+          "domain",
+          "company",
+          "company_linkedin"
+        ],
+        "bills_miss": true
+      },
+      {
+        "key": "prospeo",
+        "name": "Prospeo",
+        "usd": 0.0245,
+        "rate": 1.0,
+        "accepts": [
+          "domain",
+          "company",
+          "company_linkedin"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "apollo",
+        "name": "Apollo",
+        "usd": 0.026,
+        "rate": 0.88,
+        "accepts": [
+          "domain"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "fiber-ai",
+        "name": "Fiber AI",
+        "usd": 0.04,
+        "rate": 0.91,
+        "accepts": [
+          "domain"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "predictleads",
+        "name": "PredictLeads",
+        "usd": 0.04,
+        "rate": 0.96,
+        "accepts": [
+          "domain"
+        ],
+        "bills_miss": true
+      },
+      {
+        "key": "wiza",
+        "name": "Wiza",
+        "usd": 0.05,
+        "rate": 1.0,
+        "accepts": [
+          "domain",
+          "company"
+        ],
+        "bills_miss": false
+      },
+      {
+        "key": "pdl",
+        "name": "People Data Labs",
+        "usd": 0.1,
+        "rate": 1.0,
+        "accepts": [
+          "domain"
+        ],
+        "bills_miss": false
+      }
+    ]
+  }
+}

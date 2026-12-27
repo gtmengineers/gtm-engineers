@@ -1,0 +1,141 @@
+/* Setup, settings, AI visibility, tools, share. */
+
+/* Workspace setup: a narrow centred column, one decision per screen (Stripe's onboarding). */
+.obd { max-width: 680px; margin: 0 auto; padding: 40px 20px 80px; }
+.obdtop { display: flex; align-items: center; gap: 12px; margin-bottom: 48px; }
+.obdsteps { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.obdsteps li > * { display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 0; border: 0; background: none; font: inherit; text-align: left; color: var(--n450); font-size: var(--t-sm, 12px); }
+.obdsteps li i { display: block; height: 3px; border-radius: 99px; background: var(--n150); }
+.obdsteps li.done i, .obdsteps li.here i { background: var(--n900); }
+.obdsteps li.here > * { color: var(--ink); font-weight: 500; }
+.obdsteps li.done button { cursor: pointer; color: var(--n600); }
+.obdsteps li.done button:hover span { color: var(--ink); text-decoration: underline; }
+.obdsteps button:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 4px; }
+@media (max-width: 560px) { .obdsteps li:not(.here) span span { display: none; } }
+.obcard { display: flex; flex-direction: column; gap: 16px; padding: 20px; border-radius: var(--r-lg); box-shadow: var(--ring); background: var(--n0); }
+.obdbody { display: flex; flex-direction: column; gap: 20px; }
+.obdfoot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 32px; }
+
+/* Form fields */
+.fld { display: flex; flex-direction: column; gap: 6px; }
+.fld > span:first-child { font-size: var(--t-md); font-weight: 500; color: var(--ink2); }
+.fields { display: flex; flex-direction: column; gap: 16px; max-width: 640px; }
+.addrow { display: flex; gap: 8px; align-items: center; }
+.addrow > input.input, .addrow > textarea.input { flex: 1; }
+.addrow > select.input { flex: none; }
+
+/* A row whose title is an editable line (AI prompts). */
+.inl { width: 100%; border: 0; background: transparent; font: inherit; font-weight: 500; color: var(--ink); padding: 2px 6px; margin: -2px -8px; border-radius: var(--r-sm); }
+.inl:hover { background: var(--n25); }
+.inl:focus { outline: 0; box-shadow: var(--focus); background: var(--n0); }
+.lsp { width: 28px; flex: none; }
+
+/* AI visibility */
+.aigrid { margin-top: 36px; align-items: start; }
+.aigrid > .sec { margin-top: 0; }
+.aitabs { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 28px; flex-wrap: wrap; }
+.legend { display: inline-flex; gap: 12px; font-size: var(--t-sm); color: var(--dim); }
+.legend i { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 6px; background: var(--acc); }
+.legend i.top { background: none; border-top: 2px dashed var(--n400); }
+.answer { display: flex; flex-direction: column; gap: 8px; padding: 16px 0; border-top: 1px solid var(--n150); }
+
+/* Settings */
+.settabs { margin-bottom: 28px; }
+
+/* Shared draft */
+.share { max-width: 1100px; margin: 0 auto; padding: 32px 20px 80px; }
+.sharegrid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+.sharegrid > .card { position: sticky; top: 20px; }
+
+/* First run: the reveal */
+.fr { max-width: 1180px; margin: 0 auto; padding: 48px 20px 96px; }
+.frhead { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; margin-bottom: 32px; }
+.frhead h1 { margin: 0; }
+.frprog { display: inline-flex; gap: 16px; margin-top: 8px; font-size: var(--t-sm); color: var(--dim); }
+.frprog span { display: inline-flex; align-items: center; gap: 6px; }
+.frprog span.on { color: var(--ink); }
+
+@media (max-width: 720px) {
+  .sharegrid, .aigrid { grid-template-columns: 1fr; }
+  .frprog { flex-wrap: wrap; justify-content: center; }
+}
+.aitabs + .sec, .settabs + .sec, .aitabs + .tcard { margin-top: 0; }
+
+/* onboarding steps: found, goals, agents, your AI, per-agent, review */
+.obagent:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.obagents { display: flex; flex-direction: column; border-radius: var(--r-lg); box-shadow: var(--ring); background: var(--n0); overflow: hidden; }
+.obagent { display: flex; align-items: center; gap: 12px; padding: 12px 12px; border: 0; border-top: 1px solid var(--n100); background: none; font: inherit; color: var(--ink); cursor: pointer; text-align: left; }
+.obagent:first-child { border-top: 0; }
+.obagent:hover { background: var(--n50); }
+.obagent .checkbox { width: 16px; height: 16px; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1.5px var(--n300); display: grid; place-items: center; color: var(--n0); flex: none; }
+.obagent.on .checkbox { background: var(--acc); box-shadow: none; }
+.obagent.soon { cursor: default; color: var(--dim); }
+.obagent.soon:hover { background: none; }
+.obtools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 4px; border-top: 1px solid var(--n100); padding-top: 12px; }
+.obtool { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-sm); color: var(--ink2); }
+.obreview { display: flex; flex-direction: column; border-radius: var(--r-lg); box-shadow: var(--ring); background: var(--n0); }
+.obrow { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; padding: 11px 16px; border-top: 1px solid var(--n100); }
+.obrow:first-child { border-top: 0; }
+@media (max-width: 640px) { .obrow { grid-template-columns: 1fr; gap: 2px; } }
+
+/* The website read's steps: real counts while it runs, then gone */
+.obsteps { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 8px 12px; border-radius: var(--r-md); background: var(--n50, var(--n50)); box-shadow: var(--ring); }
+.obstep { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-sm); color: var(--n500); }
+.obstep.running { color: var(--ink); }
+.obstep.done { color: var(--ok, var(--ok)); }
+.obstep.failed { color: var(--dim); }
+.obstep .obdot { width: 6px; height: 6px; border-radius: 50%; background: var(--n300, var(--n300)); }
+.obreadfail { display: flex; flex-direction: column; padding: 8px 12px; border-radius: var(--r-md); background: var(--wn-bg); color: var(--ink); font-size: var(--t-sm); }
+.oblogo { height: 24px; width: auto; max-width: 140px; object-fit: contain; }
+
+/* fixes: labelled team fields, tools note on its own line, editable managed rows */
+.obtoolnote { flex-basis: 100%; }
+.obrowedit { grid-template-columns: 130px minmax(0, 1fr) auto; align-items: center; }
+@media (max-width: 640px) { .obrowedit { grid-template-columns: 1fr auto; } .obrowedit > :first-child { grid-column: 1 / -1; } }
+
+/* Sign in and Request access: the onboarding column, one form, no app chrome */
+.authpage { max-width: 440px; display: flex; flex-direction: column; gap: 12px; }
+.authpage h1 { margin: 0; }
+.authform { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.authform .btn.primary { margin-top: 8px; }
+.author { display: flex; align-items: center; gap: 8px; color: var(--dim); }
+.author::before, .author::after { content: ""; flex: 1; height: 1px; background: var(--n200); }
+.errtext { color: var(--bad, #b42318); margin: 0; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+/* Select your competitors, one tickable row each */
+.obcomp { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+.obcomp:hover { background: var(--n50, #f6f6f6); }
+.obcomp input { flex: none; }
+
+/* The setup chat: our questions on the left, their answers on the right, the current question's reply below it. */
+.obd.obdchat { max-width: 880px; }
+.obchat { display: flex; flex-direction: column; gap: 20px; }
+.obturn { display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 24px; }
+.obus { align-self: flex-start; max-width: 620px; background: var(--n0); box-shadow: var(--ring); border-radius: 14px 14px 14px 4px; padding: 12px 14px; font-size: var(--t-md); line-height: 1.5; }
+.obme { align-self: flex-end; max-width: 620px; display: flex; align-items: center; gap: 10px; }
+.obme > span { background: var(--acc); color: var(--n0); border-radius: 14px 14px 4px 14px; padding: 10px 14px; font-size: var(--t-md); line-height: 1.5; }
+.obchange { border: 0; background: none; padding: 0; font: inherit; font-size: var(--t-sm); color: var(--dim); cursor: pointer; }
+.obchange:hover { color: var(--ink); text-decoration: underline; }
+.obreply { display: flex; flex-direction: column; gap: 12px; }
+.obnext { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+.obline { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 12px; }
+.obline > span:first-child { font-size: var(--t-sm); color: var(--dim); }
+.obtags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.obtagin { border: 0; background: transparent; font: inherit; font-size: var(--t-sm); color: var(--ink); width: 60px; min-width: 60px; flex: 1 1 60px; padding: 3px 2px; }
+.obtagin:focus { outline: 0; }
+.obtagin::placeholder { color: var(--acc); }
+.obicps { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.obicp { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 14px 16px; background: var(--n0); box-shadow: var(--ring); border-radius: var(--r-lg); }
+.obicpname { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-weight: 600; color: var(--ink); padding: 2px 4px; margin: -2px -4px; border-radius: var(--r-sm); }
+.obicpname:hover { background: var(--n25); }
+.obicpname:focus { outline: 0; box-shadow: var(--focus); }
+.obicprow { display: flex; align-items: flex-start; gap: 8px; }
+.obicprow > .obtags { flex: 1; }
+.obicprow > span:first-child { width: 56px; flex: none; font-size: var(--t-sm); color: var(--dim); padding-top: 4px; }
+.obsel { border: 0; box-shadow: var(--ring2); border-radius: 999px; background: var(--n0); font: inherit; font-size: var(--t-sm); font-weight: 500; color: var(--ink2); padding: 3px 8px; }
+.chip.obsuggest, .chip.obpick { cursor: pointer; border: 0; font: inherit; font-size: var(--t-sm); }
+.chip.obsuggest:hover, .chip.obpick:hover { color: var(--ink); }
+.chip.obpick.on { background: var(--acc-bg); color: var(--acc-ink); }
+@media (max-width: 560px) { .obline { grid-template-columns: 1fr; gap: 4px; } }
+.sxmore > summary { list-style: none; cursor: pointer; }
+.sxmore > summary::-webkit-details-marker { display: none; }

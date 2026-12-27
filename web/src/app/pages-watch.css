@@ -1,0 +1,59 @@
+/* Competitor watching: the change feed, ad cards and the ad side panel. */
+.wfeed { display: flex; flex-direction: column; gap: 16px; }
+.wday { font-size: var(--t-sm); font-weight: 500; color: var(--dim); margin: 0 0 8px 2px; }
+.wfav { position: relative; display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: var(--r-sm); background: var(--n50, var(--n100)); }
+.wfav .wbadge { position: absolute; right: -5px; bottom: -5px; display: inline-flex; border-radius: var(--r-sm); background: var(--n0); box-shadow: 0 0 0 2px var(--n0); }
+.wsrc { display: inline-flex; flex: none; }
+.wworth { margin-left: 8px; vertical-align: 1px; }
+.wdiff { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 16px 12px 60px; font-size: var(--t-md); border-top: 1px dashed var(--n150); background: var(--n25); }
+.wdiff del, .lst del, .dt del { color: var(--er); text-decoration: line-through; }
+.wdiff ins, .lst ins { color: var(--ok); text-decoration: none; background: var(--ok-bg); border-radius: var(--r-sm); padding: 0 4px; }
+.wgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.wad { display: flex; flex-direction: column; text-align: left; border: 0; padding: 0; background: var(--n0); border-radius: var(--r-lg); box-shadow: var(--ring), var(--lift); overflow: hidden; cursor: pointer; font: inherit; color: inherit; transition: box-shadow .12s; }
+.wad:hover { box-shadow: 0 0 0 1px var(--n300), var(--lift); }
+.wad.wskel { cursor: default; padding: 0; }
+.wad.wskel > .skelb { border-radius: 0 !important; }
+.wadbody { display: flex; flex-direction: column; gap: 6px; padding: 12px 12px 12px; min-width: 0; }
+.wadh { font-size: var(--t-md); font-weight: 500; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.wadl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wcr { position: relative; height: 140px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 14px; color: #fff; font-family: var(--font-brand, inherit); }
+.wcr b { font-size: var(--t-lg); line-height: 1.25; font-weight: 700; letter-spacing: -.01em; max-width: 90%; }
+.wcr.big { height: 240px; border-radius: var(--r-lg); padding: 20px; }
+.wcr.big b { font-size: var(--t-xl, 20px); }
+.wcr.text { color: inherit; background: var(--n25); justify-content: center; gap: 4px; border-bottom: 1px solid var(--n150); }
+.wcr.text b { color: #1a0dab; font-size: var(--t-base); font-weight: 500; }
+.wcr.text.big { border: 0; box-shadow: var(--ring); }
+.wcrfav { position: absolute; top: 12px; left: 12px; display: inline-flex; padding: 4px; border-radius: 6px; background: rgba(255, 255, 255, .92); }
+.wcrcta { align-self: flex-start; font-size: var(--t-sm); font-weight: 600; padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, .95); color: #111; }
+.wplay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -70%); width: 40px; height: 40px; border-radius: 50%; background: rgba(0, 0, 0, .45); display: inline-flex; align-items: center; justify-content: center; color: var(--n0); }
+.wdl { display: flex; flex-direction: column; margin: 0; border-top: 1px solid var(--n150); }
+.wdl > div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--n150); font-size: var(--t-md); }
+.wdl dt { color: var(--dim); }
+.wdl dd { margin: 0; text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 700px) { .wgrid { grid-template-columns: 1fr; } .wdiff { padding-left: 16px; } }
+.wad.wskel .skelb { display: block; }
+.wad.wskel .wadbody { gap: 8px; }
+.wad.wskel { height: auto; background: var(--n0); animation: none; }
+.wundo { gap: 8px; margin-bottom: 8px; }
+/* First visit: the competitors we found, one real change each. */
+.wnote { margin-top: 12px; }
+@media (max-width: 760px) { .sec .sechead { flex-wrap: wrap; } .sec .sechead > .col { width: 100%; min-width: 0; } }
+/* the play badge sits in the tile's corner, never over the headline */
+.wplay { top: 8px; left: auto; right: 8px; transform: none; width: 28px; height: 28px; }
+
+/* the Daily alerts switch on live Competitors keeps its shape on a phone; the top page hides there. */
+.wsw { white-space: nowrap; flex-shrink: 0; } .wsw input { flex-shrink: 0; }
+@media (max-width: 700px) { .wtop { display: none; } }
+/* 17 Nov: "Watch it for changes?" right after adding a competitor, and How often above the list. */
+.wadded { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; margin-bottom: 20px; border-radius: var(--r-lg, 12px); background: var(--n0); box-shadow: var(--ring2), 0 1px 3px rgb(0 0 0 / .06); }
+.wadded-f, .woften { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.woften { padding: 4px 0 14px; }
+@media (max-width: 700px) { .wadded .seg, .woften .seg { flex-wrap: wrap; } }
+/* Competitor research › Landing pages: thumbnails and the before/after viewer. */
+.lp-thumb { display: block; width: 120px; height: 76px; padding: 0; border: 0; border-radius: var(--r-sm, 6px); overflow: hidden; box-shadow: var(--ring2); background: var(--n50); cursor: zoom-in; }
+.lp-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.lp-modal { position: fixed; inset: 0; z-index: 50; background: rgba(23, 23, 26, .45); display: grid; place-items: center; padding: 24px max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px)); }
+.lp-modal-in { background: var(--n0); border-radius: var(--r-lg); box-shadow: var(--pop); width: min(1200px, 100%); max-height: calc(100vh - 48px); overflow: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.lp-ba { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.lp-ba figure { margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.lp-ba img { width: 100%; border-radius: var(--r-md); box-shadow: var(--ring2); background: var(--n50); }

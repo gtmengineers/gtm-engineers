@@ -1,0 +1,22 @@
+{
+ "about": "Made by Electron desktop/backup.js _seal/_fingerprint (test values, not real secrets)",
+ "code": "WXYZ-2345-ABCD-EFGH-JKMN",
+ "secrets": {
+  "ABM_SECRET_KEY": "abm-one",
+  "GEN_KEYS_SECRET": "gen-one",
+  "DB_PASSWORD": "pw-check-1",
+  "SHARED_SALT": "salt é"
+ },
+ "sealed": {
+  "v": 1,
+  "kdf": "scrypt",
+  "N": 32768,
+  "r": 8,
+  "p": 1,
+  "salt": "Jhig8DRvaWG+jssQhdlUIA==",
+  "iv": "98f77VGkHUsFCBhx",
+  "tag": "IQyuKhgJHGd2S22wfMKScg==",
+  "data": "clsVcU5IzkH9bAOLR2S0HVNaqyIbp/NnwfCydKrhzuK8zEzROxxqzt928H6fIXv9SIcubCi5F0PBp/7vjMgkPgHbaCTRZJjVuYjKFbvx+oZJ5BGq+bNX0IuMFoXI/gCC6i2S5Uvaupt/LKQ="
+ },
+ "fingerprint": "93f257694acf80bc009cb766c15df1dc"
+}

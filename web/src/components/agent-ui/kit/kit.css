@@ -1,0 +1,129 @@
+/* GTM kit status colours. BoardUI's lime is never used: "good / done" is a
+ * calm green, "waiting / asks first" a calm amber. Unlayered so they win over
+ * the Chip's own colour utilities. */
+:root {
+  --gtm-good-bg: #f0fdf4;
+  --gtm-good-text: #15803d;
+  /* Calm pass: warnings are quiet grey (was amber #fffbeb / #b45309). */
+  --gtm-amber-bg: #f4f4f5;
+  --gtm-amber-text: #52525b;
+}
+.dark {
+  --gtm-good-bg: rgb(21 128 61 / 0.18);
+  --gtm-good-text: #86efac;
+  --gtm-amber-bg: rgb(255 255 255 / 0.06);
+  --gtm-amber-text: #d4d4d8;
+}
+.gtm-good {
+  background-color: var(--gtm-good-bg);
+  color: var(--gtm-good-text);
+}
+.gtm-amber {
+  background-color: var(--gtm-amber-bg);
+  color: var(--gtm-amber-text);
+}
+.gtm-good-dot {
+  background-color: var(--gtm-good-text);
+}
+.gtm-amber-dot {
+  background-color: var(--gtm-amber-text);
+}
+
+/* Nothing under 13px on the agent screens (check:screens): captions read at 13/18 on every width. */
+.agent-root .text-caption-1-regular, .agent-root .text-caption-1-medium, .agent-root .text-caption-1-semibold,
+.agent-root .text-caption-2-regular, .agent-root .text-caption-2-medium { font-size: 0.8125rem; line-height: 1.125rem; }
+@media (max-width: 1023px) {
+  .gtm-agent .text-caption-1-regular,
+  .gtm-agent .text-caption-1-medium,
+  .gtm-agent .text-caption-1-semibold,
+  .gtm-agent .text-caption-2-regular,
+  .gtm-agent .text-caption-2-medium {
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+  }
+}
+
+/* Blob faces (phase-a/frame/blobs.md §3; matte clay): one fixed tint per agent — body (the clay), belly
+ * (its darker pressed edge), cheek (kept for callers). Soft muted pastels, never lime, green (done), red (errors) or
+ * amber (warnings). Dark: the clay is the same; only the ink deepens. kit.css is not run through the agent PostCSS, so
+ * dark is spelled out on the app's own theme attribute. */
+.agent-root, .gtm-blob-scope {
+  --blob-ink: #1d1d20;
+  --blob-catch: #fff;
+  --blob-shine: #fff;
+  --blob-shadow: transparent;
+  --blob-chief-body: #ddd6cd; --blob-chief-belly: #b3a797; --blob-chief-cheek: #8d806f;
+  --blob-search-body: #a9d9e6; --blob-search-belly: #6db3c7; --blob-search-cheek: #4a98ae;
+  --blob-abm-body: #b0c8ec; --blob-abm-belly: #7899cf; --blob-abm-cheek: #5a7fbd;
+  --blob-outbound-body: #cbb7ec; --blob-outbound-belly: #9c80d0; --blob-outbound-cheek: #8064bd;
+  --blob-linkedin-body: #efbccd; --blob-linkedin-belly: #d38ba5; --blob-linkedin-cheek: #bd6c89;
+  --blob-newsletter-body: #a3dccb; --blob-newsletter-belly: #63b39c; --blob-newsletter-cheek: #469a82;
+  --blob-creatives-body: #f2d98f; --blob-creatives-belly: #d1ad4d; --blob-creatives-cheek: #b69231;
+  --blob-pr-body: #bcc1ef; --blob-pr-belly: #8c92d4; --blob-pr-cheek: #6f76c0;
+  --blob-ads-body: #f1c4a0; --blob-ads-belly: #d49563; --blob-ads-cheek: #bb7845;
+}
+:root[data-theme="dark"] .agent-root { --blob-ink: #141416; }
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] .agent-root { --blob-ink: #141416; }
+}
+/* Off / paused / locked: desaturated 60%, never faded. */
+.gtm-blob-off { filter: saturate(0.4); }
+/* Quiet motion at lg/xl only: blink when idle, a 2px bob while thinking, one squash when done. */
+.gtm-blob-motion.gtm-blob-idle .gtm-blob-eyes { transform-box: fill-box; transform-origin: center; animation: gtm-blink 7.5s infinite; }
+.gtm-blob-motion.gtm-blob-thinking .gtm-blob-body { animation: gtm-bob 1.6s ease-in-out infinite; }
+.gtm-blob-motion.gtm-blob-done .gtm-blob-body { transform-box: fill-box; transform-origin: bottom; animation: gtm-squash 0.5s ease-out 1; }
+@keyframes gtm-blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+@keyframes gtm-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes gtm-squash { 0% { transform: scale(1, 1); } 40% { transform: scale(1.06, 0.92); } 100% { transform: scale(1, 1); } }
+@media (prefers-reduced-motion: reduce) {
+  .gtm-blob-motion .gtm-blob-eyes, .gtm-blob-motion .gtm-blob-body { animation: none !important; }
+}
+/* kit.css dark for the status colours (the .dark block above never reaches this file's dark theme). */
+:root[data-theme="dark"] .agent-root { --gtm-good-bg: rgb(21 128 61 / 0.18); --gtm-good-text: #86efac; --gtm-amber-bg: rgb(255 255 255 / 0.06); --gtm-amber-text: #d4d4d8; }
+
+/* Chart series for the dashboard (one blue for the main series, the rest from the chart ramp; never lime). */
+.agent-root { --gtm-s1: #2b7fff; --gtm-s2: #74d4ff; --gtm-s3: #a3b3ff; --gtm-s4: #dab2ff; --gtm-s5: #46ecd5; --gtm-s6: #d4d4d4; }
+:root[data-theme="dark"] .agent-root { --gtm-s6: #525252; }
+
+/* A number going the good way on the dashboard (+18%, $38 better): data, so it keeps its calm green. Status words are
+ * grey (check:calm). */
+.gtm-gain { color: var(--gtm-good-text); }
+
+/* The header pill: BoardUI's glass pill, values read from the live page. */
+.gtm-glass { position: relative; display: inline-flex; min-width: 0; max-width: 100%; border-radius: 9999px; box-shadow: 0 -2px 13px rgb(0 0 0 / 0.043); }
+.gtm-glass > span { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.gtm-glass-blur { backdrop-filter: blur(6px) saturate(1.6); -webkit-backdrop-filter: blur(6px) saturate(1.6); }
+.gtm-glass-tint { background: rgb(255 255 255 / 0.06); }
+.gtm-glass-sheen { opacity: 0.5; background-image: linear-gradient(155deg, #fff 0%, rgb(255 255 255 / 0) 30%, rgb(255 255 255 / 0) 68%, rgb(255 255 255 / 0.32) 100%); }
+.gtm-glass-stroke {
+  padding: 0.3px;
+  background: conic-gradient(from 134deg, rgb(0 0 0 / 0.1) 0deg, rgb(186 186 186 / 0.38) 70deg, rgb(0 0 0 / 0.01) 140deg, rgb(255 255 255 / 0.48) 180deg, rgb(0 0 0 / 0.01) 220deg, rgb(186 186 186 / 0.38) 290deg, rgb(0 0 0 / 0.1) 360deg);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.gtm-glass:hover .gtm-glass-tint { background: rgb(0 0 0 / 0.04); }
+
+/* A click never leaves a focus ring. Keyboard focus keeps the kit ring. */
+/* Only the focus ring goes: the button's resting shadow (shadow-xs on secondary buttons) stays, so it doesn't flatten. */
+.agent-root :is(button, a, [role="button"], [role="tab"]):focus:not(:focus-visible) { outline: none; --tw-ring-shadow: 0 0 #0000; --tw-ring-offset-shadow: 0 0 #0000; }
+.agent-root :is(button, a, [role="button"]):focus-visible { outline: none; }
+/* Every other control: the ring drawn inside its edge, so a scrolling row or a clipped card never hides it and
+   the control's own shadow or border stays. Controls with their own focus-visible:ring classes keep theirs. */
+.agent-root :is(button, a, [role="button"], [role="tab"], [role="menuitem"], [tabindex="0"]):focus-visible:not([class*="focus-visible:ring"]) { outline: 2px solid var(--color-border-focus-ring); outline-offset: -2px; }
+/* Text fields, selects and editable text too (audit: fields with outline-none showed no focus at all). A typing field is
+   :focus-visible whenever it has focus. Skipped where the field already shows focus: its own focus/focus-visible ring
+   class, a wrapper with a focus-within ring, or BoardUI's react-aria fields (their shell draws the focus state). The chat box: its caret shows focus, and a box inside the box looked broken. */
+.agent-root :is(input:not([type="hidden"]), select, textarea, [contenteditable]:not([contenteditable="false"])):focus-visible:not([class*="focus-visible:ring"], [class*="focus:ring"], [class*="focus:border"], [data-rac], #agent-composer-input, [data-focus-within] *, [class*="focus-within:ring"] *, [class*="focus-within:border"] *) { outline: 2px solid var(--color-border-focus-ring); outline-offset: -2px; }
+
+/* The hover tooltip comes in like BoardUI's (react-aria data-entering: scale 0.9, blur 4px, fade; 200 ms). */
+@keyframes gtm-tip-in { from { opacity: 0; scale: 0.9; filter: blur(4px); } }
+.gtm-tip > div { animation: gtm-tip-in 200ms ease-out; }
+@media (prefers-reduced-motion: reduce) { .gtm-tip > div { animation: none; } }
+
+/* A view open from the header switcher: everything in the chat pane steps aside except its header and composer,
+   whatever the agent's chat looks like. */
+.agent-root [data-view-open] [data-thread],
+.agent-root [data-view-open] :not([data-composer], [data-frame-header], [data-composer] *, [data-frame-header] *, :has([data-composer]), :has([data-frame-header])) { display: none; }
+
+/* Rows that scroll sideways with a hidden scrollbar ([scrollbar-width:none]): the Mac app's web view also needs the
+   WebKit rule, or it draws the scroll handle as a grey pill under the row (seen under the chat box). */
+[class*="[scrollbar-width:none]"]::-webkit-scrollbar { display: none; }

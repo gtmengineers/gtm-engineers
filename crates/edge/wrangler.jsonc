@@ -1,0 +1,12 @@
+// gtm-pages (Rust): serves customers' personalised pages on their own subdomains (go.theirsite.com), straight from
+// Cloudflare. Same behaviour, vars, bucket and secret as the TypeScript Worker it replaces (see README in the Node repo's
+// cloudflare/pages): LP_EDGE_KEY via `wrangler secret put LP_EDGE_KEY`, the app's same value.
+{
+  "name": "gtm-pages",
+  "main": "build/worker/shim.mjs",
+  "compatibility_date": "2026-10-01",
+  "build": { "command": "cargo install -q worker-build@^0.9 && worker-build --release" },
+  "vars": { "APP_ORIGIN": "https://app.your-domain.example", "OWN_ZONE": "your-domain.example", "PAGES_HOST": "pages.your-domain.example" },
+  "r2_buckets": [{ "binding": "PAGES", "bucket_name": "your-r2-bucket" }],
+  "observability": { "enabled": true }
+}

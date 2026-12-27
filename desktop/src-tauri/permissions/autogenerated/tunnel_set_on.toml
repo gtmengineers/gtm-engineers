@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-tunnel-set-on"
+description = "Enables the tunnel_set_on command without any pre-configured scope."
+commands.allow = ["tunnel_set_on"]
+
+[[permission]]
+identifier = "deny-tunnel-set-on"
+description = "Denies the tunnel_set_on command without any pre-configured scope."
+commands.deny = ["tunnel_set_on"]

@@ -1,0 +1,3544 @@
+[
+ {
+  "name": "status",
+  "description": "Start here: whether the AI writer is connected, which tools are connected (and which aren't working), and the rules for what waits for the person.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "company_get",
+  "description": "The company as the agents know it: name, website, what it sells, buyers, country, voice, product facts, the ideal customer profiles (icps: each with an id; icp is the first one), competitors, which agents are on, and what's still missing.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "company_update",
+  "description": "Change the company's details (only what you pass). Use the company's own words and facts from its site; never invent customers or numbers. finish_setup: true ends onboarding once company, website, offerings and buyers are known.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "company": {
+     "description": "The company's name",
+     "type": "string"
+    },
+    "website": {
+     "description": "Its website, e.g. acme.com",
+     "type": "string"
+    },
+    "pitch": {
+     "description": "What it does, in one line",
+     "type": "string"
+    },
+    "offerings": {
+     "description": "What it sells, one item each",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "buyers": {
+     "description": "Who buys it, in a line",
+     "type": "string"
+    },
+    "country": {
+     "description": "Main market (default United States)",
+     "type": "string"
+    },
+    "voice": {
+     "description": "How it writes: tone, words to use and avoid",
+     "type": "string"
+    },
+    "product_facts": {
+     "description": "Facts the writers may use, each true and checkable",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "icp": {
+     "description": "Ideal customer profile, used by Outbound and ABM (fields you pass replace those). Saved to the ICP named by icp_id, else the first one",
+     "type": "object",
+     "properties": {
+      "offer": {
+       "type": "string"
+      },
+      "industries": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "employees_min": {
+       "type": "number"
+      },
+      "employees_max": {
+       "type": "number"
+      },
+      "countries": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "titles": {
+       "description": "Job titles to reach",
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "never": {
+       "description": "Who never to contact",
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "icp_id": {
+     "description": "Which ICP to change: an id from company_get's icps, or \"new\" to add one",
+     "type": "string"
+    },
+    "icp_name": {
+     "description": "The ICP's name, e.g. \"Legal ops, mid-market\" (needed with icp_id \"new\")",
+     "type": "string"
+    },
+    "agents": {
+     "description": "Which agents are on",
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "search",
+       "outbound",
+       "abm",
+       "social",
+       "newsletter",
+       "creatives",
+       "competitors",
+       "pr",
+       "ads"
+      ]
+     }
+    },
+    "finish_setup": {
+     "type": "boolean"
+    }
+   },
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "competitors_add",
+  "description": "Add competitors by website. They're listed on Competitors; the first paid read of each waits for the person there.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "domains": {
+     "minItems": 1,
+     "maxItems": 10,
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Websites, e.g. rival.com"
+    },
+    "why": {
+     "description": "Why they compete, in a line",
+     "type": "string"
+    }
+   },
+   "required": [
+    "domains"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "competitors_remove",
+  "description": "Stop tracking competitors (by website).",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "domains": {
+     "minItems": 1,
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "domains"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "search_tracked_keywords",
+  "description": "The keywords Search tracks on Google every Monday: keyword, position, change, best, monthly searches.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "search_track_keywords",
+  "description": "Track keywords on Google (checked every Monday, $0.01 a keyword a week). Already-tracked ones are skipped; one removed before comes back with its history.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "keywords": {
+     "minItems": 1,
+     "maxItems": 500,
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "country": {
+     "description": "Default United States",
+     "type": "string"
+    }
+   },
+   "required": [
+    "keywords"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "search_untrack_keywords",
+  "description": "Stop tracking keywords: they leave Monday's rank check (no more charge). search_track_keywords brings them back.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "keywords": {
+     "minItems": 1,
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "keywords"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "search_ai_prompts",
+  "description": "The questions Search asks ChatGPT, Gemini and Google's AI Overview every Monday, and whether the company is named.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "search_add_ai_prompts",
+  "description": "Add questions to check in AI answers every Monday ($0.03 a prompt a week). Duplicates are skipped.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "prompts": {
+     "minItems": 1,
+     "maxItems": 200,
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "prompts"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "search_remove_ai_prompts",
+  "description": "Stop checking questions in AI answers (by their exact text, as search_ai_prompts lists them).",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "prompts": {
+     "minItems": 1,
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "prompts"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "icp_save",
+  "description": "Add an ideal customer profile, or change one (pass its id from company_get; only the fields you pass change).",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "Leave out to add a new one",
+     "type": "string"
+    },
+    "name": {
+     "description": "Short name, e.g. Mid-size law firms",
+     "type": "string"
+    },
+    "industries": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "countries": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "titles": {
+     "description": "Buyer job titles",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "employees_min": {
+     "type": "integer",
+     "minimum": -9007199254740991,
+     "maximum": 9007199254740991
+    },
+    "employees_max": {
+     "type": "integer",
+     "minimum": -9007199254740991,
+     "maximum": 9007199254740991
+    },
+    "pains": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "signals": {
+     "description": "What shows they're ready to buy",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "icp_archive",
+  "description": "Archive an ideal customer profile (archived: false brings it back). One must stay active.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "An id from the matching list tool"
+    },
+    "archived": {
+     "description": "Default true",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "search_keyword_research",
+  "description": "Keyword ideas around a topic: clusters with the main keyword, related searches, monthly searches (volume) and difficulty (kd 0-100). Paid at cost from the wallet (a few cents).",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "seed": {
+     "type": "string",
+     "description": "A topic or keyword, e.g. 'employee onboarding software'"
+    }
+   },
+   "required": [
+    "seed"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "search_plan",
+  "description": "The content plan: each page's keyword, title, state (queued, researching, writing, review, approved, published…), due date, and whether it has a brief or a draft.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "state": {
+     "description": "Only pages in this state",
+     "type": "string"
+    }
+   },
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "search_plan_add",
+  "description": "Add pages to the content plan, one per main keyword (up to 20). They're dated at the company's pace; nothing is written until a draft is saved. Pass volume and kd from search_keyword_research when you have them.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "pages": {
+     "minItems": 1,
+     "maxItems": 20,
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "keyword": {
+        "type": "string"
+       },
+       "volume": {
+        "type": "number"
+       },
+       "kd": {
+        "type": "number"
+       },
+       "why": {
+        "description": "Why this page, in a line",
+        "type": "string"
+       },
+       "related": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "required": [
+       "keyword"
+      ]
+     }
+    }
+   },
+   "required": [
+    "pages"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "search_brief",
+  "description": "A page's brief: what the top Google results do (word range, sections, terms to use, questions to answer, the top pages). Researched once per page (paid at cost from the wallet), then kept. Write the draft to it.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "page_id": {
+     "type": "string",
+     "description": "From search_plan or search_plan_add"
+    }
+   },
+   "required": [
+    "page_id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "search_draft_save",
+  "description": "Save a draft you wrote for a planned page, in Markdown (## for sections, lists, tables, Q:/A: for FAQs; no # title, pass title). It's checked (Content Score against the brief, unsourced numbers or quotes, banned words) and goes to the person's review. You can't publish it.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "page_id": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string"
+    },
+    "meta": {
+     "description": "Meta description, under 160 characters",
+     "type": "string"
+    },
+    "markdown": {
+     "type": "string",
+     "minLength": 200
+    }
+   },
+   "required": [
+    "page_id",
+    "title",
+    "markdown"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "social_get",
+  "description": "LinkedIn: the company's voice and pillars, who posts (the company page, the founder, teammates), the weekly slots, and the posts planned, in review, scheduled or posted.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "social_post_save",
+  "description": "Save a LinkedIn post you wrote, in the company's voice, for the person's review (new, or a new text for post_id). It gets the next free slot unless you give one. You can't post or schedule it: the person approves it in Social.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "minLength": 40,
+     "maxLength": 3000,
+     "description": "The post, as it will read on LinkedIn"
+    },
+    "title": {
+     "description": "A short name for the plan",
+     "type": "string"
+    },
+    "account": {
+     "description": "page (company page, default), profile (the founder) or a teammate id from social_get",
+     "type": "string"
+    },
+    "slot": {
+     "description": "When it should go out, ISO date-time; default the next free slot",
+     "type": "string"
+    },
+    "first_comment": {
+     "type": "string"
+    },
+    "post_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "text"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "newsletter_get",
+  "description": "The newsletter: its tool and list, how often it goes out, from whom, the sections it usually has, and its issues (planned, in review, scheduled, sent).",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "newsletter_issue_save",
+  "description": "Save a newsletter issue you wrote for the person's review (new, or new content for issue_id): subject, preview line and the body in Markdown (## headings, paragraphs, [Button](https://…) on its own line, --- for a divider). You can't send or schedule it.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "subject": {
+     "type": "string",
+     "maxLength": 120
+    },
+    "preview": {
+     "type": "string",
+     "maxLength": 160,
+     "description": "The preview line inboxes show"
+    },
+    "markdown": {
+     "type": "string",
+     "minLength": 200
+    },
+    "issue_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "subject",
+    "preview",
+    "markdown"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "abm_accounts",
+  "description": "ABM target accounts: tier (1 = most effort), stage (unknown, aware, engaged, opportunity), score and its 7-day change, the strongest recent buying signal, and how many of the buying committee are known.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "tier": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 3
+    }
+   },
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "abm_add_accounts",
+  "description": "Add target accounts by website (up to 50 at a time), with a tier (1, 2 or 3; default 3). Customers, competitors and do-not-contact companies are refused. Their buying committee is filled from your People records; signals arrive as they happen (site visits, intent data, hiring, news).",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "domains": {
+     "minItems": 1,
+     "maxItems": 50,
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Websites, e.g. acme.com"
+    },
+    "tier": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 3
+    }
+   },
+   "required": [
+    "domains"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "abm_account",
+  "description": "One account: its stage and score, every buying signal with when and where it came from, and the buying committee (name, title, role).",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "account_id": {
+     "type": "string",
+     "description": "From abm_accounts"
+    }
+   },
+   "required": [
+    "account_id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "abm_remove_account",
+  "description": "Take an account off the ABM list (its open plays stop). It can be added again later.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": true,
+  "input": {
+   "type": "object",
+   "properties": {
+    "account_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "account_id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "pr_story_ideas",
+  "description": "PR story ideas from the last two weeks: news the company can react to, with the outlet, when, and the suggested lines.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "pr_pitches",
+  "description": "PR pitches: title, kind (journalists, podcast, author, guest post), state (writing, review, sent), drafts waiting for review, sent and replied.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "abm_pages",
+  "description": "ABM page versions: the company's own web pages with the headline, line and button swapped for one tier 1 account, an industry or a tier. Each with its status (draft, approved, live, paused), checks and views.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "abm_page_draft",
+  "description": "Write a personalised version of a company web page for one tier 1 account (scope account, value = account_id), an industry or a tier: a headline (under 90 characters), one line under it (under 200) and the button text (under 40). Use only the company's facts (company_get); never invent numbers or customers, never name a competitor. It's saved as a draft and checked; the person approves it before visitors see it.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "scope": {
+     "type": "string",
+     "enum": [
+      "account",
+      "industry",
+      "tier"
+     ]
+    },
+    "value": {
+     "type": "string",
+     "description": "account_id (from abm_accounts, tier 1), an industry name, or 1/2/3"
+    },
+    "page": {
+     "description": "The page path, e.g. /pricing, or * for every page (default *)",
+     "type": "string"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 90
+    },
+    "line": {
+     "type": "string",
+     "maxLength": 200
+    },
+    "button": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "button_link": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "scope",
+    "value",
+    "headline",
+    "line",
+    "button"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "pr_journalists",
+  "description": "Journalists and podcast hosts the company has found: outlet, beat, email status, recent articles, when last pitched, and why one is blocked (don't pitch, pitched recently).",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "search": {
+     "description": "Filter by name, outlet or beat",
+     "type": "string"
+    }
+   },
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "pr_find_journalists",
+  "description": "Find journalists who wrote recently about a topic (from news articles) and add them to the company's list. Paid at cost from the wallet (a few cents).",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "topic": {
+     "type": "string",
+     "description": "e.g. employee onboarding"
+    }
+   },
+   "required": [
+    "topic"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "pr_pitch_draft",
+  "description": "Save a media pitch you wrote, for the person's review: who it goes to (journalist ids), a subject, the body (under 150 words, one clear idea, not promotional, no greeting or sign-off; write {proof} where a real customer result belongs, never invent one) and a one-sentence opening per journalist that names one of their recent articles. Blocked journalists are left out. You can't send it: the person approves each message in PR.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "journalist_ids": {
+     "minItems": 1,
+     "maxItems": 50,
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 120,
+     "description": "A short name for the pitch"
+    },
+    "subject": {
+     "type": "string",
+     "maxLength": 200
+    },
+    "body": {
+     "type": "string",
+     "minLength": 80,
+     "maxLength": 3000
+    },
+    "openings": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "journalist_id": {
+        "type": "string"
+       },
+       "opening": {
+        "type": "string",
+        "maxLength": 600
+       }
+      },
+      "required": [
+       "journalist_id",
+       "opening"
+      ]
+     }
+    },
+    "story_idea_id": {
+     "description": "From pr_story_ideas, when it reacts to one",
+     "type": "string"
+    }
+   },
+   "required": [
+    "journalist_ids",
+    "title",
+    "subject",
+    "body"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "review_list",
+  "description": "Everything waiting for the person, across all agents: drafts, posts and issues to review, messages to approve before sending, plays to publish, ideas and changes that need their yes. Each with a link. Use it to tell them what's waiting.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "trash_table",
+  "description": "Move a table to the Trash (anything running on it stops). restore_table brings it back; it's only gone for good when the person empties the Trash.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "table_id": {
+     "type": "string",
+     "description": "A table's id, from list_tables or create_table"
+    }
+   },
+   "required": [
+    "table_id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "restore_table",
+  "description": "Bring a table back from the Trash.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "table_id": {
+     "type": "string",
+     "description": "A table's id, from list_tables or create_table"
+    }
+   },
+   "required": [
+    "table_id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "pause_play",
+  "description": "Pause a live play (it stops running; nothing is deleted). Turning it back on is the person's choice in the app.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "play_id": {
+     "type": "string",
+     "description": "A play's id, from list_plays or create_play"
+    }
+   },
+   "required": [
+    "play_id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "list_tables",
+  "description": "List tables in this workspace.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "create_table",
+  "description": "Create an empty table.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "A short name a person will recognise"
+    }
+   },
+   "required": [
+    "name"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "describe_table",
+  "description": "Columns (with configs and run conditions), row count, brief and cell status counts for a table.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "table_id": {
+     "type": "string",
+     "description": "A table's id, from list_tables or create_table"
+    }
+   },
+   "required": [
+    "table_id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "set_brief",
+  "description": "Save or update the ICP brief for a table. Fields you pass replace the existing ones.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "table_id": {
+     "type": "string",
+     "description": "A table's id, from list_tables or create_table"
+    },
+    "brief": {
+     "type": "object",
+     "properties": {
+      "icp_id": {
+       "description": "Which saved ICP this table is for (an id from the list in your instructions), or \"none\" for No ICP",
+       "type": "string"
+      },
+      "offer": {
+       "description": "What your company sells, in its own words",
+       "type": "string"
+      },
+      "industry": {
+       "description": "Target industry or category",
+       "type": "string"
+      },
+      "employees_min": {
+       "type": "number"
+      },
+      "employees_max": {
+       "type": "number"
+      },
+      "countries": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "personas": {
+       "description": "Job titles to contact",
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "signals": {
+       "description": "What shows an account is ready now",
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "exclusions": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "notes": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "required": [
+    "table_id",
+    "brief"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "list_operations",
+  "description": "Data operations available for enrichment and waterfall columns, with their input schemas.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "search_companies",
+  "description": "Find companies and add each as a row (deduped by domain), with size, industry and country filled in and companies plainly outside the size range or countries left out. With hiring_roles, the list starts from live job posts for those roles (each row shows the post and its date): use it whenever the brief's signal is hiring.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "table_id": {
+     "type": "string",
+     "description": "A table's id, from list_tables or create_table"
+    },
+    "hiring_roles": {
+     "description": "Job titles whose open posts start the list, e.g. ['Sales Development Representative', 'Account Executive']",
+     "maxItems": 4,
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "keywords": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "countries": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "employees_min": {
+     "type": "number"
+    },
+    "employees_max": {
+     "type": "number"
+    },
+    "limit": {
+     "default": 25,
+     "description": "How many to return at most",
+     "type": "number",
+     "maximum": 100
+    }
+   },
+   "required": [
+    "table_id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "add_rows",
+  "description": "Insert rows from JSON objects (max 1000). Unknown keys become input columns.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "table_id": {
+     "type": "string",
+     "description": "A table's id, from list_tables or create_table"
+    },
+    "rows": {
+     "maxItems": 1000,
+     "type": "array",
+     "items": {
+      "type": "object",
+      "propertyNames": {
+       "type": "string"
+      },
+      "additionalProperties": {}
+     }
+    }
+   },
+   "required": [
+    "table_id",
+    "rows"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "add_column",
+  "description": "Add a column. Validates the config against available operations and existing columns.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "table_id": {
+     "type": "string",
+     "description": "A table's id, from list_tables or create_table"
+    },
+    "column": {
+     "type": "object",
+     "properties": {
+      "key": {
+       "type": "string",
+       "description": "lowercase_with_underscores; referenced as {{key}} by later columns"
+      },
+      "name": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "formula",
+        "enrichment",
+        "waterfall",
+        "ai",
+        "judge",
+        "research",
+        "branch",
+        "lookup",
+        "api",
+        "code"
+       ]
+      },
+      "config": {
+       "type": "object",
+       "propertyNames": {
+        "type": "string"
+       },
+       "additionalProperties": {},
+       "description": "formula: {expr}. enrichment: {op, input:{field:'{{col}}'}}. waterfall: {steps:[{op,input}], verify?:{op,input:{email:'{{__value.email}}'},accept:['valid']}}. ai: {prompt, context:{...}, output_schema?, copy_check?}. judge: {question, context:{...}, accept_above, reject_below} (a fit score from 0 to 1, e.g. accept_above 0.6, reject_below 0.3). research: {question, fields?:{name: description}} (web research with citations). branch: {rules:[{label, when}], else} or {ai:{question, labels}}; later steps test {{key.label}}"
+      },
+      "run_condition": {
+       "description": "JS expression over {{refs}}, e.g. \"{{fit.verdict}} === 'keep'\"",
+       "type": "string"
+      }
+     },
+     "required": [
+      "key",
+      "name",
+      "kind",
+      "config"
+     ]
+    }
+   },
+   "required": [
+    "table_id",
+    "column"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "update_column",
+  "description": "Change a column's name, config or run condition. Existing values become stale until re-run.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "table_id": {
+     "type": "string",
+     "description": "A table's id, from list_tables or create_table"
+    },
+    "key": {
+     "type": "string",
+     "description": "A column or step key, from describe_table or describe_play"
+    },
+    "name": {
+     "description": "A short name a person will recognise",
+     "type": "string"
+    },
+    "config": {
+     "type": "object",
+     "propertyNames": {
+      "type": "string"
+     },
+     "additionalProperties": {}
+    },
+    "run_condition": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "table_id",
+    "key"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "delete_column",
+  "description": "Delete a column that no other column depends on.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": true,
+  "input": {
+   "type": "object",
+   "properties": {
+    "table_id": {
+     "type": "string",
+     "description": "A table's id, from list_tables or create_table"
+    },
+    "key": {
+     "type": "string",
+     "description": "A column or step key, from describe_table or describe_play"
+    }
+   },
+   "required": [
+    "table_id",
+    "key"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "run_columns",
+  "description": "Run columns on all rows (or given row ids, or only rows still missing a value). Rows that fail a column's run condition are skipped.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "table_id": {
+     "type": "string",
+     "description": "A table's id, from list_tables or create_table"
+    },
+    "column_keys": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Column keys, from describe_table"
+    },
+    "row_ids": {
+     "description": "Row ids, from query_rows",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "only_missing": {
+     "description": "Only rows where these columns have no value yet",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "table_id",
+    "column_keys"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "delete_rows",
+  "description": "Delete rows by id (max 1000).",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": true,
+  "input": {
+   "type": "object",
+   "properties": {
+    "table_id": {
+     "type": "string",
+     "description": "A table's id, from list_tables or create_table"
+    },
+    "row_ids": {
+     "minItems": 1,
+     "maxItems": 1000,
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Row ids, from query_rows"
+    }
+   },
+   "required": [
+    "table_id",
+    "row_ids"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "get_run",
+  "description": "Progress and grouped errors for a run (from run_columns, test_play or run_play). Waits up to wait_seconds (default 30, max 50) for it to finish, so call it once rather than over and over.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "run_id": {
+     "type": "string",
+     "description": "A run's id, from run_columns, test_play, run_play or describe_play"
+    },
+    "wait_seconds": {
+     "description": "How long to wait for the run to finish (default 30)",
+     "type": "number",
+     "minimum": 0,
+     "maximum": 50
+    }
+   },
+   "required": [
+    "run_id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "query_rows",
+  "description": "Read rows as display values (max 200). Optional filter on one column's display text or status.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "table_id": {
+     "type": "string",
+     "description": "A table's id, from list_tables or create_table"
+    },
+    "columns": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "where": {
+     "type": "object",
+     "properties": {
+      "column": {
+       "type": "string"
+      },
+      "contains": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "column"
+     ]
+    },
+    "limit": {
+     "default": 50,
+     "description": "How many to return at most",
+     "type": "number",
+     "maximum": 200
+    }
+   },
+   "required": [
+    "table_id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "list_play_templates",
+  "description": "The play library: each template's key, name, what it does, its trigger and the questions it needs answered.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "create_play",
+  "description": "Start a draft play from a template. Nothing runs until it's tested and the person publishes it.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "template": {
+     "type": "string",
+     "description": "A template key, from list_play_templates"
+    },
+    "name": {
+     "description": "A short name a person will recognise",
+     "type": "string"
+    }
+   },
+   "required": [
+    "template"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "set_play_inputs",
+  "description": "Save answers for a draft play (fields from its template's questions, e.g. industry, employees (an option like \"51 to 200\", or employees_min + employees_max), countries, personas, roles, segment, send, slack, crm, seeds). An option's text is accepted as the answer; lists can be arrays or comma-separated. When all are answered its steps are built. A segment name is matched to a segment in Audiences.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "play_id": {
+     "type": "string",
+     "description": "A play's id, from list_plays or create_play"
+    },
+    "inputs": {
+     "type": "object",
+     "propertyNames": {
+      "type": "string"
+     },
+     "additionalProperties": {}
+    }
+   },
+   "required": [
+    "play_id",
+    "inputs"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "describe_play",
+  "description": "A play's trigger, steps, destinations, status, version and recent runs.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "play_id": {
+     "type": "string",
+     "description": "A play's id, from list_plays or create_play"
+    }
+   },
+   "required": [
+    "play_id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "list_plays",
+  "description": "Your plays: name, status (draft, live or paused), when each runs, and its last run.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "update_play_steps",
+  "description": "Change a draft play's steps (same shape as add_column's column) or destinations. The live version doesn't change until the person publishes.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "play_id": {
+     "type": "string",
+     "description": "A play's id, from list_plays or create_play"
+    },
+    "columns": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "key": {
+        "type": "string",
+        "description": "lowercase_with_underscores; referenced as {{key}} by later columns"
+       },
+       "name": {
+        "type": "string"
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "formula",
+         "enrichment",
+         "waterfall",
+         "ai",
+         "judge",
+         "research",
+         "branch",
+         "lookup",
+         "api",
+         "code"
+        ]
+       },
+       "config": {
+        "type": "object",
+        "propertyNames": {
+         "type": "string"
+        },
+        "additionalProperties": {},
+        "description": "formula: {expr}. enrichment: {op, input:{field:'{{col}}'}}. waterfall: {steps:[{op,input}], verify?:{op,input:{email:'{{__value.email}}'},accept:['valid']}}. ai: {prompt, context:{...}, output_schema?, copy_check?}. judge: {question, context:{...}, accept_above, reject_below} (a fit score from 0 to 1, e.g. accept_above 0.6, reject_below 0.3). research: {question, fields?:{name: description}} (web research with citations). branch: {rules:[{label, when}], else} or {ai:{question, labels}}; later steps test {{key.label}}"
+       },
+       "run_condition": {
+        "description": "JS expression over {{refs}}, e.g. \"{{fit.verdict}} === 'keep'\"",
+        "type": "string"
+       }
+      },
+      "required": [
+       "key",
+       "name",
+       "kind",
+       "config"
+      ]
+     }
+    },
+    "destinations": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "sequencer",
+         "slack",
+         "crm",
+         "webhook"
+        ]
+       },
+       "label": {
+        "type": "string"
+       },
+       "when": {
+        "type": "string"
+       },
+       "config": {
+        "type": "object",
+        "propertyNames": {
+         "type": "string"
+        },
+        "additionalProperties": {}
+       }
+      },
+      "required": [
+       "type",
+       "label"
+      ]
+     }
+    }
+   },
+   "required": [
+    "play_id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "test_play",
+  "description": "Run the draft play on up to 10 records. Nothing is written back or sent; the person reviews the result before publishing. Follow it with get_run.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "play_id": {
+     "type": "string",
+     "description": "A play's id, from list_plays or create_play"
+    }
+   },
+   "required": [
+    "play_id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "list_segments",
+  "description": "Segments in Audiences (companies or people) with how many records each holds.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "query_audience",
+  "description": "Read People or Companies records, optionally filtered (field, op: is|is_not|contains|gte|lte|exists|missing, value).",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "type": "string",
+     "enum": [
+      "company",
+      "person"
+     ]
+    },
+    "filters": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "field": {
+        "type": "string"
+       },
+       "op": {
+        "type": "string",
+        "enum": [
+         "is",
+         "is_not",
+         "contains",
+         "gte",
+         "lte",
+         "exists",
+         "missing"
+        ]
+       },
+       "value": {}
+      },
+      "required": [
+       "field",
+       "op"
+      ]
+     }
+    },
+    "limit": {
+     "default": 50,
+     "description": "How many to return at most",
+     "type": "number",
+     "maximum": 200
+    }
+   },
+   "required": [
+    "kind"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "warehouse_overview",
+  "description": "What's in this company's results warehouse: connected sources, each metric with its first and last day, deals, and event kinds in the last 90 days. Call before warehouse_query.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "warehouse_query",
+  "description": "Run one read-only SELECT on this company's results warehouse (max 500 rows, 5 seconds). Tables (schema wh; every row is this company's): wh.metrics_daily(day, source, metric, dims jsonb, value) — one number per day per thing, e.g. source 'linkedin_ads' metric 'spend' dims {campaign_id}, source 'search_console' metric 'clicks' dims {page, query}. wh.events(at, kind, source, external_id, account_id, person_id, deal_id, props jsonb) — things that happened (email_sent, reply, meeting, visit, deal_won…). wh.deals(source, external_id, name, stage, amount, currency, created_at, closed_at, won, heard_about). wh.content(kind, url, title, published_at, agent). wh.attribution(deal_id, channel, campaign, model, weight). wh.sources(source, status, last_sync_at, last_error) — what's connected. wh.tool_runs(tool, name, agent, kind, input jsonb, rows jsonb, row_count, sample, table_id, created_at) — every More-tools run: what was asked and what came back (rows in the kind's columns, e.g. kind 'engager' rows have full_name, title, company, linkedin, how, said); sample = made-up results. Call warehouse_overview first to see which sources and metrics exist and for which days.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "sql": {
+     "type": "string",
+     "description": "One SELECT or WITH … SELECT over the wh tables"
+    }
+   },
+   "required": [
+    "sql"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "meta_ad_sets",
+  "description": "Ad sets in the company's connected Meta ad account: id, name, status, daily budget, campaign and objective. Use an id with meta_upload_paused_ad.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "meta_upload_paused_ad",
+  "description": "Upload one image ad, PAUSED, into an existing Meta ad set. image_key is one of the company's ad pictures (ads/<company>/…). It's queued and done within a minute or two; meta_change_status shows the result. Nobody sees it until a person turns it on in the app.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "ad_set_id": {
+     "type": "string",
+     "description": "From meta_ad_sets"
+    },
+    "image_key": {
+     "description": "A picture file (ads/<company>/…)",
+     "type": "string"
+    },
+    "creative_id": {
+     "description": "Or a picture from creatives_list (preferred: it remembers where it runs)",
+     "type": "string"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 255
+    },
+    "primary_text": {
+     "type": "string",
+     "maxLength": 2000
+    },
+    "link": {
+     "type": "string",
+     "description": "Full https:// landing page address"
+    },
+    "cta": {
+     "type": "string",
+     "enum": [
+      "LEARN_MORE",
+      "SIGN_UP",
+      "DOWNLOAD",
+      "GET_QUOTE",
+      "CONTACT_US",
+      "BOOK_NOW",
+      "SUBSCRIBE",
+      "APPLY_NOW",
+      "REQUEST_TIME"
+     ]
+    },
+    "name": {
+     "description": "A short name a person will recognise",
+     "type": "string"
+    }
+   },
+   "required": [
+    "ad_set_id",
+    "headline",
+    "primary_text",
+    "link"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "meta_ask_to_turn_on",
+  "description": "Ask a person to turn a paused Meta ad on. It waits on their Home until they approve or decline; you can't turn ads on yourself.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "ad_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "ad_id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "meta_change_status",
+  "description": "Where a Meta change you asked for is: queued, running, done (with the ad id), waiting for a person, declined, or failed with Meta's reason.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "An id from the matching list tool"
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "tools_find",
+  "description": "Find a data tool by the job, e.g. 'tech stack', 'search volume', 'tiktok videos', 'academic papers', 'work email'. Optional agent: outbound (companies, people, emails, signals), search (keywords, SERP, backlinks, AI answers), creatives (ad libraries, UGC, creators, brand assets), social (LinkedIn, X, Reddit posts), pr (news, papers, podcasts, reviews). Returns each tool's id, inputs and usual cost in dollars (usd, charged at what it really costs); run it with tool_run.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string"
+    },
+    "agent": {
+     "type": "string",
+     "enum": [
+      "outbound",
+      "search",
+      "creatives",
+      "social",
+      "pr"
+     ]
+    }
+   },
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "tool_run",
+  "description": "Run one data tool from tools_find with its inputs (by key). Costs what the provider charges, at cost (refunded when nothing is found); returns rows and columns. Rows marked sample mean live data isn't connected yet.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "An id from the matching list tool"
+    },
+    "input": {
+     "type": "object",
+     "propertyNames": {
+      "type": "string"
+     },
+     "additionalProperties": {}
+    }
+   },
+   "required": [
+    "id",
+    "input"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "media_buyer_rules",
+  "description": "The company's media-buyer rules for Meta: on/off, target cost per lead (USD), pause an ad after it spends pause_after_x × target with no lead or when its cost per lead is pause_cpl_x × target, raise a winning ad set's budget by raise_pct% after raise_min_leads leads under target (never above the daily cap; always waits for a person), auto_pause.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "media_buyer_set_rules",
+  "description": "Change the media-buyer rules (only what you pass). Turning it on needs target_cpl_usd. Tell the person what you changed.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "enabled": {
+     "type": "boolean"
+    },
+    "target_cpl_usd": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "pause_after_x": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 10
+    },
+    "pause_cpl_x": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 10
+    },
+    "min_spend_usd": {
+     "type": "number",
+     "minimum": 0
+    },
+    "raise_min_leads": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 9007199254740991
+    },
+    "raise_pct": {
+     "type": "integer",
+     "minimum": 5,
+     "maximum": 50
+    },
+    "auto_pause": {
+     "type": "boolean"
+    }
+   },
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "media_buyer_run",
+  "description": "Check the company's Meta ads against the rules now (it also runs every hour). Returns what was suggested, each with its reason; pauses run on their own only when auto_pause is on, budget raises wait for a person.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "ads_what_won",
+  "description": "What won: the company's Meta ads grouped by the week they went up, with spend, leads and cost per lead each, plus the best and worst. Use it to pick next week's batch (more like the best; drop the worst).",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "weeks": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 26
+    }
+   },
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "ad_research",
+  "description": "Research a website for ads: the site, the brand's colors/fonts/logo, what buyers say on Reddit, and the live Meta and LinkedIn ads of the brand and up to 3 competitors. Costs about $0.03, at cost. Then read it, write the pains/outcomes/objections, a style guide and ideas yourself, and save them with ad_save_findings.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "url": {
+     "type": "string"
+    },
+    "competitors": {
+     "description": "Competitor names; default: the company's list",
+     "maxItems": 3,
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "topics": {
+     "description": "What buyers would search on Reddit; default: from the site",
+     "maxItems": 3,
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "url"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "ad_research_get",
+  "description": "One research pass: everything gathered, plus the findings and ideas saved for it.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "An id from the matching list tool"
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "ad_save_findings",
+  "description": "Save what you concluded from a research pass: pains, outcomes, objections (quotes copied word for word from the research, with source_url), the style guide (colors as #hex, fonts, imagery, voice, do, dont) and ideas (headline under 9 words, sub, cta, picture_idea, hook, answers = the buyers' words it answers, gap = what competitors' ads don't say). Quotes not found in the research are kept without the quote.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "research_id": {
+     "type": "string",
+     "description": "From ad_research"
+    },
+    "pains": {
+     "type": "array",
+     "items": {}
+    },
+    "outcomes": {
+     "type": "array",
+     "items": {}
+    },
+    "objections": {
+     "type": "array",
+     "items": {}
+    },
+    "style_guide": {},
+    "ideas": {
+     "type": "array",
+     "items": {}
+    }
+   },
+   "required": [
+    "research_id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "ad_ideas",
+  "description": "Ad ideas: proposed (waiting for the person), approved, skipped or made.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "proposed",
+      "approved",
+      "skipped",
+      "made"
+     ]
+    }
+   },
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "ad_ask_approval",
+  "description": "Ask the person to approve ad ideas (only approved ideas can be made into pictures). It puts a \"Needs your yes\" card on their Home that opens the ideas; you can't approve them yourself. Say which ones you'd pick and why.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "minItems": 1,
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Idea ids, from ad_ideas"
+    },
+    "why": {
+     "description": "One line: which you'd pick and why",
+     "type": "string"
+    }
+   },
+   "required": [
+    "ids"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "ad_make",
+  "description": "Make pictures from ideas the person approved (idea_ids; ask with ad_ask_approval) or from text (headline + brief), in the sizes asked, 1-4 versions each. Uses the brand's style guide. Charged at cost. Returns creatives that fill in within a minute or two; each is checked for spelling.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "idea_ids": {
+     "description": "Approved idea ids, from ad_ideas",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "headline": {
+     "type": "string"
+    },
+    "sub": {
+     "type": "string"
+    },
+    "cta": {
+     "type": "string"
+    },
+    "brief": {
+     "type": "string"
+    },
+    "sizes": {
+     "minItems": 1,
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "meta-1x1",
+       "meta-4x5",
+       "meta-9x16",
+       "li-1x1",
+       "li-4x5",
+       "li-1.91"
+      ]
+     }
+    },
+    "versions": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 4
+    }
+   },
+   "required": [
+    "sizes"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "ad_edit",
+  "description": "Change only one part of a picture (box = x, y, w, h as fractions 0-1 of the picture; leave out for the whole picture), e.g. 'remove the question mark'. Makes a new picture; the old one stays. Charged at cost.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "creative_id": {
+     "type": "string",
+     "description": "From creatives_list"
+    },
+    "instruction": {
+     "type": "string"
+    },
+    "box": {
+     "type": "object",
+     "properties": {
+      "x": {
+       "type": "number"
+      },
+      "y": {
+       "type": "number"
+      },
+      "w": {
+       "type": "number"
+      },
+      "h": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "x",
+      "y",
+      "w",
+      "h"
+     ]
+    }
+   },
+   "required": [
+    "creative_id",
+    "instruction"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "ad_remix",
+  "description": "A new picture like this one, from its exact recipe, with one change (another angle, person, layout or size). Charged at cost.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "creative_id": {
+     "type": "string",
+     "description": "From creatives_list"
+    },
+    "change": {
+     "type": "string"
+    },
+    "size": {
+     "type": "string",
+     "enum": [
+      "meta-1x1",
+      "meta-4x5",
+      "meta-9x16",
+      "li-1x1",
+      "li-4x5",
+      "li-1.91"
+     ]
+    }
+   },
+   "required": [
+    "creative_id",
+    "change"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "creatives_list",
+  "description": "Pictures made: status (making, made, failed, approved, retired), size, spelling check, which idea or parent it came from, and where it runs (ad ids).",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "string"
+    },
+    "idea_id": {
+     "type": "string"
+    },
+    "parent_id": {
+     "type": "string"
+    },
+    "limit": {
+     "description": "How many to return at most",
+     "type": "integer",
+     "minimum": -9007199254740991,
+     "maximum": 200
+    }
+   },
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "creative_get",
+  "description": "One picture: a link to view it (an hour), its exact recipe, checks, parent and placements.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "An id from the matching list tool"
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "creative_ask_approval",
+  "description": "Ask the person to approve pictures or videos for ads. It puts a \"Needs your yes\" card on their Home that opens them; you can't approve them yourself.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "minItems": 1,
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Creative ids, from creatives_list"
+    },
+    "why": {
+     "description": "One line on why these",
+     "type": "string"
+    }
+   },
+   "required": [
+    "ids"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "presenters_list",
+  "description": "The company's presenters: made-up people (made from a persona) and its own (a founder, with consent). Use an id with presenter_video_make.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "presenter_make",
+  "description": "Make a new made-up presenter: a real-looking phone photo of a person who doesn't exist, from a short persona ('a finance manager in her 40s') and setting. Charged at cost. Never describe or copy a real person.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "persona": {
+     "type": "string"
+    },
+    "setting": {
+     "type": "string"
+    },
+    "name": {
+     "description": "A short name a person will recognise",
+     "type": "string"
+    }
+   },
+   "required": [
+    "persona"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "presenter_video_make",
+  "description": "Make a 9:16 presenter video ad: the presenter says the script (6-120 words, about 45 s max) in a phone-selfie style, with captions in the brand's colour. The script is read by a voice model first, filmed in pieces with Seedance 2.5, and every word is checked (a misread piece is filmed again). Costs about $0.12 a second of video, at cost (a 30-second script ≈ $3.60); the person should agree to the script first. Takes 5-10 minutes; check with presenter_video_progress, then creative_get.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "script": {
+     "type": "string"
+    },
+    "presenter_id": {
+     "type": "string",
+     "description": "From presenters_list"
+    },
+    "voice_id": {
+     "type": "string"
+    },
+    "idea_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "script",
+    "presenter_id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "presenter_video_progress",
+  "description": "Where a presenter video is up to: the step, how far, and each piece's word check.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "An id from the matching list tool"
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "skills_list",
+  "description": "Skills for this company: step-by-step jobs (ours, like static-ads, and the team's own). When the person asks for one of these jobs, load it with skill_get and follow it.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "skill_get",
+  "description": "The full SKILL.md for one skill (its steps). Follow it as written.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "slug": {
+     "type": "string",
+     "description": "A skill's slug, from skills_list"
+    }
+   },
+   "required": [
+    "slug"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "skill_save",
+  "description": "Admins only. Save a skill for the whole team (a SKILL.md: --- name: lowercase-with-dashes, description: what it does and when ---, then the steps). Saving the same name again makes a new version. Only when the person asks to share a workflow.",
+  "interactive": false,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "markdown": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "markdown"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "credits_balance",
+  "description": "This client's wallet this month, in credits (cents: 100 = $1): granted, used, held for runs in flight, left.",
+  "interactive": false,
+  "builder": true,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "list_lookups",
+  "description": "Data capabilities a lookup step can call (endpoint, what it does, inputs, cost per call in credits = cents). Inputs are passed as given.",
+  "interactive": false,
+  "builder": true,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "create_custom_play",
+  "description": "A blank draft play for this client. Rows are companies (base columns company, domain, employees, country) or people (full_name, title, company, domain, email, linkedin). Add steps with add_step.",
+  "interactive": false,
+  "builder": true,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "A short name a person will recognise"
+    },
+    "entity": {
+     "type": "string",
+     "enum": [
+      "company",
+      "person"
+     ]
+    }
+   },
+   "required": [
+    "name",
+    "entity"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "add_step",
+  "description": "Add a step to a draft play (at the end, or after a given key). Kinds: enrichment, waterfall, judge, research, branch, ai, formula, lookup {endpoint, input:{param:'{{col}}'}, pick?:{field:'path'}}, api {url, method?, headers?, body?, pick?} (use {{secret.NAME}} for the client's keys), code {code: body of function(row) with return}. Checked before saving: settings, and that it only uses earlier columns.",
+  "interactive": false,
+  "builder": true,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "play_id": {
+     "type": "string",
+     "description": "A play's id, from list_plays or create_play"
+    },
+    "step": {
+     "type": "object",
+     "properties": {
+      "key": {
+       "type": "string",
+       "description": "lowercase_with_underscores; referenced as {{key}} by later columns"
+      },
+      "name": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "formula",
+        "enrichment",
+        "waterfall",
+        "ai",
+        "judge",
+        "research",
+        "branch",
+        "lookup",
+        "api",
+        "code"
+       ]
+      },
+      "config": {
+       "type": "object",
+       "propertyNames": {
+        "type": "string"
+       },
+       "additionalProperties": {},
+       "description": "formula: {expr}. enrichment: {op, input:{field:'{{col}}'}}. waterfall: {steps:[{op,input}], verify?:{op,input:{email:'{{__value.email}}'},accept:['valid']}}. ai: {prompt, context:{...}, output_schema?, copy_check?}. judge: {question, context:{...}, accept_above, reject_below} (a fit score from 0 to 1, e.g. accept_above 0.6, reject_below 0.3). research: {question, fields?:{name: description}} (web research with citations). branch: {rules:[{label, when}], else} or {ai:{question, labels}}; later steps test {{key.label}}"
+      },
+      "run_condition": {
+       "description": "JS expression over {{refs}}, e.g. \"{{fit.verdict}} === 'keep'\"",
+       "type": "string"
+      }
+     },
+     "required": [
+      "key",
+      "name",
+      "kind",
+      "config"
+     ]
+    },
+    "after": {
+     "type": "string"
+    },
+    "inputs": {
+     "description": "Extra input columns the trigger brings (webhook/CSV fields)",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "play_id",
+    "step"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "update_step",
+  "description": "Change a step of a draft play: name, config (merged) or run_condition. The live version changes only when published.",
+  "interactive": false,
+  "builder": true,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "play_id": {
+     "type": "string",
+     "description": "A play's id, from list_plays or create_play"
+    },
+    "key": {
+     "type": "string",
+     "description": "A column or step key, from describe_table or describe_play"
+    },
+    "name": {
+     "description": "A short name a person will recognise",
+     "type": "string"
+    },
+    "config": {
+     "type": "object",
+     "propertyNames": {
+      "type": "string"
+     },
+     "additionalProperties": {}
+    },
+    "run_condition": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "inputs": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "play_id",
+    "key"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "remove_step",
+  "description": "Remove a step from a draft play (refused if a later step uses it).",
+  "interactive": false,
+  "builder": true,
+  "reads": false,
+  "destructive": true,
+  "input": {
+   "type": "object",
+   "properties": {
+    "play_id": {
+     "type": "string",
+     "description": "A play's id, from list_plays or create_play"
+    },
+    "key": {
+     "type": "string",
+     "description": "A column or step key, from describe_table or describe_play"
+    }
+   },
+   "required": [
+    "play_id",
+    "key"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "move_step",
+  "description": "Move a step to a position (0 = first). Refused if it would come before a column it uses.",
+  "interactive": false,
+  "builder": true,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "play_id": {
+     "type": "string",
+     "description": "A play's id, from list_plays or create_play"
+    },
+    "key": {
+     "type": "string",
+     "description": "A column or step key, from describe_table or describe_play"
+    },
+    "to": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 9007199254740991
+    }
+   },
+   "required": [
+    "play_id",
+    "key",
+    "to"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "set_trigger",
+  "description": "When a draft play runs: manual, schedule {every: daily|weekly|monthly}, webhook, csv, or segment {segment_id or segment name, every?, only_new?}. A search source is set with set_source.",
+  "interactive": false,
+  "builder": true,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "play_id": {
+     "type": "string",
+     "description": "A play's id, from list_plays or create_play"
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "manual",
+      "schedule",
+      "webhook",
+      "csv",
+      "segment"
+     ]
+    },
+    "every": {
+     "type": "string",
+     "enum": [
+      "daily",
+      "weekly",
+      "monthly"
+     ]
+    },
+    "segment": {
+     "type": "string"
+    },
+    "only_new": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "play_id",
+    "type"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "set_source",
+  "description": "Where a draft play's rows come from: search {keywords, countries, employees_min, employees_max, limit} for companies, or input (rows from the trigger).",
+  "interactive": false,
+  "builder": true,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "play_id": {
+     "type": "string",
+     "description": "A play's id, from list_plays or create_play"
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "search",
+      "input"
+     ]
+    },
+    "search": {
+     "type": "object",
+     "properties": {
+      "keywords": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "countries": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "employees_min": {
+       "type": "number"
+      },
+      "employees_max": {
+       "type": "number"
+      }
+     }
+    },
+    "limit": {
+     "description": "How many to return at most",
+     "type": "number",
+     "maximum": 1000
+    }
+   },
+   "required": [
+    "play_id",
+    "type"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "set_destinations",
+  "description": "Where results go: sequencer {app: smartlead|instantly} (always reviewed by the client first), slack {channel}, crm {app: hubspot|salesforce}, webhook {url}; each with an optional `when` condition.",
+  "interactive": false,
+  "builder": true,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "play_id": {
+     "type": "string",
+     "description": "A play's id, from list_plays or create_play"
+    },
+    "destinations": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "sequencer",
+         "slack",
+         "crm",
+         "webhook"
+        ]
+       },
+       "label": {
+        "type": "string"
+       },
+       "when": {
+        "type": "string"
+       },
+       "config": {
+        "type": "object",
+        "propertyNames": {
+         "type": "string"
+        },
+        "additionalProperties": {}
+       }
+      },
+      "required": [
+       "type",
+       "label"
+      ]
+     }
+    }
+   },
+   "required": [
+    "play_id",
+    "destinations"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "estimate_play",
+  "description": "Cost before running, in credits (cents: 100 = $1): per step per row, per row, and in total for a number of rows (default: the segment's size, or 25 for a search).",
+  "interactive": false,
+  "builder": true,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "play_id": {
+     "type": "string",
+     "description": "A play's id, from list_plays or create_play"
+    },
+    "rows": {
+     "type": "integer",
+     "exclusiveMinimum": 0,
+     "maximum": 9007199254740991
+    }
+   },
+   "required": [
+    "play_id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "get_play_run",
+  "description": "A play run: status, records, what happened, the table its rows are in, and what it cost.",
+  "interactive": false,
+  "builder": false,
+  "reads": true,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "run_id": {
+     "type": "string",
+     "description": "A run's id, from run_columns, test_play, run_play or describe_play"
+    }
+   },
+   "required": [
+    "run_id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "list_runs",
+  "description": "A play's recent runs (test and live).",
+  "interactive": false,
+  "builder": true,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "play_id": {
+     "type": "string",
+     "description": "A play's id, from list_plays or create_play"
+    }
+   },
+   "required": [
+    "play_id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "trace_record",
+  "description": "Why one record went where it did in a run, each step's result, and what it cost (credits = cents: 100 = $1).",
+  "interactive": false,
+  "builder": true,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "run_id": {
+     "type": "string",
+     "description": "A run's id, from run_columns, test_play, run_play or describe_play"
+    },
+    "row": {
+     "description": "Row id, or its position (1 = first)",
+     "type": [
+      "string",
+      "number"
+     ]
+    }
+   },
+   "required": [
+    "run_id",
+    "row"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "publish_play",
+  "description": "Publish the draft as the live version (builder-made plays). Messages still go to the client's Review before they're sent.",
+  "interactive": false,
+  "builder": true,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "play_id": {
+     "type": "string",
+     "description": "A play's id, from list_plays or create_play"
+    },
+    "version_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "play_id",
+    "version_name"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "run_play",
+  "description": "Run the live version now, optionally on given records (JSON rows: domain/website for companies; name, email, company for people).",
+  "interactive": false,
+  "builder": true,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "play_id": {
+     "type": "string",
+     "description": "A play's id, from list_plays or create_play"
+    },
+    "rows": {
+     "maxItems": 5000,
+     "type": "array",
+     "items": {
+      "type": "object",
+      "propertyNames": {
+       "type": "string"
+      },
+      "additionalProperties": {}
+     }
+    }
+   },
+   "required": [
+    "play_id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "save_step",
+  "description": "Save one of a play's steps as a reusable function (e.g. 'Work email, 4-way fallback, verified'), usable in any play for any client.",
+  "interactive": false,
+  "builder": true,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "play_id": {
+     "type": "string",
+     "description": "A play's id, from list_plays or create_play"
+    },
+    "key": {
+     "type": "string",
+     "description": "A column or step key, from describe_table or describe_play"
+    },
+    "name": {
+     "type": "string",
+     "description": "A short name a person will recognise"
+    },
+    "description": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "play_id",
+    "key",
+    "name"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "list_functions",
+  "description": "Saved steps you and your team can reuse.",
+  "interactive": false,
+  "builder": true,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {},
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "use_function",
+  "description": "Add a saved step to a draft play under a key (after a given key, or at the end).",
+  "interactive": false,
+  "builder": true,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "play_id": {
+     "type": "string",
+     "description": "A play's id, from list_plays or create_play"
+    },
+    "function_id": {
+     "type": "string"
+    },
+    "key": {
+     "type": "string",
+     "description": "A column or step key, from describe_table or describe_play"
+    },
+    "after": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "play_id",
+    "function_id",
+    "key"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "export_play",
+  "description": "A play as JSON (draft and live version) to keep, share or import into another client.",
+  "interactive": false,
+  "builder": true,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "play_id": {
+     "type": "string",
+     "description": "A play's id, from list_plays or create_play"
+    }
+   },
+   "required": [
+    "play_id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "import_play",
+  "description": "Create a draft play in this client from an exported play's JSON.",
+  "interactive": false,
+  "builder": true,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "play": {
+     "type": "object",
+     "propertyNames": {
+      "type": "string"
+     },
+     "additionalProperties": {}
+    }
+   },
+   "required": [
+    "play"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "export_run",
+  "description": "A run's rows as CSV or JSON text.",
+  "interactive": false,
+  "builder": true,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "run_id": {
+     "type": "string",
+     "description": "A run's id, from run_columns, test_play, run_play or describe_play"
+    },
+    "format": {
+     "default": "csv",
+     "type": "string",
+     "enum": [
+      "csv",
+      "json"
+     ]
+    }
+   },
+   "required": [
+    "run_id"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "export_audience",
+  "description": "This client's Accounts (company) or People (person) as CSV text.",
+  "interactive": false,
+  "builder": true,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "type": "string",
+     "enum": [
+      "company",
+      "person"
+     ]
+    }
+   },
+   "required": [
+    "kind"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "set_client_secret",
+  "description": "Save one of the client's API keys for API-call steps (use as {{secret.NAME}}). It is never shown again.",
+  "interactive": false,
+  "builder": true,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "A short name a person will recognise"
+    },
+    "value": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "value"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "ask_user",
+  "description": "Ask the person one clarifying question with 2 to 5 short options. Use whenever a brief field is missing or vague. The person can also type a free answer.",
+  "interactive": true,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "field": {
+     "type": "string",
+     "description": "Brief field this answers, e.g. employees, countries, personas, exclusions"
+    },
+    "question": {
+     "type": "string"
+    },
+    "options": {
+     "minItems": 2,
+     "maxItems": 5,
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "multi": {
+     "default": false,
+     "type": "boolean"
+    },
+    "why": {
+     "type": "string",
+     "description": "One short sentence on why this matters"
+    }
+   },
+   "required": [
+    "field",
+    "question",
+    "options",
+    "why"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ },
+ {
+  "name": "propose_plan",
+  "description": "Show the person the search and the columns you will add. Nothing is built until they approve.",
+  "interactive": true,
+  "builder": false,
+  "reads": false,
+  "destructive": false,
+  "input": {
+   "type": "object",
+   "properties": {
+    "summary": {
+     "type": "string"
+    },
+    "search": {
+     "type": "object",
+     "properties": {
+      "keywords": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "countries": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "employees_min": {
+       "type": "number"
+      },
+      "employees_max": {
+       "type": "number"
+      },
+      "limit": {
+       "type": "number"
+      }
+     }
+    },
+    "columns": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "key": {
+        "type": "string",
+        "description": "lowercase_with_underscores; referenced as {{key}} by later columns"
+       },
+       "name": {
+        "type": "string"
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "formula",
+         "enrichment",
+         "waterfall",
+         "ai",
+         "judge",
+         "research",
+         "branch",
+         "lookup",
+         "api",
+         "code"
+        ]
+       },
+       "config": {
+        "type": "object",
+        "propertyNames": {
+         "type": "string"
+        },
+        "additionalProperties": {},
+        "description": "formula: {expr}. enrichment: {op, input:{field:'{{col}}'}}. waterfall: {steps:[{op,input}], verify?:{op,input:{email:'{{__value.email}}'},accept:['valid']}}. ai: {prompt, context:{...}, output_schema?, copy_check?}. judge: {question, context:{...}, accept_above, reject_below} (a fit score from 0 to 1, e.g. accept_above 0.6, reject_below 0.3). research: {question, fields?:{name: description}} (web research with citations). branch: {rules:[{label, when}], else} or {ai:{question, labels}}; later steps test {{key.label}}"
+       },
+       "run_condition": {
+        "description": "JS expression over {{refs}}, e.g. \"{{fit.verdict}} === 'keep'\"",
+        "type": "string"
+       }
+      },
+      "required": [
+       "key",
+       "name",
+       "kind",
+       "config"
+      ]
+     }
+    },
+    "estimate_note": {
+     "type": "string",
+     "description": "Roughly how many rows, and which steps only run on rows that pass. No prices."
+    }
+   },
+   "required": [
+    "summary",
+    "columns",
+    "estimate_note"
+   ],
+   "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+ }
+]

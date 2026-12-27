@@ -1,0 +1,47 @@
+/* Results: tiles with a change chip and a spark, deals by source with a share bar, one weekly chart. */
+.rs-src { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: -4px 0 18px; font-size: var(--t-sm); color: var(--dim); }
+.rs-src a { color: inherit; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.rs-src a:hover { color: var(--ink); }
+.rs-src i { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); display: inline-block; }
+.rs-src .warn i { background: var(--amber); } .rs-src .bad i { background: var(--er); } .rs-src .off i { background: var(--n300); }
+.rs-src .off { opacity: .8; }
+
+.rs-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 960px) { .rs-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .rs-tiles { grid-template-columns: minmax(0, 1fr); } }
+.rs-tile { position: relative; border: 0; font: inherit; text-align: left; min-height: 116px; padding: 16px 18px 14px; gap: 6px; overflow: hidden; }
+button.rs-tile { cursor: pointer; }
+button.rs-tile:hover { box-shadow: 0 0 0 1px var(--n300), 0 6px 16px -8px rgba(16, 16, 22, .14); }
+.rs-tile.on { box-shadow: 0 0 0 1.5px var(--acc), 0 6px 16px -10px rgba(61, 78, 230, .35); }
+.rs-tile .rs-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rs-tile .stv { font-size: 26px; }
+.rs-tile .rs-sub { font-size: var(--t-sm); color: var(--dim); position: relative; z-index: 1; max-width: 62%; }
+.rs-tile .rs-spark { position: absolute; right: 14px; bottom: 14px; opacity: .9; }
+.rs-tile.connect { box-shadow: inset 0 0 0 1px var(--n200); background: var(--n50, var(--n0)); justify-content: space-between; }
+.rs-tile.connect .btn { align-self: flex-start; }
+.rs-chg { display: inline-flex; align-items: center; gap: 2px; font-size: var(--t-xs, 11px); font-weight: 600; font-variant-numeric: tabular-nums; padding: 1px 6px; border-radius: 999px; background: var(--n100); color: var(--n600); white-space: nowrap; }
+.rs-chg.good { background: var(--ok-bg); color: var(--ok); } .rs-chg.bad { background: var(--er-bg); color: var(--er); }
+
+.rs-note { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: var(--t-sm); color: var(--dim); margin: 0 0 10px; }
+
+.rs-share { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--n100); gap: 2px; }
+.rs-share i { display: block; height: 100%; min-width: 3px; }
+.rs-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--t-sm); color: var(--n600); margin-top: 10px; }
+.rs-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.rs-legend i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.rs-legend b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rs-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 8px; vertical-align: 1px; }
+.rs-deals .dt td.num, .rs-deals .dt th.num { white-space: nowrap; }
+.rs-deals tfoot td { font-weight: 600; border-top: 1px solid var(--n150); }
+.rs-visited { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; padding: 12px 14px; border-radius: var(--r-lg); background: var(--acc-bg); color: var(--ink); font-size: var(--t-md); }
+.rs-visited .ic { color: var(--acc); margin-top: 1px; }
+
+.rs-chart { position: relative; margin-top: 8px; }
+.rs-chart svg { display: block; width: 100%; height: auto; }
+.rs-tip { position: absolute; top: 0; pointer-events: none; min-width: 170px; background: var(--n0); border-radius: var(--r-md); box-shadow: var(--ring), 0 10px 24px -10px rgba(16, 16, 22, .3); padding: 8px 10px; font-size: var(--t-sm); z-index: 2; }
+.rs-tip b { display: block; margin-bottom: 4px; }
+.rs-tip div { display: flex; align-items: center; gap: 6px; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.rs-tip div span { display: inline-flex; align-items: center; gap: 6px; color: var(--n600); }
+.rs-tip i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.rs-charthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 700px) { .rs-chart { overflow-x: auto; } .rs-chart svg { min-width: 680px; } }

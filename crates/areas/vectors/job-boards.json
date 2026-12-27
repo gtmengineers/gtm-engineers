@@ -1,0 +1,212 @@
+{
+ "pages": [
+  {
+   "html": "<a href=\"https://boards.greenhouse.io/acmeco/jobs/123\">Jobs</a>",
+   "hit": {
+    "board": "greenhouse",
+    "slug": "acmeco"
+   }
+  },
+  {
+   "html": "<iframe src=\"https://boards.greenhouse.io/embed/job_board?for=acme-co\"></iframe>",
+   "hit": {
+    "board": "greenhouse",
+    "slug": "acme-co"
+   }
+  },
+  {
+   "html": "<script src=\"https://boards-api.greenhouse.io/v1/boards/fernway/jobs\"></script>",
+   "hit": {
+    "board": "greenhouse",
+    "slug": "fernway"
+   }
+  },
+  {
+   "html": "<a href=\"https://job-boards.eu.greenhouse.io/euco\">EU</a>",
+   "hit": {
+    "board": "greenhouse",
+    "slug": "euco"
+   }
+  },
+  {
+   "html": "<a href=\"https://jobs.lever.co/brightpath/abc\">Lever</a>",
+   "hit": {
+    "board": "lever",
+    "slug": "brightpath"
+   }
+  },
+  {
+   "html": "<a href=\"https://jobs.eu.lever.co/eu.path\">Lever EU</a>",
+   "hit": {
+    "board": "lever",
+    "slug": "eu.path"
+   }
+  },
+  {
+   "html": "<a href=\"https://jobs.ashbyhq.com/Big%20Co/xyz\">Ashby</a>",
+   "hit": {
+    "board": "ashby",
+    "slug": "Big Co"
+   }
+  },
+  {
+   "html": "<a href=\"https://apply.workable.com/tinyco/\">Workable</a>",
+   "hit": {
+    "board": "workable",
+    "slug": "tinyco"
+   }
+  },
+  {
+   "html": "<a href=\"https://jobs.lever.co/jobs\">not a slug</a>",
+   "hit": null
+  },
+  {
+   "html": "<a href=\"https://boards.greenhouse.io/embed\">embed only</a>",
+   "hit": null
+  },
+  {
+   "html": "<a href=\"https://example.com/careers\">none</a>",
+   "hit": null
+  },
+  {
+   "html": "",
+   "hit": null
+  }
+ ],
+ "boards": [
+  {
+   "board": "greenhouse",
+   "body": "{\"jobs\":[{\"title\":\" Account Executive \",\"absolute_url\":\"https://boards.greenhouse.io/a/jobs/1\",\"first_published\":\"2026-12-01T10:00:00Z\",\"location\":{\"name\":\"NYC\"}},{\"title\":\"\",\"absolute_url\":\"x\"},{\"title\":\"SDR\",\"updated_at\":\"2026-11-30T00:00:00-05:00\"}]}",
+   "jobs": [
+    {
+     "title": "Account Executive",
+     "url": "https://boards.greenhouse.io/a/jobs/1",
+     "postedAt": "2026-12-01T10:00:00.000Z",
+     "location": "NYC"
+    },
+    {
+     "title": "SDR",
+     "url": null,
+     "postedAt": "2026-11-30T05:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "board": "greenhouse",
+   "body": "not json",
+   "jobs": null
+  },
+  {
+   "board": "greenhouse",
+   "body": "{}",
+   "jobs": []
+  },
+  {
+   "board": "greenhouse",
+   "body": null,
+   "jobs": null
+  },
+  {
+   "board": "lever",
+   "body": "[{\"text\":\"Head of Sales\",\"hostedUrl\":\"https://jobs.lever.co/b/1\",\"createdAt\":1764547200000,\"categories\":{\"location\":\"Remote\"}},{\"text\":\"Ops\"}]",
+   "jobs": [
+    {
+     "title": "Head of Sales",
+     "url": "https://jobs.lever.co/b/1",
+     "postedAt": "2025-12-01T00:00:00.000Z",
+     "location": "Remote"
+    },
+    {
+     "title": "Ops",
+     "url": null,
+     "postedAt": null
+    }
+   ]
+  },
+  {
+   "board": "lever",
+   "body": "not json",
+   "jobs": null
+  },
+  {
+   "board": "lever",
+   "body": "{}",
+   "jobs": []
+  },
+  {
+   "board": "lever",
+   "body": null,
+   "jobs": null
+  },
+  {
+   "board": "ashby",
+   "body": "{\"jobs\":[{\"title\":\"RevOps Lead\",\"jobUrl\":\"https://jobs.ashbyhq.com/c/1\",\"publishedAt\":\"2026-12-10\",\"location\":\"SF\"},{\"title\":\"Marketing\",\"publishedAt\":\"not a date\"}]}",
+   "jobs": [
+    {
+     "title": "RevOps Lead",
+     "url": "https://jobs.ashbyhq.com/c/1",
+     "postedAt": "2026-12-10T00:00:00.000Z",
+     "location": "SF"
+    },
+    {
+     "title": "Marketing",
+     "url": null,
+     "postedAt": null
+    }
+   ]
+  },
+  {
+   "board": "ashby",
+   "body": "not json",
+   "jobs": null
+  },
+  {
+   "board": "ashby",
+   "body": "{}",
+   "jobs": []
+  },
+  {
+   "board": "ashby",
+   "body": null,
+   "jobs": null
+  },
+  {
+   "board": "workable",
+   "body": "{\"jobs\":[{\"title\":\"Growth Manager\",\"shortlink\":\"https://apply.workable.com/j/1\",\"published_on\":\"2026-12-05\",\"city\":\"Austin\"},{\"title\":\"Designer\",\"url\":\"https://u\",\"created_at\":\"2026-12-01\"}]}",
+   "jobs": [
+    {
+     "title": "Growth Manager",
+     "url": "https://apply.workable.com/j/1",
+     "postedAt": "2026-12-05T00:00:00.000Z",
+     "location": "Austin"
+    },
+    {
+     "title": "Designer",
+     "url": "https://u",
+     "postedAt": "2026-12-01T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "board": "workable",
+   "body": "not json",
+   "jobs": null
+  },
+  {
+   "board": "workable",
+   "body": "{}",
+   "jobs": []
+  },
+  {
+   "board": "workable",
+   "body": null,
+   "jobs": null
+  }
+ ],
+ "urls": [
+  "https://boards-api.greenhouse.io/v1/boards/a%20b%2Fc/jobs",
+  "https://api.lever.co/v0/postings/a%20b%2Fc?mode=json",
+  "https://api.ashbyhq.com/posting-api/job-board/a%20b%2Fc",
+  "https://apply.workable.com/api/v1/widget/accounts/a%20b%2Fc"
+ ]
+}

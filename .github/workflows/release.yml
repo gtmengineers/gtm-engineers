@@ -1,0 +1,242 @@
+# The desktop app for Mac (Apple Silicon only; Intel Macs aren't supported), and Windows when asked for, on a version tag
+# (v0.2.0) or by hand. Each build is signed (Apple + notarised; Windows with its certificate, never unsigned), smoke-tested
+# (the packaged .app is launched before signing, see tools/smoke/packaged-app.sh; the signed build starts its own
+# Postgres, runs the migrations and quits) and put on a draft GitHub release with the update feed
+# (latest.json). Then checksums (SHA256SUMS), a parts list (SBOM, SPDX) and GitHub's signed build record (attestation)
+# are added, and the release is published. Every step is pinned to an exact commit.
+#
+# Secrets: TAURI_SIGNING_PRIVATE_KEY + TAURI_SIGNING_PRIVATE_KEY_PASSWORD (update signing; not needed when run by hand
+# with updates off), GTM_POSTHOG_KEY
+# (anonymous usage counts), APPLE_CERTIFICATE, APPLE_CERTIFICATE_PASSWORD, APPLE_SIGNING_IDENTITY, APPLE_ID,
+# APPLE_PASSWORD, APPLE_TEAM_ID (Mac signing + notarising; required), WINDOWS_CERTIFICATE (base64 .pfx) +
+# WINDOWS_CERTIFICATE_PASSWORD (required when Windows is built).
+name: release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Version tag to release, such as v0.2.0"
+        required: true
+      windows:
+        description: "Build Windows too (needs the Windows certificate)"
+        type: boolean
+        default: false
+      updates:
+        description: "Make the update files (needs TAURI_SIGNING_PRIVATE_KEY + _PASSWORD). Off: installed apps don't see this release as an update"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  id-token: write      # GitHub's signed build record (attestation)
+  attestations: write
+env:
+  PG_VERSION: "18.4.0-beta.17"
+  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+  # On for a tag push (no inputs) and unless turned off by hand.
+  UPDATES: ${{ github.event.inputs.updates != 'false' && '1' || '0' }}
+# One run per version: pushing the tag starts it, so a run by hand of the same tag waits instead of racing it.
+concurrency:
+  group: release-${{ github.event.inputs.tag || github.ref_name }}
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        # The Mac alone, unless Windows was asked for by hand: no Windows runner is even started otherwise.
+        include: >-
+          ${{ fromJSON(github.event.inputs.windows == 'true'
+          && '[{"os":"macos-15","target":"aarch64-apple-darwin","pg":"darwin-arm64","bundles":"app,dmg"},{"os":"windows-latest","target":"x86_64-pc-windows-msvc","pg":"windows-x64","bundles":"nsis"}]'
+          || '[{"os":"macos-15","target":"aarch64-apple-darwin","pg":"darwin-arm64","bundles":"app,dmg"}]') }}
+    # A failed Windows build never holds back the Mac release or its update feed.
+    continue-on-error: ${{ startsWith(matrix.os, 'windows') }}
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Only what was asked for (Windows only with windows=true)
+        id: want
+        run: |
+          if [ "${{ runner.os }}" = "Windows" ] && [ "${{ github.event.inputs.windows }}" != "true" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "Windows not asked for"; fi
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        if: steps.want.outputs.skip != '1'
+        with:
+          ref: ${{ env.TAG }}
+      - name: The tag is the app's version (or installed apps would never settle on it)
+        if: steps.want.outputs.skip != '1'
+        run: |
+          V=$(node -p "require('./desktop/src-tauri/tauri.conf.json').version")
+          [ "$TAG" = "v$V" ] || { echo "::error::The tag is $TAG but tauri.conf.json says $V"; exit 1; }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        if: steps.want.outputs.skip != '1'
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        if: steps.want.outputs.skip != '1'
+        with:
+          toolchain: "1.100.1"
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        if: steps.want.outputs.skip != '1'
+        with:
+          workspaces: desktop/src-tauri
+      - name: Mac signing keys are there (never an unsigned Mac app)
+        if: steps.want.outputs.skip != '1' && (runner.os == 'macOS')
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          TAURI_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: |
+          for k in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID; do
+            [ -n "${!k}" ] || { echo "::error::$k is missing: not releasing an unsigned Mac app"; exit 1; }
+          done
+          if [ "$UPDATES" = 1 ] && [ -z "$TAURI_KEY" ]; then echo "::error::Update signing key missing (TAURI_SIGNING_PRIVATE_KEY); set it, or run by hand with updates off"; exit 1; fi
+      - name: Screens (web/dist, built into the app)
+        if: steps.want.outputs.skip != '1'
+        # The team's booking calendar (Cal.com "team/event") for Book a call: a GitHub variable, not in the code.
+        env:
+          VITE_CAL_LINK: ${{ vars.GTM_CAL_LINK }}
+        run: cd web && npm ci && npm run build
+      - name: Postgres for this platform
+        if: steps.want.outputs.skip != '1'
+        run: |
+          mkdir -p "$RUNNER_TEMP/pg" && cd "$RUNNER_TEMP/pg"
+          npm pack "@embedded-postgres/${{ matrix.pg }}@$PG_VERSION" >/dev/null
+          tar -xzf ./*.tgz
+          sh "$GITHUB_WORKSPACE/desktop/prepare-postgres.sh" "$RUNNER_TEMP/pg/package/native"
+      # pg_dump / pg_restore for backups, built from the same PostgreSQL source (the package has only the server).
+      - name: Backup tools next to Postgres (Mac)
+        if: steps.want.outputs.skip != '1' && (runner.os == 'macOS')
+        run: sh desktop/build-pg-tools.sh "$RUNNER_TEMP/pg-tools"
+      # Tauri signs the app's own programs, not files under bundle.resources, and notarisation rejects any unsigned
+      # program inside the app: every Postgres program and library is signed here first (hardened runtime, timestamp).
+      # A throwaway keychain, deleted at the end; Tauri imports the certificate again for the app itself.
+      - name: Sign the bundled Postgres and backup tools (Mac)
+        if: steps.want.outputs.skip != '1' && (runner.os == 'macOS')
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+        run: |
+          set -eu
+          KC="$RUNNER_TEMP/presign.keychain-db"; KCPW=$(openssl rand -hex 24)
+          printf '%s' "$APPLE_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/presign.p12"
+          security create-keychain -p "$KCPW" "$KC"
+          security set-keychain-settings -lut 3600 "$KC"
+          security unlock-keychain -p "$KCPW" "$KC"
+          security import "$RUNNER_TEMP/presign.p12" -P "$APPLE_CERTIFICATE_PASSWORD" -f pkcs12 -k "$KC" -T /usr/bin/codesign >/dev/null
+          rm -f "$RUNNER_TEMP/presign.p12"
+          # codesign finds the key and its chain only through the search list; deleting the keychain takes it off again.
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KCPW" "$KC" >/dev/null
+          cd desktop/src-tauri/postgres
+          # Libraries first, then the programs that load them.
+          find lib -type f \( -name '*.dylib' -o -name '*.so' \) -print0 \
+            | xargs -0 codesign --force --options runtime --timestamp --keychain "$KC" -s "$APPLE_SIGNING_IDENTITY"
+          codesign --force --options runtime --timestamp --keychain "$KC" -s "$APPLE_SIGNING_IDENTITY" bin/*
+          find bin lib -type f \( -perm -u+x -o -name '*.dylib' \) -print0 | xargs -0 codesign --verify --strict
+          security delete-keychain "$KC"
+      - name: Release settings (update files on unless turned off; merged over tauri.conf.json)
+        if: steps.want.outputs.skip != '1'
+        run: |
+          if [ "$UPDATES" = 1 ]; then u=true; else u=false; fi
+          echo "{\"bundle\":{\"createUpdaterArtifacts\":$u}}" > "$RUNNER_TEMP/release.json"
+      - name: Windows signing certificate
+        if: steps.want.outputs.skip != '1' && (runner.os == 'Windows')
+        env:
+          CERT: ${{ secrets.WINDOWS_CERTIFICATE }}
+          CERT_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+        shell: pwsh
+        run: |
+          if (-not $env:CERT) { Write-Output "::error::Windows certificate missing: not releasing an unsigned installer"; exit 1 }
+          [IO.File]::WriteAllBytes("$env:RUNNER_TEMP\cert.pfx", [Convert]::FromBase64String($env:CERT))
+          $pw = ConvertTo-SecureString -String $env:CERT_PASSWORD -Force -AsPlainText
+          $c = Import-PfxCertificate -FilePath "$env:RUNNER_TEMP\cert.pfx" -CertStoreLocation Cert:\CurrentUser\My -Password $pw
+          $conf = @{ bundle = @{ windows = @{ certificateThumbprint = $c.Thumbprint; digestAlgorithm = "sha256"; timestampUrl = "http://timestamp.digicert.com" } } } | ConvertTo-Json -Depth 5 -Compress
+          Set-Content -Path "$env:RUNNER_TEMP\sign.json" -Value $conf
+      # The packaged app must start before anything is signed, notarised or uploaded: an unsigned build of the same
+      # .app, launched on an empty data folder (tools/smoke/packaged-app.sh). If it fails, the release stops here.
+      - name: Unsigned build for the packaged-app smoke
+        if: steps.want.outputs.skip != '1' && (runner.os == 'macOS')
+        run: cd desktop/src-tauri && npx --yes @tauri-apps/cli@2 build --target ${{ matrix.target }} --bundles app --no-sign
+      - name: Packaged-app smoke (launch, ready, window loads, clean quit, no crash report)
+        if: steps.want.outputs.skip != '1' && (runner.os == 'macOS')
+        timeout-minutes: 5
+        run: tools/smoke/packaged-app.sh "desktop/src-tauri/target/${{ matrix.target }}/release/bundle/macos/GTM Engineers.app" 180
+      - name: Build, sign and put on the draft release
+        if: steps.want.outputs.skip != '1'
+        uses: tauri-apps/tauri-action@84b9d35b5fc46c1e45415bdb6144030364f7ebc5 # v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GTM_POSTHOG_KEY: ${{ secrets.GTM_POSTHOG_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        with:
+          projectPath: desktop/src-tauri
+          tauriScript: npx --yes @tauri-apps/cli@2
+          args: >-
+            --target ${{ matrix.target }} --bundles ${{ matrix.bundles }}
+            --config ${{ runner.temp }}/release.json
+            ${{ runner.os == 'Windows' && format('--config {0}/sign.json', runner.temp) || '' }}
+          tagName: ${{ env.TAG }}
+          releaseName: "GTM Engineers ${{ env.TAG }}"
+          releaseDraft: true
+          includeUpdaterJson: ${{ env.UPDATES == '1' }}
+      - name: Smoke test (starts its own Postgres, runs the migrations, quits)
+        if: steps.want.outputs.skip != '1'
+        timeout-minutes: 5
+        env:
+          GTM_PG_DIR: ${{ github.workspace }}/desktop/src-tauri/postgres
+          GTM_MIGRATIONS_DIR: ${{ github.workspace }}/migrations
+          GTM_DESKTOP_DATA: ${{ runner.temp }}/gtm-data
+          GTM_TELEMETRY: "off"
+        run: |
+          exe=desktop/src-tauri/target/${{ matrix.target }}/release/gtm-desktop
+          [ -f "$exe.exe" ] && exe="$exe.exe"
+          "$exe" --smoke
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.TAG }}
+      - name: Download what was built
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: mkdir out && gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D out
+      - name: Checksums (SHA256SUMS)
+        run: cd out && sha256sum -- * | grep -v ' SHA256SUMS$' > SHA256SUMS && cat SHA256SUMS
+      - name: Parts list (SBOM) of the source
+        uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0
+        with:
+          path: .
+          format: spdx-json
+          output-file: out/gtm-engineers-${{ env.TAG }}.spdx.json
+          upload-artifact: false
+          upload-release-assets: false
+      - name: GitHub's signed build record for each file
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
+        with:
+          subject-checksums: out/SHA256SUMS
+      - name: Add checksums and the parts list to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber out/SHA256SUMS "out/gtm-engineers-$TAG.spdx.json"
+      - name: Publish the release (installed apps see it from now)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --draft=false --latest

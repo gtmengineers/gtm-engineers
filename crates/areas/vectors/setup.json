@@ -1,0 +1,2909 @@
+{
+ "settings": [
+  {
+   "key": "APP_URL",
+   "group": "Server",
+   "need": "required",
+   "unlocks": "Links in emails and sign-in (your address, https://app.your-domain.com)",
+   "example": "https://app.example.com"
+  },
+  {
+   "key": "POSTGRES_PASSWORD",
+   "group": "Server",
+   "need": "required",
+   "unlocks": "The database password (Docker Compose builds DATABASE_URL from it)",
+   "secret": true,
+   "example": "change-me-long-random"
+  },
+  {
+   "key": "DATABASE_URL",
+   "group": "Server",
+   "need": "optional",
+   "unlocks": "Only to use your own Postgres instead of the bundled one",
+   "secret": true
+  },
+  {
+   "key": "ADMIN_EMAILS",
+   "group": "Server",
+   "need": "required",
+   "unlocks": "Who can open Admin and gets health alerts (comma-separated)",
+   "example": "you@example.com"
+  },
+  {
+   "key": "COMPANY_NAME",
+   "group": "Server",
+   "need": "optional",
+   "unlocks": "Your first company's name (ADMIN_EMAILS become its owners)",
+   "example": "My company"
+  },
+  {
+   "key": "PAIR_CODE",
+   "group": "Server",
+   "need": "optional",
+   "unlocks": "Always on: a code (8+ characters) that signs your Mac app or browser in as the first owner, no email needed",
+   "secret": true
+  },
+  {
+   "key": "COMPANY_DOMAIN",
+   "group": "Server",
+   "need": "optional",
+   "unlocks": "Your first company's website",
+   "example": "example.com"
+  },
+  {
+   "key": "WORKER_CONCURRENCY",
+   "group": "Server",
+   "need": "optional",
+   "unlocks": "Background jobs at once (default 4)",
+   "example": "4"
+  },
+  {
+   "key": "GOOGLE_CLIENT_ID",
+   "group": "Sign-in",
+   "need": "optional",
+   "unlocks": "Sign in with Google (email links work without it)"
+  },
+  {
+   "key": "GOOGLE_CLIENT_SECRET",
+   "group": "Sign-in",
+   "need": "optional",
+   "unlocks": "Sign in with Google",
+   "secret": true
+  },
+  {
+   "key": "MAIL_MODE",
+   "group": "Email",
+   "need": "required",
+   "unlocks": "live sends sign-in links, invites and alerts; anything else prints links to the server log",
+   "example": "live"
+  },
+  {
+   "key": "RESEND_API_KEY",
+   "group": "Email",
+   "need": "optional",
+   "unlocks": "Email through Resend (the default; or SMTP_URL)",
+   "secret": true
+  },
+  {
+   "key": "SMTP_URL",
+   "group": "Email",
+   "need": "optional",
+   "unlocks": "Email through any SMTP server instead of Resend (smtp://user:pass@host:587)",
+   "secret": true
+  },
+  {
+   "key": "MAIL_FROM",
+   "group": "Email",
+   "need": "optional",
+   "unlocks": "Who emails come from (a domain verified with your email provider)",
+   "example": "GTM Engineers <hello@example.com>"
+  },
+  {
+   "key": "ANTHROPIC_API_KEY",
+   "group": "Company AI",
+   "need": "optional",
+   "unlocks": "Background and scheduled work (digests, drafts on a schedule); people's own asks use their Mac app",
+   "secret": true
+  },
+  {
+   "key": "AI_MODEL",
+   "group": "Company AI",
+   "need": "optional",
+   "unlocks": "Which model background work uses (default set in the app)"
+  },
+  {
+   "key": "TREG_TOKEN",
+   "group": "Data",
+   "need": "optional",
+   "unlocks": "Keyword, SERP, AI answer, people and company data (paid per call)",
+   "secret": true
+  },
+  {
+   "key": "TREG_BASE_URL",
+   "group": "Data",
+   "need": "optional",
+   "unlocks": "Only for a different data gateway address"
+  },
+  {
+   "key": "COMPOSIO_API_KEY",
+   "group": "Connections",
+   "need": "optional",
+   "unlocks": "Search Console, LinkedIn, Mailchimp, GitHub, Gmail and other tools the company connects",
+   "secret": true
+  },
+  {
+   "key": "COMPOSIO_AUTH_CONFIG_SEARCH_CONSOLE",
+   "group": "Connections",
+   "need": "optional",
+   "unlocks": "Signing in to Search Console from Connections (its Composio auth config id)"
+  },
+  {
+   "key": "COMPOSIO_AUTH_CONFIG_LINKEDIN",
+   "group": "Connections",
+   "need": "optional",
+   "unlocks": "Signing in to LinkedIn from Connections (its Composio auth config id)"
+  },
+  {
+   "key": "COMPOSIO_AUTH_CONFIG_GOOGLE_ADS",
+   "group": "Connections",
+   "need": "optional",
+   "unlocks": "Signing in to Google Ads from Connections (its Composio auth config id)"
+  },
+  {
+   "key": "COMPOSIO_AUTH_CONFIG_LINKEDIN_ADS",
+   "group": "Connections",
+   "need": "optional",
+   "unlocks": "Signing in to LinkedIn Ads from Connections (its Composio auth config id)"
+  },
+  {
+   "key": "COMPOSIO_AUTH_CONFIG_GITHUB",
+   "group": "Connections",
+   "need": "optional",
+   "unlocks": "Signing in to GitHub from Connections (its Composio auth config id)"
+  },
+  {
+   "key": "COMPOSIO_AUTH_CONFIG_SLACK",
+   "group": "Connections",
+   "need": "optional",
+   "unlocks": "Signing in to Slack from Connections (its Composio auth config id)"
+  },
+  {
+   "key": "COMPOSIO_WEBHOOK_SECRET",
+   "group": "Connections",
+   "need": "optional",
+   "unlocks": "Composio's events (a connection signed out)",
+   "secret": true
+  },
+  {
+   "key": "NANGO_SECRET_KEY",
+   "group": "Connections",
+   "need": "optional",
+   "unlocks": "HubSpot and Zoho CRM",
+   "secret": true
+  },
+  {
+   "key": "NANGO_HOST",
+   "group": "Connections",
+   "need": "optional",
+   "unlocks": "Only for a self-hosted Nango"
+  },
+  {
+   "key": "NANGO_WEBHOOK_SECRET",
+   "group": "Connections",
+   "need": "optional",
+   "unlocks": "Nango's sync events",
+   "secret": true
+  },
+  {
+   "key": "NANGO_HUBSPOT_KEY",
+   "group": "Connections",
+   "need": "optional",
+   "unlocks": "Nango's HubSpot integration id",
+   "example": "hubspot"
+  },
+  {
+   "key": "NANGO_ZOHO_KEY",
+   "group": "Connections",
+   "need": "optional",
+   "unlocks": "Nango's Zoho CRM integration id",
+   "example": "zoho-crm"
+  },
+  {
+   "key": "COMPUTERS",
+   "group": "Computers",
+   "need": "optional",
+   "unlocks": "Where agents' computers run: daytona (default) or docker",
+   "example": "daytona"
+  },
+  {
+   "key": "DAYTONA_API_KEY",
+   "group": "Computers",
+   "need": "optional",
+   "unlocks": "Agents' computers on Daytona (browser, terminal, files)",
+   "secret": true
+  },
+  {
+   "key": "DAYTONA_API_URL",
+   "group": "Computers",
+   "need": "optional",
+   "unlocks": "Only for a different Daytona address"
+  },
+  {
+   "key": "DAYTONA_ORG_ID",
+   "group": "Computers",
+   "need": "optional",
+   "unlocks": "Your Daytona organisation"
+  },
+  {
+   "key": "DAYTONA_SNAPSHOT",
+   "group": "Computers",
+   "need": "optional",
+   "unlocks": "The computer image on Daytona"
+  },
+  {
+   "key": "COMPUTER_IMAGE",
+   "group": "Computers",
+   "need": "optional",
+   "unlocks": "The computer image with COMPUTERS=docker"
+  },
+  {
+   "key": "DOCKER_SOCKET",
+   "group": "Computers",
+   "need": "optional",
+   "unlocks": "The Docker socket with COMPUTERS=docker"
+  },
+  {
+   "key": "GOOGLE_ADS_DEVELOPER_TOKEN",
+   "group": "Ads",
+   "need": "optional",
+   "unlocks": "Google Ads keyword plans and drafts",
+   "secret": true
+  },
+  {
+   "key": "GOOGLE_ADS_CLIENT_ID",
+   "group": "Ads",
+   "need": "optional",
+   "unlocks": "Google Ads sign-in"
+  },
+  {
+   "key": "GOOGLE_ADS_CLIENT_SECRET",
+   "group": "Ads",
+   "need": "optional",
+   "unlocks": "Google Ads sign-in",
+   "secret": true
+  },
+  {
+   "key": "GOOGLE_ADS_REDIRECT_URI",
+   "group": "Ads",
+   "need": "optional",
+   "unlocks": "Google Ads sign-in return address"
+  },
+  {
+   "key": "PROVIDERS_LIVE",
+   "group": "Switches",
+   "need": "optional",
+   "unlocks": "Which tools may call out for real: data,connections,sending,ai,computers (empty = samples and dry runs)",
+   "example": ""
+  },
+  {
+   "key": "PAID_CALLS_APPROVED",
+   "group": "Switches",
+   "need": "optional",
+   "unlocks": "yes = paid calls allowed (with PROVIDERS_LIVE); anything else keeps them off",
+   "example": ""
+  },
+  {
+   "key": "SIGNIN_LINK_ON_SCREEN",
+   "group": "Switches",
+   "need": "optional",
+   "unlocks": "1 = show the sign-in link on screen (a one-person install on your own computer with no mail). Never on a server others can reach",
+   "example": ""
+  },
+  {
+   "key": "ABM_MAIL_OFF",
+   "group": "Switches",
+   "need": "optional",
+   "unlocks": "1 = never send ABM gifts or letters from this copy (its approved mail stays unsent)",
+   "example": ""
+  },
+  {
+   "key": "TREG_SHARED",
+   "group": "Switches",
+   "need": "optional",
+   "unlocks": "yes = companies without their own data key use the server's TREG_TOKEN (your own workspace only)",
+   "example": ""
+  },
+  {
+   "key": "COMPOSIO_SHARED",
+   "group": "Switches",
+   "need": "optional",
+   "unlocks": "yes = companies without their own Composio key use the server's COMPOSIO_API_KEY (your own workspace only)",
+   "example": ""
+  },
+  {
+   "key": "AI_SHARED",
+   "group": "Switches",
+   "need": "optional",
+   "unlocks": "yes = companies without their own AI use the server's ANTHROPIC_API_KEY (your own workspace only)",
+   "example": ""
+  }
+ ],
+ "cases": [
+  {
+   "env": {},
+   "report": {
+    "lines": [
+     {
+      "key": "APP_URL",
+      "group": "Server",
+      "state": "missing",
+      "say": "Links in emails and sign-in (your address, https://app.your-domain.com)"
+     },
+     {
+      "key": "POSTGRES_PASSWORD",
+      "group": "Server",
+      "state": "missing",
+      "say": "The database password (Docker Compose builds DATABASE_URL from it)"
+     },
+     {
+      "key": "DATABASE_URL",
+      "group": "Server",
+      "state": "off",
+      "say": "Only to use your own Postgres instead of the bundled one"
+     },
+     {
+      "key": "ADMIN_EMAILS",
+      "group": "Server",
+      "state": "missing",
+      "say": "Who can open Admin and gets health alerts (comma-separated)"
+     },
+     {
+      "key": "COMPANY_NAME",
+      "group": "Server",
+      "state": "off",
+      "say": "Your first company's name (ADMIN_EMAILS become its owners)"
+     },
+     {
+      "key": "PAIR_CODE",
+      "group": "Server",
+      "state": "off",
+      "say": "Always on: a code (8+ characters) that signs your Mac app or browser in as the first owner, no email needed"
+     },
+     {
+      "key": "COMPANY_DOMAIN",
+      "group": "Server",
+      "state": "off",
+      "say": "Your first company's website"
+     },
+     {
+      "key": "WORKER_CONCURRENCY",
+      "group": "Server",
+      "state": "off",
+      "say": "Background jobs at once (default 4)"
+     },
+     {
+      "key": "GOOGLE_CLIENT_ID",
+      "group": "Sign-in",
+      "state": "off",
+      "say": "Sign in with Google (email links work without it)"
+     },
+     {
+      "key": "GOOGLE_CLIENT_SECRET",
+      "group": "Sign-in",
+      "state": "off",
+      "say": "Sign in with Google"
+     },
+     {
+      "key": "MAIL_MODE",
+      "group": "Email",
+      "state": "missing",
+      "say": "live sends sign-in links, invites and alerts; anything else prints links to the server log"
+     },
+     {
+      "key": "RESEND_API_KEY",
+      "group": "Email",
+      "state": "off",
+      "say": "Email through Resend (the default; or SMTP_URL)"
+     },
+     {
+      "key": "SMTP_URL",
+      "group": "Email",
+      "state": "off",
+      "say": "Email through any SMTP server instead of Resend (smtp://user:pass@host:587)"
+     },
+     {
+      "key": "MAIL_FROM",
+      "group": "Email",
+      "state": "off",
+      "say": "Who emails come from (a domain verified with your email provider)"
+     },
+     {
+      "key": "ANTHROPIC_API_KEY",
+      "group": "Company AI",
+      "state": "off",
+      "say": "Background and scheduled work (digests, drafts on a schedule); people's own asks use their Mac app"
+     },
+     {
+      "key": "AI_MODEL",
+      "group": "Company AI",
+      "state": "off",
+      "say": "Which model background work uses (default set in the app)"
+     },
+     {
+      "key": "TREG_TOKEN",
+      "group": "Data",
+      "state": "off",
+      "say": "Keyword, SERP, AI answer, people and company data (paid per call)"
+     },
+     {
+      "key": "TREG_BASE_URL",
+      "group": "Data",
+      "state": "off",
+      "say": "Only for a different data gateway address"
+     },
+     {
+      "key": "COMPOSIO_API_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Search Console, LinkedIn, Mailchimp, GitHub, Gmail and other tools the company connects"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_SEARCH_CONSOLE",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Search Console from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_LINKEDIN",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to LinkedIn from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_GOOGLE_ADS",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Google Ads from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_LINKEDIN_ADS",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to LinkedIn Ads from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_GITHUB",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to GitHub from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_SLACK",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Slack from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_WEBHOOK_SECRET",
+      "group": "Connections",
+      "state": "off",
+      "say": "Composio's events (a connection signed out)"
+     },
+     {
+      "key": "NANGO_SECRET_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "HubSpot and Zoho CRM"
+     },
+     {
+      "key": "NANGO_HOST",
+      "group": "Connections",
+      "state": "off",
+      "say": "Only for a self-hosted Nango"
+     },
+     {
+      "key": "NANGO_WEBHOOK_SECRET",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's sync events"
+     },
+     {
+      "key": "NANGO_HUBSPOT_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's HubSpot integration id"
+     },
+     {
+      "key": "NANGO_ZOHO_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's Zoho CRM integration id"
+     },
+     {
+      "key": "COMPUTERS",
+      "group": "Computers",
+      "state": "off",
+      "say": "Where agents' computers run: daytona (default) or docker"
+     },
+     {
+      "key": "DAYTONA_API_KEY",
+      "group": "Computers",
+      "state": "off",
+      "say": "Agents' computers on Daytona (browser, terminal, files)"
+     },
+     {
+      "key": "DAYTONA_API_URL",
+      "group": "Computers",
+      "state": "off",
+      "say": "Only for a different Daytona address"
+     },
+     {
+      "key": "DAYTONA_ORG_ID",
+      "group": "Computers",
+      "state": "off",
+      "say": "Your Daytona organisation"
+     },
+     {
+      "key": "DAYTONA_SNAPSHOT",
+      "group": "Computers",
+      "state": "off",
+      "say": "The computer image on Daytona"
+     },
+     {
+      "key": "COMPUTER_IMAGE",
+      "group": "Computers",
+      "state": "off",
+      "say": "The computer image with COMPUTERS=docker"
+     },
+     {
+      "key": "DOCKER_SOCKET",
+      "group": "Computers",
+      "state": "off",
+      "say": "The Docker socket with COMPUTERS=docker"
+     },
+     {
+      "key": "GOOGLE_ADS_DEVELOPER_TOKEN",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads keyword plans and drafts"
+     },
+     {
+      "key": "GOOGLE_ADS_CLIENT_ID",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in"
+     },
+     {
+      "key": "GOOGLE_ADS_CLIENT_SECRET",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in"
+     },
+     {
+      "key": "GOOGLE_ADS_REDIRECT_URI",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in return address"
+     },
+     {
+      "key": "PROVIDERS_LIVE",
+      "group": "Switches",
+      "state": "off",
+      "say": "Which tools may call out for real: data,connections,sending,ai,computers (empty = samples and dry runs)"
+     },
+     {
+      "key": "PAID_CALLS_APPROVED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = paid calls allowed (with PROVIDERS_LIVE); anything else keeps them off"
+     },
+     {
+      "key": "SIGNIN_LINK_ON_SCREEN",
+      "group": "Switches",
+      "state": "off",
+      "say": "1 = show the sign-in link on screen (a one-person install on your own computer with no mail). Never on a server others can reach"
+     },
+     {
+      "key": "ABM_MAIL_OFF",
+      "group": "Switches",
+      "state": "off",
+      "say": "1 = never send ABM gifts or letters from this copy (its approved mail stays unsent)"
+     },
+     {
+      "key": "TREG_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own data key use the server's TREG_TOKEN (your own workspace only)"
+     },
+     {
+      "key": "COMPOSIO_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own Composio key use the server's COMPOSIO_API_KEY (your own workspace only)"
+     },
+     {
+      "key": "AI_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own AI use the server's ANTHROPIC_API_KEY (your own workspace only)"
+     }
+    ],
+    "missingRequired": [
+     "APP_URL",
+     "POSTGRES_PASSWORD",
+     "ADMIN_EMAILS",
+     "MAIL_MODE"
+    ],
+    "summary": [
+     "Email (sign-in, invites, alerts): off: sign-in links print to the server log (docker compose logs app)",
+     "Google sign-in: missing (email links still work)",
+     "Company AI (background work): missing: scheduled writing waits; people's own asks still work in the Mac app",
+     "Data (keywords, SERPs, people): missing: screens show sample answers",
+     "Company tools (Search Console, LinkedIn, Mailchimp, GitHub): missing: connecting a tool is a dry run",
+     "CRM (HubSpot, Zoho): missing",
+     "Agents' computers: missing (Daytona)",
+     "Google Ads: missing",
+     "Health alerts by email: off (Admin still shows them)"
+    ]
+   }
+  },
+  {
+   "env": {
+    "TREG_TOKEN": "x"
+   },
+   "report": {
+    "lines": [
+     {
+      "key": "APP_URL",
+      "group": "Server",
+      "state": "missing",
+      "say": "Links in emails and sign-in (your address, https://app.your-domain.com)"
+     },
+     {
+      "key": "POSTGRES_PASSWORD",
+      "group": "Server",
+      "state": "missing",
+      "say": "The database password (Docker Compose builds DATABASE_URL from it)"
+     },
+     {
+      "key": "DATABASE_URL",
+      "group": "Server",
+      "state": "off",
+      "say": "Only to use your own Postgres instead of the bundled one"
+     },
+     {
+      "key": "ADMIN_EMAILS",
+      "group": "Server",
+      "state": "missing",
+      "say": "Who can open Admin and gets health alerts (comma-separated)"
+     },
+     {
+      "key": "COMPANY_NAME",
+      "group": "Server",
+      "state": "off",
+      "say": "Your first company's name (ADMIN_EMAILS become its owners)"
+     },
+     {
+      "key": "PAIR_CODE",
+      "group": "Server",
+      "state": "off",
+      "say": "Always on: a code (8+ characters) that signs your Mac app or browser in as the first owner, no email needed"
+     },
+     {
+      "key": "COMPANY_DOMAIN",
+      "group": "Server",
+      "state": "off",
+      "say": "Your first company's website"
+     },
+     {
+      "key": "WORKER_CONCURRENCY",
+      "group": "Server",
+      "state": "off",
+      "say": "Background jobs at once (default 4)"
+     },
+     {
+      "key": "GOOGLE_CLIENT_ID",
+      "group": "Sign-in",
+      "state": "off",
+      "say": "Sign in with Google (email links work without it)"
+     },
+     {
+      "key": "GOOGLE_CLIENT_SECRET",
+      "group": "Sign-in",
+      "state": "off",
+      "say": "Sign in with Google"
+     },
+     {
+      "key": "MAIL_MODE",
+      "group": "Email",
+      "state": "missing",
+      "say": "live sends sign-in links, invites and alerts; anything else prints links to the server log"
+     },
+     {
+      "key": "RESEND_API_KEY",
+      "group": "Email",
+      "state": "off",
+      "say": "Email through Resend (the default; or SMTP_URL)"
+     },
+     {
+      "key": "SMTP_URL",
+      "group": "Email",
+      "state": "off",
+      "say": "Email through any SMTP server instead of Resend (smtp://user:pass@host:587)"
+     },
+     {
+      "key": "MAIL_FROM",
+      "group": "Email",
+      "state": "off",
+      "say": "Who emails come from (a domain verified with your email provider)"
+     },
+     {
+      "key": "ANTHROPIC_API_KEY",
+      "group": "Company AI",
+      "state": "off",
+      "say": "Background and scheduled work (digests, drafts on a schedule); people's own asks use their Mac app"
+     },
+     {
+      "key": "AI_MODEL",
+      "group": "Company AI",
+      "state": "off",
+      "say": "Which model background work uses (default set in the app)"
+     },
+     {
+      "key": "TREG_TOKEN",
+      "group": "Data",
+      "state": "set",
+      "say": "Keyword, SERP, AI answer, people and company data (paid per call)"
+     },
+     {
+      "key": "TREG_BASE_URL",
+      "group": "Data",
+      "state": "off",
+      "say": "Only for a different data gateway address"
+     },
+     {
+      "key": "COMPOSIO_API_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Search Console, LinkedIn, Mailchimp, GitHub, Gmail and other tools the company connects"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_SEARCH_CONSOLE",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Search Console from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_LINKEDIN",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to LinkedIn from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_GOOGLE_ADS",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Google Ads from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_LINKEDIN_ADS",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to LinkedIn Ads from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_GITHUB",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to GitHub from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_SLACK",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Slack from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_WEBHOOK_SECRET",
+      "group": "Connections",
+      "state": "off",
+      "say": "Composio's events (a connection signed out)"
+     },
+     {
+      "key": "NANGO_SECRET_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "HubSpot and Zoho CRM"
+     },
+     {
+      "key": "NANGO_HOST",
+      "group": "Connections",
+      "state": "off",
+      "say": "Only for a self-hosted Nango"
+     },
+     {
+      "key": "NANGO_WEBHOOK_SECRET",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's sync events"
+     },
+     {
+      "key": "NANGO_HUBSPOT_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's HubSpot integration id"
+     },
+     {
+      "key": "NANGO_ZOHO_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's Zoho CRM integration id"
+     },
+     {
+      "key": "COMPUTERS",
+      "group": "Computers",
+      "state": "off",
+      "say": "Where agents' computers run: daytona (default) or docker"
+     },
+     {
+      "key": "DAYTONA_API_KEY",
+      "group": "Computers",
+      "state": "off",
+      "say": "Agents' computers on Daytona (browser, terminal, files)"
+     },
+     {
+      "key": "DAYTONA_API_URL",
+      "group": "Computers",
+      "state": "off",
+      "say": "Only for a different Daytona address"
+     },
+     {
+      "key": "DAYTONA_ORG_ID",
+      "group": "Computers",
+      "state": "off",
+      "say": "Your Daytona organisation"
+     },
+     {
+      "key": "DAYTONA_SNAPSHOT",
+      "group": "Computers",
+      "state": "off",
+      "say": "The computer image on Daytona"
+     },
+     {
+      "key": "COMPUTER_IMAGE",
+      "group": "Computers",
+      "state": "off",
+      "say": "The computer image with COMPUTERS=docker"
+     },
+     {
+      "key": "DOCKER_SOCKET",
+      "group": "Computers",
+      "state": "off",
+      "say": "The Docker socket with COMPUTERS=docker"
+     },
+     {
+      "key": "GOOGLE_ADS_DEVELOPER_TOKEN",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads keyword plans and drafts"
+     },
+     {
+      "key": "GOOGLE_ADS_CLIENT_ID",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in"
+     },
+     {
+      "key": "GOOGLE_ADS_CLIENT_SECRET",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in"
+     },
+     {
+      "key": "GOOGLE_ADS_REDIRECT_URI",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in return address"
+     },
+     {
+      "key": "PROVIDERS_LIVE",
+      "group": "Switches",
+      "state": "off",
+      "say": "Which tools may call out for real: data,connections,sending,ai,computers (empty = samples and dry runs)"
+     },
+     {
+      "key": "PAID_CALLS_APPROVED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = paid calls allowed (with PROVIDERS_LIVE); anything else keeps them off"
+     },
+     {
+      "key": "SIGNIN_LINK_ON_SCREEN",
+      "group": "Switches",
+      "state": "off",
+      "say": "1 = show the sign-in link on screen (a one-person install on your own computer with no mail). Never on a server others can reach"
+     },
+     {
+      "key": "ABM_MAIL_OFF",
+      "group": "Switches",
+      "state": "off",
+      "say": "1 = never send ABM gifts or letters from this copy (its approved mail stays unsent)"
+     },
+     {
+      "key": "TREG_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own data key use the server's TREG_TOKEN (your own workspace only)"
+     },
+     {
+      "key": "COMPOSIO_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own Composio key use the server's COMPOSIO_API_KEY (your own workspace only)"
+     },
+     {
+      "key": "AI_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own AI use the server's ANTHROPIC_API_KEY (your own workspace only)"
+     }
+    ],
+    "missingRequired": [
+     "APP_URL",
+     "POSTGRES_PASSWORD",
+     "ADMIN_EMAILS",
+     "MAIL_MODE"
+    ],
+    "summary": [
+     "Email (sign-in, invites, alerts): off: sign-in links print to the server log (docker compose logs app)",
+     "Google sign-in: missing (email links still work)",
+     "Company AI (background work): missing: scheduled writing waits; people's own asks still work in the Mac app",
+     "Data (keywords, SERPs, people): key set, switched off (PROVIDERS_LIVE / PAID_CALLS_APPROVED)",
+     "Company tools (Search Console, LinkedIn, Mailchimp, GitHub): missing: connecting a tool is a dry run",
+     "CRM (HubSpot, Zoho): missing",
+     "Agents' computers: missing (Daytona)",
+     "Google Ads: missing",
+     "Health alerts by email: off (Admin still shows them)"
+    ]
+   }
+  },
+  {
+   "env": {
+    "APP_URL": "https://a",
+    "POSTGRES_PASSWORD": "p",
+    "ADMIN_EMAILS": "a@b.c",
+    "MAIL_MODE": "live",
+    "RESEND_API_KEY": "r"
+   },
+   "report": {
+    "lines": [
+     {
+      "key": "APP_URL",
+      "group": "Server",
+      "state": "set",
+      "say": "Links in emails and sign-in (your address, https://app.your-domain.com)"
+     },
+     {
+      "key": "POSTGRES_PASSWORD",
+      "group": "Server",
+      "state": "set",
+      "say": "The database password (Docker Compose builds DATABASE_URL from it)"
+     },
+     {
+      "key": "DATABASE_URL",
+      "group": "Server",
+      "state": "off",
+      "say": "Only to use your own Postgres instead of the bundled one"
+     },
+     {
+      "key": "ADMIN_EMAILS",
+      "group": "Server",
+      "state": "set",
+      "say": "Who can open Admin and gets health alerts (comma-separated)"
+     },
+     {
+      "key": "COMPANY_NAME",
+      "group": "Server",
+      "state": "off",
+      "say": "Your first company's name (ADMIN_EMAILS become its owners)"
+     },
+     {
+      "key": "PAIR_CODE",
+      "group": "Server",
+      "state": "off",
+      "say": "Always on: a code (8+ characters) that signs your Mac app or browser in as the first owner, no email needed"
+     },
+     {
+      "key": "COMPANY_DOMAIN",
+      "group": "Server",
+      "state": "off",
+      "say": "Your first company's website"
+     },
+     {
+      "key": "WORKER_CONCURRENCY",
+      "group": "Server",
+      "state": "off",
+      "say": "Background jobs at once (default 4)"
+     },
+     {
+      "key": "GOOGLE_CLIENT_ID",
+      "group": "Sign-in",
+      "state": "off",
+      "say": "Sign in with Google (email links work without it)"
+     },
+     {
+      "key": "GOOGLE_CLIENT_SECRET",
+      "group": "Sign-in",
+      "state": "off",
+      "say": "Sign in with Google"
+     },
+     {
+      "key": "MAIL_MODE",
+      "group": "Email",
+      "state": "set",
+      "say": "live sends sign-in links, invites and alerts; anything else prints links to the server log"
+     },
+     {
+      "key": "RESEND_API_KEY",
+      "group": "Email",
+      "state": "set",
+      "say": "Email through Resend (the default; or SMTP_URL)"
+     },
+     {
+      "key": "SMTP_URL",
+      "group": "Email",
+      "state": "off",
+      "say": "Email through any SMTP server instead of Resend (smtp://user:pass@host:587)"
+     },
+     {
+      "key": "MAIL_FROM",
+      "group": "Email",
+      "state": "off",
+      "say": "Who emails come from (a domain verified with your email provider)"
+     },
+     {
+      "key": "ANTHROPIC_API_KEY",
+      "group": "Company AI",
+      "state": "off",
+      "say": "Background and scheduled work (digests, drafts on a schedule); people's own asks use their Mac app"
+     },
+     {
+      "key": "AI_MODEL",
+      "group": "Company AI",
+      "state": "off",
+      "say": "Which model background work uses (default set in the app)"
+     },
+     {
+      "key": "TREG_TOKEN",
+      "group": "Data",
+      "state": "off",
+      "say": "Keyword, SERP, AI answer, people and company data (paid per call)"
+     },
+     {
+      "key": "TREG_BASE_URL",
+      "group": "Data",
+      "state": "off",
+      "say": "Only for a different data gateway address"
+     },
+     {
+      "key": "COMPOSIO_API_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Search Console, LinkedIn, Mailchimp, GitHub, Gmail and other tools the company connects"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_SEARCH_CONSOLE",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Search Console from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_LINKEDIN",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to LinkedIn from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_GOOGLE_ADS",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Google Ads from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_LINKEDIN_ADS",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to LinkedIn Ads from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_GITHUB",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to GitHub from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_SLACK",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Slack from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_WEBHOOK_SECRET",
+      "group": "Connections",
+      "state": "off",
+      "say": "Composio's events (a connection signed out)"
+     },
+     {
+      "key": "NANGO_SECRET_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "HubSpot and Zoho CRM"
+     },
+     {
+      "key": "NANGO_HOST",
+      "group": "Connections",
+      "state": "off",
+      "say": "Only for a self-hosted Nango"
+     },
+     {
+      "key": "NANGO_WEBHOOK_SECRET",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's sync events"
+     },
+     {
+      "key": "NANGO_HUBSPOT_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's HubSpot integration id"
+     },
+     {
+      "key": "NANGO_ZOHO_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's Zoho CRM integration id"
+     },
+     {
+      "key": "COMPUTERS",
+      "group": "Computers",
+      "state": "off",
+      "say": "Where agents' computers run: daytona (default) or docker"
+     },
+     {
+      "key": "DAYTONA_API_KEY",
+      "group": "Computers",
+      "state": "off",
+      "say": "Agents' computers on Daytona (browser, terminal, files)"
+     },
+     {
+      "key": "DAYTONA_API_URL",
+      "group": "Computers",
+      "state": "off",
+      "say": "Only for a different Daytona address"
+     },
+     {
+      "key": "DAYTONA_ORG_ID",
+      "group": "Computers",
+      "state": "off",
+      "say": "Your Daytona organisation"
+     },
+     {
+      "key": "DAYTONA_SNAPSHOT",
+      "group": "Computers",
+      "state": "off",
+      "say": "The computer image on Daytona"
+     },
+     {
+      "key": "COMPUTER_IMAGE",
+      "group": "Computers",
+      "state": "off",
+      "say": "The computer image with COMPUTERS=docker"
+     },
+     {
+      "key": "DOCKER_SOCKET",
+      "group": "Computers",
+      "state": "off",
+      "say": "The Docker socket with COMPUTERS=docker"
+     },
+     {
+      "key": "GOOGLE_ADS_DEVELOPER_TOKEN",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads keyword plans and drafts"
+     },
+     {
+      "key": "GOOGLE_ADS_CLIENT_ID",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in"
+     },
+     {
+      "key": "GOOGLE_ADS_CLIENT_SECRET",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in"
+     },
+     {
+      "key": "GOOGLE_ADS_REDIRECT_URI",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in return address"
+     },
+     {
+      "key": "PROVIDERS_LIVE",
+      "group": "Switches",
+      "state": "off",
+      "say": "Which tools may call out for real: data,connections,sending,ai,computers (empty = samples and dry runs)"
+     },
+     {
+      "key": "PAID_CALLS_APPROVED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = paid calls allowed (with PROVIDERS_LIVE); anything else keeps them off"
+     },
+     {
+      "key": "SIGNIN_LINK_ON_SCREEN",
+      "group": "Switches",
+      "state": "off",
+      "say": "1 = show the sign-in link on screen (a one-person install on your own computer with no mail). Never on a server others can reach"
+     },
+     {
+      "key": "ABM_MAIL_OFF",
+      "group": "Switches",
+      "state": "off",
+      "say": "1 = never send ABM gifts or letters from this copy (its approved mail stays unsent)"
+     },
+     {
+      "key": "TREG_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own data key use the server's TREG_TOKEN (your own workspace only)"
+     },
+     {
+      "key": "COMPOSIO_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own Composio key use the server's COMPOSIO_API_KEY (your own workspace only)"
+     },
+     {
+      "key": "AI_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own AI use the server's ANTHROPIC_API_KEY (your own workspace only)"
+     }
+    ],
+    "missingRequired": [],
+    "summary": [
+     "Email (sign-in, invites, alerts): on (Resend)",
+     "Google sign-in: missing (email links still work)",
+     "Company AI (background work): missing: scheduled writing waits; people's own asks still work in the Mac app",
+     "Data (keywords, SERPs, people): missing: screens show sample answers",
+     "Company tools (Search Console, LinkedIn, Mailchimp, GitHub): missing: connecting a tool is a dry run",
+     "CRM (HubSpot, Zoho): missing",
+     "Agents' computers: missing (Daytona)",
+     "Google Ads: missing",
+     "Health alerts by email: on"
+    ]
+   }
+  },
+  {
+   "env": {
+    "DATABASE_URL": "postgres://x",
+    "APP_URL": " ",
+    "MAIL_MODE": "live",
+    "SMTP_URL": "smtp://x",
+    "ADMIN_EMAILS": "a@b.c"
+   },
+   "report": {
+    "lines": [
+     {
+      "key": "APP_URL",
+      "group": "Server",
+      "state": "missing",
+      "say": "Links in emails and sign-in (your address, https://app.your-domain.com)"
+     },
+     {
+      "key": "POSTGRES_PASSWORD",
+      "group": "Server",
+      "state": "missing",
+      "say": "The database password (Docker Compose builds DATABASE_URL from it)"
+     },
+     {
+      "key": "DATABASE_URL",
+      "group": "Server",
+      "state": "set",
+      "say": "Only to use your own Postgres instead of the bundled one"
+     },
+     {
+      "key": "ADMIN_EMAILS",
+      "group": "Server",
+      "state": "set",
+      "say": "Who can open Admin and gets health alerts (comma-separated)"
+     },
+     {
+      "key": "COMPANY_NAME",
+      "group": "Server",
+      "state": "off",
+      "say": "Your first company's name (ADMIN_EMAILS become its owners)"
+     },
+     {
+      "key": "PAIR_CODE",
+      "group": "Server",
+      "state": "off",
+      "say": "Always on: a code (8+ characters) that signs your Mac app or browser in as the first owner, no email needed"
+     },
+     {
+      "key": "COMPANY_DOMAIN",
+      "group": "Server",
+      "state": "off",
+      "say": "Your first company's website"
+     },
+     {
+      "key": "WORKER_CONCURRENCY",
+      "group": "Server",
+      "state": "off",
+      "say": "Background jobs at once (default 4)"
+     },
+     {
+      "key": "GOOGLE_CLIENT_ID",
+      "group": "Sign-in",
+      "state": "off",
+      "say": "Sign in with Google (email links work without it)"
+     },
+     {
+      "key": "GOOGLE_CLIENT_SECRET",
+      "group": "Sign-in",
+      "state": "off",
+      "say": "Sign in with Google"
+     },
+     {
+      "key": "MAIL_MODE",
+      "group": "Email",
+      "state": "set",
+      "say": "live sends sign-in links, invites and alerts; anything else prints links to the server log"
+     },
+     {
+      "key": "RESEND_API_KEY",
+      "group": "Email",
+      "state": "off",
+      "say": "Email through Resend (the default; or SMTP_URL)"
+     },
+     {
+      "key": "SMTP_URL",
+      "group": "Email",
+      "state": "set",
+      "say": "Email through any SMTP server instead of Resend (smtp://user:pass@host:587)"
+     },
+     {
+      "key": "MAIL_FROM",
+      "group": "Email",
+      "state": "off",
+      "say": "Who emails come from (a domain verified with your email provider)"
+     },
+     {
+      "key": "ANTHROPIC_API_KEY",
+      "group": "Company AI",
+      "state": "off",
+      "say": "Background and scheduled work (digests, drafts on a schedule); people's own asks use their Mac app"
+     },
+     {
+      "key": "AI_MODEL",
+      "group": "Company AI",
+      "state": "off",
+      "say": "Which model background work uses (default set in the app)"
+     },
+     {
+      "key": "TREG_TOKEN",
+      "group": "Data",
+      "state": "off",
+      "say": "Keyword, SERP, AI answer, people and company data (paid per call)"
+     },
+     {
+      "key": "TREG_BASE_URL",
+      "group": "Data",
+      "state": "off",
+      "say": "Only for a different data gateway address"
+     },
+     {
+      "key": "COMPOSIO_API_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Search Console, LinkedIn, Mailchimp, GitHub, Gmail and other tools the company connects"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_SEARCH_CONSOLE",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Search Console from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_LINKEDIN",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to LinkedIn from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_GOOGLE_ADS",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Google Ads from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_LINKEDIN_ADS",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to LinkedIn Ads from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_GITHUB",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to GitHub from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_SLACK",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Slack from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_WEBHOOK_SECRET",
+      "group": "Connections",
+      "state": "off",
+      "say": "Composio's events (a connection signed out)"
+     },
+     {
+      "key": "NANGO_SECRET_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "HubSpot and Zoho CRM"
+     },
+     {
+      "key": "NANGO_HOST",
+      "group": "Connections",
+      "state": "off",
+      "say": "Only for a self-hosted Nango"
+     },
+     {
+      "key": "NANGO_WEBHOOK_SECRET",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's sync events"
+     },
+     {
+      "key": "NANGO_HUBSPOT_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's HubSpot integration id"
+     },
+     {
+      "key": "NANGO_ZOHO_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's Zoho CRM integration id"
+     },
+     {
+      "key": "COMPUTERS",
+      "group": "Computers",
+      "state": "off",
+      "say": "Where agents' computers run: daytona (default) or docker"
+     },
+     {
+      "key": "DAYTONA_API_KEY",
+      "group": "Computers",
+      "state": "off",
+      "say": "Agents' computers on Daytona (browser, terminal, files)"
+     },
+     {
+      "key": "DAYTONA_API_URL",
+      "group": "Computers",
+      "state": "off",
+      "say": "Only for a different Daytona address"
+     },
+     {
+      "key": "DAYTONA_ORG_ID",
+      "group": "Computers",
+      "state": "off",
+      "say": "Your Daytona organisation"
+     },
+     {
+      "key": "DAYTONA_SNAPSHOT",
+      "group": "Computers",
+      "state": "off",
+      "say": "The computer image on Daytona"
+     },
+     {
+      "key": "COMPUTER_IMAGE",
+      "group": "Computers",
+      "state": "off",
+      "say": "The computer image with COMPUTERS=docker"
+     },
+     {
+      "key": "DOCKER_SOCKET",
+      "group": "Computers",
+      "state": "off",
+      "say": "The Docker socket with COMPUTERS=docker"
+     },
+     {
+      "key": "GOOGLE_ADS_DEVELOPER_TOKEN",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads keyword plans and drafts"
+     },
+     {
+      "key": "GOOGLE_ADS_CLIENT_ID",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in"
+     },
+     {
+      "key": "GOOGLE_ADS_CLIENT_SECRET",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in"
+     },
+     {
+      "key": "GOOGLE_ADS_REDIRECT_URI",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in return address"
+     },
+     {
+      "key": "PROVIDERS_LIVE",
+      "group": "Switches",
+      "state": "off",
+      "say": "Which tools may call out for real: data,connections,sending,ai,computers (empty = samples and dry runs)"
+     },
+     {
+      "key": "PAID_CALLS_APPROVED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = paid calls allowed (with PROVIDERS_LIVE); anything else keeps them off"
+     },
+     {
+      "key": "SIGNIN_LINK_ON_SCREEN",
+      "group": "Switches",
+      "state": "off",
+      "say": "1 = show the sign-in link on screen (a one-person install on your own computer with no mail). Never on a server others can reach"
+     },
+     {
+      "key": "ABM_MAIL_OFF",
+      "group": "Switches",
+      "state": "off",
+      "say": "1 = never send ABM gifts or letters from this copy (its approved mail stays unsent)"
+     },
+     {
+      "key": "TREG_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own data key use the server's TREG_TOKEN (your own workspace only)"
+     },
+     {
+      "key": "COMPOSIO_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own Composio key use the server's COMPOSIO_API_KEY (your own workspace only)"
+     },
+     {
+      "key": "AI_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own AI use the server's ANTHROPIC_API_KEY (your own workspace only)"
+     }
+    ],
+    "missingRequired": [
+     "APP_URL"
+    ],
+    "summary": [
+     "Email (sign-in, invites, alerts): on (SMTP)",
+     "Google sign-in: missing (email links still work)",
+     "Company AI (background work): missing: scheduled writing waits; people's own asks still work in the Mac app",
+     "Data (keywords, SERPs, people): missing: screens show sample answers",
+     "Company tools (Search Console, LinkedIn, Mailchimp, GitHub): missing: connecting a tool is a dry run",
+     "CRM (HubSpot, Zoho): missing",
+     "Agents' computers: missing (Daytona)",
+     "Google Ads: missing",
+     "Health alerts by email: on"
+    ]
+   }
+  },
+  {
+   "env": {
+    "MAIL_MODE": "live",
+    "ANTHROPIC_API_KEY": "k",
+    "PROVIDERS_LIVE": "ai, data",
+    "PAID_CALLS_APPROVED": "yes",
+    "TREG_TOKEN": "t",
+    "COMPOSIO_API_KEY": "c"
+   },
+   "report": {
+    "lines": [
+     {
+      "key": "APP_URL",
+      "group": "Server",
+      "state": "missing",
+      "say": "Links in emails and sign-in (your address, https://app.your-domain.com)"
+     },
+     {
+      "key": "POSTGRES_PASSWORD",
+      "group": "Server",
+      "state": "missing",
+      "say": "The database password (Docker Compose builds DATABASE_URL from it)"
+     },
+     {
+      "key": "DATABASE_URL",
+      "group": "Server",
+      "state": "off",
+      "say": "Only to use your own Postgres instead of the bundled one"
+     },
+     {
+      "key": "ADMIN_EMAILS",
+      "group": "Server",
+      "state": "missing",
+      "say": "Who can open Admin and gets health alerts (comma-separated)"
+     },
+     {
+      "key": "COMPANY_NAME",
+      "group": "Server",
+      "state": "off",
+      "say": "Your first company's name (ADMIN_EMAILS become its owners)"
+     },
+     {
+      "key": "PAIR_CODE",
+      "group": "Server",
+      "state": "off",
+      "say": "Always on: a code (8+ characters) that signs your Mac app or browser in as the first owner, no email needed"
+     },
+     {
+      "key": "COMPANY_DOMAIN",
+      "group": "Server",
+      "state": "off",
+      "say": "Your first company's website"
+     },
+     {
+      "key": "WORKER_CONCURRENCY",
+      "group": "Server",
+      "state": "off",
+      "say": "Background jobs at once (default 4)"
+     },
+     {
+      "key": "GOOGLE_CLIENT_ID",
+      "group": "Sign-in",
+      "state": "off",
+      "say": "Sign in with Google (email links work without it)"
+     },
+     {
+      "key": "GOOGLE_CLIENT_SECRET",
+      "group": "Sign-in",
+      "state": "off",
+      "say": "Sign in with Google"
+     },
+     {
+      "key": "MAIL_MODE",
+      "group": "Email",
+      "state": "set",
+      "say": "live sends sign-in links, invites and alerts; anything else prints links to the server log"
+     },
+     {
+      "key": "RESEND_API_KEY",
+      "group": "Email",
+      "state": "off",
+      "say": "Email through Resend (the default; or SMTP_URL)"
+     },
+     {
+      "key": "SMTP_URL",
+      "group": "Email",
+      "state": "off",
+      "say": "Email through any SMTP server instead of Resend (smtp://user:pass@host:587)"
+     },
+     {
+      "key": "MAIL_FROM",
+      "group": "Email",
+      "state": "off",
+      "say": "Who emails come from (a domain verified with your email provider)"
+     },
+     {
+      "key": "ANTHROPIC_API_KEY",
+      "group": "Company AI",
+      "state": "set",
+      "say": "Background and scheduled work (digests, drafts on a schedule); people's own asks use their Mac app"
+     },
+     {
+      "key": "AI_MODEL",
+      "group": "Company AI",
+      "state": "off",
+      "say": "Which model background work uses (default set in the app)"
+     },
+     {
+      "key": "TREG_TOKEN",
+      "group": "Data",
+      "state": "set",
+      "say": "Keyword, SERP, AI answer, people and company data (paid per call)"
+     },
+     {
+      "key": "TREG_BASE_URL",
+      "group": "Data",
+      "state": "off",
+      "say": "Only for a different data gateway address"
+     },
+     {
+      "key": "COMPOSIO_API_KEY",
+      "group": "Connections",
+      "state": "set",
+      "say": "Search Console, LinkedIn, Mailchimp, GitHub, Gmail and other tools the company connects"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_SEARCH_CONSOLE",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Search Console from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_LINKEDIN",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to LinkedIn from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_GOOGLE_ADS",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Google Ads from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_LINKEDIN_ADS",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to LinkedIn Ads from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_GITHUB",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to GitHub from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_SLACK",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Slack from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_WEBHOOK_SECRET",
+      "group": "Connections",
+      "state": "off",
+      "say": "Composio's events (a connection signed out)"
+     },
+     {
+      "key": "NANGO_SECRET_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "HubSpot and Zoho CRM"
+     },
+     {
+      "key": "NANGO_HOST",
+      "group": "Connections",
+      "state": "off",
+      "say": "Only for a self-hosted Nango"
+     },
+     {
+      "key": "NANGO_WEBHOOK_SECRET",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's sync events"
+     },
+     {
+      "key": "NANGO_HUBSPOT_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's HubSpot integration id"
+     },
+     {
+      "key": "NANGO_ZOHO_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's Zoho CRM integration id"
+     },
+     {
+      "key": "COMPUTERS",
+      "group": "Computers",
+      "state": "off",
+      "say": "Where agents' computers run: daytona (default) or docker"
+     },
+     {
+      "key": "DAYTONA_API_KEY",
+      "group": "Computers",
+      "state": "off",
+      "say": "Agents' computers on Daytona (browser, terminal, files)"
+     },
+     {
+      "key": "DAYTONA_API_URL",
+      "group": "Computers",
+      "state": "off",
+      "say": "Only for a different Daytona address"
+     },
+     {
+      "key": "DAYTONA_ORG_ID",
+      "group": "Computers",
+      "state": "off",
+      "say": "Your Daytona organisation"
+     },
+     {
+      "key": "DAYTONA_SNAPSHOT",
+      "group": "Computers",
+      "state": "off",
+      "say": "The computer image on Daytona"
+     },
+     {
+      "key": "COMPUTER_IMAGE",
+      "group": "Computers",
+      "state": "off",
+      "say": "The computer image with COMPUTERS=docker"
+     },
+     {
+      "key": "DOCKER_SOCKET",
+      "group": "Computers",
+      "state": "off",
+      "say": "The Docker socket with COMPUTERS=docker"
+     },
+     {
+      "key": "GOOGLE_ADS_DEVELOPER_TOKEN",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads keyword plans and drafts"
+     },
+     {
+      "key": "GOOGLE_ADS_CLIENT_ID",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in"
+     },
+     {
+      "key": "GOOGLE_ADS_CLIENT_SECRET",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in"
+     },
+     {
+      "key": "GOOGLE_ADS_REDIRECT_URI",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in return address"
+     },
+     {
+      "key": "PROVIDERS_LIVE",
+      "group": "Switches",
+      "state": "set",
+      "say": "Which tools may call out for real: data,connections,sending,ai,computers (empty = samples and dry runs)"
+     },
+     {
+      "key": "PAID_CALLS_APPROVED",
+      "group": "Switches",
+      "state": "set",
+      "say": "yes = paid calls allowed (with PROVIDERS_LIVE); anything else keeps them off"
+     },
+     {
+      "key": "SIGNIN_LINK_ON_SCREEN",
+      "group": "Switches",
+      "state": "off",
+      "say": "1 = show the sign-in link on screen (a one-person install on your own computer with no mail). Never on a server others can reach"
+     },
+     {
+      "key": "ABM_MAIL_OFF",
+      "group": "Switches",
+      "state": "off",
+      "say": "1 = never send ABM gifts or letters from this copy (its approved mail stays unsent)"
+     },
+     {
+      "key": "TREG_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own data key use the server's TREG_TOKEN (your own workspace only)"
+     },
+     {
+      "key": "COMPOSIO_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own Composio key use the server's COMPOSIO_API_KEY (your own workspace only)"
+     },
+     {
+      "key": "AI_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own AI use the server's ANTHROPIC_API_KEY (your own workspace only)"
+     }
+    ],
+    "missingRequired": [
+     "APP_URL",
+     "POSTGRES_PASSWORD",
+     "ADMIN_EMAILS"
+    ],
+    "summary": [
+     "Email (sign-in, invites, alerts): missing: MAIL_MODE=live needs RESEND_API_KEY or SMTP_URL",
+     "Google sign-in: missing (email links still work)",
+     "Company AI (background work): on",
+     "Data (keywords, SERPs, people): on",
+     "Company tools (Search Console, LinkedIn, Mailchimp, GitHub): key set, switched off (PROVIDERS_LIVE / PAID_CALLS_APPROVED)",
+     "CRM (HubSpot, Zoho): missing",
+     "Agents' computers: missing (Daytona)",
+     "Google Ads: missing",
+     "Health alerts by email: off (Admin still shows them)"
+    ]
+   }
+  },
+  {
+   "env": {
+    "ANTHROPIC_API_KEY": "k",
+    "PROVIDERS_LIVE": "ai",
+    "PAID_CALLS_APPROVED": "no",
+    "COMPUTERS": "docker",
+    "DOCKER_SOCKET": "/s",
+    "GOOGLE_CLIENT_ID": "g",
+    "GOOGLE_CLIENT_SECRET": "s",
+    "NANGO_SECRET_KEY": "n",
+    "GOOGLE_ADS_DEVELOPER_TOKEN": "d"
+   },
+   "report": {
+    "lines": [
+     {
+      "key": "APP_URL",
+      "group": "Server",
+      "state": "missing",
+      "say": "Links in emails and sign-in (your address, https://app.your-domain.com)"
+     },
+     {
+      "key": "POSTGRES_PASSWORD",
+      "group": "Server",
+      "state": "missing",
+      "say": "The database password (Docker Compose builds DATABASE_URL from it)"
+     },
+     {
+      "key": "DATABASE_URL",
+      "group": "Server",
+      "state": "off",
+      "say": "Only to use your own Postgres instead of the bundled one"
+     },
+     {
+      "key": "ADMIN_EMAILS",
+      "group": "Server",
+      "state": "missing",
+      "say": "Who can open Admin and gets health alerts (comma-separated)"
+     },
+     {
+      "key": "COMPANY_NAME",
+      "group": "Server",
+      "state": "off",
+      "say": "Your first company's name (ADMIN_EMAILS become its owners)"
+     },
+     {
+      "key": "PAIR_CODE",
+      "group": "Server",
+      "state": "off",
+      "say": "Always on: a code (8+ characters) that signs your Mac app or browser in as the first owner, no email needed"
+     },
+     {
+      "key": "COMPANY_DOMAIN",
+      "group": "Server",
+      "state": "off",
+      "say": "Your first company's website"
+     },
+     {
+      "key": "WORKER_CONCURRENCY",
+      "group": "Server",
+      "state": "off",
+      "say": "Background jobs at once (default 4)"
+     },
+     {
+      "key": "GOOGLE_CLIENT_ID",
+      "group": "Sign-in",
+      "state": "set",
+      "say": "Sign in with Google (email links work without it)"
+     },
+     {
+      "key": "GOOGLE_CLIENT_SECRET",
+      "group": "Sign-in",
+      "state": "set",
+      "say": "Sign in with Google"
+     },
+     {
+      "key": "MAIL_MODE",
+      "group": "Email",
+      "state": "missing",
+      "say": "live sends sign-in links, invites and alerts; anything else prints links to the server log"
+     },
+     {
+      "key": "RESEND_API_KEY",
+      "group": "Email",
+      "state": "off",
+      "say": "Email through Resend (the default; or SMTP_URL)"
+     },
+     {
+      "key": "SMTP_URL",
+      "group": "Email",
+      "state": "off",
+      "say": "Email through any SMTP server instead of Resend (smtp://user:pass@host:587)"
+     },
+     {
+      "key": "MAIL_FROM",
+      "group": "Email",
+      "state": "off",
+      "say": "Who emails come from (a domain verified with your email provider)"
+     },
+     {
+      "key": "ANTHROPIC_API_KEY",
+      "group": "Company AI",
+      "state": "set",
+      "say": "Background and scheduled work (digests, drafts on a schedule); people's own asks use their Mac app"
+     },
+     {
+      "key": "AI_MODEL",
+      "group": "Company AI",
+      "state": "off",
+      "say": "Which model background work uses (default set in the app)"
+     },
+     {
+      "key": "TREG_TOKEN",
+      "group": "Data",
+      "state": "off",
+      "say": "Keyword, SERP, AI answer, people and company data (paid per call)"
+     },
+     {
+      "key": "TREG_BASE_URL",
+      "group": "Data",
+      "state": "off",
+      "say": "Only for a different data gateway address"
+     },
+     {
+      "key": "COMPOSIO_API_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Search Console, LinkedIn, Mailchimp, GitHub, Gmail and other tools the company connects"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_SEARCH_CONSOLE",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Search Console from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_LINKEDIN",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to LinkedIn from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_GOOGLE_ADS",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Google Ads from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_LINKEDIN_ADS",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to LinkedIn Ads from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_GITHUB",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to GitHub from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_SLACK",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Slack from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_WEBHOOK_SECRET",
+      "group": "Connections",
+      "state": "off",
+      "say": "Composio's events (a connection signed out)"
+     },
+     {
+      "key": "NANGO_SECRET_KEY",
+      "group": "Connections",
+      "state": "set",
+      "say": "HubSpot and Zoho CRM"
+     },
+     {
+      "key": "NANGO_HOST",
+      "group": "Connections",
+      "state": "off",
+      "say": "Only for a self-hosted Nango"
+     },
+     {
+      "key": "NANGO_WEBHOOK_SECRET",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's sync events"
+     },
+     {
+      "key": "NANGO_HUBSPOT_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's HubSpot integration id"
+     },
+     {
+      "key": "NANGO_ZOHO_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's Zoho CRM integration id"
+     },
+     {
+      "key": "COMPUTERS",
+      "group": "Computers",
+      "state": "set",
+      "say": "Where agents' computers run: daytona (default) or docker"
+     },
+     {
+      "key": "DAYTONA_API_KEY",
+      "group": "Computers",
+      "state": "off",
+      "say": "Agents' computers on Daytona (browser, terminal, files)"
+     },
+     {
+      "key": "DAYTONA_API_URL",
+      "group": "Computers",
+      "state": "off",
+      "say": "Only for a different Daytona address"
+     },
+     {
+      "key": "DAYTONA_ORG_ID",
+      "group": "Computers",
+      "state": "off",
+      "say": "Your Daytona organisation"
+     },
+     {
+      "key": "DAYTONA_SNAPSHOT",
+      "group": "Computers",
+      "state": "off",
+      "say": "The computer image on Daytona"
+     },
+     {
+      "key": "COMPUTER_IMAGE",
+      "group": "Computers",
+      "state": "off",
+      "say": "The computer image with COMPUTERS=docker"
+     },
+     {
+      "key": "DOCKER_SOCKET",
+      "group": "Computers",
+      "state": "set",
+      "say": "The Docker socket with COMPUTERS=docker"
+     },
+     {
+      "key": "GOOGLE_ADS_DEVELOPER_TOKEN",
+      "group": "Ads",
+      "state": "set",
+      "say": "Google Ads keyword plans and drafts"
+     },
+     {
+      "key": "GOOGLE_ADS_CLIENT_ID",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in"
+     },
+     {
+      "key": "GOOGLE_ADS_CLIENT_SECRET",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in"
+     },
+     {
+      "key": "GOOGLE_ADS_REDIRECT_URI",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in return address"
+     },
+     {
+      "key": "PROVIDERS_LIVE",
+      "group": "Switches",
+      "state": "set",
+      "say": "Which tools may call out for real: data,connections,sending,ai,computers (empty = samples and dry runs)"
+     },
+     {
+      "key": "PAID_CALLS_APPROVED",
+      "group": "Switches",
+      "state": "set",
+      "say": "yes = paid calls allowed (with PROVIDERS_LIVE); anything else keeps them off"
+     },
+     {
+      "key": "SIGNIN_LINK_ON_SCREEN",
+      "group": "Switches",
+      "state": "off",
+      "say": "1 = show the sign-in link on screen (a one-person install on your own computer with no mail). Never on a server others can reach"
+     },
+     {
+      "key": "ABM_MAIL_OFF",
+      "group": "Switches",
+      "state": "off",
+      "say": "1 = never send ABM gifts or letters from this copy (its approved mail stays unsent)"
+     },
+     {
+      "key": "TREG_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own data key use the server's TREG_TOKEN (your own workspace only)"
+     },
+     {
+      "key": "COMPOSIO_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own Composio key use the server's COMPOSIO_API_KEY (your own workspace only)"
+     },
+     {
+      "key": "AI_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own AI use the server's ANTHROPIC_API_KEY (your own workspace only)"
+     }
+    ],
+    "missingRequired": [
+     "APP_URL",
+     "POSTGRES_PASSWORD",
+     "ADMIN_EMAILS",
+     "MAIL_MODE"
+    ],
+    "summary": [
+     "Email (sign-in, invites, alerts): off: sign-in links print to the server log (docker compose logs app)",
+     "Google sign-in: on",
+     "Company AI (background work): key set, switched off (PROVIDERS_LIVE / PAID_CALLS_APPROVED)",
+     "Data (keywords, SERPs, people): missing: screens show sample answers",
+     "Company tools (Search Console, LinkedIn, Mailchimp, GitHub): missing: connecting a tool is a dry run",
+     "CRM (HubSpot, Zoho): on",
+     "Agents' computers: Docker",
+     "Google Ads: on",
+     "Health alerts by email: off (Admin still shows them)"
+    ]
+   }
+  },
+  {
+   "env": {
+    "COMPUTERS": "docker",
+    "DAYTONA_API_KEY": "d",
+    "PROVIDERS_LIVE": "computers",
+    "PAID_CALLS_APPROVED": "yes"
+   },
+   "report": {
+    "lines": [
+     {
+      "key": "APP_URL",
+      "group": "Server",
+      "state": "missing",
+      "say": "Links in emails and sign-in (your address, https://app.your-domain.com)"
+     },
+     {
+      "key": "POSTGRES_PASSWORD",
+      "group": "Server",
+      "state": "missing",
+      "say": "The database password (Docker Compose builds DATABASE_URL from it)"
+     },
+     {
+      "key": "DATABASE_URL",
+      "group": "Server",
+      "state": "off",
+      "say": "Only to use your own Postgres instead of the bundled one"
+     },
+     {
+      "key": "ADMIN_EMAILS",
+      "group": "Server",
+      "state": "missing",
+      "say": "Who can open Admin and gets health alerts (comma-separated)"
+     },
+     {
+      "key": "COMPANY_NAME",
+      "group": "Server",
+      "state": "off",
+      "say": "Your first company's name (ADMIN_EMAILS become its owners)"
+     },
+     {
+      "key": "PAIR_CODE",
+      "group": "Server",
+      "state": "off",
+      "say": "Always on: a code (8+ characters) that signs your Mac app or browser in as the first owner, no email needed"
+     },
+     {
+      "key": "COMPANY_DOMAIN",
+      "group": "Server",
+      "state": "off",
+      "say": "Your first company's website"
+     },
+     {
+      "key": "WORKER_CONCURRENCY",
+      "group": "Server",
+      "state": "off",
+      "say": "Background jobs at once (default 4)"
+     },
+     {
+      "key": "GOOGLE_CLIENT_ID",
+      "group": "Sign-in",
+      "state": "off",
+      "say": "Sign in with Google (email links work without it)"
+     },
+     {
+      "key": "GOOGLE_CLIENT_SECRET",
+      "group": "Sign-in",
+      "state": "off",
+      "say": "Sign in with Google"
+     },
+     {
+      "key": "MAIL_MODE",
+      "group": "Email",
+      "state": "missing",
+      "say": "live sends sign-in links, invites and alerts; anything else prints links to the server log"
+     },
+     {
+      "key": "RESEND_API_KEY",
+      "group": "Email",
+      "state": "off",
+      "say": "Email through Resend (the default; or SMTP_URL)"
+     },
+     {
+      "key": "SMTP_URL",
+      "group": "Email",
+      "state": "off",
+      "say": "Email through any SMTP server instead of Resend (smtp://user:pass@host:587)"
+     },
+     {
+      "key": "MAIL_FROM",
+      "group": "Email",
+      "state": "off",
+      "say": "Who emails come from (a domain verified with your email provider)"
+     },
+     {
+      "key": "ANTHROPIC_API_KEY",
+      "group": "Company AI",
+      "state": "off",
+      "say": "Background and scheduled work (digests, drafts on a schedule); people's own asks use their Mac app"
+     },
+     {
+      "key": "AI_MODEL",
+      "group": "Company AI",
+      "state": "off",
+      "say": "Which model background work uses (default set in the app)"
+     },
+     {
+      "key": "TREG_TOKEN",
+      "group": "Data",
+      "state": "off",
+      "say": "Keyword, SERP, AI answer, people and company data (paid per call)"
+     },
+     {
+      "key": "TREG_BASE_URL",
+      "group": "Data",
+      "state": "off",
+      "say": "Only for a different data gateway address"
+     },
+     {
+      "key": "COMPOSIO_API_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Search Console, LinkedIn, Mailchimp, GitHub, Gmail and other tools the company connects"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_SEARCH_CONSOLE",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Search Console from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_LINKEDIN",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to LinkedIn from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_GOOGLE_ADS",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Google Ads from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_LINKEDIN_ADS",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to LinkedIn Ads from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_GITHUB",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to GitHub from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_SLACK",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Slack from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_WEBHOOK_SECRET",
+      "group": "Connections",
+      "state": "off",
+      "say": "Composio's events (a connection signed out)"
+     },
+     {
+      "key": "NANGO_SECRET_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "HubSpot and Zoho CRM"
+     },
+     {
+      "key": "NANGO_HOST",
+      "group": "Connections",
+      "state": "off",
+      "say": "Only for a self-hosted Nango"
+     },
+     {
+      "key": "NANGO_WEBHOOK_SECRET",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's sync events"
+     },
+     {
+      "key": "NANGO_HUBSPOT_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's HubSpot integration id"
+     },
+     {
+      "key": "NANGO_ZOHO_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's Zoho CRM integration id"
+     },
+     {
+      "key": "COMPUTERS",
+      "group": "Computers",
+      "state": "set",
+      "say": "Where agents' computers run: daytona (default) or docker"
+     },
+     {
+      "key": "DAYTONA_API_KEY",
+      "group": "Computers",
+      "state": "set",
+      "say": "Agents' computers on Daytona (browser, terminal, files)"
+     },
+     {
+      "key": "DAYTONA_API_URL",
+      "group": "Computers",
+      "state": "off",
+      "say": "Only for a different Daytona address"
+     },
+     {
+      "key": "DAYTONA_ORG_ID",
+      "group": "Computers",
+      "state": "off",
+      "say": "Your Daytona organisation"
+     },
+     {
+      "key": "DAYTONA_SNAPSHOT",
+      "group": "Computers",
+      "state": "off",
+      "say": "The computer image on Daytona"
+     },
+     {
+      "key": "COMPUTER_IMAGE",
+      "group": "Computers",
+      "state": "off",
+      "say": "The computer image with COMPUTERS=docker"
+     },
+     {
+      "key": "DOCKER_SOCKET",
+      "group": "Computers",
+      "state": "off",
+      "say": "The Docker socket with COMPUTERS=docker"
+     },
+     {
+      "key": "GOOGLE_ADS_DEVELOPER_TOKEN",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads keyword plans and drafts"
+     },
+     {
+      "key": "GOOGLE_ADS_CLIENT_ID",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in"
+     },
+     {
+      "key": "GOOGLE_ADS_CLIENT_SECRET",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in"
+     },
+     {
+      "key": "GOOGLE_ADS_REDIRECT_URI",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in return address"
+     },
+     {
+      "key": "PROVIDERS_LIVE",
+      "group": "Switches",
+      "state": "set",
+      "say": "Which tools may call out for real: data,connections,sending,ai,computers (empty = samples and dry runs)"
+     },
+     {
+      "key": "PAID_CALLS_APPROVED",
+      "group": "Switches",
+      "state": "set",
+      "say": "yes = paid calls allowed (with PROVIDERS_LIVE); anything else keeps them off"
+     },
+     {
+      "key": "SIGNIN_LINK_ON_SCREEN",
+      "group": "Switches",
+      "state": "off",
+      "say": "1 = show the sign-in link on screen (a one-person install on your own computer with no mail). Never on a server others can reach"
+     },
+     {
+      "key": "ABM_MAIL_OFF",
+      "group": "Switches",
+      "state": "off",
+      "say": "1 = never send ABM gifts or letters from this copy (its approved mail stays unsent)"
+     },
+     {
+      "key": "TREG_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own data key use the server's TREG_TOKEN (your own workspace only)"
+     },
+     {
+      "key": "COMPOSIO_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own Composio key use the server's COMPOSIO_API_KEY (your own workspace only)"
+     },
+     {
+      "key": "AI_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own AI use the server's ANTHROPIC_API_KEY (your own workspace only)"
+     }
+    ],
+    "missingRequired": [
+     "APP_URL",
+     "POSTGRES_PASSWORD",
+     "ADMIN_EMAILS",
+     "MAIL_MODE"
+    ],
+    "summary": [
+     "Email (sign-in, invites, alerts): off: sign-in links print to the server log (docker compose logs app)",
+     "Google sign-in: missing (email links still work)",
+     "Company AI (background work): missing: scheduled writing waits; people's own asks still work in the Mac app",
+     "Data (keywords, SERPs, people): missing: screens show sample answers",
+     "Company tools (Search Console, LinkedIn, Mailchimp, GitHub): missing: connecting a tool is a dry run",
+     "CRM (HubSpot, Zoho): missing",
+     "Agents' computers: missing: COMPUTERS=docker needs DOCKER_SOCKET",
+     "Google Ads: missing",
+     "Health alerts by email: off (Admin still shows them)"
+    ]
+   }
+  },
+  {
+   "env": {
+    "DAYTONA_API_KEY": "d",
+    "PROVIDERS_LIVE": "computers",
+    "PAID_CALLS_APPROVED": "yes"
+   },
+   "report": {
+    "lines": [
+     {
+      "key": "APP_URL",
+      "group": "Server",
+      "state": "missing",
+      "say": "Links in emails and sign-in (your address, https://app.your-domain.com)"
+     },
+     {
+      "key": "POSTGRES_PASSWORD",
+      "group": "Server",
+      "state": "missing",
+      "say": "The database password (Docker Compose builds DATABASE_URL from it)"
+     },
+     {
+      "key": "DATABASE_URL",
+      "group": "Server",
+      "state": "off",
+      "say": "Only to use your own Postgres instead of the bundled one"
+     },
+     {
+      "key": "ADMIN_EMAILS",
+      "group": "Server",
+      "state": "missing",
+      "say": "Who can open Admin and gets health alerts (comma-separated)"
+     },
+     {
+      "key": "COMPANY_NAME",
+      "group": "Server",
+      "state": "off",
+      "say": "Your first company's name (ADMIN_EMAILS become its owners)"
+     },
+     {
+      "key": "PAIR_CODE",
+      "group": "Server",
+      "state": "off",
+      "say": "Always on: a code (8+ characters) that signs your Mac app or browser in as the first owner, no email needed"
+     },
+     {
+      "key": "COMPANY_DOMAIN",
+      "group": "Server",
+      "state": "off",
+      "say": "Your first company's website"
+     },
+     {
+      "key": "WORKER_CONCURRENCY",
+      "group": "Server",
+      "state": "off",
+      "say": "Background jobs at once (default 4)"
+     },
+     {
+      "key": "GOOGLE_CLIENT_ID",
+      "group": "Sign-in",
+      "state": "off",
+      "say": "Sign in with Google (email links work without it)"
+     },
+     {
+      "key": "GOOGLE_CLIENT_SECRET",
+      "group": "Sign-in",
+      "state": "off",
+      "say": "Sign in with Google"
+     },
+     {
+      "key": "MAIL_MODE",
+      "group": "Email",
+      "state": "missing",
+      "say": "live sends sign-in links, invites and alerts; anything else prints links to the server log"
+     },
+     {
+      "key": "RESEND_API_KEY",
+      "group": "Email",
+      "state": "off",
+      "say": "Email through Resend (the default; or SMTP_URL)"
+     },
+     {
+      "key": "SMTP_URL",
+      "group": "Email",
+      "state": "off",
+      "say": "Email through any SMTP server instead of Resend (smtp://user:pass@host:587)"
+     },
+     {
+      "key": "MAIL_FROM",
+      "group": "Email",
+      "state": "off",
+      "say": "Who emails come from (a domain verified with your email provider)"
+     },
+     {
+      "key": "ANTHROPIC_API_KEY",
+      "group": "Company AI",
+      "state": "off",
+      "say": "Background and scheduled work (digests, drafts on a schedule); people's own asks use their Mac app"
+     },
+     {
+      "key": "AI_MODEL",
+      "group": "Company AI",
+      "state": "off",
+      "say": "Which model background work uses (default set in the app)"
+     },
+     {
+      "key": "TREG_TOKEN",
+      "group": "Data",
+      "state": "off",
+      "say": "Keyword, SERP, AI answer, people and company data (paid per call)"
+     },
+     {
+      "key": "TREG_BASE_URL",
+      "group": "Data",
+      "state": "off",
+      "say": "Only for a different data gateway address"
+     },
+     {
+      "key": "COMPOSIO_API_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Search Console, LinkedIn, Mailchimp, GitHub, Gmail and other tools the company connects"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_SEARCH_CONSOLE",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Search Console from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_LINKEDIN",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to LinkedIn from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_GOOGLE_ADS",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Google Ads from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_LINKEDIN_ADS",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to LinkedIn Ads from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_GITHUB",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to GitHub from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_AUTH_CONFIG_SLACK",
+      "group": "Connections",
+      "state": "off",
+      "say": "Signing in to Slack from Connections (its Composio auth config id)"
+     },
+     {
+      "key": "COMPOSIO_WEBHOOK_SECRET",
+      "group": "Connections",
+      "state": "off",
+      "say": "Composio's events (a connection signed out)"
+     },
+     {
+      "key": "NANGO_SECRET_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "HubSpot and Zoho CRM"
+     },
+     {
+      "key": "NANGO_HOST",
+      "group": "Connections",
+      "state": "off",
+      "say": "Only for a self-hosted Nango"
+     },
+     {
+      "key": "NANGO_WEBHOOK_SECRET",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's sync events"
+     },
+     {
+      "key": "NANGO_HUBSPOT_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's HubSpot integration id"
+     },
+     {
+      "key": "NANGO_ZOHO_KEY",
+      "group": "Connections",
+      "state": "off",
+      "say": "Nango's Zoho CRM integration id"
+     },
+     {
+      "key": "COMPUTERS",
+      "group": "Computers",
+      "state": "off",
+      "say": "Where agents' computers run: daytona (default) or docker"
+     },
+     {
+      "key": "DAYTONA_API_KEY",
+      "group": "Computers",
+      "state": "set",
+      "say": "Agents' computers on Daytona (browser, terminal, files)"
+     },
+     {
+      "key": "DAYTONA_API_URL",
+      "group": "Computers",
+      "state": "off",
+      "say": "Only for a different Daytona address"
+     },
+     {
+      "key": "DAYTONA_ORG_ID",
+      "group": "Computers",
+      "state": "off",
+      "say": "Your Daytona organisation"
+     },
+     {
+      "key": "DAYTONA_SNAPSHOT",
+      "group": "Computers",
+      "state": "off",
+      "say": "The computer image on Daytona"
+     },
+     {
+      "key": "COMPUTER_IMAGE",
+      "group": "Computers",
+      "state": "off",
+      "say": "The computer image with COMPUTERS=docker"
+     },
+     {
+      "key": "DOCKER_SOCKET",
+      "group": "Computers",
+      "state": "off",
+      "say": "The Docker socket with COMPUTERS=docker"
+     },
+     {
+      "key": "GOOGLE_ADS_DEVELOPER_TOKEN",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads keyword plans and drafts"
+     },
+     {
+      "key": "GOOGLE_ADS_CLIENT_ID",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in"
+     },
+     {
+      "key": "GOOGLE_ADS_CLIENT_SECRET",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in"
+     },
+     {
+      "key": "GOOGLE_ADS_REDIRECT_URI",
+      "group": "Ads",
+      "state": "off",
+      "say": "Google Ads sign-in return address"
+     },
+     {
+      "key": "PROVIDERS_LIVE",
+      "group": "Switches",
+      "state": "set",
+      "say": "Which tools may call out for real: data,connections,sending,ai,computers (empty = samples and dry runs)"
+     },
+     {
+      "key": "PAID_CALLS_APPROVED",
+      "group": "Switches",
+      "state": "set",
+      "say": "yes = paid calls allowed (with PROVIDERS_LIVE); anything else keeps them off"
+     },
+     {
+      "key": "SIGNIN_LINK_ON_SCREEN",
+      "group": "Switches",
+      "state": "off",
+      "say": "1 = show the sign-in link on screen (a one-person install on your own computer with no mail). Never on a server others can reach"
+     },
+     {
+      "key": "ABM_MAIL_OFF",
+      "group": "Switches",
+      "state": "off",
+      "say": "1 = never send ABM gifts or letters from this copy (its approved mail stays unsent)"
+     },
+     {
+      "key": "TREG_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own data key use the server's TREG_TOKEN (your own workspace only)"
+     },
+     {
+      "key": "COMPOSIO_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own Composio key use the server's COMPOSIO_API_KEY (your own workspace only)"
+     },
+     {
+      "key": "AI_SHARED",
+      "group": "Switches",
+      "state": "off",
+      "say": "yes = companies without their own AI use the server's ANTHROPIC_API_KEY (your own workspace only)"
+     }
+    ],
+    "missingRequired": [
+     "APP_URL",
+     "POSTGRES_PASSWORD",
+     "ADMIN_EMAILS",
+     "MAIL_MODE"
+    ],
+    "summary": [
+     "Email (sign-in, invites, alerts): off: sign-in links print to the server log (docker compose logs app)",
+     "Google sign-in: missing (email links still work)",
+     "Company AI (background work): missing: scheduled writing waits; people's own asks still work in the Mac app",
+     "Data (keywords, SERPs, people): missing: screens show sample answers",
+     "Company tools (Search Console, LinkedIn, Mailchimp, GitHub): missing: connecting a tool is a dry run",
+     "CRM (HubSpot, Zoho): missing",
+     "Agents' computers: on",
+     "Google Ads: missing",
+     "Health alerts by email: off (Admin still shows them)"
+    ]
+   }
+  }
+ ],
+ "envExample": "# GTM Engineers: copy to .env (next to compose.yaml), fill in what you have, then: docker compose up -d\n# Only the REQUIRED ones are needed to start. Each other key turns one thing on; `docker compose logs migrate` lists\n# what's set and what's missing. Never commit a filled-in .env.\n\n# ---- Server\n# REQUIRED · Links in emails and sign-in (your address, https://app.your-domain.com)\nAPP_URL=https://app.example.com\n# REQUIRED · The database password (Docker Compose builds DATABASE_URL from it)\nPOSTGRES_PASSWORD=\n# Only to use your own Postgres instead of the bundled one\nDATABASE_URL=\n# REQUIRED · Who can open Admin and gets health alerts (comma-separated)\nADMIN_EMAILS=you@example.com\n# Your first company's name (ADMIN_EMAILS become its owners)\nCOMPANY_NAME=My company\n# Always on: a code (8+ characters) that signs your Mac app or browser in as the first owner, no email needed\nPAIR_CODE=\n# Your first company's website\nCOMPANY_DOMAIN=example.com\n# Background jobs at once (default 4)\nWORKER_CONCURRENCY=4\n\n# ---- Sign-in\n# Sign in with Google (email links work without it)\nGOOGLE_CLIENT_ID=\n# Sign in with Google\nGOOGLE_CLIENT_SECRET=\n\n# ---- Email\n# REQUIRED · live sends sign-in links, invites and alerts; anything else prints links to the server log\nMAIL_MODE=live\n# Email through Resend (the default; or SMTP_URL)\nRESEND_API_KEY=\n# Email through any SMTP server instead of Resend (smtp://user:pass@host:587)\nSMTP_URL=\n# Who emails come from (a domain verified with your email provider)\nMAIL_FROM=GTM Engineers <hello@example.com>\n\n# ---- Company AI\n# Background and scheduled work (digests, drafts on a schedule); people's own asks use their Mac app\nANTHROPIC_API_KEY=\n# Which model background work uses (default set in the app)\nAI_MODEL=\n\n# ---- Data\n# Keyword, SERP, AI answer, people and company data (paid per call)\nTREG_TOKEN=\n# Only for a different data gateway address\nTREG_BASE_URL=\n\n# ---- Connections\n# Search Console, LinkedIn, Mailchimp, GitHub, Gmail and other tools the company connects\nCOMPOSIO_API_KEY=\n# Signing in to Search Console from Connections (its Composio auth config id)\nCOMPOSIO_AUTH_CONFIG_SEARCH_CONSOLE=\n# Signing in to LinkedIn from Connections (its Composio auth config id)\nCOMPOSIO_AUTH_CONFIG_LINKEDIN=\n# Signing in to Google Ads from Connections (its Composio auth config id)\nCOMPOSIO_AUTH_CONFIG_GOOGLE_ADS=\n# Signing in to LinkedIn Ads from Connections (its Composio auth config id)\nCOMPOSIO_AUTH_CONFIG_LINKEDIN_ADS=\n# Signing in to GitHub from Connections (its Composio auth config id)\nCOMPOSIO_AUTH_CONFIG_GITHUB=\n# Signing in to Slack from Connections (its Composio auth config id)\nCOMPOSIO_AUTH_CONFIG_SLACK=\n# Composio's events (a connection signed out)\nCOMPOSIO_WEBHOOK_SECRET=\n# HubSpot and Zoho CRM\nNANGO_SECRET_KEY=\n# Only for a self-hosted Nango\nNANGO_HOST=\n# Nango's sync events\nNANGO_WEBHOOK_SECRET=\n# Nango's HubSpot integration id\nNANGO_HUBSPOT_KEY=hubspot\n# Nango's Zoho CRM integration id\nNANGO_ZOHO_KEY=zoho-crm\n\n# ---- Computers\n# Where agents' computers run: daytona (default) or docker\nCOMPUTERS=daytona\n# Agents' computers on Daytona (browser, terminal, files)\nDAYTONA_API_KEY=\n# Only for a different Daytona address\nDAYTONA_API_URL=\n# Your Daytona organisation\nDAYTONA_ORG_ID=\n# The computer image on Daytona\nDAYTONA_SNAPSHOT=\n# The computer image with COMPUTERS=docker\nCOMPUTER_IMAGE=\n# The Docker socket with COMPUTERS=docker\nDOCKER_SOCKET=\n\n# ---- Ads\n# Google Ads keyword plans and drafts\nGOOGLE_ADS_DEVELOPER_TOKEN=\n# Google Ads sign-in\nGOOGLE_ADS_CLIENT_ID=\n# Google Ads sign-in\nGOOGLE_ADS_CLIENT_SECRET=\n# Google Ads sign-in return address\nGOOGLE_ADS_REDIRECT_URI=\n\n# ---- Switches\n# Which tools may call out for real: data,connections,sending,ai,computers (empty = samples and dry runs)\nPROVIDERS_LIVE=\n# yes = paid calls allowed (with PROVIDERS_LIVE); anything else keeps them off\nPAID_CALLS_APPROVED=\n# 1 = show the sign-in link on screen (a one-person install on your own computer with no mail). Never on a server others can reach\nSIGNIN_LINK_ON_SCREEN=\n# 1 = never send ABM gifts or letters from this copy (its approved mail stays unsent)\nABM_MAIL_OFF=\n# yes = companies without their own data key use the server's TREG_TOKEN (your own workspace only)\nTREG_SHARED=\n# yes = companies without their own Composio key use the server's COMPOSIO_API_KEY (your own workspace only)\nCOMPOSIO_SHARED=\n# yes = companies without their own AI use the server's ANTHROPIC_API_KEY (your own workspace only)\nAI_SHARED=\n"
+}

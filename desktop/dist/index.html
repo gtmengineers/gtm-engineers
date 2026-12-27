@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTM Engineers</title>
+<!-- The start screen (audit M17): the app's own shape (sidebar card + chat card) and the logo while the agents start. -->
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --card: #f5f5f4; --line: #e7e5e4; --ink: #78716c; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0c0c0c; --card: #1c1c1c; --line: #2a2a2a; --ink: #a8a29e; } }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: var(--bg); font: 13px -apple-system, system-ui, sans-serif; color: var(--ink); }
+  .frame { display: flex; gap: 16px; height: 100%; padding: 28px 12px 12px; }
+  .side { width: 260px; flex-shrink: 0; border-radius: 24px; background: var(--card); border: 1px solid var(--line); padding: 64px 12px; display: flex; flex-direction: column; gap: 14px; }
+  .row { height: 32px; border-radius: 12px; background: var(--line); opacity: .55; }
+  .main { flex: 1; border-radius: 24px; background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+  .main img { width: 72px; height: 72px; animation: breathe 1.6s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: scale(1.06); } }
+  @media (prefers-reduced-motion: reduce) { .main img { animation: none; } }
+  /* The problem screen (start.js): what happened and what to do, never a blank window. */
+  .problem { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 48px; background: var(--bg); }
+  .problem .card { max-width: 560px; display: flex; flex-direction: column; gap: 14px; color: var(--ink); font-size: 14px; line-height: 1.5; }
+  .problem h1 { font-size: 20px; font-weight: 600; color: light-dark(#1c1917, #f5f5f4); }
+  .problem p { white-space: pre-line; }
+  .problem .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .problem button { font: inherit; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: light-dark(#1c1917, #f5f5f4); cursor: pointer; }
+  .problem button.primary { background: light-dark(#1c1917, #f5f5f4); color: var(--bg); border-color: transparent; }
+  .problem button:disabled { opacity: .5; cursor: default; }
+  .problem input { font: 14px ui-monospace, monospace; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: inherit; min-width: 320px; }
+  .problem details { font-size: 12px; }
+  .problem pre { white-space: pre-wrap; word-break: break-word; margin-top: 6px; font: 12px ui-monospace, monospace; }
+  .problem .say { min-height: 1.5em; font-size: 13px; }
+</style>
+<script src="start.js" defer></script>
+<body>
+  <div class="frame" aria-busy="true">
+    <div class="side" aria-hidden="true"><div class="row"></div><div class="row"></div><div class="row"></div><div class="row"></div><div class="row"></div></div>
+    <div class="main"><img src="logo.png" alt=""><p>Starting your agents</p></div>
+  </div>
+</body>
+</html>

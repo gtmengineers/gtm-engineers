@@ -1,0 +1,7 @@
+homepage: "https://your-domain.example"
+documentation: "https://your-domain.example/gtm-template#readme"
+# Set homepage and documentation to your own before submitting the template to the gallery.
+versions:
+  # Latest version first. The sha is the commit that holds this version of template.tpl in the gallery repository.
+  - sha: 0000000000000000000000000000000000000000
+    changeNotes: First version. Counts target-account visits and shows personalised slots; waits for analytics consent in the EU and UK.

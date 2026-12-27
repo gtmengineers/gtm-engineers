@@ -1,0 +1,322 @@
+{
+  "ABM_LINKEDIN_READONLY_ACCOUNTS": [
+    ".oss-ref/pipeline/abm/linkedin/connection.ts"
+  ],
+  "ABM_SECRET_KEY": [
+    ".oss-ref/pipeline/abm/util.ts"
+  ],
+  "ABM_TAG_SECRET": [
+    ".oss-ref/pipeline/abm/tag.ts"
+  ],
+  "AD_CHECKS": [
+    ".oss-ref/pipeline/ads/engine.ts"
+  ],
+  "AI_API_KEY": [
+    ".oss-ref/pipeline/ai/chat.ts"
+  ],
+  "AI_BASE_URL": [
+    ".oss-ref/pipeline/ai/chat.ts"
+  ],
+  "AI_MODEL": [
+    ".oss-ref/pipeline/ai/chat.ts"
+  ],
+  "AI_MODEL_FAST": [
+    ".oss-ref/pipeline/ai/chat.ts"
+  ],
+  "APP_URL": [
+    ".oss-ref/app/api/abm/lp/pages/[id]/share/route.ts",
+    ".oss-ref/app/api/abm/tag/template/route.ts",
+    ".oss-ref/app/api/access/_shared.ts",
+    ".oss-ref/app/api/access/companies/route.ts",
+    ".oss-ref/app/api/account/route.ts",
+    ".oss-ref/app/api/brand/logo/route.ts",
+    ".oss-ref/lib/server/email.ts",
+    ".oss-ref/pipeline/abm-flow/mail.ts",
+    ".oss-ref/pipeline/abm/tag.ts",
+    ".oss-ref/pipeline/agent-access/oauth.ts",
+    ".oss-ref/pipeline/competitors/watch.ts",
+    ".oss-ref/pipeline/connections/service.ts",
+    ".oss-ref/pipeline/outbound/sender/index.ts",
+    ".oss-ref/pipeline/outbound/tabletools.ts",
+    ".oss-ref/pipeline/schedules/engine.ts",
+    ".oss-ref/proxy.ts"
+  ],
+  "CLOUDFLARE_API_TOKEN": [
+    ".oss-ref/pipeline/abm-lp/serve.ts"
+  ],
+  "CLOUDFLARE_ZONE_ID": [
+    ".oss-ref/pipeline/abm-lp/serve.ts"
+  ],
+  "COMPANY_NAME": [
+    ".oss-ref/pipeline/migrate.ts"
+  ],
+  "COMPETITOR_KEYWORDS": [
+    ".oss-ref/pipeline/search/competitor-research.ts"
+  ],
+  "COMPETITOR_MAX_RUN_USD": [
+    ".oss-ref/pipeline/search/competitor-research.ts"
+  ],
+  "CREDIT_USD": [
+    ".oss-ref/lib/server/credits.ts",
+    ".oss-ref/pipeline/engine/credits.ts",
+    ".oss-ref/pipeline/engine/tools.ts"
+  ],
+  "DATABASE_URL": [
+    ".oss-ref/pipeline/abm/tag.ts",
+    ".oss-ref/pipeline/abm/util.ts",
+    ".oss-ref/pipeline/ads/keys.ts",
+    ".oss-ref/pipeline/db.ts",
+    ".oss-ref/pipeline/dev.ts",
+    ".oss-ref/pipeline/site/store.ts"
+  ],
+  "DB_POOL_MAX": [
+    ".oss-ref/pipeline/db.ts"
+  ],
+  "EMAIL_FROM": [
+    ".oss-ref/lib/server/email.ts"
+  ],
+  "GEN_KEYS_SECRET": [
+    ".oss-ref/pipeline/ads/keys.ts",
+    ".oss-ref/pipeline/meta/publish.ts"
+  ],
+  "GOOGLE_ADS_API_VERSION": [
+    ".oss-ref/pipeline/connections/google-ads.ts"
+  ],
+  "GOOGLE_ADS_CLIENT_ID": [
+    ".oss-ref/pipeline/connections/google-ads.ts"
+  ],
+  "GOOGLE_ADS_CLIENT_SECRET": [
+    ".oss-ref/pipeline/connections/google-ads.ts"
+  ],
+  "GOOGLE_ADS_DEVELOPER_TOKEN": [
+    ".oss-ref/pipeline/connections/google-ads.ts"
+  ],
+  "GOOGLE_ADS_REDIRECT_URI": [
+    ".oss-ref/pipeline/connections/google-ads.ts"
+  ],
+  "INLINE_CONCURRENCY": [
+    ".oss-ref/pipeline/engine/queue.ts"
+  ],
+  "INSTANTLY_BASE_URL": [
+    ".oss-ref/pipeline/outbound/sender/instantly.ts"
+  ],
+  "LEADFEEDER_BASE_URL": [
+    ".oss-ref/pipeline/abm/providers/dealfront.ts"
+  ],
+  "LINKEDIN_API_TIER": [
+    ".oss-ref/pipeline/abm/linkedin/connection.ts"
+  ],
+  "LINKEDIN_API_VERSION": [
+    ".oss-ref/pipeline/abm/linkedin/api.ts"
+  ],
+  "LINKEDIN_CLIENT_ID": [
+    ".oss-ref/pipeline/abm/linkedin/connection.ts"
+  ],
+  "LINKEDIN_CLIENT_SECRET": [
+    ".oss-ref/pipeline/abm/linkedin/connection.ts"
+  ],
+  "LINKEDIN_MATCHED_AUDIENCES": [
+    ".oss-ref/pipeline/abm/linkedin/per-account.ts"
+  ],
+  "LINKEDIN_REDIRECT_URI": [
+    ".oss-ref/pipeline/abm/linkedin/connection.ts"
+  ],
+  "LINKEDIN_SCOPES": [
+    ".oss-ref/pipeline/abm/linkedin/connection.ts"
+  ],
+  "LP_CNAME_TARGET": [
+    ".oss-ref/pipeline/abm-lp/serve.ts"
+  ],
+  "LP_EDGE": [
+    ".oss-ref/pipeline/abm-lp/edge.ts",
+    ".oss-ref/pipeline/abm-lp/snapshot.ts"
+  ],
+  "LP_EDGE_KEY": [
+    ".oss-ref/app/api/abm/lp/form/route.ts"
+  ],
+  "LP_LOCAL_DIR": [
+    ".oss-ref/pipeline/abm-lp/edge.ts"
+  ],
+  "LP_SNAPSHOT_TTL_MS": [
+    ".oss-ref/pipeline/abm-lp/proof.ts",
+    ".oss-ref/pipeline/abm-lp/snapshot.ts"
+  ],
+  "LP_VIEWS_FLUSH_MS": [
+    ".oss-ref/pipeline/abm-lp/views.ts"
+  ],
+  "META_GRAPH_URL": [
+    ".oss-ref/pipeline/meta/publish.ts"
+  ],
+  "META_GRAPH_VERSION": [
+    ".oss-ref/pipeline/meta/publish.ts",
+    ".oss-ref/pipeline/wh/connectors/meta-ads.ts"
+  ],
+  "NANGO_HOST": [
+    ".oss-ref/pipeline/connections/nango.ts"
+  ],
+  "NANGO_SECRET_KEY": [
+    ".oss-ref/pipeline/connections/nango.ts"
+  ],
+  "NANGO_WEBHOOK_SECRET": [
+    ".oss-ref/pipeline/connections/nango.ts"
+  ],
+  "NEXT_PUBLIC_APP_URL": [
+    ".oss-ref/app/api/abm/tag/template/route.ts",
+    ".oss-ref/lib/server/email.ts",
+    ".oss-ref/pipeline/abm-flow/mail.ts",
+    ".oss-ref/pipeline/connections/service.ts",
+    ".oss-ref/pipeline/outbound/sender/index.ts"
+  ],
+  "NEXT_PUBLIC_AUTH_GOOGLE": [
+    ".oss-ref/app/signin/page.tsx"
+  ],
+  "NEXT_PUBLIC_SUPABASE_ANON_KEY": [
+    ".oss-ref/lib/supabase/browser.ts",
+    ".oss-ref/lib/supabase/env.ts",
+    ".oss-ref/proxy.ts"
+  ],
+  "NEXT_PUBLIC_SUPABASE_URL": [
+    ".oss-ref/lib/supabase/browser.ts",
+    ".oss-ref/lib/supabase/env.ts",
+    ".oss-ref/proxy.ts"
+  ],
+  "NODE_ENV": [
+    ".oss-ref/app/api/imports/x/start/route.ts",
+    ".oss-ref/pipeline/files.ts",
+    ".oss-ref/pipeline/infographics/ocr.ts",
+    ".oss-ref/pipeline/outbound/saved.ts"
+  ],
+  "OPENMAIL_API_KEY": [
+    ".oss-ref/pipeline/pr/openmail.ts"
+  ],
+  "OPENMAIL_BASE_URL": [
+    ".oss-ref/pipeline/pr/openmail.ts"
+  ],
+  "OPENMAIL_WEBHOOK_SECRET": [
+    ".oss-ref/pipeline/pr/openmail.ts"
+  ],
+  "OWN_HOSTS": [
+    ".oss-ref/proxy.ts"
+  ],
+  "OWNER_EMAILS": [
+    ".oss-ref/pipeline/migrate.ts"
+  ],
+  "PIPELINE_PG_PORT": [
+    ".oss-ref/pipeline/dev.ts"
+  ],
+  "PIPELINE_WEB_PORT": [
+    ".oss-ref/pipeline/dev.ts"
+  ],
+  "PR_MAIL_PROVIDER": [
+    ".oss-ref/pipeline/pr/mail.ts"
+  ],
+  "PROVIDER_MODE": [
+    ".oss-ref/pipeline/abm-lp/share.ts",
+    ".oss-ref/pipeline/engine/registry.ts",
+    ".oss-ref/pipeline/engine/signals.ts"
+  ],
+  "QUEUE_MODE": [
+    ".oss-ref/app/api/ask/[agent]/route.ts",
+    ".oss-ref/app/api/competitors/structure/route.ts",
+    ".oss-ref/app/api/competitors/watch/route.ts",
+    ".oss-ref/app/api/schedules/route.ts",
+    ".oss-ref/app/api/search/competitors/route.ts",
+    ".oss-ref/pipeline/abm-flow/sync.ts",
+    ".oss-ref/pipeline/abm/util.ts",
+    ".oss-ref/pipeline/engine/queue.ts",
+    ".oss-ref/pipeline/mcp.ts",
+    ".oss-ref/pipeline/outbound/campaign.ts",
+    ".oss-ref/pipeline/pr/inbox.ts",
+    ".oss-ref/pipeline/pr/jobs.ts",
+    ".oss-ref/pipeline/search/jobs.ts",
+    ".oss-ref/pipeline/search/weekly.ts"
+  ],
+  "R2_ACCESS_KEY_ID": [
+    ".oss-ref/pipeline/abm-lp/edge.ts",
+    ".oss-ref/pipeline/files.ts"
+  ],
+  "R2_ACCOUNT_ID": [
+    ".oss-ref/pipeline/abm-lp/edge.ts",
+    ".oss-ref/pipeline/files.ts"
+  ],
+  "R2_BUCKET": [
+    ".oss-ref/pipeline/abm-lp/edge.ts",
+    ".oss-ref/pipeline/files.ts"
+  ],
+  "R2_SECRET_ACCESS_KEY": [
+    ".oss-ref/pipeline/abm-lp/edge.ts",
+    ".oss-ref/pipeline/files.ts"
+  ],
+  "RESEND_API_KEY": [
+    ".oss-ref/lib/server/email.ts"
+  ],
+  "SEARCH_RETRY_MS": [
+    ".oss-ref/pipeline/search/jobs.ts"
+  ],
+  "SHARED_DEMO": [
+    ".oss-ref/pipeline/outbound/shared.ts"
+  ],
+  "SHARED_SALT": [
+    ".oss-ref/pipeline/outbound/shared.ts"
+  ],
+  "SKIP_ASK_READ": [
+    ".oss-ref/pipeline/competitors/structure.ts",
+    ".oss-ref/pipeline/search/competitor-research.ts"
+  ],
+  "SKIP_STRUCTURE": [
+    ".oss-ref/pipeline/competitors/structure.ts"
+  ],
+  "SMARTLEAD_BASE_URL": [
+    ".oss-ref/pipeline/engine/destinations.ts",
+    ".oss-ref/pipeline/outbound/sender/index.ts"
+  ],
+  "SNITCHER_BASE_URL": [
+    ".oss-ref/pipeline/abm/providers/snitcher.ts"
+  ],
+  "STRUCTURE_MAX_FILES": [
+    ".oss-ref/pipeline/competitors/structure.ts"
+  ],
+  "STRUCTURE_MAX_MS": [
+    ".oss-ref/pipeline/competitors/structure.ts"
+  ],
+  "SUPABASE_SERVICE_ROLE_KEY": [
+    ".oss-ref/lib/supabase/server.ts",
+    ".oss-ref/pipeline/abm/util.ts"
+  ],
+  "THREAD_ID": [
+    ".oss-ref/pipeline/mcp.ts"
+  ],
+  "TREG_BASE_URL": [
+    ".oss-ref/pipeline/engine/providers/treg.ts"
+  ],
+  "TREG_TOKEN": [
+    ".oss-ref/pipeline/engine/providers/treg.ts"
+  ],
+  "WEEKLY_PARALLEL": [
+    ".oss-ref/pipeline/search/weekly.ts"
+  ],
+  "WORKER_CONCURRENCY": [
+    ".oss-ref/pipeline/worker.ts"
+  ],
+  "WORKSPACE_ID": [
+    ".oss-ref/pipeline/mcp.ts",
+    ".oss-ref/pipeline/server.ts"
+  ],
+  "WRITER": [
+    ".oss-ref/pipeline/agent/cli.ts"
+  ],
+  "X_CLIENT_ID": [
+    ".oss-ref/pipeline/imports/x-bookmarks.ts"
+  ],
+  "X_CLIENT_SECRET": [
+    ".oss-ref/pipeline/imports/x-bookmarks.ts"
+  ],
+  "X_REDIRECT_URI": [
+    ".oss-ref/pipeline/imports/x-bookmarks.ts"
+  ],
+  "X_TOKEN_KEY": [
+    ".oss-ref/pipeline/ads/keys.ts",
+    ".oss-ref/pipeline/imports/x-bookmarks.ts",
+    ".oss-ref/pipeline/meta/publish.ts"
+  ]
+}

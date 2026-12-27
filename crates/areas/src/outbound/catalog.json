@@ -1,0 +1,3128 @@
+[
+ {
+  "id": "work_email",
+  "group": "Waterfalls",
+  "label": "Work email",
+  "gives": "Their work email, checked before it's kept",
+  "waterfall": "email",
+  "inputs": [
+   {
+    "key": "linkedin_url",
+    "label": "LinkedIn link",
+    "guess": [
+     "^linkedin(_url)?$",
+     "linkedin_url",
+     "^contact$",
+     "^decision_maker$"
+    ],
+    "fields": [
+     "linkedin_url",
+     "linkedin"
+    ],
+    "optional": true
+   },
+   {
+    "key": "full_name",
+    "label": "Full name",
+    "guess": [
+     "^full_name$",
+     "^name$",
+     "^contact$",
+     "^decision_maker$",
+     "person"
+    ],
+    "fields": [
+     "name",
+     "full_name"
+    ],
+    "optional": true
+   },
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ],
+    "optional": true
+   }
+  ],
+  "needs": "a LinkedIn link, or a full name and company domain"
+ },
+ {
+  "id": "phone",
+  "group": "Waterfalls",
+  "label": "Mobile phone",
+  "gives": "Their direct or mobile number",
+  "waterfall": "phone",
+  "inputs": [
+   {
+    "key": "linkedin_url",
+    "label": "LinkedIn link",
+    "guess": [
+     "^linkedin(_url)?$",
+     "linkedin_url",
+     "^contact$",
+     "^decision_maker$"
+    ],
+    "fields": [
+     "linkedin_url",
+     "linkedin"
+    ],
+    "optional": true
+   },
+   {
+    "key": "email",
+    "label": "Work email",
+    "optional": true,
+    "guess": [
+     "^work_email$",
+     "^email$",
+     "email"
+    ],
+    "fields": [
+     "email"
+    ]
+   },
+   {
+    "key": "full_name",
+    "label": "Full name",
+    "guess": [
+     "^full_name$",
+     "^name$",
+     "^contact$",
+     "^decision_maker$",
+     "person"
+    ],
+    "fields": [
+     "name",
+     "full_name"
+    ],
+    "optional": true
+   },
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ],
+    "optional": true
+   }
+  ],
+  "needs": "a LinkedIn link, a work email, or a full name and domain"
+ },
+ {
+  "id": "personal_email",
+  "group": "Waterfalls",
+  "label": "Personal email",
+  "gives": "Their personal address (Gmail, Outlook…)",
+  "waterfall": "personal_email",
+  "inputs": [
+   {
+    "key": "linkedin_url",
+    "label": "LinkedIn link",
+    "guess": [
+     "^linkedin(_url)?$",
+     "linkedin_url",
+     "^contact$",
+     "^decision_maker$"
+    ],
+    "fields": [
+     "linkedin_url",
+     "linkedin"
+    ],
+    "optional": true
+   },
+   {
+    "key": "email",
+    "label": "Work email",
+    "optional": true,
+    "guess": [
+     "^work_email$",
+     "^email$",
+     "email"
+    ],
+    "fields": [
+     "email"
+    ]
+   }
+  ],
+  "needs": "a LinkedIn link or a work email"
+ },
+ {
+  "id": "linkedin",
+  "group": "Waterfalls",
+  "label": "LinkedIn URL",
+  "gives": "Their LinkedIn profile link",
+  "waterfall": "linkedin",
+  "inputs": [
+   {
+    "key": "email",
+    "label": "Work email",
+    "optional": true,
+    "guess": [
+     "^work_email$",
+     "^email$",
+     "email"
+    ],
+    "fields": [
+     "email"
+    ]
+   },
+   {
+    "key": "full_name",
+    "label": "Full name",
+    "guess": [
+     "^full_name$",
+     "^name$",
+     "^contact$",
+     "^decision_maker$",
+     "person"
+    ],
+    "fields": [
+     "name",
+     "full_name"
+    ],
+    "optional": true
+   },
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ],
+    "optional": true
+   },
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ],
+    "optional": true
+   }
+  ],
+  "needs": "a work email, or a full name and company"
+ },
+ {
+  "id": "domain",
+  "group": "Waterfalls",
+  "label": "Domain",
+  "gives": "The company's website domain, from its name",
+  "waterfall": "domain",
+  "inputs": [
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "company",
+     "^name$"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "company",
+  "group": "Waterfalls",
+  "label": "Company details",
+  "gives": "Name, industry, size, founded, location",
+  "waterfall": "company",
+  "inputs": [
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ],
+    "optional": true
+   },
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ],
+    "optional": true
+   },
+   {
+    "key": "company_linkedin",
+    "label": "Company LinkedIn page",
+    "optional": true,
+    "guess": [
+     "company_linkedin",
+     "linkedin_company"
+    ]
+   }
+  ],
+  "needs": "a domain, company name or company LinkedIn page"
+ },
+ {
+  "id": "find_people",
+  "group": "People and company",
+  "label": "Find people",
+  "gives": "People at each company for your titles; each one becomes a row in a linked people table",
+  "inputs": [
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ]
+   },
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ],
+    "optional": true
+   }
+  ],
+  "spawn": true,
+  "text": {
+   "key": "question",
+   "label": "Titles",
+   "placeholder": "Job titles"
+  }
+ },
+ {
+  "id": "decision_maker",
+  "group": "People and company",
+  "label": "Decision maker",
+  "gives": "Name and title of the best match for your roles",
+  "inputs": [
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "job_change",
+  "group": "People and company",
+  "label": "Job change",
+  "gives": "Whether they moved company lately, and where",
+  "inputs": [
+   {
+    "key": "full_name",
+    "label": "Full name",
+    "guess": [
+     "^full_name$",
+     "^name$",
+     "^contact$",
+     "^decision_maker$",
+     "person"
+    ],
+    "fields": [
+     "name",
+     "full_name"
+    ],
+    "optional": false
+   },
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ]
+   },
+   {
+    "key": "linkedin_url",
+    "label": "LinkedIn link",
+    "guess": [
+     "^linkedin(_url)?$",
+     "linkedin_url",
+     "^contact$",
+     "^decision_maker$"
+    ],
+    "fields": [
+     "linkedin_url",
+     "linkedin"
+    ],
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "hiring",
+  "group": "People and company",
+  "label": "Hiring",
+  "gives": "Their latest job post in growth, sales or ops",
+  "inputs": [
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "funding",
+  "group": "People and company",
+  "label": "Funding",
+  "gives": "Latest round: stage, amount, date",
+  "inputs": [
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "news",
+  "group": "People and company",
+  "label": "News",
+  "gives": "Their latest notable news",
+  "inputs": [
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sig_ads",
+  "group": "Signals",
+  "label": "Running a lot of ads",
+  "gives": "Google and LinkedIn ads they run now; Yes over your number",
+  "inputs": [
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ]
+   }
+  ],
+  "fields": [
+   {
+    "key": "min",
+    "label": "Yes from",
+    "type": "select",
+    "options": [
+     [
+      "5",
+      "5 ads"
+     ],
+     [
+      "10",
+      "10 ads"
+     ],
+     [
+      "25",
+      "25 ads"
+     ],
+     [
+      "50",
+      "50 ads"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sig_traffic",
+  "group": "Signals",
+  "label": "Traffic surging or crashing",
+  "gives": "Their Google traffic change over 3 months; Yes past your number",
+  "inputs": [
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ]
+   }
+  ],
+  "fields": [
+   {
+    "key": "change",
+    "label": "Yes from",
+    "type": "select",
+    "options": [
+     [
+      "30",
+      "30% up or down"
+     ],
+     [
+      "20",
+      "20%"
+     ],
+     [
+      "50",
+      "50%"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sig_site",
+  "group": "Signals",
+  "label": "Names a competitor or tool on their site",
+  "gives": "Whether their website names the tools you list (a competitor, an integration)",
+  "inputs": [
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ]
+   }
+  ],
+  "fields": [
+   {
+    "key": "words",
+    "label": "Names (comma-separated)",
+    "type": "text",
+    "placeholder": "Competitors or tools"
+   }
+  ]
+ },
+ {
+  "id": "sig_jobs",
+  "group": "Signals",
+  "label": "Job post with a telling requirement",
+  "gives": "Their open roles that ask for your words (a tool, a project)",
+  "inputs": [
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ],
+    "optional": true
+   },
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ],
+    "optional": true
+   }
+  ],
+  "needs": "a domain or company name",
+  "fields": [
+   {
+    "key": "words",
+    "label": "Words in the post (comma-separated)",
+    "type": "text",
+    "placeholder": "Tools, projects or skills"
+   }
+  ]
+ },
+ {
+  "id": "sig_tech",
+  "group": "Signals",
+  "label": "Tech stack changed",
+  "gives": "Tools added or removed since its last check (give it a schedule to keep watching)",
+  "inputs": [
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sig_migration",
+  "group": "Signals",
+  "label": "Starting a CRM or ERP migration",
+  "gives": "Job posts, news or the web about moving to a new CRM or ERP",
+  "inputs": [
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ],
+    "optional": true
+   },
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ],
+    "optional": true
+   }
+  ],
+  "needs": "a domain or company name",
+  "fields": [
+   {
+    "key": "words",
+    "label": "Words (comma-separated)",
+    "type": "text",
+    "placeholder": "Salesforce, HubSpot, NetSuite, SAP, Dynamics, migration"
+   }
+  ]
+ },
+ {
+  "id": "sig_compliance",
+  "group": "Signals",
+  "label": "Chasing a compliance certification",
+  "gives": "Job posts, news or their site about a certification",
+  "inputs": [
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ],
+    "optional": true
+   },
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ],
+    "optional": true
+   }
+  ],
+  "needs": "a domain or company name",
+  "fields": [
+   {
+    "key": "words",
+    "label": "Certifications (comma-separated)",
+    "type": "text",
+    "placeholder": "SOC 2, ISO 27001, HIPAA, GDPR, FedRAMP, PCI"
+   }
+  ]
+ },
+ {
+  "id": "sig_complaints",
+  "group": "Signals",
+  "label": "Someone there posting about a competitor",
+  "gives": "LinkedIn posts from the last 3 months by people at the company that name your competitor",
+  "inputs": [
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ],
+    "optional": false
+   }
+  ],
+  "fields": [
+   {
+    "key": "competitor",
+    "label": "Competitor",
+    "type": "text",
+    "placeholder": "Competitor name"
+   },
+   {
+    "key": "words",
+    "label": "Only posts with these words (optional)",
+    "type": "text",
+    "placeholder": "Words"
+   }
+  ]
+ },
+ {
+  "id": "sig_sec",
+  "group": "Signals",
+  "label": "Priority stated in an SEC filing",
+  "gives": "A passage from their 10-K, 10-Q or 8-K using your words (US-listed companies)",
+  "inputs": [
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ]
+   }
+  ],
+  "fields": [
+   {
+    "key": "words",
+    "label": "Words (comma-separated)",
+    "type": "text",
+    "placeholder": "Initiatives or priorities"
+   }
+  ]
+ },
+ {
+  "id": "sig_rfp",
+  "group": "Signals",
+  "label": "Posting an RFP or RFI",
+  "gives": "Requests for proposals from the company found on the web",
+  "inputs": [
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ],
+    "optional": false
+   },
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ],
+    "optional": true
+   }
+  ],
+  "fields": [
+   {
+    "key": "words",
+    "label": "Words (comma-separated)",
+    "type": "text",
+    "placeholder": "RFP, RFI, request for proposal, tender"
+   }
+  ]
+ },
+ {
+  "id": "tech",
+  "group": "People and company",
+  "label": "Tech stack",
+  "gives": "Tools found on their website",
+  "inputs": [
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "verify_email",
+  "group": "People and company",
+  "label": "Verify email",
+  "gives": "Whether an email you have is safe to send to (valid, risky, invalid)",
+  "inputs": [
+   {
+    "key": "email",
+    "label": "Email",
+    "optional": false,
+    "guess": [
+     "^work_email$",
+     "^email$",
+     "email"
+    ],
+    "fields": [
+     "email"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "person_profile",
+  "group": "People and company",
+  "label": "Person profile",
+  "gives": "Headline, location, about and followers from their LinkedIn",
+  "inputs": [
+   {
+    "key": "linkedin_url",
+    "label": "LinkedIn link",
+    "guess": [
+     "^linkedin(_url)?$",
+     "linkedin_url",
+     "^contact$",
+     "^decision_maker$"
+    ],
+    "fields": [
+     "linkedin_url",
+     "linkedin"
+    ],
+    "optional": false
+   }
+  ]
+ },
+ {
+  "id": "latest_posts",
+  "group": "People and company",
+  "label": "Latest LinkedIn posts",
+  "gives": "Their newest post, when, and how many lately",
+  "inputs": [
+   {
+    "key": "linkedin_url",
+    "label": "LinkedIn link (person or company page)",
+    "guess": [
+     "^linkedin(_url)?$",
+     "linkedin_url",
+     "^contact$",
+     "^decision_maker$"
+    ],
+    "fields": [
+     "linkedin_url",
+     "linkedin"
+    ],
+    "optional": false
+   }
+  ]
+ },
+ {
+  "id": "social_activity",
+  "group": "People and company",
+  "label": "Social activity",
+  "gives": "Their recent posts, as a list in the cell",
+  "inputs": [
+   {
+    "key": "linkedin_url",
+    "label": "LinkedIn link (person or company page)",
+    "guess": [
+     "^linkedin(_url)?$",
+     "linkedin_url",
+     "^contact$",
+     "^decision_maker$"
+    ],
+    "fields": [
+     "linkedin_url",
+     "linkedin"
+    ],
+    "optional": false
+   }
+  ]
+ },
+ {
+  "id": "find_posts",
+  "group": "People and company",
+  "label": "Find posts",
+  "gives": "Posts by this person or company page that mention your words",
+  "inputs": [
+   {
+    "key": "linkedin_url",
+    "label": "LinkedIn link (person or company page)",
+    "guess": [
+     "^linkedin(_url)?$",
+     "linkedin_url",
+     "^contact$",
+     "^decision_maker$"
+    ],
+    "fields": [
+     "linkedin_url",
+     "linkedin"
+    ],
+    "optional": false
+   }
+  ],
+  "text": {
+   "key": "prompt",
+   "label": "Words to look for",
+   "placeholder": "pricing, hiring, migration"
+  }
+ },
+ {
+  "id": "find_companies_col",
+  "group": "People and company",
+  "label": "Find companies",
+  "gives": "Companies matching a description, as a list in the cell",
+  "inputs": [],
+  "text": {
+   "key": "prompt",
+   "label": "Describe the companies",
+   "placeholder": "SaaS in {{country}} with 50 to 500 people"
+  },
+  "fields": [
+   {
+    "key": "limit",
+    "label": "Results per run",
+    "type": "select",
+    "options": [
+     [
+      "10",
+      "10 results"
+     ],
+     [
+      "25",
+      "25 results"
+     ],
+     [
+      "50",
+      "50 results"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "new_hires",
+  "group": "People and company",
+  "label": "New hires at company",
+  "gives": "People who joined in the last 90 days, as a list in the cell",
+  "inputs": [
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ]
+   }
+  ],
+  "fields": [
+   {
+    "key": "limit",
+    "label": "Results per run",
+    "type": "select",
+    "options": [
+     [
+      "10",
+      "10 results"
+     ],
+     [
+      "25",
+      "25 results"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "personality",
+  "group": "AI and logic",
+  "label": "Personality profile",
+  "gives": "An AI estimate of how they like to be sold to",
+  "inputs": [
+   {
+    "key": "full_name",
+    "label": "Full name",
+    "guess": [
+     "^full_name$",
+     "^name$",
+     "^contact$",
+     "^decision_maker$",
+     "person"
+    ],
+    "fields": [
+     "name",
+     "full_name"
+    ]
+   },
+   {
+    "key": "title",
+    "label": "Job title",
+    "optional": true,
+    "guess": [
+     "^title$",
+     "job_title",
+     "position"
+    ]
+   },
+   {
+    "key": "linkedin_url",
+    "label": "LinkedIn link",
+    "guess": [
+     "^linkedin(_url)?$",
+     "linkedin_url",
+     "^contact$",
+     "^decision_maker$"
+    ],
+    "fields": [
+     "linkedin_url",
+     "linkedin"
+    ],
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "similar_companies",
+  "group": "People and company",
+  "label": "Similar companies",
+  "gives": "Companies like this one, from its domain",
+  "inputs": [
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "headcount",
+  "group": "People and company",
+  "label": "Headcount growth",
+  "gives": "Employees now, growth over 6 and 12 months, sales and engineering headcount",
+  "inputs": [
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "web_traffic",
+  "group": "People and company",
+  "label": "Web traffic",
+  "gives": "Monthly Google clicks, keywords and ad budget for their website",
+  "inputs": [
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ]
+   }
+  ],
+  "fields": [
+   {
+    "key": "country",
+    "label": "Country",
+    "type": "select",
+    "options": [
+     [
+      "US",
+      "United States"
+     ],
+     [
+      "GB",
+      "United Kingdom"
+     ],
+     [
+      "CA",
+      "Canada"
+     ],
+     [
+      "AU",
+      "Australia"
+     ],
+     [
+      "DE",
+      "Germany"
+     ],
+     [
+      "FR",
+      "France"
+     ],
+     [
+      "IN",
+      "India"
+     ],
+     [
+      "SG",
+      "Singapore"
+     ],
+     [
+      "NL",
+      "Netherlands"
+     ],
+     [
+      "ES",
+      "Spain"
+     ],
+     [
+      "IT",
+      "Italy"
+     ],
+     [
+      "BR",
+      "Brazil"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "open_roles",
+  "group": "People and company",
+  "label": "Open roles",
+  "gives": "How many jobs they're hiring for, and the latest titles",
+  "inputs": [
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ],
+    "optional": true
+   },
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ],
+    "optional": true
+   }
+  ],
+  "needs": "a domain or company name"
+ },
+ {
+  "id": "domain_emails",
+  "group": "People and company",
+  "label": "Emails at a company",
+  "gives": "Up to 10 known emails at their domain, with names, jobs and the email pattern",
+  "inputs": [
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ]
+   }
+  ],
+  "fields": [
+   {
+    "key": "department",
+    "label": "Team",
+    "type": "select",
+    "options": [
+     [
+      "",
+      "Any team"
+     ],
+     [
+      "executive",
+      "Leadership"
+     ],
+     [
+      "sales",
+      "Sales"
+     ],
+     [
+      "marketing",
+      "Marketing"
+     ],
+     [
+      "it",
+      "IT"
+     ],
+     [
+      "finance",
+      "Finance"
+     ],
+     [
+      "hr",
+      "HR"
+     ],
+     [
+      "support",
+      "Support"
+     ],
+     [
+      "engineering",
+      "Engineering"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "email_pattern",
+  "group": "People and company",
+  "label": "Email from company pattern",
+  "gives": "A work email built from how the company writes its addresses (check it before sending)",
+  "inputs": [
+   {
+    "key": "full_name",
+    "label": "Full name",
+    "guess": [
+     "^full_name$",
+     "^name$",
+     "^contact$",
+     "^decision_maker$",
+     "person"
+    ],
+    "fields": [
+     "name",
+     "full_name"
+    ],
+    "optional": false
+   },
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "scrape_page",
+  "group": "Web",
+  "label": "Read a web page",
+  "gives": "The title and text of a page, to read or use in an AI column",
+  "inputs": [
+   {
+    "key": "url",
+    "label": "Page link",
+    "guess": [
+     "^url$",
+     "page",
+     "link",
+     "^website$",
+     "website",
+     "^domain$",
+     "domain"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "read_file",
+  "group": "Web",
+  "label": "Read a PDF or image",
+  "gives": "Your Claude opens a file link and pulls out what you ask",
+  "inputs": [
+   {
+    "key": "url",
+    "label": "File link",
+    "guess": [
+     "pdf",
+     "file",
+     "image",
+     "deck",
+     "^url$",
+     "link"
+    ]
+   }
+  ],
+  "text": {
+   "key": "question",
+   "label": "What to pull out",
+   "placeholder": "What to read from the file"
+  }
+ },
+ {
+  "id": "tidy_domain",
+  "group": "Clean up",
+  "label": "Tidy domain",
+  "gives": "A clean domain from a website, link or email (no https, www or paths)",
+  "inputs": [
+   {
+    "key": "value",
+    "label": "Website, link or email",
+    "guess": [
+     "^domain$",
+     "^website$",
+     "website",
+     "domain",
+     "^url$",
+     "email"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tidy_company",
+  "group": "Clean up",
+  "label": "Tidy company name",
+  "gives": "The name without Inc, Ltd, GmbH and the like, in normal case",
+  "inputs": [
+   {
+    "key": "value",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tidy_location",
+  "group": "Clean up",
+  "label": "Split a location",
+  "gives": "City, region and country from one location value",
+  "inputs": [
+   {
+    "key": "value",
+    "label": "Location",
+    "guess": [
+     "location",
+     "^city$",
+     "address",
+     "^hq$",
+     "country"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_pattern",
+  "group": "Clean up",
+  "label": "Pull out a part",
+  "gives": "A number, email, link, phone or year found in a value",
+  "inputs": [
+   {
+    "key": "value",
+    "label": "From this column",
+    "guess": []
+   }
+  ],
+  "fields": [
+   {
+    "key": "what",
+    "label": "Pull out",
+    "type": "select",
+    "options": [
+     [
+      "number",
+      "The first number"
+     ],
+     [
+      "email",
+      "An email address"
+     ],
+     [
+      "link",
+      "A link"
+     ],
+     [
+      "phone",
+      "A phone number"
+     ],
+     [
+      "year",
+      "A year"
+     ],
+     [
+      "own",
+      "My own pattern"
+     ]
+    ]
+   },
+   {
+    "key": "pattern",
+    "label": "Pattern",
+    "type": "text",
+    "placeholder": "Pattern",
+    "when": [
+     "what",
+     "own"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "spintax",
+  "group": "AI and logic",
+  "label": "Mix up wording",
+  "gives": "Picks one option per row from {this|that} in your text, so messages vary",
+  "inputs": [],
+  "text": {
+   "key": "expr",
+   "label": "Text",
+   "placeholder": "{Hi|Hello} {{first_name}}"
+  }
+ },
+ {
+  "id": "round_robin",
+  "group": "AI and logic",
+  "label": "Share out to owners",
+  "gives": "Gives each row one owner from your list, spread evenly",
+  "inputs": [
+   {
+    "key": "key",
+    "label": "Spread by",
+    "guess": [
+     "email",
+     "^domain$",
+     "linkedin",
+     "company"
+    ]
+   }
+  ],
+  "fields": [
+   {
+    "key": "owners",
+    "label": "Owners (comma-separated)",
+    "type": "text",
+    "placeholder": "Names or emails"
+   }
+  ]
+ },
+ {
+  "id": "wait",
+  "group": "AI and logic",
+  "label": "Wait",
+  "gives": "Pauses each row before the columns you pick run (to space out sends)",
+  "inputs": [],
+  "fields": [
+   {
+    "key": "minutes",
+    "label": "Wait for",
+    "type": "select",
+    "options": [
+     [
+      "15",
+      "15 minutes"
+     ],
+     [
+      "60",
+      "1 hour"
+     ],
+     [
+      "240",
+      "4 hours"
+     ],
+     [
+      "1440",
+      "1 day"
+     ],
+     [
+      "4320",
+      "3 days"
+     ],
+     [
+      "10080",
+      "1 week"
+     ]
+    ]
+   },
+   {
+    "key": "then",
+    "label": "Then run",
+    "type": "columns",
+    "only": "steps"
+   }
+  ]
+ },
+ {
+  "id": "archive_row",
+  "group": "AI and logic",
+  "label": "Archive row",
+  "gives": "Hides the row from the table (Show › Archived brings it back). Set Only run if.",
+  "inputs": []
+ },
+ {
+  "id": "research",
+  "group": "Web",
+  "label": "Research with sources",
+  "gives": "A one-line answer from the web, with its source",
+  "inputs": [
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ],
+    "optional": true
+   },
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ],
+    "optional": true
+   }
+  ],
+  "text": {
+   "key": "question",
+   "label": "Question",
+   "placeholder": "Write your question"
+  }
+ },
+ {
+  "id": "ai",
+  "group": "AI and logic",
+  "label": "AI column",
+  "gives": "Your Claude writes or extracts, per row",
+  "inputs": [],
+  "fields": [
+   {
+    "key": "outputs",
+    "label": "Outputs (optional, one per line)",
+    "type": "long",
+    "placeholder": "name: text, number or yes/no"
+   }
+  ],
+  "text": {
+   "key": "prompt",
+   "label": "What to write",
+   "placeholder": "Write what it should write. Use {{column}} for a value from the row"
+  }
+ },
+ {
+  "id": "icp_score",
+  "group": "AI and logic",
+  "label": "Score against ICP",
+  "gives": "Tier 1, 2, 3 or Not a fit, with the reason",
+  "inputs": [
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ]
+   },
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ],
+    "optional": true
+   },
+   {
+    "key": "employees",
+    "label": "Employees",
+    "optional": true,
+    "guess": [
+     "^employees$",
+     "employee",
+     "headcount",
+     "size"
+    ]
+   },
+   {
+    "key": "title",
+    "label": "Job title",
+    "optional": true,
+    "guess": [
+     "^title$",
+     "job_title"
+    ]
+   }
+  ],
+  "fields": [
+   {
+    "key": "icp",
+    "label": "ICP",
+    "type": "remote",
+    "of": "icps"
+   },
+   {
+    "key": "tiers",
+    "label": "Tiers",
+    "type": "select",
+    "options": [
+     [
+      "3",
+      "Tier 1, 2, 3"
+     ],
+     [
+      "2",
+      "Tier 1, 2"
+     ],
+     [
+      "4",
+      "Tier 1 to 4"
+     ],
+     [
+      "5",
+      "Tier 1 to 5"
+     ]
+    ]
+   },
+   {
+    "key": "also",
+    "label": "Also read",
+    "type": "columns"
+   }
+  ]
+ },
+ {
+  "id": "formula",
+  "group": "AI and logic",
+  "label": "Formula",
+  "gives": "A value worked out from other columns",
+  "inputs": [],
+  "text": {
+   "key": "expr",
+   "label": "Formula",
+   "placeholder": "Write the formula"
+  }
+ },
+ {
+  "id": "merge",
+  "group": "AI and logic",
+  "label": "First with a value",
+  "gives": "The first column that has a value",
+  "inputs": [],
+  "merge": true
+ },
+ {
+  "id": "link",
+  "group": "Tables",
+  "label": "Look up in another table",
+  "gives": "A value from the matching row in another table, or how many rows match",
+  "inputs": [
+   {
+    "key": "match",
+    "label": "Match this column",
+    "guess": [
+     "^domain$",
+     "^email$",
+     "^linkedin",
+     "^company$"
+    ]
+   }
+  ],
+  "fields": [
+   {
+    "key": "table_id",
+    "label": "In table",
+    "type": "tables"
+   },
+   {
+    "key": "there",
+    "label": "Where this column matches",
+    "type": "tablecol",
+    "of": "table_id"
+   },
+   {
+    "key": "take",
+    "label": "Bring back",
+    "type": "tablecol",
+    "of": "table_id",
+    "options": [
+     [
+      "__count",
+      "How many rows match"
+     ],
+     [
+      "__row",
+      "The whole row"
+     ]
+    ]
+   },
+   {
+    "key": "how",
+    "label": "From",
+    "type": "select",
+    "options": [
+     [
+      "first",
+      "The first match"
+     ],
+     [
+      "all",
+      "Every match (up to 100)"
+     ]
+    ]
+   },
+   {
+    "key": "op",
+    "label": "Match when",
+    "type": "select",
+    "options": [
+     [
+      "is",
+      "It's the same"
+     ],
+     [
+      "contains",
+      "It contains this"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "crm_push",
+  "group": "Actions",
+  "label": "Create or update in CRM",
+  "gives": "Each row as a CRM contact",
+  "inputs": [
+   {
+    "key": "email",
+    "label": "Email",
+    "optional": false,
+    "guess": [
+     "^work_email$",
+     "^email$",
+     "email"
+    ],
+    "fields": [
+     "email"
+    ]
+   },
+   {
+    "key": "full_name",
+    "label": "Full name",
+    "guess": [
+     "^full_name$",
+     "^name$",
+     "^contact$",
+     "^decision_maker$",
+     "person"
+    ],
+    "fields": [
+     "name",
+     "full_name"
+    ],
+    "optional": true
+   },
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ],
+    "optional": true
+   },
+   {
+    "key": "title",
+    "label": "Job title",
+    "optional": true,
+    "guess": [
+     "^title$",
+     "title"
+    ]
+   },
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ],
+    "optional": true
+   }
+  ],
+  "fields": [
+   {
+    "key": "app",
+    "label": "CRM",
+    "type": "select",
+    "options": [
+     [
+      "hubspot",
+      "HubSpot"
+     ],
+     [
+      "salesforce",
+      "Salesforce"
+     ]
+    ]
+   },
+   {
+    "key": "mode",
+    "label": "When they're already there",
+    "type": "select",
+    "options": [
+     [
+      "update",
+      "Update them"
+     ],
+     [
+      "create",
+      "Create only"
+     ]
+    ]
+   },
+   {
+    "key": "object",
+    "label": "Salesforce record",
+    "type": "select",
+    "options": [
+     [
+      "lead",
+      "Lead"
+     ],
+     [
+      "contact",
+      "Contact"
+     ]
+    ],
+    "when": [
+     "app",
+     "salesforce"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hubspot_more",
+  "group": "Actions",
+  "label": "More in HubSpot",
+  "gives": "A company, a deal, a contact into a list, or find a contact",
+  "inputs": [
+   {
+    "key": "email",
+    "label": "Work email",
+    "optional": true,
+    "guess": [
+     "^work_email$",
+     "^email$",
+     "email"
+    ],
+    "fields": [
+     "email"
+    ]
+   },
+   {
+    "key": "full_name",
+    "label": "Full name",
+    "guess": [
+     "^full_name$",
+     "^name$",
+     "^contact$",
+     "^decision_maker$",
+     "person"
+    ],
+    "fields": [
+     "name",
+     "full_name"
+    ],
+    "optional": true
+   },
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ],
+    "optional": true
+   },
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ],
+    "optional": true
+   },
+   {
+    "key": "title",
+    "label": "Job title",
+    "optional": true,
+    "guess": [
+     "^title$",
+     "job_title"
+    ]
+   }
+  ],
+  "fields": [
+   {
+    "key": "what",
+    "label": "What to do",
+    "type": "select",
+    "options": [
+     [
+      "company",
+      "Create or update the company"
+     ],
+     [
+      "deal",
+      "Create a deal"
+     ],
+     [
+      "list",
+      "Add the contact to a list"
+     ],
+     [
+      "find",
+      "Find the contact (owner, stage)"
+     ]
+    ]
+   },
+   {
+    "key": "list",
+    "label": "List",
+    "type": "remote",
+    "of": "hubspot_lists",
+    "when": [
+     "what",
+     "list"
+    ]
+   },
+   {
+    "key": "deal_name",
+    "label": "Deal name",
+    "type": "text",
+    "placeholder": "Name (use {{column}})",
+    "when": [
+     "what",
+     "deal"
+    ]
+   },
+   {
+    "key": "amount",
+    "label": "Amount",
+    "type": "text",
+    "placeholder": "Amount",
+    "when": [
+     "what",
+     "deal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "slack",
+  "group": "Actions",
+  "label": "Slack message",
+  "gives": "A message per row to a channel",
+  "inputs": [],
+  "fields": [
+   {
+    "key": "channel",
+    "label": "Channel",
+    "type": "remote",
+    "of": "slack_channels"
+   },
+   {
+    "key": "message",
+    "label": "Message",
+    "type": "long",
+    "placeholder": "Write your message. Use {{column}} for a value from the row"
+   },
+   {
+    "key": "unfurl_links",
+    "label": "Unfurl Links",
+    "type": "select",
+    "options": [
+     [
+      "yes",
+      "Yes"
+     ],
+     [
+      "no",
+      "No"
+     ]
+    ]
+   },
+   {
+    "key": "unfurl_media",
+    "label": "Unfurl Media",
+    "type": "select",
+    "options": [
+     [
+      "yes",
+      "Yes"
+     ],
+     [
+      "no",
+      "No"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "write_table",
+  "group": "Actions",
+  "label": "Write to another table",
+  "gives": "Copies each row's columns into another table",
+  "inputs": [],
+  "fields": [
+   {
+    "key": "table_id",
+    "label": "Table",
+    "type": "tables"
+   },
+   {
+    "key": "new_name",
+    "label": "New table name",
+    "type": "text",
+    "placeholder": "Table name",
+    "when": [
+     "table_id",
+     "new"
+    ]
+   },
+   {
+    "key": "copy",
+    "label": "Columns to copy",
+    "type": "columns"
+   },
+   {
+    "key": "rename",
+    "label": "Names there (optional, one per line)",
+    "type": "long",
+    "placeholder": "column: name there"
+   },
+   {
+    "key": "each",
+    "label": "One row per item in",
+    "type": "column",
+    "placeholder": "No: one row per row"
+   },
+   {
+    "key": "update_by",
+    "label": "If it's already there, matched on",
+    "type": "column",
+    "placeholder": "Add it again"
+   },
+   {
+    "key": "extra",
+    "label": "Additional Data (optional, one per line)",
+    "type": "long",
+    "placeholder": "field: a fixed value"
+   }
+  ]
+ },
+ {
+  "id": "heyreach_campaign",
+  "group": "Actions",
+  "label": "Add to a HeyReach campaign",
+  "gives": "Each row joins your LinkedIn campaign",
+  "inputs": [
+   {
+    "key": "linkedin_url",
+    "label": "LinkedIn link",
+    "guess": [
+     "^linkedin(_url)?$",
+     "linkedin_url",
+     "^contact$",
+     "^decision_maker$"
+    ],
+    "fields": [
+     "linkedin_url",
+     "linkedin"
+    ],
+    "optional": true
+   },
+   {
+    "key": "full_name",
+    "label": "Full name",
+    "guess": [
+     "^full_name$",
+     "^name$",
+     "^contact$",
+     "^decision_maker$",
+     "person"
+    ],
+    "fields": [
+     "name",
+     "full_name"
+    ],
+    "optional": true
+   },
+   {
+    "key": "email",
+    "label": "Work email",
+    "optional": true,
+    "guess": [
+     "^work_email$",
+     "^email$",
+     "email"
+    ],
+    "fields": [
+     "email"
+    ]
+   },
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ],
+    "optional": true
+   },
+   {
+    "key": "title",
+    "label": "Job title",
+    "optional": true,
+    "guess": [
+     "^title$",
+     "job_title",
+     "position"
+    ]
+   }
+  ],
+  "needs": "a LinkedIn link",
+  "fields": [
+   {
+    "key": "target",
+    "label": "Campaign",
+    "type": "remote",
+    "of": "heyreach_campaigns"
+   },
+   {
+    "key": "sender",
+    "label": "Send from (optional)",
+    "type": "remote",
+    "of": "heyreach_accounts"
+   },
+   {
+    "key": "account",
+    "label": "Account",
+    "type": "remote",
+    "of": "own_accounts_heyreach"
+   }
+  ]
+ },
+ {
+  "id": "heyreach_list",
+  "group": "Actions",
+  "label": "Add to a HeyReach list",
+  "gives": "Each row joins a HeyReach lead list",
+  "inputs": [
+   {
+    "key": "linkedin_url",
+    "label": "LinkedIn link",
+    "guess": [
+     "^linkedin(_url)?$",
+     "linkedin_url",
+     "^contact$",
+     "^decision_maker$"
+    ],
+    "fields": [
+     "linkedin_url",
+     "linkedin"
+    ],
+    "optional": true
+   },
+   {
+    "key": "full_name",
+    "label": "Full name",
+    "guess": [
+     "^full_name$",
+     "^name$",
+     "^contact$",
+     "^decision_maker$",
+     "person"
+    ],
+    "fields": [
+     "name",
+     "full_name"
+    ],
+    "optional": true
+   },
+   {
+    "key": "email",
+    "label": "Work email",
+    "optional": true,
+    "guess": [
+     "^work_email$",
+     "^email$",
+     "email"
+    ],
+    "fields": [
+     "email"
+    ]
+   },
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ],
+    "optional": true
+   },
+   {
+    "key": "title",
+    "label": "Job title",
+    "optional": true,
+    "guess": [
+     "^title$",
+     "job_title",
+     "position"
+    ]
+   }
+  ],
+  "needs": "a LinkedIn link",
+  "fields": [
+   {
+    "key": "target",
+    "label": "List",
+    "type": "remote",
+    "of": "heyreach_lists"
+   },
+   {
+    "key": "account",
+    "label": "Account",
+    "type": "remote",
+    "of": "own_accounts_heyreach"
+   }
+  ]
+ },
+ {
+  "id": "heyreach_stop",
+  "group": "Actions",
+  "label": "Stop in a HeyReach campaign",
+  "gives": "Stops the campaign for each row (they replied, booked or asked)",
+  "inputs": [
+   {
+    "key": "linkedin_url",
+    "label": "LinkedIn link",
+    "guess": [
+     "^linkedin(_url)?$",
+     "linkedin_url",
+     "^contact$",
+     "^decision_maker$"
+    ],
+    "fields": [
+     "linkedin_url",
+     "linkedin"
+    ],
+    "optional": false
+   }
+  ],
+  "fields": [
+   {
+    "key": "target",
+    "label": "Campaign",
+    "type": "remote",
+    "of": "heyreach_campaigns"
+   },
+   {
+    "key": "account",
+    "label": "Account",
+    "type": "remote",
+    "of": "own_accounts_heyreach"
+   }
+  ]
+ },
+ {
+  "id": "heyreach_remove",
+  "group": "Actions",
+  "label": "Remove from a HeyReach list",
+  "gives": "Takes each row off a HeyReach lead list",
+  "inputs": [
+   {
+    "key": "linkedin_url",
+    "label": "LinkedIn link",
+    "guess": [
+     "^linkedin(_url)?$",
+     "linkedin_url",
+     "^contact$",
+     "^decision_maker$"
+    ],
+    "fields": [
+     "linkedin_url",
+     "linkedin"
+    ],
+    "optional": false
+   }
+  ],
+  "fields": [
+   {
+    "key": "target",
+    "label": "List",
+    "type": "remote",
+    "of": "heyreach_lists"
+   },
+   {
+    "key": "account",
+    "label": "Account",
+    "type": "remote",
+    "of": "own_accounts_heyreach"
+   }
+  ]
+ },
+ {
+  "id": "heyreach_tags",
+  "group": "Actions",
+  "label": "Tag in HeyReach",
+  "gives": "Adds tags to each row's HeyReach lead",
+  "inputs": [
+   {
+    "key": "linkedin_url",
+    "label": "LinkedIn link",
+    "guess": [
+     "^linkedin(_url)?$",
+     "linkedin_url",
+     "^contact$",
+     "^decision_maker$"
+    ],
+    "fields": [
+     "linkedin_url",
+     "linkedin"
+    ],
+    "optional": false
+   }
+  ],
+  "fields": [
+   {
+    "key": "tags",
+    "label": "Tags (comma-separated)",
+    "type": "text",
+    "placeholder": "Tags"
+   },
+   {
+    "key": "account",
+    "label": "Account",
+    "type": "remote",
+    "of": "own_accounts_heyreach"
+   }
+  ]
+ },
+ {
+  "id": "lemlist_campaign",
+  "group": "Actions",
+  "label": "Add to a lemlist campaign",
+  "gives": "Each row joins your lemlist sequence (email and LinkedIn steps)",
+  "inputs": [
+   {
+    "key": "linkedin_url",
+    "label": "LinkedIn link",
+    "guess": [
+     "^linkedin(_url)?$",
+     "linkedin_url",
+     "^contact$",
+     "^decision_maker$"
+    ],
+    "fields": [
+     "linkedin_url",
+     "linkedin"
+    ],
+    "optional": true
+   },
+   {
+    "key": "full_name",
+    "label": "Full name",
+    "guess": [
+     "^full_name$",
+     "^name$",
+     "^contact$",
+     "^decision_maker$",
+     "person"
+    ],
+    "fields": [
+     "name",
+     "full_name"
+    ],
+    "optional": true
+   },
+   {
+    "key": "email",
+    "label": "Work email",
+    "optional": true,
+    "guess": [
+     "^work_email$",
+     "^email$",
+     "email"
+    ],
+    "fields": [
+     "email"
+    ]
+   },
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ],
+    "optional": true
+   },
+   {
+    "key": "title",
+    "label": "Job title",
+    "optional": true,
+    "guess": [
+     "^title$",
+     "job_title",
+     "position"
+    ]
+   }
+  ],
+  "needs": "an email or a LinkedIn link",
+  "fields": [
+   {
+    "key": "target",
+    "label": "Campaign",
+    "type": "remote",
+    "of": "lemlist_campaigns"
+   },
+   {
+    "key": "account",
+    "label": "Account",
+    "type": "remote",
+    "of": "own_accounts_lemlist"
+   }
+  ]
+ },
+ {
+  "id": "mixmax_sequence",
+  "group": "Actions",
+  "label": "Add to a Mixmax sequence",
+  "gives": "Each row becomes a recipient in your Mixmax sequence",
+  "inputs": [
+   {
+    "key": "email",
+    "label": "Email",
+    "optional": false,
+    "guess": [
+     "^work_email$",
+     "^email$",
+     "email"
+    ],
+    "fields": [
+     "email"
+    ]
+   },
+   {
+    "key": "full_name",
+    "label": "Full name",
+    "guess": [
+     "^full_name$",
+     "^name$",
+     "^contact$",
+     "^decision_maker$",
+     "person"
+    ],
+    "fields": [
+     "name",
+     "full_name"
+    ],
+    "optional": true
+   },
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ],
+    "optional": true
+   }
+  ],
+  "fields": [
+   {
+    "key": "target",
+    "label": "Sequence",
+    "type": "remote",
+    "of": "mixmax_sequences"
+   },
+   {
+    "key": "account",
+    "label": "Account",
+    "type": "remote",
+    "of": "own_accounts_mixmax"
+   }
+  ]
+ },
+ {
+  "id": "luma_status",
+  "group": "Actions",
+  "label": "Update a Luma guest's status",
+  "gives": "Approves, declines or waitlists each row's guest",
+  "inputs": [
+   {
+    "key": "email",
+    "label": "Guest email",
+    "optional": false,
+    "guess": [
+     "^work_email$",
+     "^email$",
+     "email"
+    ],
+    "fields": [
+     "email"
+    ]
+   }
+  ],
+  "fields": [
+   {
+    "key": "target",
+    "label": "Event link or ID",
+    "type": "text",
+    "placeholder": "Event link"
+   },
+   {
+    "key": "status",
+    "label": "Set to",
+    "type": "select",
+    "options": [
+     [
+      "approved",
+      "Going"
+     ],
+     [
+      "declined",
+      "Declined"
+     ],
+     [
+      "pending_approval",
+      "Pending approval"
+     ],
+     [
+      "waitlist",
+      "Waitlist"
+     ]
+    ]
+   },
+   {
+    "key": "account",
+    "label": "Account",
+    "type": "remote",
+    "of": "own_accounts_luma"
+   }
+  ]
+ },
+ {
+  "id": "instantly_campaign",
+  "group": "Actions",
+  "label": "Add to an Instantly campaign",
+  "gives": "Each row joins your Instantly campaign (skipped if already in it)",
+  "inputs": [
+   {
+    "key": "email",
+    "label": "Email",
+    "optional": false,
+    "guess": [
+     "^work_email$",
+     "^email$",
+     "email"
+    ],
+    "fields": [
+     "email"
+    ]
+   },
+   {
+    "key": "full_name",
+    "label": "Full name",
+    "guess": [
+     "^full_name$",
+     "^name$",
+     "^contact$",
+     "^decision_maker$",
+     "person"
+    ],
+    "fields": [
+     "name",
+     "full_name"
+    ],
+    "optional": true
+   },
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ],
+    "optional": true
+   },
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ],
+    "optional": true
+   },
+   {
+    "key": "title",
+    "label": "Job title",
+    "optional": true,
+    "guess": [
+     "^title$",
+     "job_title"
+    ]
+   },
+   {
+    "key": "first_line",
+    "label": "First line",
+    "optional": true,
+    "guess": [
+     "first_line",
+     "opener",
+     "icebreaker"
+    ]
+   }
+  ],
+  "fields": [
+   {
+    "key": "target",
+    "label": "Campaign",
+    "type": "remote",
+    "of": "instantly_campaigns"
+   }
+  ]
+ },
+ {
+  "id": "smartlead_campaign",
+  "group": "Actions",
+  "label": "Add to a Smartlead campaign",
+  "gives": "Each row joins your Smartlead campaign",
+  "inputs": [
+   {
+    "key": "email",
+    "label": "Email",
+    "optional": false,
+    "guess": [
+     "^work_email$",
+     "^email$",
+     "email"
+    ],
+    "fields": [
+     "email"
+    ]
+   },
+   {
+    "key": "full_name",
+    "label": "Full name",
+    "guess": [
+     "^full_name$",
+     "^name$",
+     "^contact$",
+     "^decision_maker$",
+     "person"
+    ],
+    "fields": [
+     "name",
+     "full_name"
+    ],
+    "optional": true
+   },
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ],
+    "optional": true
+   },
+   {
+    "key": "domain",
+    "label": "Company domain",
+    "guess": [
+     "^domain$",
+     "domain",
+     "^website$",
+     "website"
+    ],
+    "optional": true
+   },
+   {
+    "key": "title",
+    "label": "Job title",
+    "optional": true,
+    "guess": [
+     "^title$",
+     "job_title"
+    ]
+   },
+   {
+    "key": "first_line",
+    "label": "First line",
+    "optional": true,
+    "guess": [
+     "first_line",
+     "opener",
+     "icebreaker"
+    ]
+   }
+  ],
+  "fields": [
+   {
+    "key": "target",
+    "label": "Campaign",
+    "type": "remote",
+    "of": "smartlead_campaigns"
+   }
+  ]
+ },
+ {
+  "id": "instantly_lead",
+  "group": "Actions",
+  "label": "Find or update in Instantly",
+  "gives": "Whether each row is already in Instantly, or update its details there",
+  "inputs": [
+   {
+    "key": "email",
+    "label": "Email",
+    "optional": false,
+    "guess": [
+     "^work_email$",
+     "^email$",
+     "email"
+    ],
+    "fields": [
+     "email"
+    ]
+   },
+   {
+    "key": "full_name",
+    "label": "Full name",
+    "guess": [
+     "^full_name$",
+     "^name$",
+     "^contact$",
+     "^decision_maker$",
+     "person"
+    ],
+    "fields": [
+     "name",
+     "full_name"
+    ],
+    "optional": true
+   },
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ],
+    "optional": true
+   },
+   {
+    "key": "first_line",
+    "label": "First line",
+    "optional": true,
+    "guess": [
+     "first_line",
+     "opener"
+    ]
+   }
+  ],
+  "fields": [
+   {
+    "key": "what",
+    "label": "What to do",
+    "type": "select",
+    "options": [
+     [
+      "find",
+      "Find the lead"
+     ],
+     [
+      "update",
+      "Update its details"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "smartlead_lead",
+  "group": "Actions",
+  "label": "Find or remove in Smartlead",
+  "gives": "Whether each row is in Smartlead, or take it out of a campaign",
+  "inputs": [
+   {
+    "key": "email",
+    "label": "Email",
+    "optional": false,
+    "guess": [
+     "^work_email$",
+     "^email$",
+     "email"
+    ],
+    "fields": [
+     "email"
+    ]
+   }
+  ],
+  "fields": [
+   {
+    "key": "what",
+    "label": "What to do",
+    "type": "select",
+    "options": [
+     [
+      "find",
+      "Find the lead"
+     ],
+     [
+      "remove",
+      "Remove from a campaign"
+     ]
+    ]
+   },
+   {
+    "key": "target",
+    "label": "Campaign",
+    "type": "remote",
+    "of": "smartlead_campaigns",
+    "when": [
+     "what",
+     "remove"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "attio_person",
+  "group": "Actions",
+  "label": "Create or update in Attio",
+  "gives": "Each row as an Attio person, matched by email",
+  "inputs": [
+   {
+    "key": "linkedin_url",
+    "label": "LinkedIn link",
+    "guess": [
+     "^linkedin(_url)?$",
+     "linkedin_url",
+     "^contact$",
+     "^decision_maker$"
+    ],
+    "fields": [
+     "linkedin_url",
+     "linkedin"
+    ],
+    "optional": true
+   },
+   {
+    "key": "full_name",
+    "label": "Full name",
+    "guess": [
+     "^full_name$",
+     "^name$",
+     "^contact$",
+     "^decision_maker$",
+     "person"
+    ],
+    "fields": [
+     "name",
+     "full_name"
+    ],
+    "optional": true
+   },
+   {
+    "key": "email",
+    "label": "Work email",
+    "optional": true,
+    "guess": [
+     "^work_email$",
+     "^email$",
+     "email"
+    ],
+    "fields": [
+     "email"
+    ]
+   },
+   {
+    "key": "company",
+    "label": "Company name",
+    "guess": [
+     "^company(_name)?$",
+     "^company$",
+     "company"
+    ],
+    "optional": true
+   },
+   {
+    "key": "title",
+    "label": "Job title",
+    "optional": true,
+    "guess": [
+     "^title$",
+     "job_title",
+     "position"
+    ]
+   }
+  ],
+  "needs": "an email",
+  "fields": [
+   {
+    "key": "account",
+    "label": "Account",
+    "type": "remote",
+    "of": "own_accounts_attio"
+   }
+  ]
+ },
+ {
+  "id": "webhook",
+  "group": "Actions",
+  "label": "Send to Zapier, Make, n8n or a webhook",
+  "gives": "Posts each row to your automation's webhook URL",
+  "inputs": [],
+  "fields": [
+   {
+    "key": "to",
+    "label": "Tool",
+    "type": "select",
+    "options": [
+     [
+      "zapier",
+      "Zapier"
+     ],
+     [
+      "make",
+      "Make"
+     ],
+     [
+      "n8n",
+      "n8n"
+     ],
+     [
+      "clay",
+      "Clay"
+     ],
+     [
+      "other",
+      "Another webhook"
+     ]
+    ]
+   },
+   {
+    "key": "url",
+    "label": "Webhook URL",
+    "type": "text",
+    "placeholder": "https://…"
+   },
+   {
+    "key": "fields",
+    "label": "Fields to send (optional, one per line)",
+    "type": "long",
+    "placeholder": "name: value (empty = the whole row)"
+   },
+   {
+    "key": "headers",
+    "label": "Headers (optional, one per line)",
+    "type": "long",
+    "placeholder": "Header-Name: value"
+   }
+  ]
+ },
+ {
+  "id": "http",
+  "group": "AI and logic",
+  "label": "HTTP call",
+  "gives": "Calls an API for each row and puts its answer in the cell",
+  "inputs": [],
+  "fields": [
+   {
+    "key": "method",
+    "label": "Method",
+    "type": "select",
+    "options": [
+     [
+      "GET",
+      "GET"
+     ],
+     [
+      "POST",
+      "POST"
+     ]
+    ]
+   },
+   {
+    "key": "url",
+    "label": "URL",
+    "type": "text",
+    "placeholder": "https://… (use {{column}} for a value from the row)"
+   },
+   {
+    "key": "fields",
+    "label": "Body fields for POST (one per line)",
+    "type": "long",
+    "placeholder": "name: value"
+   },
+   {
+    "key": "headers",
+    "label": "Headers (one per line)",
+    "type": "long",
+    "placeholder": "Header-Name: value"
+   },
+   {
+    "key": "pick",
+    "label": "Take from the answer (optional)",
+    "type": "text",
+    "placeholder": "Field path"
+   }
+  ]
+ },
+ {
+  "id": "app",
+  "group": "Actions",
+  "label": "Any app",
+  "gives": "Runs an action in one of your connected apps",
+  "inputs": [],
+  "fields": [
+   {
+    "key": "app",
+    "label": "App",
+    "type": "text",
+    "placeholder": "App name"
+   },
+   {
+    "key": "tool",
+    "label": "Action",
+    "type": "text",
+    "placeholder": "Action name"
+   },
+   {
+    "key": "args",
+    "label": "Fields, one per line",
+    "type": "long",
+    "placeholder": "field: value"
+   }
+  ]
+ },
+ {
+  "id": "audience",
+  "group": "Actions",
+  "label": "Add to ad audience",
+  "gives": "Builds a Meta, Google or LinkedIn audience from the rows",
+  "inputs": [
+   {
+    "key": "email",
+    "label": "Email",
+    "optional": false,
+    "guess": [
+     "^work_email$",
+     "^email$",
+     "email"
+    ],
+    "fields": [
+     "email"
+    ]
+   }
+  ],
+  "fields": [
+   {
+    "key": "platform",
+    "label": "Platform",
+    "type": "select",
+    "options": [
+     [
+      "meta",
+      "Meta"
+     ],
+     [
+      "google",
+      "Google"
+     ],
+     [
+      "linkedin",
+      "LinkedIn"
+     ]
+    ]
+   },
+   {
+    "key": "audience",
+    "label": "Audience",
+    "type": "text",
+    "placeholder": "Audience name"
+   }
+  ]
+ }
+]

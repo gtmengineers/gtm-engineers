@@ -1,0 +1,79 @@
+[
+ {
+  "id": "hubspot",
+  "tool": "HubSpot",
+  "domain": "hubspot.com",
+  "state": "failing",
+  "who": "sarah@fernway.io",
+  "used": "Results, ABM, Outbound",
+  "sync": "Sync failing since Dec 3"
+ },
+ {
+  "id": "gsc",
+  "tool": "Search Console",
+  "domain": "search.google.com",
+  "state": "on",
+  "who": "sarah@fernway.io",
+  "used": "Search, Results",
+  "sync": "Synced 2h ago"
+ },
+ {
+  "id": "linkedin",
+  "tool": "LinkedIn",
+  "domain": "linkedin.com",
+  "state": "signedout",
+  "who": "Sarah Kim",
+  "used": "LinkedIn",
+  "sync": "Signed out Dec 4 · 2 posts held"
+ },
+ {
+  "id": "gads",
+  "tool": "Google Ads",
+  "domain": "ads.google.com",
+  "state": "on",
+  "who": "ads@fernway.io",
+  "used": "Ads, Results",
+  "sync": "Synced 1h ago"
+ },
+ {
+  "id": "lads",
+  "tool": "LinkedIn Ads",
+  "domain": "linkedin.com",
+  "state": "on",
+  "who": "Sarah Kim",
+  "used": "ABM, Results",
+  "sync": "Synced 3h ago"
+ },
+ {
+  "id": "claude",
+  "tool": "Claude",
+  "domain": "claude.ai",
+  "state": "on",
+  "who": "sarah@fernway.io",
+  "used": "Writing (every agent)",
+  "sync": "Connected Nov 12"
+ },
+ {
+  "id": "github",
+  "tool": "GitHub",
+  "domain": "github.com",
+  "state": "on",
+  "who": "fernway/site",
+  "used": "Search publishing",
+  "sync": "Connected Nov 20"
+ },
+ {
+  "id": "mailchimp",
+  "tool": "Mailchimp",
+  "domain": "mailchimp.com",
+  "state": "off",
+  "used": "Newsletter"
+ },
+ {
+  "id": "slack",
+  "tool": "Slack",
+  "domain": "slack.com",
+  "state": "off",
+  "used": "Notifications"
+ }
+]

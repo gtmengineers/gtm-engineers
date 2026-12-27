@@ -1,0 +1,76 @@
+/* The ebook editor: the block document on the left, editions as tabs (the canvas editor's version switcher look), the live reader on the right. The reader renders in an iframe: it's the customer's page, always light. */
+.ebe { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.ebe > * { min-width: 0; }
+.ebe .e-top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.ebe .e-crumb { display: flex; gap: 8px; align-items: center; color: var(--dim); font-size: var(--t-md); min-width: 0; }
+.ebe .e-crumb a:hover { color: var(--ink); }
+.ebe .e-ttl { font: inherit; font-weight: 700; font-size: var(--t-xl); border: 0; background: transparent; color: var(--ink); padding: 2px 6px; border-radius: 6px; min-width: 0; width: min(420px, 100%); }
+.ebe .e-ttl:hover, .ebe .e-ttl:focus { background: var(--n50); outline: none; box-shadow: var(--ring); }
+.ebe .e-save { font-size: var(--t-sm); color: var(--dim); white-space: nowrap; }
+.ebe .e-save.e-bad { color: var(--er); }
+.ebe .e-sp { flex: 1; }
+.ebe .e-tabs { display: inline-flex; gap: 3px; background: var(--n50); box-shadow: var(--ring); border-radius: 10px; padding: 3px; flex-wrap: wrap; align-items: center; max-width: 100%; }
+.ebe .e-tabs > button, .ebe .e-tabs .e-add { border: 0; background: transparent; border-radius: 7px; padding: 5px 10px; display: inline-flex; gap: 6px; align-items: center; color: var(--ink2); font-weight: 500; white-space: nowrap; cursor: pointer; font-size: var(--t-md); }
+.ebe .e-tabs > button:hover, .ebe .e-tabs .e-add:hover { color: var(--ink); }
+.ebe .e-tabs > button.e-on { background: var(--n0); box-shadow: 0 1px 3px rgb(0 0 0 / .12); color: var(--ink); }
+.ebe .e-tabs .e-add { color: var(--dim); }
+.ebe .e-lt { width: 18px; height: 18px; border-radius: 5px; display: inline-grid; place-items: center; color: #fff; font-size: 10px; font-weight: 800; flex: none; line-height: 1; }
+.ebe .e-n { font-size: 11px; color: var(--n450); font-variant-numeric: tabular-nums; }
+.ebe .e-strip { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: var(--t-sm); color: var(--ink2); padding: 8px 12px; border-radius: 10px; background: var(--n0); box-shadow: var(--ring); border-left: 3px solid var(--vc, var(--n300)); }
+.ebe .e-strip b { color: var(--ink); }
+.ebe .e-set { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ebe .e-set .input { width: auto; min-width: 0; }
+.ebe .e-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 16px; align-items: start; }
+.ebe .e-blocks { display: grid; gap: 10px; }
+.ebe .e-blk { background: var(--n0); box-shadow: var(--ring); border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; border-left: 3px solid transparent; }
+.ebe .e-blk.e-chg { border-left-color: var(--vc); }
+.ebe .e-blk .e-bh { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.ebe .e-blk .e-bh .e-k { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--n450); }
+.ebe .e-blk .e-bh .e-sp { flex: 1; }
+.ebe .e-chgtag { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; color: #fff; background: var(--vc); }
+.ebe .e-fld { display: grid; gap: 3px; font-size: var(--t-sm); color: var(--ink2); }
+.ebe .e-fld .e-lb { display: flex; gap: 6px; align-items: center; }
+.ebe .e-fld .e-lb i { width: 6px; height: 6px; border-radius: 50%; background: var(--vc); }
+.ebe .e-fld.e-own .input { box-shadow: 0 0 0 1px var(--vc); }
+.ebe .e-fld textarea { resize: vertical; min-height: 64px; }
+.ebe .e-picks { display: flex; gap: 6px; flex-wrap: wrap; }
+.ebe .e-pick { display: inline-flex; gap: 6px; align-items: center; border: 0; box-shadow: var(--ring2); background: var(--n0); border-radius: 999px; padding: 4px 10px; color: var(--ink2); font-size: var(--t-sm); cursor: pointer; }
+.ebe .e-pick.e-on { background: var(--n900); color: var(--n0); box-shadow: none; }
+.ebe .e-pick b { font-weight: 700; }
+.ebe .e-proofline { font-size: var(--t-sm); color: var(--dim); }
+.ebe .e-prev { position: sticky; top: 12px; display: grid; gap: 8px; }
+.ebe .e-prev .e-ph { display: flex; gap: 8px; align-items: center; font-size: var(--t-sm); color: var(--dim); }
+.ebe .e-prev iframe { width: 100%; height: calc(100vh - 150px); min-height: 520px; border: 0; border-radius: 12px; background: #f4f4f7; box-shadow: var(--ring), var(--lift); }
+.ebe .e-warn { font-size: var(--t-sm); color: var(--wn); }
+/* Used by: page versions that hand out this edition, ticked = this edition. */
+.ebe .e-pins { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: var(--t-sm); }
+.ebe .e-pl { color: var(--dim); margin-right: 2px; }
+.ebe .e-pin { display: inline-flex; gap: 6px; align-items: center; padding: 3px 10px 3px 7px; border-radius: 999px; background: var(--n0); box-shadow: var(--ring2); color: var(--ink2); cursor: pointer; white-space: nowrap; }
+.ebe .e-pin.e-on { box-shadow: 0 0 0 1.5px var(--vc); color: var(--ink); }
+.ebe .e-pin.e-ro { cursor: default; padding-left: 10px; }
+.ebe .e-pin input { margin: 0; accent-color: var(--vc); }
+.ebe .e-pin i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.ebe .e-auto { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--n450); background: var(--n50); border-radius: 4px; padding: 1px 4px; }
+/* Popovers (Add edition, Remove …), like the canvas editor's "+ Add version". */
+.ebe .e-popat { position: relative; display: inline-flex; }
+.ebe .e-pop { position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; width: 300px; background: var(--n0); border-radius: 12px; box-shadow: var(--ring), 0 12px 32px rgb(16 16 40 / .16); padding: 12px; display: grid; gap: 9px; font-size: var(--t-sm); color: var(--ink2); text-align: left; white-space: normal; font-weight: 400; cursor: default; }
+.ebe .e-pop.e-right { left: auto; right: 0; }
+.ebe .e-pt { color: var(--ink); font-size: var(--t-md); }
+.ebe .e-pf { display: grid; gap: 3px; }
+.ebe .e-pf .input { width: 100%; }
+.ebe .e-pb { line-height: 1.45; }
+.ebe .e-pa { display: flex; gap: 6px; justify-content: flex-end; }
+@media (max-width: 900px) {
+  .ebe .e-body { grid-template-columns: 1fr; }
+  .ebe .e-prev { position: static; }
+  .ebe .e-prev iframe { height: 72vh; min-height: 420px; }
+}
+@media (max-width: 640px) {
+  /* Tabs wrap so "Add edition" is always on screen. */
+  .ebe .e-tabs { flex-wrap: wrap; }
+  /* Popovers span the row they open from, so they never run off a phone screen. */
+  .ebe .e-popat { position: static; }
+  .ebe .e-tabs, .ebe .e-set, .ebe .e-blk .e-bh { position: relative; }
+  .ebe .e-pop, .ebe .e-pop.e-right { left: 0; right: 0; width: auto; }
+  .ebe .e-ttl { font-size: var(--t-lg); width: 100%; }
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Public address</title>
+<style>
+  :root { color-scheme: light dark; font: 14px/1.45 system-ui, -apple-system, sans-serif; }
+  body { margin: 0; padding: 24px 28px; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .dim { color: #777; }
+  .state { margin: 14px 0 18px; padding: 10px 12px; border-radius: 8px; background: rgba(127,127,127,.1); }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  input { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid rgba(127,127,127,.4); border-radius: 6px; font: inherit; background: transparent; color: inherit; }
+  .row { display: flex; gap: 8px; align-items: center; margin-top: 18px; flex-wrap: wrap; }
+  button { font: inherit; padding: 7px 14px; border-radius: 6px; border: 1px solid rgba(127,127,127,.4); background: transparent; color: inherit; cursor: pointer; }
+  button.primary { background: #2f6fed; border-color: #2f6fed; color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  code { padding: 2px 6px; border-radius: 4px; background: rgba(127,127,127,.15); }
+  #msg { min-height: 20px; margin-top: 12px; }
+</style>
+<h1>Public address</h1>
+<div class="dim" title="Only the website tag, landing pages, their forms and webhooks are reachable at this address. The app itself stays on this computer.">Website tag, landing pages, forms and webhooks only</div>
+
+<div class="state" id="state">…</div>
+
+<label for="host">Address</label>
+<input id="host" placeholder="gtm.yourdomain.com" autocomplete="off" spellcheck="false">
+
+<label for="token">Tunnel token</label>
+<input id="token" type="password" placeholder="Paste the token or the whole install command" autocomplete="off" spellcheck="false"
+  title="Cloudflare › Zero Trust › Networks › Tunnels › your tunnel › Install connector">
+
+<div class="row dim" title="In the tunnel's Public hostname, use this as the service URL">
+  In Cloudflare, point the address at <code id="service">…</code> <button id="copy" type="button">Copy</button>
+</div>
+
+<div class="row">
+  <button class="primary" id="save" type="button">Save address</button>
+  <button id="onoff" type="button">Turn on</button>
+  <button id="install" type="button" hidden>Install cloudflared</button>
+</div>
+<div id="msg"></div>
+
+<script>
+  const call = (cmd, args) => window.__TAURI_INTERNALS__.invoke(cmd, args);
+  const $ = (id) => document.getElementById(id);
+  const say = (t, bad) => { $("msg").textContent = t || ""; $("msg").className = bad ? "bad" : "dim"; };
+  let st = null;
+  function show(s) {
+    st = s;
+    $("service").textContent = s.service;
+    if (document.activeElement !== $("host") && !$("host").value) $("host").value = s.hostname || "";
+    $("token").placeholder = s.hasToken ? "Saved (paste a new one to change it)" : "Paste the token or the whole install command";
+    $("onoff").textContent = s.on ? "Turn off" : "Turn on";
+    $("onoff").disabled = !s.on && !(s.hostname && s.hasToken);
+    $("install").hidden = s.installed;
+    let line, cls = "";
+    if (!s.installed) { line = "cloudflared isn't on this computer"; cls = "bad"; }
+    else if (!s.on) line = s.hostname && s.hasToken ? "Off" : "Off: add the address and the token";
+    else if (s.connected) { line = "Connected: " + s.address; cls = "ok"; }
+    else { line = s.state === "retrying" ? "Not connected" + (s.error ? ": " + s.error : "") : "Connecting…"; cls = s.state === "retrying" ? "bad" : ""; }
+    $("state").textContent = line; $("state").className = "state " + cls;
+  }
+  async function refresh() { try { show(await call("tunnel_status")); } catch (e) { say(String(e), true); } }
+  $("save").onclick = async () => {
+    say("Saving…");
+    try { show(await call("tunnel_save", { hostname: $("host").value, token: $("token").value })); $("token").value = ""; say(st.on ? "Saved. The app restarts." : "Saved"); }
+    catch (e) { say(String(e), true); }
+  };
+  $("onoff").onclick = async () => {
+    try { say(st.on ? "Turning off… the app restarts." : "Turning on… the app restarts."); await call("tunnel_set_on", { on: !st.on }); }
+    catch (e) { say(String(e), true); }
+  };
+  $("install").onclick = async () => {
+    $("install").disabled = true; say("Downloading cloudflared from Cloudflare's GitHub releases…");
+    try { const v = await call("tunnel_install"); say("Installed: " + v); await refresh(); }
+    catch (e) { say(String(e), true); } finally { $("install").disabled = false; }
+  };
+  $("copy").onclick = async () => { try { await navigator.clipboard.writeText(st.service); say("Copied"); } catch { say("Select it and copy", true); } };
+  refresh(); setInterval(refresh, 3000);
+</script>
+</html>

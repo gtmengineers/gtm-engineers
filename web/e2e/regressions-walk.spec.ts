@@ -1,0 +1,1529 @@
+// Regression walks: one test per issue that was fixed once and must not come back.
+// WebKit (the Mac app's web view) and Chromium, against the built server on an empty
+// data folder (e2e/stack.mjs), writing with the fake AI. Visual rows check computed styles and box geometry, never
+// screenshots. Rows whose fix isn't merged yet are test.fixme: switch them on when the fix lands.
+import { test, type Page } from "@playwright/test";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, mkdirSync, renameSync, utimesSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { FAKE_AI, Stack, serverBin } from "./stack.mjs";
+import { expect, openApp, pageProblems, routes, send, skipFirstRun, stubSiteRead, watch, type App } from "./helpers";
+
+const HERE = dirname(new URL(import.meta.url).pathname);
+const ROOT = resolve(HERE, "../..");
+
+let app: App;
+test.beforeAll(async () => {
+  app = await new Stack().start();
+  await skipFirstRun(app);
+  await fetch(`${app.aiBase}/__script`, { method: "POST", body: JSON.stringify({ answers: [
+    // A Continue's run: first, so the stopped question inside its prompt doesn't match below.
+    { match: "Carry on from where you stopped", text: "AC3-CONTINUED: the rest of it." },
+    { match: "AC3 essay", text: Array.from({ length: 80 }, (_, i) => `Line ${i + 1} of the AC3 essay.`).join(" ") },
+    { match: "markdown please", text: "Here is the plan.\n\n| Keyword | SV |\n|---|---|\n| contract software | 1200 |\n| clause library | 300 |\n\n**Most important:** start with the first.\n\n- Week one\n  - Write the brief\n  - Approve it\n- Week two" },
+    { match: "usage notice please", text: "USAGE-ANSWER: here is today." },
+    { match: "board view", text: "CHIP-ANSWER: the board shows ideas, plans and work in progress." },
+    { match: "tracked keywords please", tools: [{ name: "search_data", args: {}, writeMs: 4000, runMs: 1000 }], text: "STEP-ANSWER: you track no keywords yet." },
+    { match: "keyword ideas C8R", tools: [{ name: "search_keyword_research", args: { seed: "contract software" } }], text: "C8R-APPROVE: I can research that." },
+    { match: "SKIPWALK weekly post", tools: [{ name: "plan_goal", args: { goal: "Weekly post", title: "Weekly post SKIPWALK", steps: [{ agent: "linkedin", what: "Write this week's post" }], repeat: { frequency: "weekly", weekday: 4, time: "10:00" } } }], text: "SKIPWALK: the plan is below." },
+    { match: "TOONWALK cartoon series", tools: [{ name: "plan_goal", args: { goal: "A cartoon about a sales rep, Monday, Wednesday and Friday at 8", title: "Pipeline Pals TOONWALK", steps: [{ agent: "creatives", what: "Draw this episode's cartoon", play: "creatives.ads", count: 1 }, { agent: "linkedin", what: "Write its post" }], repeat: { frequency: "weekly", weekdays: [1, 3, 5], times: ["08:00"] } } }], text: "TOONWALK: the plan is below." },
+    { match: "keyword ideas C97", tools: [{ name: "search_keyword_research", args: { seed: "contract software" } }], text: "C97-APPROVE: I can research that." },
+    // a plan, and its step's paid card (the step's hand-off says "Do this step now …" or names SW73).
+    { match: "spend switch plan N073", tools: [{ name: "plan_goal", args: { goal: "Research SW73", title: "SW73 research", limit_usd: 1, steps: [{ agent: "search", what: "Research keywords for SW73" }] } }], text: "N073-PLAN: the plan is below." },
+    { match: "SW73|Do this step now", tools: [{ name: "search_keyword_research", args: { seed: "contract software sw73" } }], text: "N073-STEP: researching keywords." },
+  ], default: "Fake answer {n}." }) });
+});
+test.afterAll(async () => { await app?.stop(); });
+
+/** A Stack of its own, for walks that need a company that hasn't finished first run. */
+async function freshApp(): Promise<App> { return new Stack().start(); }
+
+/** First run the way a person does it (walk.spec's steps): name, AI found, site read (stubbed), CRM "None yet", goal. */
+async function firstRun(page: Page, a: App) {
+  await stubSiteRead(page);
+  await openApp(page, a);
+  await page.getByLabel("Your name").fill("Sam");
+  await page.getByRole("button", { name: "Save my name" }).click();
+  await expect(page.getByText(/I found Claude Code on this Mac/)).toBeVisible({ timeout: 30_000 });
+  await page.getByLabel("Your website").fill("fernway.com");
+  await page.getByRole("button", { name: "Read it" }).click();
+  await expect(page.getByText(/Here's what I learned about/)).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("radio", { name: "None yet" }).click();
+  await page.getByRole("button", { name: "Looks right" }).click();
+  await expect(page.getByText("What matters most this quarter?")).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: /More demos/ }).click();
+  // The Chief's first message, said in the chat, instead of first-job cards.
+  await expect(page.getByText(/here's where I'd start/i)).toBeVisible({ timeout: 30_000 });
+  await page.unroute("**/api/a/frame.readSite"); await page.unroute("**/api/v/frame.siteRead*");
+}
+
+// ------------------------------------------------------------------------------------------------ the chat box
+
+// a blue focus box inside the chat box when typing ("Fix this and fix this too"). Fixed: kit.css:115 and
+// globals.css:748 leave #agent-composer-input out of the focus ring (its caret shows focus).
+test("the chat box shows no focus outline inside the box while typing", async ({ page }) => {
+  await openApp(page, app);
+  const box = page.locator("#agent-composer-input");
+  await box.click();
+  await box.pressSequentially("typing in the box");
+  const s = await box.evaluate((e) => { const c = getComputedStyle(e); return { focused: document.activeElement === e, style: c.outlineStyle, width: parseFloat(c.outlineWidth) || 0, shadow: c.boxShadow }; });
+  expect(s.focused, "the chat box has focus").toBe(true);
+  expect(s.style === "none" || s.width === 0, `outline ${s.style} ${s.width}px`).toBe(true);
+  expect(s.shadow === "none" || !/rgb/.test(s.shadow), `no focus shadow ring: ${s.shadow}`).toBe(true);
+});
+
+// a grey bar under the composer (the Mac web view drew the hidden scrollbar's handle). Fixed: kit.css:127, the
+// WebKit ::-webkit-scrollbar rule for every [scrollbar-width:none] row.
+test("the composer's sideways rows draw no scrollbar (WebKit rule, no scroll handle)", async ({ page }) => {
+  await openApp(page, app);
+  await page.locator("#agent-composer-input").waitFor();
+  await page.setViewportSize({ width: 1100, height: 700 });   // the Mac app's smallest window
+  const rows = await page.evaluate(() => [...document.querySelectorAll('[data-composer] [class*="[scrollbar-width:none]"], [data-composer] [class*="overflow-x-auto"]')].map((el) => {
+    // The row made too narrow for what it holds, so a scrollbar would have to show.
+    const e = el as HTMLElement; const was = e.style.width; e.style.width = "60px";
+    const bar = e.offsetHeight - e.clientHeight - (parseFloat(getComputedStyle(e).borderTopWidth) || 0) - (parseFloat(getComputedStyle(e).borderBottomWidth) || 0);
+    const pseudo = getComputedStyle(e, "::-webkit-scrollbar").display;
+    e.style.width = was;
+    return { cls: String(e.className).slice(0, 80), bar, pseudo, overflows: e.scrollWidth > 60 };
+  }));
+  expect(rows.length, "the composer has sideways rows").toBeGreaterThan(0);
+  for (const r of rows) {
+    expect(r.bar, `scrollbar height under ${r.cls}`).toBeLessThanOrEqual(0);
+    expect(r.pseudo, `::-webkit-scrollbar display under ${r.cls}`).toBe("none");
+  }
+});
+
+// chat answers showed raw `**`, table pipes and dashes. Fixed: kit/markdown.tsx renders them.
+test("an answer with a table, bold and a nested list renders as table, strong and lists", async ({ page }) => {
+  await openApp(page, app);
+  await send(page, "Markdown please, with a table");
+  const answer = page.getByText("Most important:", { exact: false }).last();
+  await expect(answer).toBeVisible({ timeout: 60_000 });
+  const thread = page.getByRole("log", { name: "Conversation" });
+  await expect(thread.locator("table th", { hasText: "Keyword" })).toBeVisible();
+  await expect(thread.locator("table td", { hasText: "contract software" })).toBeVisible();
+  await expect(thread.locator("strong", { hasText: "Most important:" })).toBeVisible();
+  await expect(thread.locator("ul ul li", { hasText: "Write the brief" })).toBeVisible();
+  const text = await thread.innerText();
+  expect(text, "no literal ** in the answer").not.toContain("**");
+  expect(text, "no table pipes").not.toMatch(/\|\s*Keyword\s*\||\|---/);
+});
+
+// the "Open Search tools" chip showed under "Thinking" before the answer. Fixed: chat.tsx holds it back until
+// the answer is there. a real company's typed question goes to the AI with no screen chip at all (only
+// the demo offers one), so the test failed waiting for a chip that is no longer made; it now checks that nothing
+// "Open …" shows under Thinking and the answer comes, with no chip after it either.
+test("the routed 'Open …' chip waits for the answer, never under Thinking", async ({ page }) => {
+  await openApp(page, app);
+  await app.fault("slow", 1, 8_000);
+  await send(page, "What can I do with the board view?");
+  const chip = page.getByRole("log", { name: "Conversation" }).getByRole("button", { name: /^Open\b/ });
+  const thinking = page.getByText(/^(Thinking|Still working on it|Working: .*)$/);
+  await expect(thinking.first()).toBeVisible({ timeout: 30_000 });
+  // While the answer is still coming: no chip.
+  for (let i = 0; i < 10 && (await thinking.count()); i++) {
+    expect(await chip.count(), "an Open … chip under Thinking").toBe(0);
+    await page.waitForTimeout(500);
+  }
+  await expect(page.getByText(/CHIP-ANSWER/)).toBeVisible({ timeout: 60_000 });
+  await page.waitForTimeout(1000);
+  expect(await chip.count(), "a typed question gets the answer, no screen chip").toBe(0);
+});
+
+// item 6: Claude Code said "Third-party apps now draw from your extra usage" and the app said
+// nothing. The answer still comes, with a plain card under it: their own Claude account, what it means, their Claude
+// usage page and how to carry on. It stays after a reload. A plan limit shows the same card in its limit words.
+test("064 Claude's extra-usage message shows a plain card under the answer", async ({ page }) => {
+  await openApp(page, app);
+  await app.fault("extra_usage", 1);
+  await send(page, "usage notice please");
+  const log = page.getByRole("log", { name: "Conversation" });
+  await expect(log.getByText(/USAGE-ANSWER/)).toBeVisible({ timeout: 60_000 });
+  const card = log.getByRole("group", { name: "Your Claude account" });
+  await expect(card).toBeVisible({ timeout: 10_000 });
+  await expect(card.getByText("Claude is using your extra usage")).toBeVisible();
+  await expect(card.getByText(/your own Claude account/)).toBeVisible();
+  await expect(card.getByRole("link", { name: "See your Claude usage" })).toHaveAttribute("href", "https://claude.ai/settings/usage");
+  await expect(card.getByRole("button", { name: "Switch to another AI" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("log", { name: "Conversation" }).getByRole("group", { name: "Your Claude account" }), "the card stays after a reload").toBeVisible({ timeout: 30_000 });
+  // The plan's limit: the same card, in its limit words.
+  await app.fault("limit", 1);
+  await send(page, "What needs me today after the limit?");
+  await expect(page.getByRole("log", { name: "Conversation" }).getByText("Your Claude plan's limit is reached")).toBeVisible({ timeout: 60_000 });
+  // Another AI answered instead: the card says so and never tells the person to wait.
+  await expect(page.getByRole("log", { name: "Conversation" }).getByText("Codex answered instead, so you can keep going.", { exact: false })).toBeVisible();
+  await expect(page.getByRole("log", { name: "Conversation" }).getByText(/To carry on: wait for it to reset/)).toHaveCount(0);
+  await app.fault("none");
+});
+
+// an answer that starts with a tool showed nothing (or "Working: search_data", the
+// tool's own name) until the model had written the whole call. The step shows in plain words within 2 s of sending, as
+// a line above the answer, and stays there when the answer comes.
+test("Steps an answer that starts with a tool shows its step in plain words at once, above the answer", async ({ page }) => {
+  await openApp(page, app);
+  const log = page.getByRole("log", { name: "Conversation" });
+  const t0 = Date.now();
+  await send(page, "My tracked keywords please");
+  const step = log.getByText("Searching your tracked keywords…");
+  await expect(step, "the step within about 2 s").toBeVisible({ timeout: 2_500 });
+  expect(Date.now() - t0).toBeLessThan(3_000);
+  await expect(log.getByText(/search_data|search data/i), "never the tool's own name").toHaveCount(0);
+  const answer = log.getByText(/STEP-ANSWER/);
+  await expect(answer).toBeVisible({ timeout: 30_000 });
+  await expect(step, "the step stays above the answer").toBeVisible();
+  const [s, a] = [await step.boundingBox(), await answer.boundingBox()];
+  expect(s && a && s.y < a.y, "step line above the answer").toBe(true);
+});
+
+// ------------------------------------------------------------------------------------------------ settings
+
+// opening Settings from a link (?settings=) made the whole page unclickable after closing it.
+test("Settings opened from ?settings= closes and leaves the page clickable", async ({ page }) => {
+  await openApp(page, app);
+  await page.goto(`${app.base}/agent?settings=notifications`);
+  const dlg = page.getByRole("dialog", { name: "Settings" });
+  await expect(dlg).toBeVisible({ timeout: 20_000 });
+  // The dialog itself takes clicks: another section opens.
+  await dlg.getByRole("button", { name: "Account" }).click({ timeout: 5_000 });
+  await expect(dlg.locator('[aria-current="page"]')).toHaveText(/Account/);
+  await page.keyboard.press("Escape");
+  await expect(dlg).toBeHidden();
+  // Nothing invisible left over the page: the chat box takes a click and typing.
+  const box = page.locator("#agent-composer-input");
+  const hit = await box.evaluate((e) => { const r = e.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return top === e || e.contains(top); });
+  expect(hit, "the chat box is the element under the pointer").toBe(true);
+  await box.click({ timeout: 5_000 });
+  await box.pressSequentially("still clickable");
+  await expect(box).toHaveValue(/still clickable/);
+  // And it opens again from the link.
+  await page.goto(`${app.base}/agent?settings=notifications`);
+  await expect(dlg).toBeVisible({ timeout: 20_000 });
+});
+
+// Settings › Connections was messy: a raw key form open, an empty box, the first row cut off under the header.
+test("Settings › Connections with no keys: no open key form, no empty box, first row below the header", async ({ page }) => {
+  await openApp(page, app);
+  await page.goto(`${app.base}/agent?settings=connections`);
+  const dlg = page.getByRole("dialog", { name: "Settings" });
+  await expect(dlg.getByText("HubSpot")).toBeVisible({ timeout: 20_000 });
+  // No key field open until "Add a key" is clicked.
+  expect(await dlg.locator('input[type="password"], input[placeholder*="key" i], textarea[placeholder*="key" i]').count(), "an open key form").toBe(0);
+  // The first tool row sits fully below the panel's header line ("0 of 7 on") and inside the visible panel.
+  const head = await dlg.getByText(/^\d+ of \d+ on$/).boundingBox();
+  const first = await dlg.getByText("HubSpot", { exact: true }).first().boundingBox();
+  const panel = await dlg.boundingBox();
+  expect(head, "the header line").not.toBeNull();
+  expect(first, "the first row").not.toBeNull();
+  expect(first!.y, `first row top ${first!.y} under the header bottom ${head!.y + head!.height}`).toBeGreaterThanOrEqual(head!.y + head!.height);
+  expect(first!.y + first!.height, "the first row is inside the panel").toBeLessThanOrEqual(panel!.y + panel!.height);
+  // No empty box: every bordered card in the panel has some text.
+  const empty = await dlg.evaluate((d) => [...d.querySelectorAll("div")].filter((e) => { const c = getComputedStyle(e); const r = e.getBoundingClientRect(); return r.height > 24 && r.width > 120 && parseFloat(c.borderTopWidth) > 0 && !(e.textContent ?? "").trim() && !e.querySelector("img,svg,input,button"); }).length);
+  expect(empty, "empty bordered boxes").toBe(0);
+});
+
+// (partly) two connection lists remain: what Chief reads (its connections tool) and what Settings › Connections
+// shows. One list: every tool the Chief's connections read names is in Settings › Connections.
+test("Settings › Connections lists every tool the Chief's connections read names", async ({ page }) => {
+  test.fixme(true, "partly: two connection lists remain");
+  const chat = crypto.randomUUID();
+  await app.action("chief.ask", { agent: "chief", ask: "Which tools are connected, list check", via: "server", chatId: chat, history: [], clientKey: crypto.randomUUID() });
+  let result = "";
+  for (let i = 0; i < 120 && !result; i++) {
+    const c = (await app.aiCalls()).find((x: { ask?: string; tools?: { name: string; result: string }[] }) => /list check/.test(x.ask ?? "") && x.tools?.length);
+    result = c?.tools?.find((t: { name: string }) => t.name === "connections")?.result ?? "";
+    if (!result) await page.waitForTimeout(500);
+  }
+  expect(result, "the Chief's connections tool answered").not.toBe("");
+  // Tool names the Chief can name: every "name"/"tool" string in its result.
+  const names = [...new Set([...result.matchAll(/"(?:name|tool|label)"\s*:\s*"([^"]{2,40})"/g)].map((m) => m[1]!))].filter((n) => !/^(connected|not connected|on|off)$/i.test(n));
+  expect(names.length, "tools in the Chief's list").toBeGreaterThan(0);
+  await openApp(page, app);
+  await page.goto(`${app.base}/agent?settings=connections`);
+  const dlg = page.getByRole("dialog", { name: "Settings" });
+  await expect(dlg.getByText("HubSpot")).toBeVisible({ timeout: 20_000 });
+  const shown = await dlg.innerText();
+  const missing = names.filter((n) => !shown.toLowerCase().includes(n.toLowerCase()));
+  expect(missing, "tools the Chief names that Settings › Connections doesn't list").toEqual([]);
+});
+
+// Help, the 24/7 line, the after-sleep line and the Book a call rows open the booking calendar
+// inside the app in one click, on every agent; the support email is one line on it; no browser window, no menu.
+const calendar = (page: Page) => page.getByRole("dialog", { name: "Book a call" }).locator('iframe[src*="cal.com"], iframe[src*="gtmengineers.si/book"]');
+test("one click on Help, Make your agents work 24/7 or Keep them running opens the booking calendar in the app", async ({ page }) => {
+  const made = await app.action("frame.addCustomAgent", { name: "Help Check", face: { shape: "linkedin", tone: "linkedin" }, does: ["Writes LinkedIn posts"], tools: [] });
+  expect(made.status, JSON.stringify(made.body)).toBe(200);
+  const custom = (made.body.id ?? made.body.result?.id) as string;
+  const popups: string[] = [];
+  page.on("popup", (p) => popups.push(p.url()));
+  // The desktop app, after a sleep: the sidebar's 24/7 line and Work's after-sleep line show.
+  const to = new Date().toISOString(); const from = new Date(Date.now() - 3 * 3600_000).toISOString();
+  await page.route("**/api/desktop/asleep", (r) => r.fulfill({ json: { desktop: true, from, to } }));
+  await openApp(page, app);
+  for (const path of ["/agent", "/agent/abm", "/agent/outbound", "/agent/linkedin", "/agent/search", `/agent/${custom}`]) {
+    await page.goto(`${app.base}${path}`);
+    const help = page.getByRole("button", { name: "Help", exact: true });
+    await expect(help, `${path}: Help in the sidebar`).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole("button", { name: "Support", exact: true }), `${path}: no Support`).toHaveCount(0);
+    await help.click();
+    await expect(calendar(page), `${path}: Help opens the calendar`).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByRole("dialog", { name: "Book a call" }).getByRole("link", { name: "Or email hello@gtmengineers.si" })).toBeVisible();
+    await expect(page.getByText("Ask Chief how to do something")).toHaveCount(0);
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog", { name: "Book a call" })).toHaveCount(0);
+  }
+  await page.goto(`${app.base}/agent`);
+  await page.getByRole("button", { name: "Make your agents work 24/7" }).click({ timeout: 30_000 });
+  await expect(calendar(page), "24/7 opens the calendar in one click").toBeVisible({ timeout: 10_000 });
+  await page.keyboard.press("Escape");
+  await page.goto(`${app.base}/agent?open=work`);
+  await page.getByRole("button", { name: "Keep them running 24/7" }).click({ timeout: 30_000 });
+  await expect(calendar(page), "the after-sleep line opens the calendar in one click").toBeVisible({ timeout: 10_000 });
+  expect(popups, "no browser window opened").toEqual([]);
+});
+
+// the "Set up email finding" card pointed to ABM › Data providers; it opens Settings › Where data comes from.
+// The server's card (crates/areas/src/b/suggest.rs) is checked by areas/tests/suggest.rs; this is the click.
+test("the 'Set up email finding' card opens Settings › Where data comes from", async ({ page }) => {
+  const card = { id: "00000000-0000-4000-8000-000000000183", agent: "abm", kind: "abm.emailSetup", subject: "account:brightline.com", status: "open",
+    title: "Set up email finding to reach 2 people at Brightline Health.", why: "2 people at Brightline Health have no email. Email finding isn't set up yet.",
+    source: "from your buying groups", action: { label: "Set up email finding", open: { agent: "chief", params: { settings: "providers" } }, done: "Opened Settings" },
+    paid: null, urgent: false, evidence: [], created_at: new Date().toISOString() };
+  await page.route("**/api/v/chief.suggestions*", (r) => r.fulfill({ json: { version: 1, summary: { items: [card], open_count: 1, checked_at: new Date().toISOString() }, rows: [card], nextCursor: null, updatedAt: new Date().toISOString() } }));
+  await page.route("**/api/a/chief.suggestionDone", (r) => r.fulfill({ json: { ok: true, said: "Opened Settings" } }));
+  // "For today" lives on the Chief's Dashboard, never in a chat.
+  await openApp(page, app);
+  await page.goto(`${app.base}/agent/chief?view=dashboard`);
+  await page.getByRole("button", { name: "Set up email finding" }).first().click({ timeout: 30_000 });
+  const dlg = page.getByRole("dialog", { name: "Settings" });
+  await expect(dlg).toBeVisible({ timeout: 20_000 });
+  await expect(dlg.locator('[aria-current="page"]')).toHaveText(/Where data comes from/);
+});
+
+// "Morning, Alex. Nothing needs you today" and the For today / morning brief card
+// were added into the middle of a conversation, even at 7 PM. A chat never shows the brief or For today; a reopened
+// chat shows no opening at all below its messages; a new chat's one line follows the clock.
+test("Brief out of the chat: no For today or brief in a chat, no opening mid-conversation, the greeting follows the clock", async ({ page }) => {
+  const card = { id: "00000000-0000-4000-8000-000000000525", agent: "search", kind: "search.x", subject: "x", status: "open", title: "BRIEF-CARD title", why: "w",
+    source: "s", action: { label: "BRIEF-CARD go", open: { agent: "chief" }, done: "ok" }, paid: null, urgent: false, evidence: [], created_at: new Date().toISOString() };
+  await page.route("**/api/v/chief.suggestions*", (r) => r.fulfill({ json: { version: 1, summary: { items: [card], open_count: 1, checked_at: new Date().toISOString(), brief: { id: "b1", day: "2026-12-25", made_at: new Date().toISOString(), title: "BRIEF-TEXT your morning brief", happened: ["BRIEF-TEXT happened"], needs: [], open: 1, today: [] }, brief_at: new Date().toISOString() }, rows: [card], nextCursor: null, updatedAt: new Date().toISOString() } }));
+  await page.route("**/api/v/chief.brief*", (r) => r.fulfill({ json: { version: 1, summary: { text: "Morning, Sam. BRIEF-TEXT nothing needs you today." }, rows: [], nextCursor: null, updatedAt: new Date().toISOString() } }));
+  await page.route("**/api/v/frame.work*", async (r) => { const res = await r.fetch(); const b = await res.json().catch(() => null); if (b?.summary && typeof b.summary === "object") b.summary.done = Math.max(1, Number(b.summary.done) || 0); await r.fulfill({ response: res, json: b }); });
+  // 7 PM in the browser.
+  await page.clock.setFixedTime(new Date(2026, 11, 25, 19, 0, 0));
+  await openApp(page, app);
+  await page.goto(`${app.base}/agent`);
+  const log = page.getByRole("log", { name: "Conversation" });
+  await expect(log).toBeVisible({ timeout: 30_000 });
+  await page.waitForTimeout(2000);
+  for (const x of ["BRIEF-TEXT", "BRIEF-CARD", "For today", "Nothing needs you", "Morning,"]) await expect(log.getByText(x), `no "${x}" in the chat`).toHaveCount(0);
+  await expect(log.getByText(/^Evening/).first(), "7 PM says Evening").toBeVisible();
+  await send(page, "Brief check question one");
+  await expect(page.getByText(/Fake answer \d+/).last()).toBeVisible({ timeout: 60_000 });
+  await page.reload();
+  await expect(log.getByText("Brief check question one")).toBeVisible({ timeout: 30_000 });
+  await page.waitForTimeout(2000);
+  // The new chat's line stays where it was, at the top; nothing is added below the conversation.
+  const after = (await log.innerText()).split("Brief check question one")[1] ?? "";
+  expect(after, "no opening added below the conversation").not.toMatch(/Evening|Morning|Afternoon|needs? you/);
+  expect(await log.getByText(/^(Evening|Morning|Afternoon)/).count(), "the opening once").toBeLessThanOrEqual(1);
+  for (const x of ["BRIEF-TEXT", "BRIEF-CARD", "For today"]) await expect(log.getByText(x)).toHaveCount(0);
+  // The brief and For today are on the Dashboard.
+  await page.goto(`${app.base}/agent/chief?view=dashboard`);
+  await expect(page.getByText("BRIEF-CARD title").first(), "For today on the Dashboard").toBeVisible({ timeout: 30_000 });
+  // No suggestion chips above any chat box.
+  for (const path of ["/agent", "/agent/search", "/agent/abm", "/agent/outbound", "/agent/linkedin", "/agent/pr", "/agent/creatives"]) {
+    await page.goto(app.base + path);
+    await page.locator("#agent-composer-input, [data-composer]").first().waitFor({ timeout: 30_000 });
+    await page.waitForTimeout(800);
+    await expect(page.locator("[data-suggestions]"), `${path}: no suggestion chips`).toHaveCount(0);
+    await expect(page.getByLabel("Suggested next steps"), `${path}: no suggestion chips`).toHaveCount(0);
+  }
+});
+
+// a custom agent promised "I'll do that" and nothing ran. Live: what you ask goes to the Chief's chat, which
+// answers on your own AI (custom-app.tsx:30).
+// (found while writing this test): the server names custom agents "ca-…" (setup.rs frame.addCustomAgent) but
+// /agent/<id> opened only "x-…" ids, so a live custom agent said "No agent called that"; any id now opens the agent.
+test("a custom agent's ask lands in the Chief's chat and reaches the AI", async ({ page }) => {
+  const made = await app.action("frame.addCustomAgent", { name: "Post Helper", face: { shape: "linkedin", tone: "linkedin" }, does: ["Writes LinkedIn posts"], tools: [] });
+  expect(made.status, JSON.stringify(made.body)).toBe(200);
+  const id = (made.body.id ?? made.body.result?.id) as string;
+  await openApp(page, app);
+  await page.goto(`${app.base}/agent/${id}`);
+  const box = page.getByRole("textbox", { name: "Message" });
+  await box.fill("Draft a post about contract review ");
+  await box.press("Enter");
+  await expect(page, "the ask moved to the Chief's chat").toHaveURL(/\/agent(\/chief)?(\?|$)/, { timeout: 20_000 });
+  await expect(page.getByText(/I'll do that with/)).toHaveCount(0);
+  let reached = false;
+  for (let i = 0; i < 120 && !reached; i++) { reached = (await app.aiCalls()).some((c: { ask?: string }) => /contract review /.test(c.ask ?? "")); if (!reached) await page.waitForTimeout(500); }
+  expect(reached, "the ask reached the AI").toBe(true);
+  await expect(page.getByRole("log", { name: "Conversation" }).getByText(/contract review /).first()).toBeVisible({ timeout: 30_000 });
+});
+
+// ------------------------------------------------------------------------------------------------ the desktop start page
+
+// the error page was squashed under the window buttons (the Mac window's traffic lights sit in the top 28 px of
+// the first 80 px). The recover screen (desktop/dist start page + start.js, recover.rs's screens) clears them.
+test("the desktop recover screen's title and buttons sit below the window buttons", async ({ page }) => {
+  await page.setViewportSize({ width: 1100, height: 700 });   // the Mac app's smallest window (main.rs min_inner_size)
+  await page.goto("file://" + join(ROOT, "desktop/dist/index.html"));
+  await page.evaluate(() => (window as unknown as { gtmShow: (s: unknown) => void }).gtmShow({
+    kind: "keys-missing", title: "Your saved sign-ins need reconnecting",
+    text: "GTM Engineers couldn't find the keys that open your data on this computer. This happens after moving to a new computer or resetting the keychain. Your data is still here and nothing was changed.\n\nRestore a backup to get everything back (you'll need its backup code). Or keep your data and reconnect: your companies, chats and work stay; connected accounts and pasted API keys need connecting again.",
+    actions: [{ action: "restore", label: "Restore a backup…" }, { action: "reconnect", label: "Keep my data and reconnect" }, { action: "restart", label: "Try again" }],
+    detail: Array.from({ length: 30 }, (_, i) => `line ${i + 1}: keychain said no`).join("\n"),
+  }));
+  const h1 = await page.locator("h1").boundingBox();
+  expect(h1, "the title").not.toBeNull();
+  expect(h1!.y, "the title's top is below the window buttons").toBeGreaterThanOrEqual(28);
+  // Nothing readable or clickable inside the traffic-light corner.
+  const inCorner = await page.evaluate(() => [...document.querySelectorAll("h1, p, button, input, summary")].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.height && r.top < 28 && r.left < 80; }).map((e) => e.textContent?.slice(0, 40)));
+  expect(inCorner, "elements under the window buttons").toEqual([]);
+  // And all of it fits in the window: the last button isn't pushed off the bottom.
+  const last = await page.locator(".problem .buttons button").last().boundingBox();
+  expect(last!.y + last!.height).toBeLessThanOrEqual(700);
+});
+
+// ------------------------------------------------------------------------------------------------ the walks' own server
+
+// (partly) walks silently ran a stale release server. stack.mjs must not pick a server binary older than the
+// source tree, and the app must say which build it is (a build id that matches HEAD).
+test("the walk refuses a server binary older than the source tree, and the app shows its build id", async () => {
+  test.fixme(true, "partly: web/e2e/stack.mjs still prefers release over debug unless GTM_SERVER_BIN");
+  const t = mkdtempSync(join(tmpdir(), "gtm-r7-"));
+  for (const p of ["release", "debug"]) { mkdirSync(join(t, p)); writeFileSync(join(t, p, "gtm-server"), "#!/bin/sh\n"); }
+  const old = new Date("2020-01-01T00:00:00Z");
+  utimesSync(join(t, "release", "gtm-server"), old, old);   // a release build from long before today's sources
+  const saved = { bin: process.env.GTM_SERVER_BIN, target: process.env.CARGO_TARGET_DIR };
+  delete process.env.GTM_SERVER_BIN; process.env.CARGO_TARGET_DIR = t;
+  let picked = ""; let refused = false;
+  try { picked = serverBin(); } catch { refused = true; } finally {
+    if (saved.bin === undefined) delete process.env.GTM_SERVER_BIN; else process.env.GTM_SERVER_BIN = saved.bin;
+    if (saved.target === undefined) delete process.env.CARGO_TARGET_DIR; else process.env.CARGO_TARGET_DIR = saved.target;
+  }
+  expect(refused || picked === join(t, "debug", "gtm-server"), `picked the stale ${picked}`).toBe(true);
+  const head = execFileSync("git", ["rev-parse", "--short", "HEAD"], { cwd: ROOT, encoding: "utf8" }).trim();
+  const health = await (await fetch(`${app.base}/api/health`)).text();
+  expect(health, "the app's build id").toContain(head);
+});
+
+// ------------------------------------------------------------------------------------------------ demo pages
+
+// demo pages (Fernway, "Sarah", a made-up shared report) were reachable on a real company. Every route on a real
+// company ("My company") must be free of the demo's names.
+test("no route shows the demo company's names on a real company", async ({ page, context }) => {
+  test.setTimeout(30 * 60_000);
+  await openApp(page, app);
+  const all = routes(), bad: string[] = [];
+  const DEMO = /\b(Fernway|Brightwell|Sarah)\b/;
+  let next = 0;
+  const tab = async () => {
+    for (let i = next++; i < all.length; i = next++) {
+      const path = all[i]!;
+      const p = await context.newPage();
+      try {
+        await p.goto(app.base + path, { waitUntil: "domcontentloaded", timeout: 30_000 });
+        await pageProblems(p);
+        const text = await p.evaluate(() => document.body?.innerText ?? "");
+        const m = DEMO.exec(text);
+        if (m) bad.push(`${path}: "${text.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, " ")}"`);
+      } catch (e) { /* a page that doesn't open is the route walk's to report */ void e; }
+      await p.close();
+    }
+  };
+  await Promise.all([tab(), tab(), tab(), tab()]);
+  expect(bad, "routes showing demo names on a real company").toEqual([]);
+});
+
+// ------------------------------------------------------------------------------------------------ first run
+
+test.describe("first run on a fresh company", () => {
+  test.describe.configure({ mode: "serial" });
+  let fresh: App;
+  test.beforeAll(async () => { fresh = await freshApp(); });
+  test.afterAll(async () => { await fresh?.stop(); });
+
+  // no AI on the Mac: lead them to download and sign in to Claude / ChatGPT, never a key field; once installed,
+  // "I found Claude Code" without a reload.
+  test("no AI on the Mac: Download Claude / ChatGPT, no key field; installed → found without a reload", async ({ page }) => {
+    const shims = ["claude", "codex"].map((n) => join(fresh.fakeBin, n));
+    for (const f of shims) renameSync(f, `${f}.off`);   // the fake Claude Code and Codex aren't installed
+    try {
+      await openApp(page, fresh);
+      await page.getByLabel("Your name").fill("Sam");
+      await page.getByRole("button", { name: "Save my name" }).click();
+      await expect(page.getByRole("button", { name: "Download Claude" })).toBeVisible({ timeout: 30_000 });
+      await expect(page.getByRole("button", { name: "Download ChatGPT" })).toBeVisible();
+      expect(await page.locator('input[type="password"], input[placeholder*="key" i], input[aria-label*="key" i]').count(), "a key field").toBe(0);
+      await expect(page.getByText(/API key|paste/i)).toHaveCount(0);
+    } finally {
+      for (const f of shims) renameSync(`${f}.off`, f);
+    }
+    await page.getByRole("button", { name: "Check again" }).click();
+    await expect(page.getByText(/I found Claude Code on this Mac/)).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByLabel("Your website")).toBeVisible();
+  });
+});
+
+test.describe("first run, Settings › Your AI already set", () => {
+  test.describe.configure({ mode: "serial" });
+  let fresh: App;
+  test.beforeAll(async () => { fresh = await freshApp(); });
+  test.afterAll(async () => { await fresh?.stop(); });
+
+  // first run asked for the AI again after it was added in Settings › Your AI (it looked in the wrong place).
+  // In a browser (no Mac app) the AI is what /api/ai says: here a saved API key.
+  test("a key saved in Settings › Your AI: first run doesn't ask for an AI", async ({ page }) => {
+    await page.route("**/api/ai", async (r) => {
+      if (r.request().method() !== "GET") return r.continue();
+      const row = (p: string) => ({ provider: p, status: "disconnected", account: null, plan: null, login_url: null, login_code: null, last_error: null, connected_at: null, last_ok_at: null });
+      await r.fulfill({ json: { ready: true, claude: row("claude"), chatgpt: row("chatgpt"), prefer: "claude", writer: "key", waiting: false, key: { provider: "anthropic", last4: "AbCd", last_error: null, added_at: new Date().toISOString() } } });
+    });
+    await page.goto(`${fresh.base}/auth/pair#code=${fresh.pairCode}`);
+    await page.waitForURL((u) => !u.pathname.startsWith("/auth/"), { timeout: 30_000 });
+    await page.getByLabel("Your name").fill("Sam");
+    await page.getByRole("button", { name: "Save my name" }).click();
+    await expect(page.getByLabel("Your website"), "first run goes straight to the website").toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole("button", { name: "Set up your AI" })).toHaveCount(0);
+    await expect(page.getByText(/can't find one here yet/)).toHaveCount(0);
+  });
+});
+
+test.describe("after first run", () => {
+  test.describe.configure({ mode: "serial" });
+  let fresh: App;
+  test.beforeAll(async () => { fresh = await freshApp(); });
+  test.afterAll(async () => { await fresh?.stop(); });
+
+  // (partly) the "You're set" screen greeted with "A few quick questions"; "Write an article" showed twice.
+  // : the first run ends with the Chief's first message in the chat, never cards: one start drawn
+  // from the site read with its reason, the tools that matter linked to Settings › Connections (no tools connected
+  // yet), Composio and treg named, no cartoons, and it stays after a reload.
+  test("064 the end of first run: the Chief's first message, one start with its reason, connections, no cards", async ({ page }) => {
+    await firstRun(page, fresh);
+    const log = page.getByRole("log", { name: "Conversation" });
+    const text = await page.locator("main").innerText();
+    expect(text).not.toMatch(/A few quick questions/i);
+    expect(text).not.toMatch(/Start something|Nothing goes out without your OK/);
+    expect(await log.getByRole("button", { name: /^(Start|Run)\b/ }).count(), "first-job cards").toBe(0);
+    // From the site read (buyers "Heads of legal") and the goal picked ("More demos").
+    await expect(log.getByText(/so here's where I'd start: a week of LinkedIn posts for Heads of legal/)).toBeVisible();
+    await expect(log.getByText(/Heads of legal are who your site speaks to/)).toBeVisible();
+    await expect(log.getByText(/Your tools connect through Composio/)).toBeVisible();
+    await expect(log.getByText(/data comes from treg/)).toBeVisible();
+    expect(text.toLowerCase()).not.toContain("cartoon");
+    expect((text.match(/here's where I'd start/gi) ?? []).length, "said once").toBe(1);
+    // Its tools link to Settings › Connections.
+    await log.getByRole("link", { name: "LinkedIn" }).first().click();
+    await expect(page.getByRole("dialog")).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByRole("dialog").getByText(/Connections/).first()).toBeVisible();
+    await page.keyboard.press("Escape");
+    // Kept in the chat: a reload shows it again.
+    await page.reload();
+    await expect(page.getByText(/Here's where I'd start: a week of LinkedIn posts|so here's where I'd start/).first()).toBeVisible({ timeout: 30_000 });
+  });
+
+  // Open item 5b: "Add a company" in the company menu makes a second company, switches to it, and the Chief's first
+  // run sets it up (the person's name is known, so it goes straight to the AI and the website).
+  test("064 Add a company: a second company opens with its own first run", async ({ page }) => {
+    await openApp(page, fresh);
+    await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+    await page.getByRole("button", { name: /Fernway/ }).last().click();
+    await page.getByRole("dialog", { name: "Company" }).getByRole("button", { name: "Add a company" }).click();
+    await page.waitForURL(/\/agent(\?|$)/, { timeout: 30_000 });
+    await expect(page.getByLabel("Your website")).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/I found Claude Code on this Mac/)).toBeVisible();
+    // Both companies are in the menu now; switching back works.
+    await page.getByRole("button", { name: /New company/ }).last().click();
+    await expect(page.getByRole("dialog", { name: "Company" }).getByRole("button", { name: /Fernway/ })).toBeVisible();
+  });
+
+  // Search couldn't be opened after set-up: the last save was lost and Search bounced home.
+  test("after first run, Search opens and stays open", async ({ page }) => {
+    await openApp(page, fresh);
+    await page.getByRole("link", { name: "Search & AI answers" }).click();
+    await expect(page).toHaveURL(/\/agent\/search(\?|$)/, { timeout: 20_000 });
+    await page.waitForTimeout(4_000);
+    expect(new URL(page.url()).pathname, "still on Search after 4 s").toBe("/agent/search");
+    await expect(page.getByRole("heading", { level: 1, name: /Search/ })).toBeVisible();
+    await page.reload();
+    await page.waitForTimeout(3_000);
+    expect(new URL(page.url()).pathname, "still on Search after a reload").toBe("/agent/search");
+  });
+});
+
+// ------------------------------------------------------------------------------------------------ chat identity
+
+/** Every chief.ask the page sends: its chat id and words. */
+function asksSent(page: Page): { chatId: string; ask: string }[] {
+  const seen: { chatId: string; ask: string }[] = [];
+  page.on("request", (r) => { if (r.method() === "POST" && r.url().includes("/api/a/chief.ask")) { try { const b = JSON.parse(r.postData() ?? "{}"); seen.push({ chatId: b.chatId, ask: b.ask }); } catch { /* not JSON */ } } });
+  return seen;
+}
+
+// ABM, Outbound and the media agents made a new chat on every visit and kept their messages only
+// on screen, so leaving and coming back showed an empty chat (the answer's Stop gone, follow-ups without context).
+// Now each keeps its chat per company and person and loads its messages from the server.
+test("C5-6 ask, leave, come back: the same chat shows, with its answer's Stop, and follow-ups stay in it", async ({ page }) => {
+  test.setTimeout(6 * 60_000);
+  const errors = watch(page);
+  const sent = asksSent(page);
+  await openApp(page, app);
+  for (const path of ["/agent/abm", "/agent/outbound", "/agent/linkedin"]) {
+    const tag = path.split("/").pop()!;
+    await page.goto(app.base + path);
+    await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+    await page.waitForTimeout(1500);
+    const first = `Which accounts matter most C5 ${tag}`;
+    await send(page, first);
+    await expect(page.getByText(/Fake answer \d+/).last(), `${path}: answered`).toBeVisible({ timeout: 60_000 });
+    // A slow answer still going when we leave.
+    await app.fault("slow", 1, 25_000);
+    const slow = `A long answer C5 ${tag}`;
+    await send(page, slow);
+    await expect(page.getByRole("button", { name: "Stop", exact: true }), `${path}: Stop while it runs`).toBeVisible({ timeout: 30_000 });
+    await page.goto(app.base + "/agent");
+    await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+    await page.goto(app.base + path);
+    await expect(page.getByText(first, { exact: true }).first(), `${path}: the first question after coming back`).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(slow, { exact: true }).first(), `${path}: the running one after coming back`).toBeVisible();
+    const stop = page.getByRole("button", { name: "Stop", exact: true });
+    await expect(stop, `${path}: its Stop after coming back`).toBeVisible({ timeout: 30_000 });
+    await stop.click();
+    // A follow-up goes to the same chat on the server.
+    await send(page, `And the next step C5 ${tag}`);
+    await expect.poll(() => sent.filter((s) => s.ask.endsWith(`C5 ${tag}`)).length, { timeout: 30_000 }).toBe(3);
+    const ids = new Set(sent.filter((s) => s.ask.endsWith(`C5 ${tag}`)).map((s) => s.chatId));
+    expect(ids.size, `${path}: one chat (${[...ids].join(", ")})`).toBe(1);
+  }
+  expect(errors, "browser errors").toEqual([]);
+});
+
+// ABM, Outbound and the media agents had no Past chats menu (the Chief and Search did), so
+// an older chat couldn't be picked there. Each now has it, with search; opening one brings its messages back and a
+// follow-up goes to that chat.
+test("Past chats in ABM, Outbound and LinkedIn: find an older chat by its words, open it, carry on in it", async ({ page }) => {
+  test.setTimeout(6 * 60_000);
+  const errors = watch(page);
+  const sent = asksSent(page);
+  await openApp(page, app);
+  for (const path of ["/agent/abm", "/agent/outbound", "/agent/linkedin"]) {
+    const tag = path.split("/").pop()!;
+    await page.goto(app.base + path);
+    await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+    await page.waitForTimeout(1500);
+    const old = `Older question PC ${tag} zebrafish`;
+    await send(page, old);
+    await expect(page.getByText(/Fake answer \d+/).last(), `${path}: answered`).toBeVisible({ timeout: 60_000 });
+    await expect.poll(() => sent.filter((x) => x.ask === old).length, { timeout: 30_000 }).toBe(1);
+    const oldId = sent.find((x) => x.ask === old)!.chatId;
+    // New chat, then Past chats from the same ⋯ menu.
+    await page.locator('button[aria-label="More"]').first().click();
+    await page.getByRole("menuitem", { name: "New chat", exact: true }).or(page.getByRole("button", { name: "New chat", exact: true })).first().click();
+    await expect(page.getByText(old, { exact: true }), `${path}: New chat is empty`).toHaveCount(0, { timeout: 10_000 });
+    await page.locator('button[aria-label="More"]').first().click();
+    await page.getByRole("menuitem", { name: "Past chats", exact: true }).or(page.getByRole("button", { name: "Past chats", exact: true })).first().click();
+    const panel = page.getByRole("region", { name: "Past chats" }).or(page.locator("section[aria-label='Past chats']")).first();
+    await expect(panel, `${path}: Past chats opens`).toBeVisible({ timeout: 15_000 });
+    await panel.getByLabel("Search chats").fill("zebrafish");
+    await panel.getByRole("button", { name: "Open", exact: true }).first().click({ timeout: 20_000 });
+    await expect(page.getByText(old, { exact: true }).first(), `${path}: the older chat's question is back`).toBeVisible({ timeout: 30_000 });
+    const next = `Follow-up PC ${tag}`;
+    await send(page, next);
+    await expect.poll(() => sent.find((x) => x.ask === next)?.chatId, { timeout: 30_000 }).toBe(oldId);
+  }
+  expect(errors, "browser errors").toEqual([]);
+});
+
+// Switching chats could show another chat's messages: a slow load of chat A arriving after B
+// opened replaced B, and a failed load of B left A on screen (with A's Continue under B). The saved messages are now
+// kept per company, person and chat; a late answer for another chat is dropped and a failed load shows nothing old.
+async function twoChats(page: Page, path: string, sent: { chatId: string; ask: string }[]) {
+  const tag = path.split("/").pop() || "chief";
+  await page.goto(app.base + path);
+  await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  await page.waitForTimeout(1500);
+  const a = `Alpha switch ${tag} heron`, b = `Bravo switch ${tag} otter`;
+  for (const q of [a, b]) {
+    if (q === b) {
+      await page.locator('button[aria-label="More"]').first().click();
+      await page.getByRole("menuitem", { name: "New chat", exact: true }).or(page.getByRole("button", { name: "New chat", exact: true })).first().click();
+      await expect(page.getByText(a, { exact: true })).toHaveCount(0, { timeout: 10_000 });
+    }
+    await send(page, q);
+    await expect.poll(() => sent.find((x) => x.ask === q)?.chatId, { timeout: 30_000 }).toBeTruthy();
+    await expect(page.getByText(/Fake answer \d+/).last()).toBeVisible({ timeout: 60_000 });
+  }
+  return { a, b, aId: sent.find((x) => x.ask === a)!.chatId, bId: sent.find((x) => x.ask === b)!.chatId };
+}
+async function openPast(page: Page, word: string) {
+  const panel = page.locator("section[aria-label='Past chats']").or(page.getByRole("region", { name: "Past chats" })).first();
+  if (!(await panel.isVisible().catch(() => false))) {
+    await page.locator('button[aria-label="More"]').first().click();
+    await page.getByRole("menuitem", { name: "Past chats", exact: true }).or(page.getByRole("button", { name: "Past chats", exact: true })).first().click();
+  }
+  await expect(panel).toBeVisible({ timeout: 15_000 });
+  await panel.getByLabel("Search chats").fill(word);
+  await expect(panel.getByRole("button", { name: "Open", exact: true })).toHaveCount(1, { timeout: 20_000 });
+  await panel.getByRole("button", { name: "Open", exact: true }).first().click();
+}
+test("switching chats: A's slow load never replaces B; B failing to load never leaves A on screen", async ({ page }) => {
+  test.setTimeout(8 * 60_000);
+  const sent = asksSent(page);
+  await openApp(page, app);
+  for (const path of ["/agent/abm", "/agent", "/agent/linkedin"]) {
+    const { a, b, aId, bId } = await twoChats(page, path, sent);
+    // A's messages come back slowly; B opens while A's are still on their way.
+    await page.route("**/api/v/chief.chat*", async (r) => { if (r.request().url().includes(encodeURIComponent(aId)) || r.request().url().includes(aId)) await new Promise((res) => setTimeout(res, 4000)); await r.continue(); });
+    await openPast(page, "heron");
+    await openPast(page, "otter");
+    await expect(page.getByText(b, { exact: true }).first(), `${path}: B shows`).toBeVisible({ timeout: 30_000 });
+    await page.waitForTimeout(5500);
+    await expect(page.getByText(a, { exact: true }), `${path}: A's late answer never replaces B`).toHaveCount(0);
+    await expect(page.getByText(b, { exact: true }).first()).toBeVisible();
+    await page.unroute("**/api/v/chief.chat*");
+    // B's messages fail to load: A, open before, must not stay.
+    await openPast(page, "heron");
+    await expect(page.getByText(a, { exact: true }).first(), `${path}: A shows`).toBeVisible({ timeout: 30_000 });
+    await page.route("**/api/v/chief.chat*", (r) => (r.request().url().includes(bId) || r.request().url().includes(encodeURIComponent(bId)) ? r.fulfill({ status: 500, json: { error: "down" } }) : r.continue()));
+    await openPast(page, "otter");
+    await page.waitForTimeout(3000);
+    await expect(page.getByText(a, { exact: true }), `${path}: A gone when B fails to load`).toHaveCount(0);
+    await page.unroute("**/api/v/chief.chat*");
+  }
+});
+
+// every agent's chat takes a file. A real company's file goes to the app,
+// which reads its text; the question names it ("Attached: <name> · <id>") and the agent reads it with its attachment
+// tool. Before, a real company's chat had no "+" at all.
+test("Attach a file in every agent's chat: the question names it and the agent can read it", async ({ page }) => {
+  test.setTimeout(6 * 60_000);
+  const sent = asksSent(page);
+  await openApp(page, app);
+  for (const path of ["/agent", "/agent/abm", "/agent/outbound", "/agent/linkedin", "/agent/pr"]) {
+    const tag = path.split("/").pop() || "chief";
+    await page.goto(app.base + path);
+    await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+    await page.waitForTimeout(1000);
+    await page.getByRole("button", { name: "Attach" }).first().click();
+    await expect(page.getByText("Add a picture"), `${path}: a picture too (the Mac app's own Claude Code sees it)`).toBeVisible();
+    const [fc] = await Promise.all([page.waitForEvent("filechooser"), page.getByText("Upload a file", { exact: true }).first().click()]);
+    await fc.setFiles({ name: `notes-${tag}.txt`, mimeType: "text/plain", buffer: Buffer.from(`Our Q1 theme is ATTACH-${tag} renewals.`) });
+    const q = `What does the file say ${tag}?`;
+    await page.locator("#agent-composer-input").fill(q);
+    await page.locator("#agent-composer-input").press("Enter");
+    await expect.poll(() => sent.find((x) => x.ask.startsWith(q))?.ask ?? "", { timeout: 30_000 }).toMatch(new RegExp(`Attached: notes-${tag}\\.txt · att-[0-9a-f]+`));
+    const id = /att-[0-9a-f]+/.exec(sent.find((x) => x.ask.startsWith(q))!.ask)![0];
+    // The agent's tool reads it back (the same call the AI makes).
+    const r = await page.request.post(`${app.base}/api/chat/attach`, { headers: { "x-file-name": "x.png" }, data: Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]) });
+    expect(r.status(), "a broken picture is refused with a reason").toBe(422);
+    const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
+    const pic = await page.request.post(`${app.base}/api/chat/attach`, { headers: { "x-file-name": "logo.png" }, data: png });
+    expect(pic.status(), await pic.text()).toBe(200);
+    expect(id).toMatch(/^att-/);
+  }
+});
+
+// A test run (Search): one chat id for the whole browser, never changed by New chat, so every "new" chat
+// resumed the old conversation. New chat now starts a new server chat; opening one from History brings its own back.
+test("C5-6 Search: New chat starts a new server chat; Past chats opens the old one with its own id", async ({ page }) => {
+  test.setTimeout(4 * 60_000);
+  const errors = watch(page);
+  const sent = asksSent(page);
+  await openApp(page, app);
+  await page.goto(app.base + "/agent/search");
+  await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  await page.waitForTimeout(1500);
+  await send(page, "First Search question C5S");
+  await expect.poll(() => sent.filter((s) => s.ask === "First Search question C5S").length, { timeout: 30_000 }).toBeGreaterThan(0);
+  await expect(page.getByText(/Fake answer \d+/).last()).toBeVisible({ timeout: 60_000 });
+  const a = sent.find((s) => s.ask === "First Search question C5S")!.chatId;
+  // Leave and come back: the same chat.
+  await page.goto(app.base + "/agent");
+  await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  await page.goto(app.base + "/agent/search");
+  await expect(page.getByText("First Search question C5S", { exact: true }).first(), "kept after coming back").toBeVisible({ timeout: 30_000 });
+  // New chat: a new id on the server.
+  await page.locator('button[aria-label="More"]').first().click();
+  await page.getByRole("menuitem", { name: "New chat", exact: true }).or(page.getByRole("button", { name: "New chat", exact: true })).first().click();
+  await page.waitForTimeout(800);
+  await send(page, "Second Search question C5S");
+  await expect.poll(() => sent.filter((s) => s.ask === "Second Search question C5S").length, { timeout: 30_000 }).toBeGreaterThan(0);
+  const b = sent.find((s) => s.ask === "Second Search question C5S")!.chatId;
+  expect(b, "New chat made a new server chat").not.toBe(a);
+  await expect(page.getByText(/Fake answer \d+/).last()).toBeVisible({ timeout: 60_000 });
+  // Past chats (the same panel as every agent's): the first chat, with its own id again.
+  await openPast(page, "First Search question");
+  await expect(page.getByText("First Search question C5S", { exact: true }).first()).toBeVisible({ timeout: 20_000 });
+  await send(page, "Third Search question C5S");
+  await expect.poll(() => sent.filter((s) => s.ask === "Third Search question C5S").length, { timeout: 30_000 }).toBeGreaterThan(0);
+  expect(sent.find((s) => s.ask === "Third Search question C5S")!.chatId, "History restored the chat's own id").toBe(a);
+  expect(errors, "browser errors").toEqual([]);
+});
+
+// Opening a Search chat from the server (Past chats on another browser) kept only its words: a
+// pending approval lost Approve, a stopped answer lost Continue, and a running answer was never followed to its end.
+test("C8-3 Search: a chat opened on a fresh browser keeps its Approve, Continue and running answer", async ({ page, browser }) => {
+  test.setTimeout(5 * 60_000);
+  const errors = watch(page);
+  // The walk's AI is the HTTP fake, which leaves no session to carry on; a Claude Code run does (as walk.spec).
+  const resumable = async (p: Page) => { for (const path of ["**/api/v/chief.chat?*", "**/api/v/chief.asks?*"]) await p.route(path, async (r) => {
+    const res = await r.fetch(); const body = await res.json();
+    for (const row of body.rows ?? []) if (row.stopped) row.canContinue = true;
+    await r.fulfill({ response: res, json: body });
+  }); };
+  await resumable(page);
+  await openApp(page, app);
+  await page.goto(app.base + "/agent/search");
+  await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  await page.waitForTimeout(1500);
+  await page.locator('button[aria-label="More"]').first().click();
+  await page.getByRole("menuitem", { name: "New chat", exact: true }).or(page.getByRole("button", { name: "New chat", exact: true })).first().click();
+  await page.waitForTimeout(800);
+  const approve = (p: Page) => p.getByRole("button", { name: "Approve and run" });
+  const cont = (p: Page) => p.getByRole("button", { name: "Continue", exact: true });
+  const stop = (p: Page) => p.getByRole("button", { name: "Stop", exact: true });
+  await send(page, "Find keyword ideas C8R");
+  await expect(approve(page)).toBeVisible({ timeout: 60_000 });
+  await app.fault("slow", 1, 20_000);
+  await send(page, "A long answer to stop C8R");
+  await stop(page).click({ timeout: 30_000 });
+  await expect(cont(page)).toBeVisible({ timeout: 30_000 });
+  await app.fault("slow", 1, 30_000);
+  await send(page, "A running answer C8R");
+  await expect(stop(page)).toBeVisible({ timeout: 30_000 });
+
+  // Another browser: nothing of this chat kept locally; Past chats opens it from the server.
+  const ctx = await browser.newContext();
+  const fresh = await ctx.newPage();
+  const errors2 = watch(fresh);
+  await resumable(fresh);
+  await openApp(fresh, app);
+  await fresh.goto(app.base + "/agent/search");
+  await fresh.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  await fresh.waitForTimeout(1500);
+  await openPast(fresh, "C8R");
+  await expect(fresh.getByText("Find keyword ideas C8R", { exact: true }).first()).toBeVisible({ timeout: 20_000 });
+  await expect(approve(fresh), "the pending approval keeps Approve").toBeVisible({ timeout: 30_000 });
+  await expect(cont(fresh), "the stopped answer keeps Continue").toBeVisible({ timeout: 30_000 });
+  await expect(stop(fresh), "the running answer is followed (Stop)").toBeVisible({ timeout: 30_000 });
+  await expect(fresh.getByText(/Fake answer \d+/).last(), "and to its end").toBeVisible({ timeout: 60_000 });
+  // What this browser saved of it keeps the cards too.
+  await fresh.reload();
+  await expect(approve(fresh), "Approve after a reload").toBeVisible({ timeout: 30_000 });
+  await expect(cont(fresh), "Continue after a reload").toBeVisible({ timeout: 30_000 });
+  await ctx.close();
+  expect(errors, "browser errors").toEqual([]);
+  expect(errors2, "browser errors (fresh browser)").toEqual([]);
+});
+
+// A test run (the class): a reopened chat showed only its newest page (50 messages). ABM, Outbound and the
+// media agents had no way to the earlier ones; Search's chat opened from the server kept only that page. The server's
+// pages are given here (an earlier page behind the newest), so a long chat needn't be typed out.
+test("C8-3 every agent's reopened chat reaches its earlier pages", async ({ page, browser }) => {
+  test.setTimeout(6 * 60_000);
+  const errors = watch(page);
+  const paged = async (p: Page, tag: string) => p.route("**/api/v/chief.chat?*", async (r) => {
+    const u = new URL(r.request().url());
+    if (u.searchParams.get("before") === "1") { await r.fulfill({ json: { version: 1, summary: { chatId: u.searchParams.get("chatId"), more: false }, rows: [{ seq: 0, role: "user", text: `Earliest message C8P ${tag}`, at: new Date(0).toISOString() }], nextCursor: null, updatedAt: new Date().toISOString() } }); return; }
+    const res = await r.fetch(); const body = await res.json();
+    if ((body.rows ?? []).length) { body.nextCursor = 1; body.summary = { ...body.summary, more: true }; }
+    await r.fulfill({ response: res, json: body });
+  });
+  await openApp(page, app);
+  for (const path of ["/agent/abm", "/agent/outbound", "/agent/linkedin"]) {
+    const tag = path.split("/").pop()!;
+    await page.goto(app.base + path);
+    await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+    await page.waitForTimeout(1500);
+    await send(page, `Latest question C8P ${tag}`);
+    await expect(page.getByText(/Fake answer \d+/).last(), `${path}: answered`).toBeVisible({ timeout: 60_000 });
+    await paged(page, tag);
+    await page.goto(app.base + "/agent");
+    await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+    await page.goto(app.base + path);
+    await expect(page.getByText(`Latest question C8P ${tag}`, { exact: true }).first(), `${path}: reopened`).toBeVisible({ timeout: 30_000 });
+    const earlier = page.getByRole("button", { name: "Load earlier" });
+    await expect(earlier, `${path}: Load earlier`).toBeVisible({ timeout: 20_000 });
+    await earlier.click();
+    await expect(page.getByText(`Earliest message C8P ${tag}`, { exact: true }), `${path}: the earlier page`).toBeVisible({ timeout: 20_000 });
+    await page.unroute("**/api/v/chief.chat?*");
+  }
+  // Search, opened from the server on another browser: its newest page, then Load earlier.
+  await page.goto(app.base + "/agent/search");
+  await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  await page.waitForTimeout(1500);
+  await send(page, "Latest question C8Pzq search");
+  await expect(page.getByText(/Fake answer \d+/).last()).toBeVisible({ timeout: 60_000 });
+  const ctx = await browser.newContext();
+  const fresh = await ctx.newPage();
+  const errors2 = watch(fresh);
+  await paged(fresh, "search");
+  await openApp(fresh, app);
+  await fresh.goto(app.base + "/agent/search");
+  await fresh.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  await fresh.waitForTimeout(1500);
+  await openPast(fresh, "C8Pzq");
+  await fresh.getByRole("button", { name: "Load earlier" }).click({ timeout: 20_000 });
+  await expect(fresh.getByText("Earliest message C8P search", { exact: true }), "Search: the earlier page").toBeVisible({ timeout: 20_000 });
+  await expect(fresh.getByText("Latest question C8Pzq search", { exact: true }).first()).toBeVisible();
+  await ctx.close();
+  expect(errors, "browser errors").toEqual([]);
+  expect(errors2, "browser errors (fresh browser)").toEqual([]);
+});
+
+// A reopened chat stayed as this window first saw it. Search read its thread only from this
+// browser's copy (a reload, Past chats, even picking the chat already open, which was a disabled "Open now"), and the
+// shared chat reader (the Chief, ABM, Outbound, the media agents) read the saved messages once, so a question asked in
+// the same chat from another window never showed. Now every chat catches up with the server on open, reload, focus and
+// a live change, keeping what only this window has.
+/** Past chats' row for the chat already open ("Open now"): picking it again catches the chat up. */
+async function openCurrent(page: Page, word: string) {
+  const panel = page.locator("section[aria-label='Past chats']").or(page.getByRole("region", { name: "Past chats" })).first();
+  if (!(await panel.isVisible().catch(() => false))) {
+    await page.locator('button[aria-label="More"]').first().click();
+    await page.getByRole("menuitem", { name: "Past chats", exact: true }).or(page.getByRole("button", { name: "Past chats", exact: true })).first().click();
+  }
+  await expect(panel).toBeVisible({ timeout: 15_000 });
+  await panel.getByLabel("Search chats").fill(word);
+  await panel.getByRole("button", { name: "Open now", exact: true }).click({ timeout: 20_000 });
+}
+/** Errors other than the live channel this walk shuts on purpose. */
+const notLive = (errors: string[]) => errors.filter((e) => !/\/api\/live|EventSource/i.test(e));
+test("C9-7 Search: a chat changed in another window shows the change after a reload and when picked again in Past chats", async ({ page, browser }) => {
+  test.setTimeout(6 * 60_000);
+  const errors = watch(page);
+  await openApp(page, app);
+  await page.goto(app.base + "/agent/search");
+  await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  await page.waitForTimeout(1500);
+  await page.locator('button[aria-label="More"]').first().click();
+  await page.getByRole("menuitem", { name: "New chat", exact: true }).or(page.getByRole("button", { name: "New chat", exact: true })).first().click();
+  await page.waitForTimeout(800);
+  await send(page, "First question C97x search");
+  await expect(page.getByText(/Fake answer \d+/).last()).toBeVisible({ timeout: 60_000 });
+  // This window hears nothing live from here on: only a reload or Past chats can catch it up.
+  await page.route("**/api/live", (r) => r.abort());
+  await page.reload();
+  await expect(page.getByText("First question C97x search", { exact: true }).first()).toBeVisible({ timeout: 30_000 });
+
+  // Another window opens the same chat and adds a message and a new approval.
+  const ctx = await browser.newContext();
+  const b = await ctx.newPage();
+  const errorsB = watch(b);
+  await openApp(b, app);
+  await b.goto(app.base + "/agent/search");
+  await b.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  await b.waitForTimeout(1500);
+  await openPast(b, "C97x");
+  await expect(b.getByText("First question C97x search", { exact: true }).first()).toBeVisible({ timeout: 20_000 });
+  await send(b, "Second question C97 search");
+  await expect(b.getByText("Second question C97 search", { exact: true }).first()).toBeVisible({ timeout: 20_000 });
+  await send(b, "Find keyword ideas C97");
+  await expect(b.getByRole("button", { name: "Approve and run" })).toBeVisible({ timeout: 60_000 });
+
+  // The first window, reloaded: the other window's message and its approval are there, its own once.
+  await page.reload();
+  await expect(page.getByText("Second question C97 search", { exact: true }).first(), "reload: the other window's message").toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "Approve and run" }), "reload: the new approval").toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("First question C97x search", { exact: true }), "its own question once").toHaveCount(1);
+
+  // More from the other window; this one (no live channel, no reload) picks the chat already open in Past chats.
+  await send(b, "Third question C97 search");
+  await expect(b.getByText("Third question C97 search", { exact: true }).first()).toBeVisible({ timeout: 20_000 });
+  await b.waitForTimeout(2000);
+  await expect(page.getByText("Third question C97 search", { exact: true })).toHaveCount(0);
+  await openCurrent(page, "C97x");
+  await expect(page.getByText("Third question C97 search", { exact: true }).first(), "Past chats › Open now: the other window's message").toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("Second question C97 search", { exact: true }), "nothing twice").toHaveCount(1);
+  await ctx.close();
+  expect(notLive(errors), "browser errors").toEqual([]);
+  expect(errorsB, "browser errors (other window)").toEqual([]);
+});
+
+test("C9-7 every agent's open chat shows a question asked in it from another window, live or on focus", async ({ page, browser }) => {
+  test.setTimeout(8 * 60_000);
+  const errors = watch(page);
+  await openApp(page, app);
+  const ctx = await browser.newContext();
+  const b = await ctx.newPage();
+  const errorsB = watch(b);
+  await openApp(b, app);
+  for (const [path, how] of [["/agent", "live"], ["/agent/linkedin", "live"], ["/agent/abm", "focus"]] as const) {
+    const tag = path.split("/").pop() || "chief";
+    await page.unroute("**/api/live");
+    await page.goto(app.base + path);
+    await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+    await page.waitForTimeout(1500);
+    const mine = `Question from here C97h${tag}`, theirs = `Question from there C97 ${tag}`;
+    await send(page, mine);
+    await expect(page.getByText(/Fake answer \d+/).last(), `${path}: answered`).toBeVisible({ timeout: 60_000 });
+    if (how === "focus") {
+      // No live channel in this window: it catches up when the window gets focus again.
+      await page.route("**/api/live", (r) => r.abort());
+      await page.reload();
+      await expect(page.getByText(mine, { exact: true }).first()).toBeVisible({ timeout: 30_000 });
+    }
+    await b.goto(app.base + path);
+    await b.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+    await b.waitForTimeout(1500);
+    await openPast(b, `C97h${tag}`);
+    await expect(b.getByText(mine, { exact: true }).first(), `${path}: the other window opened the chat`).toBeVisible({ timeout: 20_000 });
+    await send(b, theirs);
+    await expect(b.getByText(theirs, { exact: true }).first()).toBeVisible({ timeout: 20_000 });
+    if (how === "focus") {
+      await page.waitForTimeout(3000);
+      await expect(page.getByText(theirs, { exact: true }), `${path}: nothing new before focus (no live channel)`).toHaveCount(0);
+      await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    }
+    await expect(page.getByText(theirs, { exact: true }).first(), `${path}: the other window's question shows (${how}, no reload)`).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(mine, { exact: true }), `${path}: this window's question once`).toHaveCount(1);
+  }
+  await ctx.close();
+  expect(notLive(errors), "browser errors").toEqual([]);
+  expect(errorsB, "browser errors (other window)").toEqual([]);
+});
+
+// A failed send put the old question back in the box over a newer one being typed. Now the failed
+// send stays as a "Not sent" message with Retry, and the box keeps what was typed since.
+test("C5-5 a failed send never replaces a newer question in the box; it stays as Not sent with Retry", async ({ page }) => {
+  test.setTimeout(4 * 60_000);
+  // (No error watch: the refused sends are this test's own 500s.)
+  await openApp(page, app);
+  for (const path of ["/agent/abm", "/agent/outbound", "/agent/linkedin"]) {
+    const tag = path.split("/").pop()!;
+    await page.goto(app.base + path);
+    await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+    await page.waitForTimeout(1500);
+    let release!: () => void; const held = new Promise<void>((r) => { release = r; });
+    await page.route("**/api/a/chief.ask", async (r) => { await held; await r.fulfill({ status: 500, json: { error: "Couldn't reach the server" } }); });
+    const a = `Question A C5F ${tag}`, b = `Question B being typed ${tag}`;
+    await send(page, a);
+    const box = page.locator("#agent-composer-input");
+    await box.fill(b);
+    release();
+    await expect(page.getByText("Not sent", { exact: true }).last(), `${path}: Not sent shows`).toBeVisible({ timeout: 20_000 });
+    await expect(box, `${path}: the newer question stays in the box`).toHaveValue(b);
+    await page.unroute("**/api/a/chief.ask");
+    await page.getByRole("button", { name: "Retry", exact: true }).last().click();
+    await expect(page.getByText(/Fake answer \d+/).last(), `${path}: Retry sent A`).toBeVisible({ timeout: 60_000 });
+    await expect(box, `${path}: still B after Retry`).toHaveValue(b);
+    const calls = (await app.aiCalls()) as { ask: string }[];
+    expect(calls.some((c) => c.ask.includes(a)), `${path}: A reached the AI`).toBe(true);
+    await box.fill("");
+  }
+});
+
+
+// ------------------------------------------------------------------------------------------------ Chats
+
+// A test run. Each walk fails on 7697605 (recorded in the note).
+
+// #1: Search kept its thread under the company's NAME and the person, one slot for every chat: a same-named company (a
+// test and a production workspace) or a second window showed another chat's cards. The copy is now kept per company
+// id, person and chat, and a copy that isn't this chat's never comes in. Here another workspace's copy sits in the slot.
+test("AC1 Search never shows another workspace's or chat's local copy", async ({ page }) => {
+  test.setTimeout(4 * 60_000);
+  const errors = watch(page);
+  await openApp(page, app);
+  await page.goto(app.base + "/agent/search");
+  await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  await page.waitForTimeout(1500);
+  await page.locator('button[aria-label="More"]').first().click();
+  await page.getByRole("menuitem", { name: "New chat", exact: true }).or(page.getByRole("button", { name: "New chat", exact: true })).first().click();
+  await page.waitForTimeout(800);
+  await send(page, "Alpha question AC1 kiwi");
+  await expect(page.getByText(/Fake answer \d+/).last()).toBeVisible({ timeout: 60_000 });
+  // Another workspace with the same name (or another window's chat) wrote its thread where this one is kept.
+  const slots = await page.evaluate(() => {
+    const leak = [{ id: "leak1", role: "you", at: Date.now(), text: "Leaked question AC1 from another workspace" },
+      { id: "leak2", role: "agent", at: Date.now(), card: { kind: "ask", q: "x", chat: "c-other-workspace", msg: "00000000-0000-0000-0000-000000000000", pending: false } }];
+    const keys = Object.keys(localStorage).filter((k) => k.startsWith("agent-search-thread:"));
+    for (const k of keys) localStorage.setItem(k, JSON.stringify(leak));
+    return keys.length;
+  });
+  expect(slots, "Search keeps a local copy").toBeGreaterThan(0);
+  await page.reload();
+  await expect(page.getByText("Alpha question AC1 kiwi", { exact: true }).first(), "its own chat, from the server").toBeVisible({ timeout: 30_000 });
+  await page.waitForTimeout(2000);
+  await expect(page.getByText("Leaked question AC1 from another workspace"), "another workspace's copy never shows").toHaveCount(0);
+  expect(errors, "browser errors").toEqual([]);
+});
+
+// #2: Search read at most 200 messages of a chat and had no Load earlier; Past chats listed 100 chats and no more.
+// The server's pages are given here (a 260-message chat, 105 chats), so they needn't be typed out.
+test("AC2 a long Search chat reaches its first message, and Past chats reaches its 105th chat", async ({ page }) => {
+  test.setTimeout(5 * 60_000);
+  const errors = watch(page);
+  await openApp(page, app);
+  await page.goto(app.base + "/agent/search");
+  await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  await page.waitForTimeout(1500);
+  const chat = "c-ac2-long-chat";
+  const at = (seq: number) => new Date(Date.UTC(2026, 11, 1) + seq * 60_000).toISOString();
+  const rowsBefore = (before: number | null) => {
+    const top = before === null ? 261 : before;
+    const seqs = Array.from({ length: 50 }, (_, i) => top - 50 + i).filter((x) => x >= 1);
+    return { rows: seqs.map((seq) => ({ seq, role: seq % 2 ? "user" : "assistant", text: `AC2 message ${String(seq).padStart(3, "0")}`, at: at(seq) })), next: seqs[0]! > 1 ? seqs[0]! : null };
+  };
+  await page.route("**/api/v/chief.chat?*", async (r) => {
+    const u = new URL(r.request().url());
+    if (u.searchParams.get("chatId") !== chat) return r.continue();
+    const b = u.searchParams.get("before");
+    const p = rowsBefore(b === null ? null : Number(b));
+    await r.fulfill({ json: { version: 1, summary: { chatId: chat, more: p.next !== null }, rows: p.rows, nextCursor: p.next, updatedAt: new Date().toISOString() } });
+  });
+  const chats = Array.from({ length: 105 }, (_, i) => ({ id: i === 104 ? chat : `c-ac2-${i}`, title: i === 104 ? "The oldest chat AC2" : `Chat AC2 number ${i}`, agent: "search", count: 2, line: "…", archived: false, updatedAt: at(1000 - i), createdAt: at(1000 - i) }));
+  await page.route("**/api/v/chief.chats?*", async (r) => {
+    const u = new URL(r.request().url());
+    if (u.searchParams.get("agent") !== "search" || u.searchParams.get("q")) return r.continue();
+    const second = u.searchParams.get("before") === "ac2-page-2";
+    await r.fulfill({ json: { version: second ? 2 : 1, summary: { total: second ? 5 : 100, agent: "search" }, rows: second ? chats.slice(100) : chats.slice(0, 100), nextCursor: second ? null : "ac2-page-2", updatedAt: new Date().toISOString() } });
+  });
+  await page.locator('button[aria-label="More"]').first().click();
+  await page.getByRole("menuitem", { name: "Past chats", exact: true }).or(page.getByRole("button", { name: "Past chats", exact: true })).first().click();
+  const panel = page.locator("section[aria-label='Past chats']").or(page.getByRole("region", { name: "Past chats" })).first();
+  await expect(panel.getByText("Chat AC2 number 0", { exact: true })).toBeVisible({ timeout: 20_000 });
+  await expect(panel.getByText("The oldest chat AC2", { exact: true }), "the 105th chat isn't in the first page").toHaveCount(0);
+  await panel.getByRole("button", { name: "Show more chats" }).click({ timeout: 10_000 });
+  await expect(panel.getByText("The oldest chat AC2", { exact: true }), "Past chats: the 105th chat").toBeVisible({ timeout: 20_000 });
+  await panel.getByRole("button", { name: "Open", exact: true }).last().click();
+  await expect(page.getByText("AC2 message 260", { exact: true }), "the newest message").toBeVisible({ timeout: 30_000 });
+  const first = page.getByText("AC2 message 001", { exact: true });
+  for (let i = 0; i < 8 && !(await first.count()); i++) {
+    await page.getByRole("button", { name: "Load earlier" }).click({ timeout: 10_000 });
+    await page.waitForTimeout(700);
+  }
+  await expect(first, "Search: the chat's first message").toBeVisible({ timeout: 10_000 });
+  await expect(page.getByText("AC2 message 130", { exact: true }), "nothing skipped in between").toHaveCount(1);
+  expect(errors, "browser errors").toEqual([]);
+});
+
+// #3: Continue on a stopped answer drew its continuation inside that answer AND, once the chat caught up, as its own
+// saved turn: twice. Search, ABM and the media agents (every chat that draws AskReply).
+test("AC3 Continue on a reopened stopped answer shows its continuation once", async ({ page }) => {
+  test.setTimeout(8 * 60_000);
+  const errors = watch(page);
+  // The walk's answer leaves no CLI session; the server is told it has one, so Continue shows (as walk.spec).
+  for (const path of ["**/api/v/chief.chat?*", "**/api/v/chief.asks?*"]) await page.route(path, async (r) => {
+    const res = await r.fetch(); const body = await res.json();
+    for (const row of body.rows ?? []) if (row.stopped) row.canContinue = true;
+    await r.fulfill({ response: res, json: body });
+  });
+  await openApp(page, app);
+  for (const path of ["/agent/abm", "/agent/linkedin", "/agent/search"]) {
+    const tag = path.split("/").pop()!;
+    await page.goto(app.base + path);
+    await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+    await page.waitForTimeout(1500);
+    await page.locator('button[aria-label="More"]').first().click();
+    await page.getByRole("menuitem", { name: "New chat", exact: true }).or(page.getByRole("button", { name: "New chat", exact: true })).first().click();
+    await page.waitForTimeout(800);
+    await app.fault("slow", 1, 20_000);
+    await send(page, `Write the AC3 essay for ${tag}`);
+    const stop = page.getByRole("button", { name: "Stop", exact: true });
+    await expect(stop, `${path}: Stop while it streams`).toBeVisible({ timeout: 30_000 });
+    await page.waitForTimeout(3000);
+    await stop.click();
+    const cont = page.getByRole("button", { name: "Continue", exact: true });
+    await expect(cont, `${path}: Continue after Stop`).toBeVisible({ timeout: 30_000 });
+    // Reopened: the stopped answer now comes from the saved chat.
+    await page.reload();
+    await expect(cont, `${path}: Continue after a reload`).toBeVisible({ timeout: 30_000 });
+    await cont.click();
+    const done = page.getByText("AC3-CONTINUED: the rest of it.");
+    await expect(done.first(), `${path}: the continuation`).toBeVisible({ timeout: 90_000 });
+    // The chat catches up (focus) and has the continuation as its own turn: still once.
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    await page.waitForTimeout(4000);
+    await expect(done, `${path}: the continuation shows once`).toHaveCount(1);
+  }
+  expect(errors, "browser errors").toEqual([]);
+});
+
+// #4: a file's question was sent with whatever chat was on screen when the upload finished: open another chat while
+// it uploads, and the question (and the file) went to that chat. It now goes to the chat it was attached in.
+test("AC4 a file attached in one chat is sent to that chat, even if another opens while it uploads", async ({ page }) => {
+  test.setTimeout(8 * 60_000);
+  const errors = watch(page);
+  const sent = asksSent(page);
+  await openApp(page, app);
+  for (const path of ["/agent/abm", "/agent/linkedin"]) {
+    const tag = path.split("/").pop()!;
+    // Two chats, A and B (their own words: other walks' chats share this company).
+    await page.goto(app.base + path);
+    await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+    await page.waitForTimeout(1500);
+    const a = `AC4 alpha ${tag} pelican`, b = `AC4 bravo ${tag} walrus`;
+    for (const q of [a, b]) {
+      await page.locator('button[aria-label="More"]').first().click();
+      await page.getByRole("menuitem", { name: "New chat", exact: true }).or(page.getByRole("button", { name: "New chat", exact: true })).first().click();
+      await page.waitForTimeout(800);
+      await send(page, q);
+      await expect.poll(() => sent.find((x) => x.ask === q)?.chatId, { timeout: 30_000 }).toBeTruthy();
+      await expect(page.getByText(/Fake answer \d+/).last()).toBeVisible({ timeout: 60_000 });
+    }
+    const aId = sent.find((x) => x.ask === a)!.chatId, bId = sent.find((x) => x.ask === b)!.chatId;
+    // Back in A, attach a file that takes a while to upload.
+    await openPast(page, "pelican");
+    await expect(page.getByText(a, { exact: true }).first()).toBeVisible({ timeout: 30_000 });
+    await page.keyboard.press("Escape");
+    await page.route("**/api/chat/attach", async (r) => { await new Promise((ok) => setTimeout(ok, 6000)); await r.continue(); });
+    await page.getByRole("button", { name: "Attach" }).first().click();
+    const [fc] = await Promise.all([page.waitForEvent("filechooser"), page.getByText("Upload a file", { exact: true }).first().click()]);
+    await fc.setFiles({ name: `ac4-${tag}.txt`, mimeType: "text/plain", buffer: Buffer.from(`AC4 notes for ${tag}.`) });
+    const q = `Read the AC4 file ${tag}`;
+    await page.locator("#agent-composer-input").fill(q);
+    await page.locator("#agent-composer-input").press("Enter");
+    // While it uploads, B (walrus) is opened.
+    await openPast(page, "walrus");
+    await expect(page.getByText(b, { exact: true }).first()).toBeVisible({ timeout: 30_000 });
+    await expect.poll(() => sent.find((x) => x.ask.startsWith(q))?.chatId ?? "", { timeout: 60_000 }).not.toBe("");
+    expect(sent.find((x) => x.ask.startsWith(q))!.chatId, `${path}: the file's question went to the chat it was attached in`).toBe(aId);
+    expect(bId).not.toBe(aId);
+    await page.waitForTimeout(1500);
+    await expect(page.getByText(q), `${path}: nothing of it in the other chat`).toHaveCount(0);
+    await page.unroute("**/api/chat/attach");
+    await page.keyboard.press("Escape");
+  }
+  // Reloaded under the upload: the words are still there, as Not sent (the file has to be attached again).
+  await page.route("**/api/chat/attach", async (r) => { await new Promise((ok) => setTimeout(ok, 6000)); await r.abort().catch(() => {}); });
+  await page.getByRole("button", { name: "Attach" }).first().click();
+  const [again] = await Promise.all([page.waitForEvent("filechooser"), page.getByText("Upload a file", { exact: true }).first().click()]);
+  await again.setFiles({ name: "ac4-reload.txt", mimeType: "text/plain", buffer: Buffer.from("AC4 notes.") });
+  await page.locator("#agent-composer-input").fill("AC4 words under a reload");
+  await page.locator("#agent-composer-input").press("Enter");
+  await expect(page.getByText(/^Uploading ac4-reload\.txt/)).toBeVisible({ timeout: 10_000 });
+  await page.reload();
+  await expect(page.getByText(/AC4 words under a reload/).first(), "the words survive a reload under the upload").toBeVisible({ timeout: 30_000 });
+  expect(errors, "browser errors").toEqual([]);
+});
+
+// #5: an unsent draft lived only in the tab's memory, and a follow-up sent while the answer before it was going waited
+// in a browser timer: a reload or restart (or switching company, which reloads) lost both. A team chat's post that
+// failed cleared the box. Now drafts and waiting sends are kept on this computer, and a failed post stays.
+test("AC5 a draft and a waiting follow-up survive a reload; a failed team post keeps its words", async ({ page }) => {
+  test.setTimeout(6 * 60_000);
+  const errors = watch(page);
+  const sent = asksSent(page);
+  await openApp(page, app);
+  // The draft.
+  for (const path of ["/agent", "/agent/abm"]) {
+    await page.goto(app.base + path);
+    const box = page.locator("#agent-composer-input");
+    await box.waitFor({ timeout: 30_000 });
+    await page.waitForTimeout(1200);
+    await box.fill(`Unsent draft AC5 ${path}`);
+    await page.waitForTimeout(300);
+    await page.reload();
+    await expect(page.locator("#agent-composer-input"), `${path}: the draft after a reload`).toHaveValue(`Unsent draft AC5 ${path}`, { timeout: 30_000 });
+    await page.locator("#agent-composer-input").fill("");
+  }
+  // The waiting follow-up: the Chief is still answering when it's sent, then the page reloads.
+  await page.goto(app.base + "/agent");
+  await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  await page.waitForTimeout(1200);
+  await page.locator('button[aria-label="More"]').first().click();
+  await page.getByRole("menuitem", { name: "New chat", exact: true }).or(page.getByRole("button", { name: "New chat", exact: true })).first().click();
+  await page.waitForTimeout(800);
+  await app.fault("slow", 1, 20_000);
+  await send(page, "A long first answer AC5");
+  await expect(page.getByRole("button", { name: "Stop", exact: true })).toBeVisible({ timeout: 30_000 });
+  const follow = "The follow-up AC5 that waits its turn";
+  await send(page, follow);
+  await expect.poll(() => sent.filter((x) => x.ask === follow).length, { timeout: 20_000 }).toBeGreaterThan(0);
+  const chat = sent.find((x) => x.ask === follow)!.chatId;
+  await page.reload();
+  await expect(page.getByText(follow, { exact: true }).first(), "the follow-up still shows after the reload").toBeVisible({ timeout: 30_000 });
+  await expect.poll(async () => ((await app.view("chief.chat", { chatId: chat })).body.rows ?? []).some((r: { text: string }) => r.text === follow), { timeout: 120_000 }).toBe(true);
+  await expect(page.getByText(follow, { exact: true }), "and once").toHaveCount(1, { timeout: 60_000 });
+  // A team chat's post the server refused keeps its words with Send again.
+  const team = await app.action("frame.createTeamChat", { name: "AC5 team", goal: "", people: [], agents: ["chief"] });
+  await page.goto(`${app.base}/agent/chat/${team.body.id}`);
+  await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  await page.route("**/api/a/frame.postInChat", (r) => r.fulfill({ status: 500, json: { error: "The server refused it" } }));
+  const words = "Team post AC5 that fails";
+  await send(page, words);
+  await page.waitForTimeout(2500);
+  await expect(page.locator("#agent-composer-input"), "team chat: the words stay in the box").toHaveValue(words);
+  await page.unroute("**/api/a/frame.postInChat");
+  await page.getByRole("button", { name: "Send again" }).click({ timeout: 10_000 });
+  await expect(page.getByText(words, { exact: true }).first(), "team chat: sent again").toBeVisible({ timeout: 30_000 });
+  await expect(page.locator("#agent-composer-input")).toHaveValue("");
+  expect(errors.filter((e) => !/frame\.postInChat|status of 500/.test(e)), "browser errors").toEqual([]);
+});
+
+// #6: a thread on a team-chat message older than the newest 50 said "That message isn't here any more" (the panel
+// looked only in the newest page). The messages are posted here through the API, as the chat posts them.
+test("AC6 a thread on an older team-chat message opens with its replies", async ({ page }) => {
+  test.setTimeout(5 * 60_000);
+  const errors = watch(page);
+  const team = await app.action("frame.createTeamChat", { name: "AC6 team", goal: "", people: [], agents: ["chief"] });
+  const id = team.body.id as string;
+  const me = (await app.view("frame.session")).body.summary.me.id as string;
+  for (let i = 0; i < 60; i++) await app.action("frame.postInChat", { chatId: id, msgs: [{ id: `ac6-${i}`, from: me, text: `AC6 message ${String(i).padStart(2, "0")}` }] });
+  await app.action("frame.postInChat", { chatId: id, thread: "ac6-0", msgs: [{ id: "ac6-reply", from: me, text: "AC6 the reply to the oldest" }] });
+  await openApp(page, app);
+  await page.goto(`${app.base}/agent/chat/${id}`);
+  await expect(page.getByText("AC6 message 59", { exact: true })).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: "Show earlier messages" }).click({ timeout: 20_000 });
+  const oldest = page.getByText("AC6 message 00", { exact: true });
+  await expect(oldest).toBeVisible({ timeout: 20_000 });
+  await page.getByRole("button", { name: /1 reply/ }).first().click();
+  await expect(page.getByText("That message isn't here any more."), "the thread opens").toHaveCount(0, { timeout: 10_000 });
+  await expect(page.getByText("AC6 the reply to the oldest", { exact: true }).first(), "with its reply").toBeVisible({ timeout: 20_000 });
+  expect(errors, "browser errors").toEqual([]);
+});
+
+// #7: posting "@agent …" saved the message and a Thinking line, then the screen asked for the answer in a second
+// request; lost (or the page reloaded first), the Thinking line stayed for good. The post now queues the answer.
+test("AC7 an @agent's answer comes even when the screen never asks for it after the post", async ({ page }) => {
+  test.setTimeout(5 * 60_000);
+  const errors = watch(page);
+  const team = await app.action("frame.createTeamChat", { name: "AC7 team", goal: "", people: [], agents: ["abm"] });
+  await openApp(page, app);
+  // The screen's own follow-up request never arrives (lost, or the page reloads first).
+  await page.route("**/api/a/frame.askInChat", (r) => r.abort());
+  await page.goto(`${app.base}/agent/chat/${team.body.id}`);
+  await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  await page.waitForTimeout(1000);
+  const saved = page.waitForResponse((r) => r.url().includes("/api/a/frame.postInChat") && r.ok());
+  await send(page, "@ABM which accounts AC7 matter");
+  await saved;
+  await expect(page.getByText("@ABM which accounts AC7 matter").first()).toBeVisible({ timeout: 20_000 });
+  await page.reload();
+  await expect(page.getByText(/is thinking/), "the Thinking line resolves").toHaveCount(0, { timeout: 120_000 });
+  await expect(page.getByText(/Fake answer \d+/).last(), "ABM answered").toBeVisible({ timeout: 30_000 });
+  expect(errors.filter((e) => !/askInChat/.test(e)), "browser errors").toEqual([]);
+});
+
+
+// ------------------------------------------------------------------------------------------------ A test run
+
+// A test run: a schedule row in Work › Schedules opened
+// "Panel not found" (rows were keyed by name, the panel looked them up by the server's id) and the panel's editor had
+// no handlers, so even a found schedule was read-only; and the editor sent "7:00" where the server takes "07:00", so no
+// time change ever saved. Now it opens with How often, Run now and Skip next, shows its time, and a change saves.
+test("UX2 a schedule in Work › Schedules opens with its controls and saves on the server", async ({ page }) => {
+  test.setTimeout(3 * 60_000);
+  const errors = watch(page);
+  await openApp(page, app);
+  await page.goto(app.base + "/agent?view=work");
+  await page.getByRole("button", { name: "Schedules", exact: true }).first().click({ timeout: 30_000 });
+  const rows = await (await page.request.get(`${app.base}/api/v/frame.schedules`)).json() as { rows: { id: string; name: string; value: { time: string } }[] };
+  const first = rows.rows[0]!;
+  await page.getByText(first.name, { exact: true }).first().click();
+  await expect(page.getByText("Panel not found")).toHaveCount(0);
+  const panel = page.locator("[data-schedule]").last();
+  await expect(panel.getByLabel("How often"), "the editor's controls").toBeVisible({ timeout: 15_000 });
+  await expect(panel.getByRole("button", { name: /Run now/ })).toBeVisible();
+  await expect(panel.getByRole("button", { name: "Skip next" })).toBeVisible();
+  // The time box shows the saved time (a saved "09:00" showed as 6:00), and a change saves ("7:00" was refused).
+  await expect(panel.getByLabel("Time")).toHaveValue(first.value.time);
+  const to = first.value.time === "07:00" ? "08:00" : "07:00";
+  await panel.getByLabel("Time").selectOption(to);
+  await expect.poll(async () => {
+    const v = await (await page.request.get(`${app.base}/api/v/frame.schedules`)).json() as { rows: { id: string; value: { time: string } }[] };
+    return v.rows.find((r) => r.id === first.id)?.value.time;
+  }, { timeout: 20_000 }).toBe(to);
+  expect(errors, "browser errors").toEqual([]);
+});
+
+// A test run: Outbound's and ABM's new chats opened with three suggestion chips
+// ("Find people who fit our ICP", "Who's ready for sales?") above the first answer on a real company.
+test("UX2 no suggestion chips in Outbound's or ABM's new chat", async ({ page }) => {
+  test.setTimeout(4 * 60_000);
+  await openApp(page, app);
+  for (const [path, chips] of [["/agent/outbound", ["Find people who fit our ICP", "Write a campaign", "How is outbound doing?"]], ["/agent/abm", ["Who's ready for sales?", "Show me ABM results", "What needs me?"]]] as const) {
+    await page.goto(app.base + path);
+    await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+    await page.waitForTimeout(1200);
+    await page.locator('button[aria-label="More"]').first().click();
+    await page.getByRole("menuitem", { name: "New chat", exact: true }).or(page.getByRole("button", { name: "New chat", exact: true })).first().click();
+    await page.waitForTimeout(800);
+    await send(page, `Chips check UX2 ${path}`);
+    await expect(page.getByText(/Fake answer \d+/).last(), `${path}: answered`).toBeVisible({ timeout: 60_000 });
+    for (const c of chips) await expect(page.getByRole("button", { name: c, exact: true }), `${path}: no "${c}" chip`).toHaveCount(0);
+  }
+});
+
+// Past chats showed an answer's Markdown ("**Bold**", "[draft](/agent?open=…)").
+test("UX2 Past chats shows each chat's last words as plain text", async ({ page }) => {
+  test.setTimeout(3 * 60_000);
+  await openApp(page, app);
+  await page.goto(app.base + "/agent/linkedin");
+  await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  await page.waitForTimeout(1200);
+  // A chat not summed up yet shows its first ask: Markdown in it must come out plain too.
+  await send(page, "**Plain preview** check [the draft](/agent?open=draft:d-ux2) UX2");
+  await expect(page.getByText(/Fake answer \d+/).last()).toBeVisible({ timeout: 60_000 });
+  await page.locator('button[aria-label="More"]').first().click();
+  await page.getByRole("menuitem", { name: "Past chats", exact: true }).or(page.getByRole("button", { name: "Past chats", exact: true })).first().click();
+  const panel = page.getByRole("region", { name: "Past chats" }).first();
+  await panel.getByLabel("Search chats").fill("Plain preview");
+  await expect(panel.getByText(/Plain preview check the draft UX2/).first(), "the preview, plain").toBeVisible({ timeout: 20_000 });
+  const text = await panel.innerText();
+  expect(text, "no Markdown marks").not.toMatch(/\*\*Plain|\]\(\/agent|open=draft:d-ux2/);
+});
+
+// :
+// the plan card's "Spend up to $X a month without asking" switch is off by default with $X = the monthly limit; on, a
+// paid card inside the plan's work is approved at once and says "Approved automatically (within your $1/month)".
+test("N073 a plan's spend-without-asking switch: off by default, on from the card, and the paid step says it was approved automatically", async ({ page }) => {
+  test.setTimeout(5 * 60_000);
+  const errors = watch(page);
+  await openApp(page, app);
+  await page.goto(app.base + "/agent");
+  await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  await send(page, "Spend switch plan N073 please");
+  const card = page.getByRole("group", { name: "Plan: SW73 research" }).last();
+  await expect(card, "the plan card").toBeVisible({ timeout: 60_000 });
+  const sw = card.getByRole("switch", { name: "Spend without asking" });
+  await expect(sw, "off by default").not.toBeChecked();
+  await expect(card.locator("label", { hasText: "Spend up to" }).getByLabel("Dollars a month"), "$X starts as the monthly limit").toHaveValue("1");
+  await expect(card.getByText("Off: every paid step asks first.")).toBeVisible();
+  await sw.click({ force: true });
+  await expect(card.getByText(/run without asking; each one shows in Activity/)).toBeVisible({ timeout: 20_000 });
+  await expect(card.getByRole("switch", { name: "Spend without asking" })).toBeChecked();
+  const plans = async () => ((await (await page.request.get(`${app.base}/api/v/chief.plans`)).json()) as { rows: { title: string; autoSpend?: boolean; autoUsd?: number }[] }).rows;
+  await expect.poll(async () => (await plans()).find((p) => p.title === "SW73 research")?.autoSpend, { timeout: 20_000 }).toBe(true);
+  // Approve the plan: step 1's paid card (keyword research) is approved automatically and says so on the plan card.
+  await card.getByRole("button", { name: "Approve the plan" }).click();
+  await expect(card.getByText("Approved automatically (within your $1/month)"), "the card text").toBeVisible({ timeout: 120_000 });
+  await expect(card.getByRole("button", { name: "Approve and run" }), "no Approve button for it").toHaveCount(0);
+  // Turned off from the card: saved on the server at once.
+  await card.getByRole("switch", { name: "Spend without asking" }).click({ force: true });
+  await expect.poll(async () => (await plans()).find((p) => p.title === "SW73 research")?.autoSpend, { timeout: 20_000 }).toBe(false);
+  expect(errors, "browser errors").toEqual([]);
+});
+
+// Coming back days later. The Chief's question closed as soon as anything followed it, the app's own lines
+// too; and an expired Approve card was a dead end. The saved chat is given here, five weeks old.
+test("AC8 a question asked days ago can still be answered, and an expired card prepared again", async ({ page }) => {
+  test.setTimeout(4 * 60_000);
+  const errors = watch(page);
+  const sent = asksSent(page);
+  await openApp(page, app);
+  await page.goto(app.base + "/agent");
+  await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  await page.waitForTimeout(1500);
+  const chat = "c-ac8-days", at = (d: number) => new Date(Date.now() - d * 86_400_000).toISOString();
+  const rows = [
+    { seq: 1, role: "user", text: "AC8 plan my week", at: at(35) },
+    { seq: 2, role: "assistant", text: "AC8 I can research that.", at: at(35), job: "00000000-0000-4000-8000-0000000000c1", approve: { callId: "00000000-0000-4000-8000-0000000000c1", title: "Research AC8 keywords", line: "Paid data: up to $0.05", state: "expired", kind: "action" } },
+    { seq: 3, role: "user", text: "AC8 and the posts", at: at(6) },
+    { seq: 4, role: "assistant", text: "AC8 which goal matters most?", at: at(6), job: "00000000-0000-4000-8000-0000000000c2", question: { q: "Which goal?", choices: ["AC8 more demos", "AC8 more traffic"], n: 1, of: 1 } },
+    { seq: 5, role: "assistant", text: "AC8 step 2 is done.", at: at(2) },
+  ];
+  await page.route("**/api/v/chief.chat?*", async (r) => {
+    if (new URL(r.request().url()).searchParams.get("chatId") !== chat) return r.continue();
+    await r.fulfill({ json: { version: 1, summary: { chatId: chat, more: false }, rows, nextCursor: null, updatedAt: at(0) } });
+  });
+  await page.route("**/api/v/chief.chats?*", (r) => r.fulfill({ json: { version: 1, summary: { total: 1, agent: "chief" }, rows: [{ id: chat, title: "Weeks ago AC8", agent: "chief", count: 5, line: "…", archived: false, updatedAt: at(2), createdAt: at(35) }], nextCursor: null, updatedAt: at(0) } }));
+  await page.locator('button[aria-label="More"]').first().click();
+  await page.getByRole("menuitem", { name: "Past chats", exact: true }).or(page.getByRole("button", { name: "Past chats", exact: true })).first().click();
+  await page.getByRole("button", { name: "Open", exact: true }).last().click();
+  await expect(page.getByText("AC8 step 2 is done.")).toBeVisible({ timeout: 30_000 });
+  await page.waitForTimeout(1500); // the reopened chat scrolls to its end
+  const again = page.waitForRequest((r) => r.url().includes("/api/a/chief.prepareAgain"));
+  await page.route("**/api/a/chief.prepareAgain", (r) => r.fulfill({ json: { ok: true } }));
+  await expect(page.getByText("Nobody answered in 30 days")).toBeVisible({ timeout: 10_000 });
+  await page.getByRole("button", { name: "Prepare again" }).click();
+  expect((await again).postDataJSON().callId).toBe("00000000-0000-4000-8000-0000000000c1");
+  await page.getByRole("button", { name: "AC8 more demos" }).click({ timeout: 10_000 });
+  await expect.poll(() => sent.find((x) => x.ask === "AC8 more demos")?.chatId, { timeout: 30_000 }).toBe(chat);
+  expect(errors, "browser errors").toEqual([]);
+});
+
+// after the first message in an agent's chat, its greeting showed twice (the opening, and the same line as saved).
+test("064 an agent's greeting shows once after the first message", async ({ page }) => {
+  test.setTimeout(4 * 60_000);
+  await openApp(page, app);
+  for (const path of ["/agent/creatives", "/agent/linkedin", "/agent/abm", "/agent/outbound", "/agent/search"]) {
+    await page.goto(app.base + path);
+    await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+    await send(page, `Greeting check 064 ${path}`);
+    await expect(page.getByText(/Fake answer \d+/).last(), `${path}: answered`).toBeVisible({ timeout: 60_000 });
+    await page.waitForTimeout(1500);
+    const seen = (await page.locator("main").innerText()).match(/\b(Morning|Afternoon|Evening), Sam/g) ?? [];
+    expect(seen.length, `${path}: greeted at most once`).toBeLessThanOrEqual(1);
+  }
+});
+
+// : a run skipped because the last one stopped shows
+// a card in the Chief's chat and on the plan card with three choices; nothing runs until one is picked.
+test("064 a skipped repeating run asks what to do in the Chief's chat and on the plan card", async ({ page }) => {
+  test.setTimeout(4 * 60_000);
+  const errors = watch(page);
+  const fault = (name: string, times?: number) => execFileSync(process.execPath, [FAKE_AI, "fault", name, ...(times ? ["--times", String(times)] : []), "--home", app.fakeHome]);
+  type Plans = { rows: { id: string; title: string; round: number; steps: { state: string }[]; skip?: { open: boolean } }[] };
+  const mine = async () => ((await (await page.request.get(`${app.base}/api/v/chief.plans`)).json()) as Plans).rows.find((p) => p.title === "Weekly post SKIPWALK");
+  await openApp(page, app);
+  await send(page, "SKIPWALK weekly post");
+  const approve = page.getByRole("button", { name: "Approve the plan" });
+  await approve.waitFor({ timeout: 60_000 });
+  // Step 1's answer fails (the person's AI is signed out), so run 1 stops at step 1.
+  fault("signedout", 5);
+  await approve.click();
+  await expect.poll(async () => (await mine())?.steps[0]?.state, { timeout: 90_000 }).toBe("failed");
+  fault("none");
+  const plan = (await mine())!;
+  // The next run comes due (Run now on the plan's schedule): skipped, and the person is asked.
+  const r = await page.request.post(`${app.base}/api/a/frame.runSchedule`, { data: { id: `plan:${plan.id}` }, headers: { origin: app.base } });
+  expect(r.ok(), await r.text()).toBe(true);
+  await expect.poll(async () => (await mine())?.skip?.open, { timeout: 60_000 }).toBe(true);
+  await page.reload();
+  const card = page.getByRole("group", { name: "Skipped run: Weekly post SKIPWALK" });
+  await expect(card.first(), "the skip card in the chat and on the plan card").toBeVisible({ timeout: 30_000 });
+  await expect(card.first().getByText(/Run 1 isn't finished \(step 1 stopped\)/)).toBeVisible();
+  for (const b of ["Finish the last run first", "Run the new one now anyway", "Skip this one"]) await expect(card.first().getByRole("button", { name: b })).toBeVisible();
+  expect((await mine())?.round, "nothing ran on its own").toBe(1);
+  await card.first().getByRole("button", { name: "Skip this one" }).click();
+  await expect(page.getByText(/Skipped: nothing runs now/)).toBeVisible({ timeout: 15_000 });
+  // The chat's card and the plan card both say it, without a reload.
+  await expect(page.getByRole("button", { name: "Skip this one" })).toHaveCount(0, { timeout: 10_000 });
+  await expect.poll(async () => (await mine())?.skip, { timeout: 15_000 }).toBeUndefined();
+  expect((await mine())?.round).toBe(1);
+  await page.reload();
+  await expect(page.getByText("You chose: skip this one").first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "Run the new one now anyway" })).toHaveCount(0);
+  // Due again: "Finish the last run first" tries the stopped step again at once (it hung 30 seconds, then failed: the
+  // server had two database connections for everything).
+  const again = await page.request.post(`${app.base}/api/a/frame.runSchedule`, { data: { id: `plan:${plan.id}` }, headers: { origin: app.base } });
+  expect(again.ok(), await again.text()).toBe(true);
+  await expect.poll(async () => (await mine())?.skip?.open, { timeout: 60_000 }).toBe(true);
+  await page.reload();
+  await page.getByRole("button", { name: "Finish the last run first" }).first().click();
+  await expect(page.getByText(/Step 1 is with LinkedIn again/)).toBeVisible({ timeout: 10_000 });
+  await expect.poll(async () => (await mine())?.steps[0]?.state, { timeout: 60_000 }).toBe("done");
+  expect((await mine())?.round, "still run 1").toBe(1);
+  expect(errors, "browser errors").toEqual([]);
+});
+
+// :
+// a cartoon series thought up in the chat is planned as asked, on its own days, and those days can be changed in Work.
+test("064 a cartoon series invented in the chat: planned Monday, Wednesday and Friday, and its days change in Work", async ({ page }) => {
+  test.setTimeout(4 * 60_000);
+  const errors = watch(page);
+  await openApp(page, app);
+  await send(page, "TOONWALK cartoon series");
+  const card = page.getByRole("region", { name: /Pipeline Pals TOONWALK/ }).or(page.getByLabel("Plan: Pipeline Pals TOONWALK")).first();
+  await expect(card).toBeVisible({ timeout: 60_000 });
+  await expect(card.getByText("Mon, Wed and Fri 8:00 AM")).toBeVisible();
+  await expect(card.getByText("Draw this episode's cartoon")).toBeVisible();
+  type Rows = { rows: { id: string; name: string; when: string; nextAt?: string }[] };
+  const mine = async () => ((await (await page.request.get(`${app.base}/api/v/frame.schedules`)).json()) as Rows).rows.find((r) => r.name.includes("TOONWALK"));
+  await card.getByRole("button", { name: "Approve the plan" }).click();
+  await expect.poll(async () => (await mine())?.when, { timeout: 60_000 }).toBe("Mon, Wed and Fri 08:00");
+  const id = (await mine())!.id;
+  await page.goto(`${app.base}/agent?open=${encodeURIComponent(`schedule:${id}`)}`);
+  const days = page.getByRole("group", { name: "Days" });
+  await expect(days).toBeVisible({ timeout: 30_000 });
+  await expect(days.getByRole("button", { name: "Wednesday" })).toHaveAttribute("aria-pressed", "true");
+  await days.getByRole("button", { name: "Wednesday" }).click();
+  await expect.poll(async () => (await mine())?.when, { timeout: 20_000 }).toBe("Mon and Fri 08:00");
+  expect(errors, "browser errors").toEqual([]);
+});

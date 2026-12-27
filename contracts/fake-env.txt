@@ -1,0 +1,26 @@
+# Fake outside services for contract recording/replay (FAKE_SERVICES=1 in contracts/oss-build.sh and rust-build.sh).
+# Every value is made up; every address is the fake server on 127.0.0.1:3798 (contracts/fake-services/server.mjs).
+# No spaces in values: the build scripts pass these lines as env words.
+# Hosted pages: the Cloudflare edge's shared key (/api/abm/lp/form).
+LP_EDGE_KEY=edge-test-key
+# Nango: webhook HMAC secret, API key and host (connect sessions, the HubSpot proxy for Send to CRM).
+NANGO_WEBHOOK_SECRET=nango-test-secret
+NANGO_SECRET_KEY=nango-test-key
+NANGO_HOST=http://127.0.0.1:3798/nango
+# The press desk's mail service.
+OPENMAIL_API_KEY=om-test-key
+OPENMAIL_WEBHOOK_SECRET=om-test-webhook-secret
+OPENMAIL_BASE_URL=http://127.0.0.1:3798/openmail
+# Sending tools (only reached with PROVIDER_MODE=live; the replays run mock, where both are made-up in process).
+INSTANTLY_BASE_URL=http://127.0.0.1:3798/instantly/api/v2
+SMARTLEAD_BASE_URL=http://127.0.0.1:3798/smartlead/api/v1
+# The server's AI writer (OpenAI-compatible), so the press desk can draft an answer.
+AI_API_KEY=ai-test-key
+AI_MODEL=fake-model
+AI_BASE_URL=http://127.0.0.1:3798/ai/v1
+# Safety nets: anything that would reach these services hits the fake instead (it refuses or answers empty).
+TREG_BASE_URL=http://127.0.0.1:3798/treg
+META_GRAPH_URL=http://127.0.0.1:3798/meta
+SNITCHER_BASE_URL=http://127.0.0.1:3798/snitcher
+LEADFEEDER_BASE_URL=http://127.0.0.1:3798/leadfeeder
+LINKEDIN_REST_URL=http://127.0.0.1:3798/linkedin/rest

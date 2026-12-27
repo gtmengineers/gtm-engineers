@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-desk-quick-hide"
+description = "Enables the desk_quick_hide command without any pre-configured scope."
+commands.allow = ["desk_quick_hide"]
+
+[[permission]]
+identifier = "deny-desk-quick-hide"
+description = "Denies the desk_quick_hide command without any pre-configured scope."
+commands.deny = ["desk_quick_hide"]

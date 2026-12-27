@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-desk-recover"
+description = "Enables the desk_recover command without any pre-configured scope."
+commands.allow = ["desk_recover"]
+
+[[permission]]
+identifier = "deny-desk-recover"
+description = "Denies the desk_recover command without any pre-configured scope."
+commands.deny = ["desk_recover"]

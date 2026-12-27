@@ -1,0 +1,1095 @@
+{
+ "hubs": [
+  {
+   "in": "https://acme.io/",
+   "out": true
+  },
+  {
+   "in": "https://acme.io/en-gb/",
+   "out": true
+  },
+  {
+   "in": "https://acme.io/blog",
+   "out": true
+  },
+  {
+   "in": "https://acme.io/blog/",
+   "out": true
+  },
+  {
+   "in": "https://acme.io/blog/my-post",
+   "out": false
+  },
+  {
+   "in": "https://acme.io/blog/category/sales",
+   "out": true
+  },
+  {
+   "in": "https://acme.io/tags/x/",
+   "out": true
+  },
+  {
+   "in": "https://acme.io/news/page/2",
+   "out": true
+  },
+  {
+   "in": "https://acme.io/resources",
+   "out": true
+  },
+  {
+   "in": "https://acme.io/Guides",
+   "out": true
+  },
+  {
+   "in": "not a url",
+   "out": false
+  },
+  {
+   "in": "https://acme.io/de",
+   "out": true
+  },
+  {
+   "in": "https://acme.io/product/tags",
+   "out": false
+  },
+  {
+   "in": "https://acme.io/collections/summer",
+   "out": true
+  }
+ ],
+ "links": [
+  {
+   "in": {
+    "output": {
+     "summary": {
+      "referringDomains": 1234,
+      "domainRank": 57.6
+     }
+    }
+   },
+   "out": {
+    "authority": 58,
+    "refDomains": 1234
+   }
+  },
+  {
+   "in": {
+    "result": {
+     "data": {
+      "referring_domains": "88",
+      "domain_rank": "130"
+     }
+    }
+   },
+   "out": {
+    "authority": 100,
+    "refDomains": 88
+   }
+  },
+  {
+   "in": {
+    "output": {
+     "authority": 12
+    }
+   },
+   "out": {
+    "authority": 12,
+    "refDomains": null
+   }
+  },
+  {
+   "in": {
+    "output": {}
+   },
+   "out": null
+  },
+  {
+   "in": null,
+   "out": null
+  },
+  {
+   "in": {
+    "summary": {
+     "refdomains": 9
+    }
+   },
+   "out": {
+    "authority": null,
+    "refDomains": 9
+   }
+  },
+  {
+   "in": {
+    "output": {
+     "referring_domains": 10,
+     "summary": {
+      "sersptatDomainRank": -4
+     }
+    }
+   },
+   "out": {
+    "authority": 0,
+    "refDomains": 10
+   }
+  }
+ ],
+ "shortForms": [
+  {
+   "in": "how gtm works",
+   "out": [
+    "gtm"
+   ]
+  },
+  {
+   "in": "Best CRM for SaaS (2026)",
+   "out": [
+    "crm",
+    "saas"
+   ]
+  },
+  {
+   "in": "abm vs seo",
+   "out": [
+    "abm",
+    "seo"
+   ]
+  },
+  {
+   "in": "a1 b22 ccccc dddddd",
+   "out": [
+    "a1",
+    "b22",
+    "ccccc"
+   ]
+  }
+ ],
+ "expansions": [
+  {
+   "term": "gtm",
+   "text": "Google Tag Manager and go-to-market, plus good time management.",
+   "out": [
+    {
+     "key": "google tag manager",
+     "label": "Google Tag Manager"
+    },
+    {
+     "key": "go to market",
+     "label": "go-to-market"
+    }
+   ]
+  },
+  {
+   "term": "crm",
+   "text": "a CRM (customer relationship management) tool",
+   "out": [
+    {
+     "key": "customer relationship management",
+     "label": "customer relationship management"
+    }
+   ]
+  },
+  {
+   "term": "abm",
+   "text": "Account-Based Marketing — account based marketing",
+   "out": [
+    {
+     "key": "account based marketing",
+     "label": "Account Based Marketing"
+    }
+   ]
+  },
+  {
+   "term": "x",
+   "text": "x",
+   "out": []
+  }
+ ],
+ "meanings": [
+  {
+   "keyword": "how gtm works",
+   "hits": [
+    {
+     "title": "How Google Tag Manager works",
+     "snippet": "Google Tag Manager (GTM) lets you add tags."
+    },
+    {
+     "title": "What is GTM? Google Tag Manager explained",
+     "snippet": "GTM, or Google Tag Manager, is free."
+    },
+    {
+     "title": "GTM guide",
+     "snippet": "Set up Google Tag Manager in minutes."
+    },
+    {
+     "title": "Go-to-market basics",
+     "snippet": "A GTM strategy is your go-to-market plan."
+    },
+    {
+     "title": "Tag manager tips",
+     "snippet": "Use GTM with care."
+    }
+   ],
+   "about": "Fernway. We help B2B teams with go-to-market. GTM engineers for your go-to-market motion.",
+   "out": {
+    "term": "GTM",
+    "top": "Google Tag Manager",
+    "options": [
+     {
+      "label": "go-to-market",
+      "fits": true,
+      "results": 1
+     },
+     {
+      "label": "Google Tag Manager",
+      "fits": false,
+      "results": 3
+     }
+    ]
+   }
+  },
+  {
+   "keyword": "how gtm works",
+   "hits": [
+    {
+     "title": "How Google Tag Manager works",
+     "snippet": "Google Tag Manager (GTM) lets you add tags."
+    },
+    {
+     "title": "What is GTM? Google Tag Manager explained",
+     "snippet": "GTM, or Google Tag Manager, is free."
+    },
+    {
+     "title": "GTM guide",
+     "snippet": "Set up Google Tag Manager in minutes."
+    },
+    {
+     "title": "Go-to-market basics",
+     "snippet": "A GTM strategy is your go-to-market plan."
+    },
+    {
+     "title": "Tag manager tips",
+     "snippet": "Use GTM with care."
+    }
+   ],
+   "about": "Fernway. We build Google Tag Manager setups.",
+   "out": null
+  },
+  {
+   "keyword": "how gtm works",
+   "hits": [
+    {
+     "title": "How Google Tag Manager works",
+     "snippet": "Google Tag Manager (GTM) lets you add tags."
+    },
+    {
+     "title": "What is GTM? Google Tag Manager explained",
+     "snippet": "GTM, or Google Tag Manager, is free."
+    },
+    {
+     "title": "GTM guide",
+     "snippet": "Set up Google Tag Manager in minutes."
+    },
+    {
+     "title": "Go-to-market basics",
+     "snippet": "A GTM strategy is your go-to-market plan."
+    },
+    {
+     "title": "Tag manager tips",
+     "snippet": "Use GTM with care."
+    }
+   ],
+   "about": "",
+   "out": null
+  },
+  {
+   "keyword": "how gtm works",
+   "hits": [
+    {
+     "title": "How Google Tag Manager works",
+     "snippet": "Google Tag Manager (GTM) lets you add tags."
+    },
+    {
+     "title": "What is GTM? Google Tag Manager explained",
+     "snippet": "GTM, or Google Tag Manager, is free."
+    }
+   ],
+   "about": "go-to-market",
+   "out": null
+  },
+  {
+   "keyword": "crm for law firms",
+   "hits": [
+    {
+     "title": "How Google Tag Manager works",
+     "snippet": "Google Tag Manager (GTM) lets you add tags."
+    },
+    {
+     "title": "What is GTM? Google Tag Manager explained",
+     "snippet": "GTM, or Google Tag Manager, is free."
+    },
+    {
+     "title": "GTM guide",
+     "snippet": "Set up Google Tag Manager in minutes."
+    },
+    {
+     "title": "Go-to-market basics",
+     "snippet": "A GTM strategy is your go-to-market plan."
+    },
+    {
+     "title": "Tag manager tips",
+     "snippet": "Use GTM with care."
+    }
+   ],
+   "about": "Customer Relationship Management for lawyers",
+   "out": null
+  },
+  {
+   "keyword": "best seo tools",
+   "hits": [
+    {
+     "title": "Search Engine Optimization tools"
+    },
+    {
+     "title": "SEO: Search Engine Optimization"
+    },
+    {
+     "title": "Top SEO picks",
+     "snippet": "search engine optimization (SEO) software"
+    }
+   ],
+   "about": "Sales Enablement Ops (SEO) for teams",
+   "out": {
+    "term": "SEO",
+    "top": "Search Engine Optimization",
+    "options": [
+     {
+      "label": "Sales Enablement Ops",
+      "fits": true,
+      "results": 0
+     },
+     {
+      "label": "Search Engine Optimization",
+      "fits": false,
+      "results": 3
+     }
+    ]
+   }
+  }
+ ],
+ "shared": [
+  {
+   "a": [
+    "https://www.site0.com/page/?q=1",
+    "https://www.site1.com/page/?q=1",
+    "https://www.site2.com/page/?q=1",
+    "https://www.site3.com/page/?q=1",
+    "https://www.site4.com/page/?q=1",
+    "https://www.site5.com/page/?q=1",
+    "https://www.site6.com/page/?q=1",
+    "https://www.site7.com/page/?q=1",
+    "https://www.site8.com/page/?q=1",
+    "https://www.site9.com/page/?q=1"
+   ],
+   "b": [
+    "https://www.site3.com/page/?q=1",
+    "https://www.site4.com/page/?q=1",
+    "https://www.site5.com/page/?q=1",
+    "https://www.site6.com/page/?q=1",
+    "https://www.site7.com/page/?q=1",
+    "https://www.site8.com/page/?q=1",
+    "https://www.site9.com/page/?q=1",
+    "https://www.site10.com/page/?q=1",
+    "https://www.site11.com/page/?q=1",
+    "https://www.site12.com/page/?q=1"
+   ],
+   "out": 7
+  },
+  {
+   "a": [
+    "https://www.site0.com/page/?q=1",
+    "https://www.site1.com/page/?q=1",
+    "https://www.site2.com/page/?q=1",
+    "https://www.site3.com/page/?q=1"
+   ],
+   "b": [
+    "https://www.site0.com/page/?q=1",
+    "https://www.site1.com/page/?q=1",
+    "https://www.site2.com/page/?q=1",
+    "https://www.site3.com/page/?q=1",
+    "https://www.site4.com/page/?q=1",
+    "https://www.site5.com/page/?q=1",
+    "https://www.site6.com/page/?q=1",
+    "https://www.site7.com/page/?q=1",
+    "https://www.site8.com/page/?q=1",
+    "https://www.site9.com/page/?q=1"
+   ],
+   "out": null
+  },
+  {
+   "a": [
+    "https://www.site0.com/page/?q=1",
+    "https://www.site1.com/page/?q=1",
+    "https://www.site2.com/page/?q=1",
+    "https://www.site3.com/page/?q=1",
+    "https://www.site4.com/page/?q=1",
+    "https://www.site5.com/page/?q=1",
+    "https://www.site6.com/page/?q=1",
+    "https://www.site7.com/page/?q=1",
+    "https://www.site8.com/page/?q=1",
+    "https://www.site9.com/page/?q=1"
+   ],
+   "b": [
+    "https://www.site9.com/page/?q=1",
+    "https://www.site10.com/page/?q=1",
+    "https://www.site11.com/page/?q=1",
+    "https://www.site12.com/page/?q=1",
+    "https://www.site13.com/page/?q=1",
+    "https://www.site14.com/page/?q=1",
+    "https://www.site15.com/page/?q=1",
+    "https://www.site16.com/page/?q=1",
+    "https://www.site17.com/page/?q=1",
+    "https://www.site18.com/page/?q=1"
+   ],
+   "out": 1
+  },
+  {
+   "a": [],
+   "b": [
+    "https://www.site0.com/page/?q=1",
+    "https://www.site1.com/page/?q=1",
+    "https://www.site2.com/page/?q=1",
+    "https://www.site3.com/page/?q=1",
+    "https://www.site4.com/page/?q=1",
+    "https://www.site5.com/page/?q=1",
+    "https://www.site6.com/page/?q=1",
+    "https://www.site7.com/page/?q=1",
+    "https://www.site8.com/page/?q=1",
+    "https://www.site9.com/page/?q=1"
+   ],
+   "out": null
+  }
+ ],
+ "shapes": [
+  {
+   "in": "msp pricing",
+   "out": {
+    "facet": "price",
+    "def": false,
+    "tok": [
+     "it"
+    ]
+   }
+  },
+  {
+   "in": "managed it service provider pricing",
+   "out": {
+    "facet": "price",
+    "def": false,
+    "tok": [
+     "it"
+    ]
+   }
+  },
+  {
+   "in": "corporate financing",
+   "out": {
+    "facet": "topic",
+    "def": false,
+    "tok": [
+     "corporate",
+     "financ"
+    ]
+   }
+  },
+  {
+   "in": "what is a noc",
+   "out": {
+    "facet": "topic",
+    "def": true,
+    "tok": [
+     "noc"
+    ]
+   }
+  }
+ ],
+ "clusters": {
+  "in": [
+   {
+    "keyword": "contract management software",
+    "volume": 900,
+    "serp": [
+     "https://www.site0.com/page/?q=1",
+     "https://www.site1.com/page/?q=1",
+     "https://www.site2.com/page/?q=1",
+     "https://www.site3.com/page/?q=1",
+     "https://www.site4.com/page/?q=1",
+     "https://www.site5.com/page/?q=1",
+     "https://www.site6.com/page/?q=1",
+     "https://www.site7.com/page/?q=1",
+     "https://www.site8.com/page/?q=1",
+     "https://www.site9.com/page/?q=1"
+    ]
+   },
+   {
+    "keyword": "contract lifecycle management",
+    "volume": 700,
+    "serp": [
+     "https://www.site1.com/page/?q=1",
+     "https://www.site2.com/page/?q=1",
+     "https://www.site3.com/page/?q=1",
+     "https://www.site4.com/page/?q=1",
+     "https://www.site5.com/page/?q=1",
+     "https://www.site6.com/page/?q=1",
+     "https://www.site7.com/page/?q=1",
+     "https://www.site8.com/page/?q=1",
+     "https://www.site9.com/page/?q=1",
+     "https://www.site10.com/page/?q=1"
+    ]
+   },
+   {
+    "keyword": "contract tracking tool",
+    "volume": 500,
+    "serp": [
+     "https://www.site8.com/page/?q=1",
+     "https://www.site9.com/page/?q=1",
+     "https://www.site10.com/page/?q=1",
+     "https://www.site11.com/page/?q=1",
+     "https://www.site12.com/page/?q=1",
+     "https://www.site13.com/page/?q=1",
+     "https://www.site14.com/page/?q=1",
+     "https://www.site15.com/page/?q=1",
+     "https://www.site16.com/page/?q=1",
+     "https://www.site17.com/page/?q=1"
+    ]
+   },
+   {
+    "keyword": "contract management tools",
+    "volume": 400,
+    "serp": [
+     "https://www.site20.com/page/?q=1",
+     "https://www.site21.com/page/?q=1",
+     "https://www.site22.com/page/?q=1",
+     "https://www.site23.com/page/?q=1",
+     "https://www.site24.com/page/?q=1",
+     "https://www.site25.com/page/?q=1",
+     "https://www.site26.com/page/?q=1",
+     "https://www.site27.com/page/?q=1",
+     "https://www.site28.com/page/?q=1",
+     "https://www.site29.com/page/?q=1"
+    ]
+   },
+   {
+    "keyword": "msp pricing",
+    "volume": 300
+   },
+   {
+    "keyword": "managed it service provider pricing",
+    "volume": 200
+   },
+   {
+    "keyword": "corporate finance software",
+    "volume": 150
+   },
+   {
+    "keyword": "corporate financing software",
+    "volume": 140
+   },
+   {
+    "keyword": "network operations center",
+    "volume": 120,
+    "serp": [
+     "https://www.site0.com/page/?q=1",
+     "https://www.site1.com/page/?q=1",
+     "https://www.site2.com/page/?q=1",
+     "https://www.site3.com/page/?q=1"
+    ]
+   },
+   {
+    "keyword": "noc",
+    "volume": 110,
+    "serp": [
+     "https://www.site0.com/page/?q=1",
+     "https://www.site1.com/page/?q=1",
+     "https://www.site2.com/page/?q=1",
+     "https://www.site3.com/page/?q=1",
+     "https://www.site4.com/page/?q=1",
+     "https://www.site5.com/page/?q=1",
+     "https://www.site6.com/page/?q=1",
+     "https://www.site7.com/page/?q=1",
+     "https://www.site8.com/page/?q=1",
+     "https://www.site9.com/page/?q=1"
+    ]
+   }
+  ],
+  "out": [
+   {
+    "main": "contract management software",
+    "related": [
+     "contract lifecycle management",
+     "contract management tools",
+     "noc"
+    ]
+   },
+   {
+    "main": "contract tracking tool",
+    "related": []
+   },
+   {
+    "main": "msp pricing",
+    "related": [
+     "managed it service provider pricing"
+    ]
+   },
+   {
+    "main": "corporate finance software",
+    "related": [
+     "corporate financing software"
+    ]
+   },
+   {
+    "main": "network operations center",
+    "related": []
+   }
+  ]
+ },
+ "looks": [
+  {
+   "status": 200,
+   "finalUrl": "https://www.acme.io/guide/",
+   "title": "Guide",
+   "description": "A long description A long description A long description A long description A long description A long description A long description A long description",
+   "canonical": "https://www.acme.io/guide/",
+   "noindex": false,
+   "h1": "Guide x",
+   "h1s": 1,
+   "schema": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "words": 602,
+   "at": "2026-12-22T10:00:00.000Z"
+  },
+  {
+   "status": 200,
+   "finalUrl": "https://acme.io/guide",
+   "title": "Guide v2",
+   "description": null,
+   "canonical": "https://acme.io/other",
+   "noindex": true,
+   "h1": "A x",
+   "h1s": 2,
+   "schema": [
+    "BreadcrumbList"
+   ],
+   "words": 104,
+   "at": "2026-12-22T10:00:00.000Z"
+  },
+  {
+   "status": 0,
+   "finalUrl": "https://www.acme.io/guide/",
+   "title": null,
+   "description": null,
+   "canonical": null,
+   "noindex": false,
+   "h1": null,
+   "h1s": 0,
+   "schema": [],
+   "words": 0,
+   "at": "2026-12-22T10:00:00.000Z"
+  },
+  {
+   "status": 404,
+   "finalUrl": "https://www.acme.io/guide/",
+   "title": "Guide",
+   "description": null,
+   "canonical": null,
+   "noindex": false,
+   "h1": null,
+   "h1s": 0,
+   "schema": [],
+   "words": 10,
+   "at": "2026-12-22T10:00:00.000Z"
+  },
+  {
+   "status": 200,
+   "finalUrl": "https://acme.io/moved",
+   "title": "Guide",
+   "description": null,
+   "canonical": "https://www.acme.io/guide/",
+   "noindex": false,
+   "h1": "Guide x",
+   "h1s": 1,
+   "schema": [],
+   "words": 52,
+   "at": "2026-12-22T10:00:00.000Z"
+  }
+ ],
+ "compare": [
+  {
+   "base": null,
+   "now": 0,
+   "out": []
+  },
+  {
+   "base": null,
+   "now": 1,
+   "out": [
+    {
+     "part": "Noindex",
+     "level": "Blocker",
+     "was": "indexable",
+     "now": "noindex",
+     "say": "The page now tells Google not to show it (noindex)."
+    },
+    {
+     "part": "Canonical",
+     "level": "Blocker",
+     "was": "this page",
+     "now": "https://acme.io/other",
+     "say": "The page now points Google to another address (https://acme.io/other), so this one won't rank."
+    }
+   ]
+  },
+  {
+   "base": 0,
+   "now": 1,
+   "out": [
+    {
+     "part": "Noindex",
+     "level": "Blocker",
+     "was": "indexable",
+     "now": "noindex",
+     "say": "The page now tells Google not to show it (noindex)."
+    },
+    {
+     "part": "Canonical",
+     "level": "Blocker",
+     "was": "https://www.acme.io/guide/",
+     "now": "https://acme.io/other",
+     "say": "The page now points Google to another address (https://acme.io/other), so this one won't rank."
+    },
+    {
+     "part": "Title",
+     "level": "Minor",
+     "was": "“Guide”",
+     "now": "“Guide v2”",
+     "say": "The title changed."
+    },
+    {
+     "part": "Description",
+     "level": "Major",
+     "was": "“A long description A long description A long description A long description A long descrip…”",
+     "now": "none",
+     "say": "The page lost its description (the text under the link in Google)."
+    },
+    {
+     "part": "H1",
+     "level": "Minor",
+     "was": "1",
+     "now": "2",
+     "say": "The page now has 2 main headings (H1)."
+    },
+    {
+     "part": "Structured data",
+     "level": "Major",
+     "was": "Article, BreadcrumbList",
+     "now": "BreadcrumbList",
+     "say": "Structured data is gone: Article."
+    },
+    {
+     "part": "Text",
+     "level": "Major",
+     "was": "602 words",
+     "now": "104 words",
+     "say": "Most of the text is gone (602 → 104 words)."
+    }
+   ]
+  },
+  {
+   "base": 0,
+   "now": 0,
+   "out": []
+  },
+  {
+   "base": 0,
+   "now": 2,
+   "out": [
+    {
+     "part": "Page",
+     "level": "Blocker",
+     "was": "online",
+     "now": "no answer",
+     "say": "The page didn't answer. Check that it's still published."
+    }
+   ]
+  },
+  {
+   "base": 0,
+   "now": 3,
+   "out": [
+    {
+     "part": "Page",
+     "level": "Blocker",
+     "was": "200",
+     "now": "404",
+     "say": "The page returns 404: Google will drop it."
+    }
+   ]
+  },
+  {
+   "base": null,
+   "now": 4,
+   "out": [
+    {
+     "part": "Address",
+     "level": "Major",
+     "was": "https://www.acme.io/guide/",
+     "now": "https://acme.io/moved",
+     "say": "The page now redirects to https://acme.io/moved."
+    }
+   ]
+  },
+  {
+   "base": 0,
+   "now": 4,
+   "out": [
+    {
+     "part": "Address",
+     "level": "Major",
+     "was": "https://www.acme.io/guide/",
+     "now": "https://acme.io/moved",
+     "say": "The page now redirects to https://acme.io/moved."
+    },
+    {
+     "part": "Description",
+     "level": "Major",
+     "was": "“A long description A long description A long description A long description A long descrip…”",
+     "now": "none",
+     "say": "The page lost its description (the text under the link in Google)."
+    },
+    {
+     "part": "Structured data",
+     "level": "Major",
+     "was": "Article, BreadcrumbList",
+     "now": "none",
+     "say": "Structured data is gone: Article, BreadcrumbList."
+    },
+    {
+     "part": "Text",
+     "level": "Major",
+     "was": "602 words",
+     "now": "52 words",
+     "say": "Most of the text is gone (602 → 52 words)."
+    }
+   ]
+  },
+  {
+   "base": 1,
+   "now": 0,
+   "out": [
+    {
+     "part": "Title",
+     "level": "Minor",
+     "was": "“Guide v2”",
+     "now": "“Guide”",
+     "say": "The title changed."
+    }
+   ]
+  }
+ ],
+ "matchable": [
+  {
+   "in": "Try Cafe Acme or see https://acme.com/blog and mail sales@larkfield.com.",
+   "out": "Try Cafe Acme or see                       and mail                    ."
+  },
+  {
+   "in": "Zoe and Zoë and café acme",
+   "out": "Zoe and Zoe and cafe acme"
+  },
+  {
+   "in": "LARKFIELD.COM is listed; larkfield ranks",
+   "out": "LARKFIELD.COM is listed; larkfield ranks"
+  },
+  {
+   "in": "Nothing here",
+   "out": "Nothing here"
+  }
+ ],
+ "brands": {
+  "map": {
+   "acme.com": "Café Acme",
+   "larkfield.com": "Larkfield",
+   "zoe.io": "Zoë"
+  },
+  "cases": [
+   {
+    "in": "Try Cafe Acme or see https://acme.com/blog and mail sales@larkfield.com.",
+    "out": [
+     {
+      "name": "Café Acme",
+      "domain": "acme.com",
+      "at": 3
+     }
+    ]
+   },
+   {
+    "in": "Zoe and Zoë and café acme",
+    "out": [
+     {
+      "name": "Zoë",
+      "domain": "zoe.io",
+      "at": 0
+     },
+     {
+      "name": "Café Acme",
+      "domain": "acme.com",
+      "at": 15
+     }
+    ]
+   },
+   {
+    "in": "LARKFIELD.COM is listed; larkfield ranks",
+    "out": [
+     {
+      "name": "Larkfield",
+      "domain": "larkfield.com",
+      "at": 0
+     }
+    ]
+   },
+   {
+    "in": "Nothing here",
+    "out": []
+   }
+  ]
+ },
+ "searches": [
+  {
+   "in": {
+    "searchQueries": [
+     "best clm",
+     "  x ",
+     "contract software 2026"
+    ],
+    "other": {
+     "query": "nested q"
+    }
+   },
+   "out": [
+    "best clm",
+    "contract software 2026",
+    "nested q"
+   ]
+  },
+  {
+   "in": {
+    "output": [
+     {
+      "type": "web_search_call",
+      "action": {
+       "query": "clm tools"
+      }
+     },
+     {
+      "content": [
+       {
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "fan_out_queries": {
+     "0": "a b c",
+     "text": "d e f"
+    }
+   },
+   "out": [
+    "clm tools",
+    "a b c",
+    "d e f"
+   ]
+  },
+  {
+   "in": {
+    "queries": [
+     {
+      "text": "ignored? maybe"
+     },
+     "plain one"
+    ]
+   },
+   "out": [
+    "ignored? maybe",
+    "plain one"
+   ]
+  },
+  {
+   "in": "string body",
+   "out": []
+  }
+ ],
+ "repeated": {
+  "blocks": [
+   {
+    "id": "a",
+    "kind": "p",
+    "text": "Every contract gets one clear owner. Short one."
+   },
+   {
+    "id": "b",
+    "kind": "h2",
+    "text": "Every contract gets one clear owner."
+   },
+   {
+    "id": "c",
+    "kind": "p",
+    "text": "Renewals stay visible. Every contract gets one CLEAR owner! Short one."
+   },
+   {
+    "id": "d",
+    "kind": "list",
+    "text": "Renewals stay visible to the whole team.\nRenewals stay visible to the whole team."
+   },
+   {
+    "id": "e",
+    "kind": "faq",
+    "text": "Renewals stay visible to the whole team. Ok."
+   }
+  ],
+  "out": [
+   {
+    "blockId": "c",
+    "sentence": "Every contract gets one CLEAR owner!"
+   },
+   {
+    "blockId": "d",
+    "sentence": "Renewals stay visible to the whole team."
+   },
+   {
+    "blockId": "e",
+    "sentence": "Renewals stay visible to the whole team."
+   }
+  ],
+  "human": 50
+ },
+ "outreach": [
+  {
+   "in": {
+    "domain": "g2.com",
+    "brand": "Juro",
+    "page": "https://fernway.io/guide",
+    "company": "Fernway",
+    "site": "fernway.io"
+   },
+   "out": "Write a short, polite email to the editor of g2.com. AI assistants cite g2.com when people ask about what Fernway does, and it mentions Juro but not Fernway (fernway.io).\nPoint them to this page of ours as the thing worth mentioning or linking to: https://fernway.io/guide. Say in one sentence what a reader gets from it, using only the facts given.\nAsk whether they would consider mentioning Fernway where it fits their readers. Say in one or two sentences what Fernway offers, using only the product facts given. Offer something useful in return only if it is in the product facts. No flattery, no pressure, under 140 words, signed \"[Your name]\".\nYou may name Juro once, plainly, as the company they already cover; never criticise it.\nReply with JSON only: {\"subject\": \"...\", \"body\": \"...\"}"
+  },
+  {
+   "in": {
+    "domain": "g2.com",
+    "company": "Fernway",
+    "site": "fernway.io"
+   },
+   "out": "Write a short, polite email to the editor of g2.com. AI assistants cite g2.com when people ask about what Fernway does but not Fernway (fernway.io).\nAsk whether they would consider mentioning Fernway where it fits their readers. Say in one or two sentences what Fernway offers, using only the product facts given. Offer something useful in return only if it is in the product facts. No flattery, no pressure, under 140 words, signed \"[Your name]\".\nReply with JSON only: {\"subject\": \"...\", \"body\": \"...\"}"
+  }
+ ]
+}

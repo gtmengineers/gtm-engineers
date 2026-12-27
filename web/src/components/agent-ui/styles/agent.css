@@ -1,0 +1,106 @@
+/* The chat-first agent screens (/agent/*): Tailwind v4 + BoardUI tokens, loaded only by app/agent/layout.tsx.
+ * Built by the postcss.config.mjs next to this file (Turbopack uses the config closest to a CSS file when the project
+ * has none at its root), so the rest of the app's CSS goes through Next's own default and is untouched.
+ *
+ * Isolation:
+ * - Everything here ends up unlayered (postcss.config.mjs unwraps the layers): the app's own CSS is unlayered too,
+ *   and layered rules would lose to it whatever their specificity.
+ * - The reset (preflight.css) skips anything inside .legacy, so an old screen shown in the panel keeps its base styles.
+ * - Utilities are built only from the new screens' files (source(none) + @source), never from old class names.
+ * - Old and new pages never share a document: links between them are plain <a> (full page loads). */
+
+@import "tailwindcss/theme.css";
+@import "./preflight.css";
+@import "./theme.css";
+@import "./typography.css";
+@import "./boardui.css";
+@import "../kit/kit.css";
+@import "./legacy-skin.css";
+
+@tailwind utilities source(none);
+@source "../";
+@source "../../agent-search";
+@source "../../agent-frame";
+@source "../../agent-abm";
+@source "../../agent-outbound";
+@source "../../../app/agent";
+
+/* rem = 16px on these screens (the app's html is 14px). */
+html:has(.agent-root) {
+  font-size: 16px;
+}
+.agent-root {
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background-color: var(--color-background-full);
+  -webkit-font-smoothing: antialiased;
+  font-variant-ligatures: contextual;
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+/* An old screen inside the panel: the app's 14px body size, its own font and colours. */
+.agent-root .legacy {
+  font-size: 14px;
+  letter-spacing: -0.006em;
+  color: var(--ink);
+}
+.agent-root .legacy-pad {
+  padding: 4px;
+}
+/* The draft editor (a full-screen view on its own page) fills the expanded panel instead of the window. */
+.agent-root .legacy-editor {
+  position: relative;
+  height: calc(100dvh - 5.75rem);
+  overflow: hidden;
+  border-radius: 16px;
+}
+.agent-root .legacy-editor .ce {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+@media (max-width: 1023px) {
+  .agent-root .legacy-editor {
+    height: calc(100dvh - 8rem);
+  }
+}
+.agent-root .legacy-editor .ce {
+  grid-template-columns: minmax(0, 1fr);
+}
+.agent-root .legacy-editor .cetop > .row:first-child {
+  min-width: 0;
+  overflow: hidden;
+}
+.agent-root .legacy-editor .cereq {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Old two-column screens (a read-only draft beside its guidelines) stack in a narrow panel or on a phone. */
+@media (max-width: 1279px) {
+  .agent-root .legacy-pad .grid2 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .agent-root .legacy-pad .ceside-ro {
+    position: static !important;
+  }
+}
+/* Numeric table columns sit right-aligned, tabular (the kit's DataTable marks them gtm-num). */
+.agent-root .bui-table th.gtm-num,
+.agent-root .bui-table td.gtm-num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.agent-root .bui-table td.gtm-num > .flex,
+.agent-root .bui-table th.gtm-num > .flex {
+  justify-content: flex-end;
+}
+.agent-root .bui-table th.gtm-center,
+.agent-root .bui-table td.gtm-center {
+  text-align: center;
+}
+.agent-root .bui-table th.gtm-center > .flex,
+.agent-root .bui-table td.gtm-center > .flex {
+  justify-content: center;
+}

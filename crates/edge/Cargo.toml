@@ -1,0 +1,31 @@
+[package]
+name = "gtm-edge"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+description = "gtm-pages: customers' personalised pages on their own subdomains, from R2 (stage 7.2, port of cloudflare/pages)"
+
+# Built for wasm32 by worker-build (wrangler.jsonc); outside the main workspace so the server's dependencies and lints
+# stay as they are. `cargo test` here runs the routing tests on the host.
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde_json = "1"
+sha2 = "0.10"
+regex-lite = "0.1"
+form_urlencoded = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = false
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+worker = "0.9"
+getrandom = { version = "0.3", features = ["wasm_js"] }
+base64 = "0.22"

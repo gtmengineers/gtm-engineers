@@ -1,0 +1,11 @@
+/* Outbound plays on the canvas · Uses the ABM canvas's .pc-* look; these are the few extras. */
+.obc .pc-e.obc-skip{stroke:#e0a93b;stroke-dasharray:5 4;stroke-width:1.4}
+.obc .obc-lab{white-space:nowrap;z-index:1}
+.obc .obc-lab .dim{font-weight:500}
+.obc .pc-n.obc-small .h b{font-weight:600}
+.obc .pc-n.obc-drag{cursor:grabbing;box-shadow:0 10px 24px -10px rgba(16,16,22,.35);z-index:3;opacity:.95}
+.obc .pc-n{cursor:pointer}
+.obc .pc-note.obc-err{color:var(--er,#be123c);pointer-events:auto}
+.obc .obc-rule{display:flex;flex-direction:column;gap:4px;padding:8px 0;border-bottom:1px solid var(--n100)}
+.obc .pc-menu .pc-mi:disabled{opacity:.5;cursor:default}
+.obc .pc-n.obc-small .h b{flex:none}

@@ -1,0 +1,1061 @@
+[
+ {
+  "id": "wf.find",
+  "label": "Find (one provider)",
+  "description": "Ask one named provider for a phone, personal email, LinkedIn URL, domain or company details. Misses are free unless the provider bills them.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "type": {
+     "type": "string"
+    },
+    "provider": {
+     "type": "string"
+    },
+    "linkedin_url": {
+     "type": "string"
+    },
+    "email": {
+     "type": "string"
+    },
+    "full_name": {
+     "type": "string"
+    },
+    "domain": {
+     "type": "string"
+    },
+    "company": {
+     "type": "string"
+    },
+    "company_linkedin": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "type",
+    "provider"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "people.at_company",
+  "label": "Find people",
+  "description": "People at a company for the given titles, up to a limit. Each person becomes a row in the linked people table.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string"
+    },
+    "titles": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 100
+    }
+   },
+   "required": [
+    "domain"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "people.find",
+  "label": "Find people",
+  "description": "People matching a description (role, seniority, company size, industry, place, topics).",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "q": {
+     "type": "string"
+    },
+    "domain": {
+     "type": "string"
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 100
+    },
+    "exclude": {
+     "type": "string"
+    },
+    "count_only": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "q"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "companies.find",
+  "label": "Find companies",
+  "description": "Companies matching a description (industry, size, place, tech, funding, topics).",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "q": {
+     "type": "string"
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 100
+    },
+    "offset": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 9007199254740991
+    },
+    "exclude": {
+     "type": "string"
+    },
+    "count_only": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "q"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "web.search",
+  "label": "Web search",
+  "description": "Search results for a query: title, link and snippet.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "q": {
+     "type": "string"
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 20
+    },
+    "country": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "q"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "web.list",
+  "label": "Read a list page",
+  "description": "The businesses listed on one page of a directory, member list or exhibitor list, with the next page's link.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "url": {
+     "type": "string"
+    },
+    "hint": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "url"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "maps.search",
+  "label": "Google Maps places",
+  "description": "Businesses on Google Maps for a search like 'dentists in Austin': name, website domain, phone, address, rating.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "q": {
+     "type": "string"
+    },
+    "country": {
+     "type": "string"
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 200
+    }
+   },
+   "required": [
+    "q"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "companies.hiring",
+  "label": "Companies hiring for a role",
+  "description": "Companies with an open job for a role, newest first.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "role": {
+     "type": "string"
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 200
+    }
+   },
+   "required": [
+    "role"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "crm.list",
+  "label": "A CRM list",
+  "description": "Contacts from a HubSpot list (by name or id) or a Salesforce view.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "app": {
+     "type": "string",
+     "enum": [
+      "hubspot",
+      "salesforce"
+     ]
+    },
+    "list": {
+     "type": "string"
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 1000
+    }
+   },
+   "required": [
+    "app"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "wf.check",
+  "label": "Check a phone (one provider)",
+  "description": "Check a phone number: valid, and mobile or landline.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "provider": {
+     "type": "string"
+    },
+    "phone": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "provider",
+    "phone"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "social.posts",
+  "label": "Recent posts",
+  "description": "A LinkedIn profile's or company page's, or an X account's, recent posts.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "platform": {
+     "type": "string",
+     "enum": [
+      "linkedin",
+      "x"
+     ]
+    },
+    "account": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "platform",
+    "account"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "social.engagers",
+  "label": "Who engaged",
+  "description": "People who commented on or reacted to a post (LinkedIn), or replied to it (X).",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "platform": {
+     "type": "string",
+     "enum": [
+      "linkedin",
+      "x"
+     ]
+    },
+    "post": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "platform",
+    "post"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "person.profile",
+  "label": "Person profile",
+  "description": "A person's LinkedIn profile: headline, location, about, followers.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "linkedin_url": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "linkedin_url"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "companies.similar",
+  "label": "Similar companies",
+  "description": "Companies like a given one, from its website domain.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "domain"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "company.headcount",
+  "label": "Headcount growth",
+  "description": "Employees now, growth over 6 and 12 months, and by department (sales, engineering…), from the company's domain.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "domain"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "domain.traffic",
+  "label": "Web traffic",
+  "description": "A website's monthly Google clicks (organic and paid), keywords it ranks for, and monthly ad budget.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string"
+    },
+    "country": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "domain"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "web.scrape",
+  "label": "Read a web page",
+  "description": "The text of one web page (title and main text), to read or pass to an AI column.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "url": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "url"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "domain.emails",
+  "label": "Emails at a domain",
+  "description": "Up to 10 known email addresses at a company's domain, with names and jobs where known, and its email pattern.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string"
+    },
+    "department": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "domain"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "company.jobs",
+  "label": "Open roles",
+  "description": "The company's open job posts: how many, and the latest titles.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string"
+    },
+    "company": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "social.latest",
+  "label": "Latest posts",
+  "description": "A person's or company's latest LinkedIn (or X) posts: the newest one, when, and how many lately.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "platform": {
+     "type": "string",
+     "enum": [
+      "linkedin",
+      "x"
+     ]
+    },
+    "account": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "platform",
+    "account"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "instagram.search",
+  "label": "Instagram accounts",
+  "description": "Instagram accounts whose name or bio match words (a topic, niche or place).",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "q": {
+     "type": "string"
+    },
+    "place": {
+     "type": "string"
+    },
+    "language": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "q"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "meta_ads.search",
+  "label": "Meta ads",
+  "description": "Ads from the public Meta ads library that match words or a Facebook page: one row per advertiser, or one per ad.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "q": {
+     "type": "string"
+    },
+    "page": {
+     "type": "string"
+    },
+    "country": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "ACTIVE",
+      "INACTIVE",
+      "ALL"
+     ]
+    },
+    "start": {
+     "type": "string"
+    },
+    "end": {
+     "type": "string"
+    },
+    "sort": {
+     "type": "string",
+     "enum": [
+      "total_impressions",
+      "relevancy_monthly_grouped"
+     ]
+    },
+    "per": {
+     "type": "string",
+     "enum": [
+      "advertiser",
+      "ad"
+     ]
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": -9007199254740991,
+     "maximum": 9007199254740991
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "company.search",
+  "label": "Find companies",
+  "description": "Search for companies matching ICP filters. Each result becomes a row.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "keywords": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "countries": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "employees_min": {
+     "type": "number"
+    },
+    "employees_max": {
+     "type": "number"
+    },
+    "limit": {
+     "type": "number",
+     "maximum": 100
+    },
+    "offset": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 9007199254740991
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "hiring.signals",
+  "label": "Hiring signal",
+  "description": "Most recent job post at the company matching growth, marketing or other given roles.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string"
+    },
+    "roles": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "domain"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "decision_maker",
+  "label": "Decision maker",
+  "description": "The best-matching person at a company for the given titles.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string"
+    },
+    "titles": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "domain"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "email.find",
+  "label": "Work email",
+  "description": "Find a work email from a full name and domain (and a LinkedIn link when there is one). Routed across providers, cheapest first; misses are free.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "full_name": {
+     "type": "string"
+    },
+    "domain": {
+     "type": "string"
+    },
+    "linkedin_url": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "email.find.via",
+  "label": "Work email (one provider)",
+  "description": "Ask one named provider for a work email. Misses are free.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "provider": {
+     "type": "string"
+    },
+    "full_name": {
+     "type": "string"
+    },
+    "domain": {
+     "type": "string"
+    },
+    "linkedin_url": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "provider",
+    "full_name"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "email.verify.via",
+  "label": "Verify email (one provider)",
+  "description": "Check an email with one named verifier. The answer's word is kept (valid, invalid, catch_all, unknown).",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "provider": {
+     "type": "string"
+    },
+    "email": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "provider",
+    "email"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "signal.funding",
+  "label": "Funding",
+  "description": "The company's latest funding round, if any: round, amount, date.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "domain"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "signal.news",
+  "label": "News",
+  "description": "The company's most recent notable news: title, date, link.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "domain"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "signal.job_change",
+  "label": "Job change",
+  "description": "Whether a person has left the company you knew them at, and where they are now.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "full_name": {
+     "type": "string"
+    },
+    "company": {
+     "type": "string"
+    },
+    "linkedin": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name",
+    "company"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "email.pattern",
+  "label": "Work email from pattern",
+  "description": "Build a work email from the company's email pattern (learned from addresses known at the domain). Use as a later waterfall step, always with verify.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "full_name": {
+     "type": "string"
+    },
+    "domain": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name",
+    "domain"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "email.verify",
+  "label": "Verify email",
+  "description": "Check deliverability of an email address.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "email": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "email"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "web.people",
+  "label": "People on their site",
+  "description": "The people a company names on its own site (team, about, contact pages): name, title, any address shown.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string",
+     "minLength": 3
+    },
+    "titles": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "domain"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "email.guess",
+  "label": "Email from their name",
+  "description": "An address built from a person's name and the company domain (first.last@, first@, flast@, firstlast@), an address shown on their site, or the generic inbox (info@). Checks the syntax and that the domain takes mail; verify it after.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string"
+    },
+    "shape": {
+     "type": "string",
+     "enum": [
+      "given",
+      "first.last",
+      "first",
+      "flast",
+      "firstlast",
+      "generic"
+     ]
+    },
+    "full_name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "email": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "domain",
+    "shape"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "tech.stack",
+  "label": "Tech stack",
+  "description": "Technologies detected on a company's website.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "domain"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "signal.words",
+  "label": "Signal: words found",
+  "description": "Whether a company's job posts, news, web mentions or own site use any of your words (a migration, a certification, an RFP, a competitor), with where and when.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string"
+    },
+    "company": {
+     "type": "string"
+    },
+    "words": {
+     "minItems": 1,
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "where": {
+     "minItems": 1,
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "jobs",
+       "news",
+       "web",
+       "site"
+      ]
+     }
+    }
+   },
+   "required": [
+    "words",
+    "where"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "signal.sec",
+  "label": "Signal: SEC filing mentions",
+  "description": "Whether a US-listed company's latest 10-K, 10-Q or 8-K states an initiative or priority in your words, with the passage.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string"
+    },
+    "words": {
+     "minItems": 1,
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "domain",
+    "words"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "signal.complaints",
+  "label": "Signal: posts about a competitor",
+  "description": "LinkedIn posts from the last 3 months that name your competitor, written by people at this company: who, what they said, when.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "company": {
+     "type": "string"
+    },
+    "competitor": {
+     "type": "string"
+    },
+    "words": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "company",
+    "competitor"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "signal.ads",
+  "label": "Signal: ads running",
+  "description": "How many Google and LinkedIn ads a company is running, from the ad libraries.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string"
+    },
+    "min": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "domain"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "signal.traffic",
+  "label": "Signal: traffic change",
+  "description": "Whether a website's monthly Google clicks rose or fell sharply over the last 3 months.",
+  "input": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string"
+    },
+    "country": {
+     "type": "string"
+    },
+    "change": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "domain"
+   ],
+   "additionalProperties": false
+  }
+ }
+]
