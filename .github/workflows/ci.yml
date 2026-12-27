@@ -2,10 +2,17 @@ name: ci
 on:
   push:
   pull_request:
+env:
+  # Debug symbols for every test program fill the runner's disk (the linker then dies with a bus error).
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+  CARGO_INCREMENTAL: "0"
 jobs:
   rust:
     runs-on: ubuntu-latest  # 1x minutes; a Mac runner costs 10x on a private repo (and was cancelled)
     steps:
+      - name: Room on the disk (SDKs the image brings that nothing here uses)
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL && df -h /
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
@@ -43,8 +50,10 @@ jobs:
   # The app the way a customer uses it, on every change (deterministic: the fake AI, never a model or a key).
   walks:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
+      - name: Room on the disk (SDKs the image brings that nothing here uses)
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL && df -h /
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
@@ -53,12 +62,23 @@ jobs:
         with:
           toolchain: "1.100.1"
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: |
+            .
+            desktop/src-tauri
       - name: Postgres (the runner image's own)
         run: echo "PG_BIN=$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1)" >> "$GITHUB_ENV"
       - name: Screens (web/dist) and the web checks
         run: cd web && npm ci && npm run build
       - name: The server
         run: cargo build -p gtm-server --bin gtm-server && echo "GTM_SERVER_BIN=$PWD/target/debug/gtm-server" >> "$GITHUB_ENV"
+      - name: System libraries Tauri needs on Linux
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev
+      - name: The desktop app (its AI bridge answers the chats in the walks)
+        run: |
+          mkdir -p desktop/src-tauri/postgres && touch desktop/src-tauri/postgres/.keep   # bundled only in a release
+          cargo build --locked --manifest-path desktop/src-tauri/Cargo.toml
+          echo "GTM_DESKTOP_BIN=$PWD/desktop/src-tauri/target/debug/gtm-desktop" >> "$GITHUB_ENV"
       - name: The fake AI's own checks (faults, resume, MCP tools, no built-in tools)
         run: node --test tools/fake-ai/test.mjs
       - name: Browsers (WebKit, Chromium)

@@ -21,4 +21,5 @@ unknown-git = "deny"
 # Known vulnerabilities fail the build. Accepted, with the reason:
 ignore = [
   { id = "RUSTSEC-2026-0543", reason = "chrono marked unmaintained (no vulnerability); used everywhere for dates, replacement tracked" },
+  { id = "RUSTSEC-2026-0724", reason = "zbus 5 (Linux desktop only, not in the Mac or Windows app): no fixed 5.x yet, and keepawake and two Tauri plugins need 5; zbus 6 is on the fixed 6.9. Remove once they move" },
 ]
