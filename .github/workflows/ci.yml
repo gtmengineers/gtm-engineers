@@ -24,7 +24,7 @@ jobs:
       # Database tests FAIL when their Postgres can't be set up (crates/db/src/testing.rs): never skipped here.
       - name: Postgres for the tests (the runner image's own)
         run: echo "PG_BIN=$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1)" >> "$GITHUB_ENV"
-      - run: cargo test --workspace
+      - run: cargo test --workspace --no-fail-fast  # every failure in one run
   licences:
     runs-on: ubuntu-latest
     steps:
