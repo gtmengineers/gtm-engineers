@@ -1,0 +1,42 @@
+name: Something is broken
+description: Tell us what went wrong so we can fix it.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are public. Please leave out keys, passwords, customer names and email addresses, in pictures too."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen again?
+      placeholder: |
+        1. Open LinkedIn
+        2. Ask for five posts
+        3. Click Approve
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where in the app?
+      options: [Chat, Search & AI answers, Outbound, ABM, Ads, LinkedIn, Creatives, Newsletter, PR & Media, Results, Setup or connections, Install or update, Server, Not sure]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version and system
+      placeholder: 0.1.0, macOS 15.2
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Pictures or error text

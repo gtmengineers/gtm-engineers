@@ -1,10 +1,10 @@
 # Testing: what runs when
 
 The checks that catch bugs before customers do. Three layers: every change (automatic, free), every release
-(automatic, on a Mac), and before tagging a release (by hand, on the owner's own Claude).
+(automatic, on a Mac), and before tagging a release (by hand, on a real Claude plan).
 
-No check ever calls a paid model or needs a key, except the two by-hand ones at the end, which run on the owner's own
-Claude plan.
+No check ever calls a paid model or needs a key, except the two by-hand ones at the end, which run on the
+tester's own Claude plan.
 
 ## On every change (GitHub, Linux) — `.github/workflows/ci.yml`
 
@@ -29,13 +29,10 @@ export PG_BIN=<Postgres bin folder>             # e.g. the embedded one: …/@em
 
 ### Known failures
 
-Some checks fail today because a fix is still being built in another branch. They're listed with a TODO in
+Some checks fail today because a fix is still being built. They're listed with a TODO in
 `web/e2e/known-failing.json` (walks) and `tools/memory-test/known-failing.json` (memory). A listed check that fails
 is reported as **KNOWN FAILING** and doesn't stop the run; when it starts passing the run says **NOW PASSING**: delete
 its line with the fix and from then on it's a hard gate. Anything not listed fails the run.
-
-On 24 Dec these were listed: the chat disappearing on reload and on restart, the answer after a crash, and the
-memory checks (old facts don't reach the AI; no screen opens a chat by id yet).
 
 ### Test databases never leak
 
@@ -58,16 +55,16 @@ tools/smoke/packaged-app.sh "desktop/src-tauri/target/aarch64-apple-darwin/relea
 # a debug binary: GTM_PG_DIR=<postgres folder> GTM_MIGRATIONS_DIR=$PWD/migrations tools/smoke/packaged-app.sh <path>/gtm-desktop
 ```
 
-## Before tagging a release (by hand, on the owner's Claude)
+## Before tagging a release (by hand, on a real Claude plan)
 
-A missing run means no release. Both use the owner's own Claude plan (no other cost) and take about an hour together.
+A missing run means no release. Both use the tester's own Claude plan (no other cost) and take about an hour together.
 
 1. Start a test build of the Mac app on its own data folder with a pairing code you choose:
    `GTM_DESKTOP_DATA=/tmp/gtm-walk GTM_WALK_PAIR=<16+ characters> <debug build>/gtm-desktop`
 2. **The 40-ask chat walk**, 3 tries each:
    `python3 tools/chat-walk/walk.py /tmp/gtm-walk <code> --site <your site>`
    Each answer is scored by code checks in `tools/chat-walk/asks.json`; add `--judge` for a pass/fail judgment on the
-   rest. The **regression asks** (the 8 failures found on 24 Dec, marked `regression`) must pass every try (pass^3);
+   rest. The **regression asks** (marked `regression`) must pass every try (pass^3);
    the run exits 1 if one doesn't. Rescore saved answers after changing checks: `walk.py --rescore results.json`.
 3. **The long-chat memory test with real answers**, 3 tries per question:
    `node tools/memory-test/run.mjs --real /tmp/gtm-walk <code>`
