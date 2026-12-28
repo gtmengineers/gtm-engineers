@@ -1395,7 +1395,9 @@ test("N073 a plan's spend-without-asking switch: off by default, on from the car
   await expect(sw, "off by default").not.toBeChecked();
   await expect(card.locator("label", { hasText: "Spend up to" }).getByLabel("Dollars a month"), "$X starts as the monthly limit").toHaveValue("1");
   await expect(card.getByText("Off: every paid step asks first.")).toBeVisible();
-  await sw.click({ force: true });
+  // The switch people see: its input is hidden, and a forced click on that lands beside it.
+  const flip = (c: typeof card) => c.getByRole("switch", { name: "Spend without asking" }).locator("xpath=ancestor::label[1]").click();
+  await flip(card);
   await expect(card.getByText(/run without asking; each one shows in Activity/)).toBeVisible({ timeout: 20_000 });
   await expect(card.getByRole("switch", { name: "Spend without asking" })).toBeChecked();
   const plans = async () => ((await (await page.request.get(`${app.base}/api/v/chief.plans`)).json()) as { rows: { title: string; autoSpend?: boolean; autoUsd?: number }[] }).rows;
@@ -1405,7 +1407,8 @@ test("N073 a plan's spend-without-asking switch: off by default, on from the car
   await expect(card.getByText("Approved automatically (within your $1/month)"), "the card text").toBeVisible({ timeout: 120_000 });
   await expect(card.getByRole("button", { name: "Approve and run" }), "no Approve button for it").toHaveCount(0);
   // Turned off from the card: saved on the server at once.
-  await card.getByRole("switch", { name: "Spend without asking" }).click({ force: true });
+  await flip(card);
+  await expect(card.getByText("Off: every paid step asks first."), "the card says off").toBeVisible();
   await expect.poll(async () => (await plans()).find((p) => p.title === "SW73 research")?.autoSpend, { timeout: 20_000 }).toBe(false);
   expect(errors, "browser errors").toEqual([]);
 });
