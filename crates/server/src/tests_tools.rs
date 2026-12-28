@@ -584,7 +584,7 @@ fn continue_names_where_it_stopped() {
 async fn prices_only_from_pages_read_now() {
     let p = crate::api::actions::chat_tools::PRICES;
     assert!(p.contains("only from page text"));
-    assert!(p.contains("couldn't find a price"));
+    assert!(p.contains("never guess one"));
     let Some(w) = world().await else { return };
     let api = crate::api::Api::from_env(w.db.clone());
     let at = crate::api::actions::chat_tools::At {

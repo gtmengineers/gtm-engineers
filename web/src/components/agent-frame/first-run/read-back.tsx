@@ -40,7 +40,17 @@ export function ReadLines({ domain, lines, reading, engine }: { domain: string; 
 /** Page kinds as the progress card groups them (posts go with the blog), in this order. */
 const KINDS: [string, string][] = [["home", msg("Home")], ["product", msg("Product")], ["solutions", msg("Solutions")], ["pricing", msg("Pricing")],
   ["customers", msg("Customers")], ["compare", msg("Comparisons")], ["integrations", msg("Integrations")], ["about", msg("About")], ["blog", msg("Blog")], ["other", msg("Other pages")]];
+/** What it's reading now, by the kind of the page it just opened. */
+const READING: Record<string, string> = { product: msg("Reading your product pages"), solutions: msg("Reading who you make it for"), pricing: msg("Reading your pricing"), customers: msg("Reading your customer stories"), compare: msg("Reading how you compare"), integrations: msg("Reading your integrations"), about: msg("Reading about your company"), blog: msg("Reading your blog") };
 const groupOf = (kind: string) => (kind === "post" ? "blog" : KINDS.some(([k]) => k === kind) ? kind : "other");
+
+/** Why a site that lists 3,000 pages shows fewer: its other languages and job ads aren't read. */
+function skippedLine(p: SiteReadProgress): string {
+  const tr = p.skipped?.translations ?? 0, jobs = p.skipped?.jobs ?? 0;
+  const n = (x: number) => x.toLocaleString();
+  return tr && jobs ? t("Skipped {translations} translated pages and {jobs} job pages.", { translations: n(tr), jobs: n(jobs) })
+    : tr ? t("Skipped {count} translated pages.", { count: n(tr) }) : jobs ? t("Skipped {count} job pages.", { count: n(jobs) }) : "";
+}
 
 /** Seconds since a time, ticking once a second while shown (and the tab is visible). */
 function useSince(at?: string) {
@@ -51,7 +61,7 @@ function useSince(at?: string) {
 
 /** A whole-site read: one progress line ("Reading your site · 23 of 41 pages") with a bar, the pages as chips by kind
  *  (tap one to see its pages), what was found as a short list of facts, then the AI step with its time. */
-export function ReadProgressCard({ domain, p, engine, live }: { domain: string; p: SiteReadProgress; engine?: string; /** Still running (not a finished read in the history). */ live: boolean }) {
+export function ReadProgressCard({ domain, p, live }: { domain: string; p: SiteReadProgress; /** Still running (not a finished read in the history). */ live: boolean }) {
   const [open, setOpen] = useState<string | null>(null);
   const reading = live && (p.phase === "listing" || p.phase === "reading");
   const thinking = live && p.phase === "thinking";
@@ -60,7 +70,7 @@ export function ReadProgressCard({ domain, p, engine, live }: { domain: string; 
   const planned = Math.max(p.planned, p.read);
   const pct = planned ? Math.min(100, Math.round((p.read / planned) * 100)) : 0;
   const head = p.phase === "listing" && live ? t("Finding the pages on {site}…", { site: domain })
-    : reading ? t("Reading your site · {read} of {planned} pages", { read: p.read, planned })
+    : reading ? t("{doing} · {read} of {planned}", { doing: tx(READING[groupOf(p.pages.at(-1)?.kind ?? "")] ?? msg("Reading your site")), read: p.read, planned })
     : p.rest && p.rest > 0 && p.restState !== "done" ? t("Read {read} of {found} pages · reading the rest in the background", { read: p.read, found: p.found })
     : t("Read {read} pages of {site}", { read: p.read, site: domain });
   const shown = open ? groups.find((g) => g.k === open) : undefined;
@@ -85,13 +95,14 @@ export function ReadProgressCard({ domain, p, engine, live }: { domain: string; 
       {shown && <ul className="flex max-h-48 flex-col gap-0.5 overflow-y-auto ps-1">
         {shown.pages.map((x) => <li key={x.path} className="truncate text-[12px] leading-5 text-text-secondary" title={x.path}>{x.title || x.path}<span className="text-text-tertiary"> · {x.path}</span></li>)}
       </ul>}
+      {skippedLine(p) && <p className="text-[12px] leading-4 text-text-tertiary">{skippedLine(p)}</p>}
       {p.failed.length > 0 && <p className="text-[12px] leading-4 text-text-tertiary">{t("Wouldn't open: {pages}", { pages: p.failed.slice(0, 4).join(", ") + (p.failed.length > 4 ? ` +${p.failed.length - 4}` : "") })}</p>}
       {p.facts.length > 0 && <ul className="flex flex-col gap-1 border-t border-separator-border pt-3">
         {p.facts.map((f) => <li key={f} className="flex items-start gap-2 text-body-2-regular text-text-secondary"><RiCheckLine className="mt-0.5 size-4 shrink-0 text-accent-500" aria-hidden /><span className="min-w-0 break-words">{f}</span></li>)}
       </ul>}
       {thinking && <p className="flex items-center gap-2 text-body-2-regular text-text-secondary">
         <RiLoader4Line className="size-4 shrink-0 animate-spin text-text-tertiary motion-reduce:animate-none" aria-hidden />
-        <span className="min-w-0 flex-1">{engine ? t("Asking {ai} to sum it up", { ai: engine }) : t("Asking your AI to sum it up")}</span>
+        <span className="min-w-0 flex-1">{t("Working out what you sell, who buys it and who you compete with")}</span>
         <span className="shrink-0 tabular-nums text-[12px] text-text-tertiary">{t("{count} s", { count: secs })}</span>
       </p>}
     </div>
@@ -114,7 +125,7 @@ export function ReadingLive({ id, domain, engine, onEnd, onTick }: { id: string;
   }, [r, v.error]);
   const n = r?.lines?.length ?? 0;
   useEffect(() => { onTick?.(); }, [n]);   // eslint-disable-line react-hooks/exhaustive-deps
-  return r?.progress ? <ReadProgressCard domain={domain} p={r.progress} engine={engine} live /> : <ReadLines domain={domain} lines={r?.lines ?? []} reading engine={engine} />;
+  return r?.progress ? <ReadProgressCard domain={domain} p={r.progress} live /> : <ReadLines domain={domain} lines={r?.lines ?? []} reading engine={engine} />;
 }
 
 export type Field = "sell" | "buyers" | "proof" | "competitors" | "tone" | "topics";
@@ -142,7 +153,7 @@ export function ReadBack({ company, domain, facts, onChange, onMarket, crm, onCr
       view: facts.competitors.length ? <span className="flex flex-wrap gap-x-2 gap-y-1">{facts.competitors.slice(0, 12).map((c) => <span key={c.name} className="inline-flex items-center gap-1">{c.site && <Logo name={c.name} domain={c.site} size={14} />}{c.name}{c.guess && <span className="text-text-tertiary">({t("my guess")})</span>}</span>)}{facts.competitors.length > 12 && <span className="text-text-tertiary">{t("+{count} more", { count: facts.competitors.length - 12 })}</span>}</span> : "",
       edit: <ChipsEdit value={facts.competitors.map((c) => c.name)} onDone={(names) => { onChange({ ...facts, competitors: names.map((n) => facts.competitors.find((c) => c.name === n) ?? { name: n }) }, "competitors"); setOpen(null); }} /> },
     { f: "tone", label: t("Your tone"), view: facts.tone, edit: <TextEdit value={facts.tone} onDone={(v) => { onChange({ ...facts, tone: v }, "tone"); setOpen(null); }} /> },
-    { f: "topics", label: t("Topics I'd write about"), view: list("topics").join(", "), edit: <ChipsEdit value={list("topics")} onDone={(v) => { onChange({ ...facts, topics: v }, "topics"); setOpen(null); }} /> },
+    { f: "topics", label: t("Subjects you cover"), view: list("topics").join(", "), edit: <ChipsEdit value={list("topics")} onDone={(v) => { onChange({ ...facts, topics: v }, "topics"); setOpen(null); }} /> },
   ];
   return (
     <div className="flex w-full max-w-[640px] flex-col gap-4">
@@ -180,7 +191,7 @@ export function ReadBack({ company, domain, facts, onChange, onMarket, crm, onCr
           ))}
         </div>
       </div>
-      <div className="flex flex-wrap gap-2"><Primary label={t("Looks right")} busy={busy} disabled={busy || !crm} title={!crm ? t("Pick your CRM first") : undefined} onClick={onConfirm} /></div>
+      <div className="flex flex-wrap gap-2"><Primary label={t("Looks right")} busy={busy} disabled={busy} onClick={onConfirm} /></div>
     </div>
   );
 }

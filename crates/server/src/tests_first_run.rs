@@ -178,12 +178,11 @@ async fn read_site_and_confirm_profile_routes() {
     assert_eq!(w["summary"]["setup"], "found");
 }
 
-// : the first run ends with the Chief's first message in the first chat instead of cards. With
-// nothing known and nothing connected it asks for the tools that matter (linked to Settings › Connections, naming
-// Composio and treg); while the rest of the site is still being read it says so, and the same chat gets where to start
-// when that work ends. "Add a company" makes a second company, switches to it, and it opens with the first run.
+// The person's answer to "What matters most this quarter?" is a normal chat message to their own AI, which is told where
+// things stand; the app says nothing of its own in the chat. "Add a company" makes a second company, switches to it,
+// and it opens with the first run.
 #[tokio::test]
-async fn first_note_in_the_first_chat_and_a_second_company() {
+async fn the_goal_goes_to_the_ai_and_a_second_company() {
     let Some(pg) = gtm_db::testing::TempPg::start().await else {
         eprintln!("skipped: no Postgres");
         return;
@@ -208,148 +207,48 @@ async fn first_note_in_the_first_chat_and_a_second_company() {
     let mut api = crate::api::Api::from_env(db.clone());
     api.auth = Arc::new(Auth::Own);
     let app = crate::api::routes(api, true);
-    let said = |chat: &'static str| {
-        let db = db.clone();
-        let co = co.clone();
-        async move {
-            sqlx::query_scalar::<_, String>(
-                "select text from chat_message where company_id = $1::uuid and chat_id = $2 and role = 'assistant' order by seq",
-            )
-            .bind(&co)
-            .bind(chat)
-            .fetch_all(&db)
-            .await
-            .expect("messages")
-        }
-    };
-
-    // Nothing known, nothing connected: connections first, never a made-up start.
+    // Their goal, saved as the first run saves it, with the browser's time zone.
+    let goal = "I need to establish my personal brand";
     let (s, v) = call(
         &app,
         "POST",
-        "/api/a/chief.firstNote",
-        json!({ "chat": "first-chat" }),
+        "/api/a/frame.saveSetup",
+        json!({ "agent": "chief", "part": "welcome", "value": { "done": true, "goal": goal, "goalKind": "other", "crm": "hubspot", "tz": "America/Chicago" } }),
         &ca,
     )
     .await;
     assert_eq!(s, StatusCode::OK, "{v}");
-    let text = v["text"].as_str().unwrap_or("");
-    assert!(
-        text.starts_with("I don't know enough about Acme yet"),
-        "{text}"
-    );
-    assert!(
-        text.contains("](/agent?settings=connections)")
-            && text.contains("Composio")
-            && text.contains("treg"),
-        "{text}"
-    );
-    assert!(!text.to_lowercase().contains("cartoon"), "{text}");
-    // Said in the chat once (a second call doesn't repeat it).
-    let _ = call(
-        &app,
-        "POST",
-        "/api/a/chief.firstNote",
-        json!({ "chat": "first-chat" }),
-        &ca,
-    )
-    .await;
-    assert_eq!(said("first-chat").await, vec![text.to_owned()]);
-
-    // The profile confirmed, the rest of the site still being read: it says so and waits.
-    let (s, v) = call(
-        &app,
-        "POST",
-        "/api/a/frame.confirmProfile",
-        json!({ "facts": { "name": "Acme", "site": "acme-legal.com", "sell": "Contract software for legal teams",
-            "buyers": [{ "name": "Heads of legal ops" }], "competitors": [{ "name": "Ironclad", "site": "ironclad.com", "guess": false }],
-            "topics": ["contract renewals"], "keywords": ["contract management software"] }, "edited": [] }),
-        &ca,
-    )
-    .await;
-    assert_eq!(s, StatusCode::OK, "{v}");
-    sqlx::query("insert into wh.records (company_id, area, kind, key, doc) values ($1::uuid, 'site', 'frame.SITE_UNREAD', '=', $2)")
+    let tz: Option<String> = sqlx::query_scalar("select tz from workspaces where id::text = $1")
         .bind(&co)
-        .bind(json!({ "value": { "id": "r1", "total": 180, "done": 40, "paths": [["/a", "other"]], "state": "reading" } }))
-        .execute(&db)
+        .fetch_one(&db)
         .await
-        .expect("unread");
-    let job: String = sqlx::query_scalar(
-        "insert into jobs (company_id, kind, state, input) values ($1::uuid, 'site.readRest', 'queued', '{}') returning id::text",
-    )
-    .bind(&co)
-    .fetch_one(&db)
-    .await
-    .expect("job");
-    let (_, v) = call(
-        &app,
-        "POST",
-        "/api/a/chief.firstNote",
-        json!({ "chat": "chat-2" }),
-        &ca,
-    )
-    .await;
-    let text = v["text"].as_str().unwrap_or("");
-    assert_eq!(v["pending"], json!(true), "{v}");
+        .expect("tz");
+    assert_eq!(tz.as_deref(), Some("America/Chicago"));
+    // The AI hears it's the first conversation, with what's true; only for that message, and only when it opens the chat.
+    let hears = crate::api::actions::first_run::context(&db, &co, goal, "").await;
     assert!(
-        text.contains("40 of 180 pages")
-            && text.contains("Ironclad")
-            && text.contains("come back to this chat"),
-        "{text}"
+        hears.contains("first conversation") && hears.contains("Nothing is connected yet"),
+        "{hears}"
     );
-    // Still going: nothing more is said.
-    crate::api::actions::first_note::after_job(&db, &co, "site.readRest").await;
-    assert_eq!(said("chat-2").await.len(), 1);
-    // The read ends: the same chat gets one start with its reason, once.
-    sqlx::query("update jobs set state = 'done' where id::text = $1")
-        .bind(&job)
-        .execute(&db)
-        .await
-        .expect("done");
-    crate::api::actions::first_note::after_job(&db, &co, "site.readRest").await;
-    crate::api::actions::first_note::after_job(&db, &co, "site.readRest").await;
-    let lines = said("chat-2").await;
-    assert_eq!(lines.len(), 2, "{lines:?}");
+    assert!(hears.contains("They use hubspot"), "{hears}");
     assert!(
-        lines[1].starts_with("I've finished reading acme-legal.com."),
-        "{}",
-        lines[1]
-    );
-    assert!(
-        lines[1].contains(
-            "Here's where I'd start: **talking points for when buyers bring up Ironclad**"
-        ),
-        "{}",
-        lines[1]
-    );
-    assert!(
-        lines[1].contains("Your site compares you with Ironclad"),
-        "{}",
-        lines[1]
-    );
-    assert!(!lines[1].to_lowercase().contains("cartoon"), "{}", lines[1]);
-
-    // Someone else's chat can't be written into.
-    let bob = gtm_auth::own::user_by_email(&db, "bob@acme.example", "Bob")
-        .await
-        .expect("bob");
-    sqlx::query("insert into memberships (user_id, scope, scope_id, role) values ($1::uuid, 'company', $2::uuid, 'editor')")
-        .bind(&bob.id).bind(&co).execute(&db).await.expect("role");
-    let cb = format!(
-        "gtm_sid={}",
-        gtm_auth::own::start_session(&db, &bob.id)
+        crate::api::actions::first_run::context(&db, &co, "Write me a post", "")
             .await
-            .expect("sid")
+            .is_empty()
     );
-    let (s, _) = call(
-        &app,
-        "POST",
-        "/api/a/chief.firstNote",
-        json!({ "chat": "chat-2" }),
-        &cb,
-    )
-    .await;
-    assert_eq!(s, StatusCode::BAD_REQUEST);
+    assert!(
+        crate::api::actions::first_run::context(&db, &co, goal, "Person: hi")
+            .await
+            .is_empty()
+    );
+    // Nothing is written in the chat as the agent.
+    let wrote: i64 =
+        sqlx::query_scalar("select count(*) from chat_message where company_id = $1::uuid")
+            .bind(&co)
+            .fetch_one(&db)
+            .await
+            .expect("messages");
+    assert_eq!(wrote, 0);
 
     // Add a company: made, owned, switched to; it has no website yet, so the first run opens on it.
     let (s, v) = call(&app, "POST", "/api/a/frame.addCompany", json!({}), &ca).await;

@@ -87,7 +87,7 @@ export function resolveFrameArtifact(id: string, expanded: boolean, _agent: Agen
 // Calm pass: one short sentence from the kit (the time-of-day word follows the clock; the demo stays on a morning).
 const greet = (first: string, n = 0) => greetingLine(first, n);
 
-function chiefGreeting(scene?: Scene, brief?: string, welcome?: { on: boolean; waiting: boolean; role?: string; chat?: string; note?: string }): Msg[] {
+function chiefGreeting(scene?: Scene, brief?: string, welcome?: { on: boolean; waiting: boolean; role?: string; chat?: string }): Msg[] {
   const first = scene?.role === "editor" ? "Marcus" : scene?.role === "viewer" ? "Priya" : session().me.first;
   const HOME_GREETING = greet(first);
   const g = scene?.greeting ?? (scene ? "short" : "home");
@@ -100,10 +100,10 @@ function chiefGreeting(scene?: Scene, brief?: string, welcome?: { on: boolean; w
   if (!scene && liveCompany() && welcome?.waiting) return [{ from: "chief", card: { k: "skeleton" } }];
   // A new company (nothing waiting, nothing ever run): the first jobs, never a bare hello with no next step.
   const w = workCounts();
-  // A real company gets the Chief's first message instead of cards: where it would start and
-  // why, or which tools to connect first. The demo keeps its cards.
+  // A real company gets a plain hello: what comes next is the person's words and their own AI's answer, never a script.
+  // The demo keeps its cards.
   if (!scene && w && !w.needs && !w.running && !w.done) return liveCompany()
-    ? [{ from: "chief", say: welcome?.note ? `${greet(first)}\n\n${welcome.note}` : `${greet(first)} ${t("Where should we start?")}` }]
+    ? [{ from: "chief", say: `${greet(first)} ${t("What should we work on?")}` }]
     : [{ from: "chief", say: `${greet(first)} ${t("Where should we start?")}`, card: { k: "closest", flows: ["search", "outbound", "linkedin"].map((k) => flowsOf(k)[0]?.id).filter((x): x is string => !!x), line: t("Start something") } }];
   // The morning brief and "For today" live on the Dashboard and in the menu bar, never in a chat: a new chat opens with one line, the time of day's greeting and, only when something needs the person,
   // how many. A demo scene keeps Needs you.
@@ -116,7 +116,8 @@ export function FrameApp({ agent = "chief", home = false, page }: { agent?: Agen
   const router = useRouter();
   const sp = useSearchParams();
   useThemeParam();
-  const scene = sceneById(sp?.get("state"));
+  // Demo screens (?state=) are for the demo company only: made-up words never show in a real one.
+  const scene = liveCompany() ? undefined : sceneById(sp?.get("state"));
   const [state, setState] = useFrameUrl();
   const [settings, setSettings] = useState<string | null>(scene?.settings ?? null);
   // A link to a Settings section (a suggestion card, the menu bar panel, a page opened with ?settings=): open it once the
@@ -175,14 +176,6 @@ export function FrameApp({ agent = "chief", home = false, page }: { agent?: Agen
     if (welcomeValue?.started) setWelcomeOn(true);
     else if (!COMPANY.site) { setWelcomeOn(true); void runAction("frame.saveSetup", { agent: "chief", part: "welcome", value: { done: false, started: true, at: new Date().toISOString() } }).catch(() => {}); }
   }, [welcomeDone, sessionLoaded, COMPANY.site, welcomeValue?.started]);
-  // A company set up with nothing run yet, in a chat that isn't the first one: the same first message, read fresh.
-  const wc = workCounts();
-  const noWork = agent === "chief" && !scene && !!liveCompany() && welcomeDone === true && !!wc && !wc.needs && !wc.running && !wc.done;
-  const [firstNote, setFirstNote] = useState<string | undefined>(undefined);
-  useEffect(() => {
-    if (!noWork || firstNote !== undefined) return;
-    runAction("chief.firstNote", { post: false }).then((r) => setFirstNote(r.text), () => setFirstNote(""));
-  }, [noWork]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (scene?.full === "paused") return <FullFrame title={t("{company}'s workspace is paused.", { company: COMPANY.name })} line={t("Nothing runs. Contact your GTM Engineers team.")} action={<Primary label={t("Contact your GTM Engineers team")} href="mailto:hello@gtmengineers.si" />} />;
   if (scene?.full === "loading") return <LoadingFrame />;
 
@@ -195,7 +188,7 @@ export function FrameApp({ agent = "chief", home = false, page }: { agent?: Agen
   ];
   const open = (id: string) => setState({ open: state.open.includes(id) ? state.open : [...state.open, id].slice(-4), active: id, expanded: false, profile: false }, state.open.length ? "replace" : "push");
   const workOn = state.open.includes("work") && (state.active ?? state.open.at(-1)) === "work";
-  const greeting: Msg[] = agent === "chief" ? chiefGreeting(scene, brief, { on: welcomeOn, waiting: welcomeDone === undefined || !sessionLoaded, role: welcomeRole, chat: chat.id, note: firstNote }) : agentGreeting(agent);
+  const greeting: Msg[] = agent === "chief" ? chiefGreeting(scene, brief, { on: welcomeOn, waiting: welcomeDone === undefined || !sessionLoaded, role: welcomeRole, chat: chat.id }) : agentGreeting(agent);
   const startNew = (kind: "chat" | "group") => { keepChat(agent, null); setChat({ id: newChatId(), reopened: false }); setFresh(kind); setChatKey((k) => k + 1); setState({ open: [], expanded: false, profile: false }, "replace"); window.history.replaceState(null, "", window.location.pathname); };
   const newChat = () => startNew("chat");
   const pastChats = () => open("chats");

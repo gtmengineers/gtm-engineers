@@ -64,7 +64,6 @@ async fn chat_run_starts_while_background_work_holds_every_slot() {
         mcp_url: "http://127.0.0.1:9/mcp".into(),
         mcp_token: "x".repeat(24),
         cap: Duration::from_secs(30),
-        kind: "everyday".into(),
         choice: "auto".into(),
     };
     let (tx, _rx) = tokio::sync::mpsc::unbounded_channel::<Value>();

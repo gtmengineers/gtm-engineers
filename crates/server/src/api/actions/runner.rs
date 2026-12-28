@@ -439,8 +439,6 @@ pub async fn run_job(api: &Api, id: &str) -> Result<(), E> {
             super::chat_tools::post_back(db, &j).await;
         }
     }
-    // The rest of the site or competitors' sites read: a first note waiting for it says where to start.
-    super::first_note::after_job(db, &company, &kind).await;
     // A plan's step (or work it started) finished: the plan hears it and its next step is queued.
     super::goal::finished(db, id).await;
     sqlx::query("update agent_schedules set last_status = j.state, last_at = coalesce(j.done_at, now()) from jobs j where j.id::text = $1 and agent_schedules.last_job = j.id")
@@ -1151,7 +1149,14 @@ async fn ask(ctx: &JobCtx<'_>) -> Result<Done, E> {
         });
     let h = super::chat_tools::local_headers();
     // Every typed ask goes to the AI with this agent's tools.
-    if let Some((turn, model)) = tool_turn(ctx, &agent, &ask, Some(&ctx.id), None).await {
+    // On the person's own Claude Code or Codex the team's added tools are in the same conversation (chat_mcp.rs).
+    let on_cli = super::chat_mcp::desktop_cli(ctx).await;
+    let tool = if on_cli {
+        None
+    } else {
+        tool_turn(ctx, &agent, &ask, Some(&ctx.id), None).await
+    };
+    if let Some((turn, model)) = tool {
         // A tool the team added: a read answered, a change asks first (the chat shows Approve).
         by = model;
         match turn {
@@ -1192,6 +1197,13 @@ async fn ask(ctx: &JobCtx<'_>) -> Result<Done, E> {
                 .await
                 .map_err(|x| x.to_string())?
         };
+        // The first conversation (the answer to "What matters most this quarter?"): where things stand.
+        let first = super::first_run::context(ctx.db(), &ctx.company, &ask, &said).await;
+        let background = if first.is_empty() {
+            background
+        } else {
+            format!("{background}\n\n{first}")
+        };
         // The last answer's Approve card, declined or approved since (item 11).
         let since = super::chat_tools::since_last(ctx.db(), &ctx.company, &chat, &ctx.id).await;
         let said = if since.is_empty() {
@@ -1223,7 +1235,7 @@ async fn ask(ctx: &JobCtx<'_>) -> Result<Done, E> {
                 };
                 // On the desktop: one run of the person's own Claude Code / Codex with our tools (chat_mcp.rs).
                 let mut cli_text: Option<String> = None;
-                if super::chat_mcp::desktop_cli(ctx).await {
+                if on_cli {
                     match Box::pin(super::chat_mcp::cli_turn(ctx, &at, &chat, kind)).await {
                         super::chat_mcp::CliOut::Done {
                             text: t,

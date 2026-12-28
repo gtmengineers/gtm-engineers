@@ -54,7 +54,6 @@ fn run() -> AgentRun {
         mcp_url: "http://127.0.0.1:9/mcp".into(),
         mcp_token: "x".repeat(24),
         cap: Duration::from_secs(30),
-        kind: "everyday".into(),
         choice: "claude:sonnet".into(),
     }
 }

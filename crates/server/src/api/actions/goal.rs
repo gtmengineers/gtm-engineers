@@ -1235,7 +1235,7 @@ async fn step_ask_in(
     }
     s.push_str(creative_hint(&sv(&step["agent"])));
     s.push_str(
-        "\nDo this step now with your tools. Save what you make as a draft (save_draft, or your own drafting tool): nothing is posted, sent or paid for without the person's yes, and a paid or sending step shows an Approve card. Don't ask the person questions: use the plan and what you know, and say what you assumed. End with one line on what you made.",
+        "\nDo this step now with your tools. Save what you make as a draft (save_draft, or your own drafting tool): nothing is posted, sent or paid for without the person's yes, and a paid or sending step shows an Approve card. The person isn't here to answer: use the plan and what you know. When something only they can tell you is missing and a guess would make the work wrong, say exactly what you need instead of guessing. End with what you made and anything you assumed.",
     );
     Ok(s)
 }

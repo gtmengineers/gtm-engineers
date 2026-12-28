@@ -9,7 +9,6 @@ use std::sync::Mutex;
 use tauri::menu::{CheckMenuItem, Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::TrayIconBuilder;
 use tauri::{AppHandle, Manager};
-use tauri_plugin_autostart::ManagerExt;
 
 pub struct Tray {
     status: MenuItem<tauri::Wry>,
@@ -126,7 +125,7 @@ impl Tray {
 pub fn make(app: &AppHandle, config: PathBuf) -> tauri::Result<()> {
     let status = MenuItem::with_id(app, "status", "Starting…", false, None::<&str>)?;
     let open = MenuItem::with_id(app, "open", "Open GTM Engineers", true, None::<&str>)?;
-    let login_on = app.autolaunch().is_enabled().unwrap_or(false);
+    let login_on = crate::login::on(app);
     let login =
         CheckMenuItem::with_id(app, "login", "Start at login", true, login_on, None::<&str>)?;
     let awake_on = read(&config)["awake"].as_bool().unwrap_or(false);
@@ -288,10 +287,10 @@ pub fn make(app: &AppHandle, config: PathBuf) -> tauri::Result<()> {
             "open" => show(app),
             "quit" => app.exit(0),
             "login" => {
-                let a = app.autolaunch();
-                let on = a.is_enabled().unwrap_or(false);
-                let _ = if on { a.disable() } else { a.enable() };
-                let _ = login.set_checked(a.is_enabled().unwrap_or(!on));
+                if let Err(e) = crate::login::set(app, !crate::login::on(app)) {
+                    eprintln!("gtm desktop: start at login: {e}");
+                }
+                let _ = login.set_checked(crate::login::on(app));
             }
             "awake" => {
                 let on = awake.is_checked().unwrap_or(false);

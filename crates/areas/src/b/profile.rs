@@ -665,7 +665,7 @@ pub async fn chat_line(db: &PgPool, company: &str) -> String {
     let topics = a.topics();
     if !topics.is_empty() {
         out.push(format!(
-            "Topics they own: {}.",
+            "Subjects they already cover: {}.",
             topics.into_iter().take(8).collect::<Vec<_>>().join(", ")
         ));
     }

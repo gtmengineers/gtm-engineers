@@ -148,15 +148,8 @@ fn load(data: &Path) -> Value {
     let v = if keychain_on() {
         match kc_get(data) {
             Ok(Some(t)) => {
-                let mut v: Value = serde_json::from_str(&t).unwrap_or_else(|_| json!({}));
-                // A value only in a file (a restore wrote one while the keychain was refused): take it in.
-                let mut changed = false;
-                for (k, x) in files_now.as_object().into_iter().flatten() {
-                    if v[k].is_null() {
-                        v[k] = x.clone();
-                        changed = true;
-                    }
-                }
+                let old = serde_json::from_str(&t).unwrap_or_else(|_| json!({}));
+                let (v, changed) = merge(old, &files_now);
                 if changed {
                     let _ = store(data, &v);
                 } else {
@@ -183,6 +176,24 @@ fn load(data: &Path) -> Value {
         *g = Some((data.to_owned(), v.clone()));
     }
     v
+}
+
+/// The keychain's values with the files' taken in. A file is only there when it was written after the keychain's copy
+/// (the keychain was refused, or the data folder was put back from elsewhere), so on a difference the file's value is
+/// the one in use; the keychain's stays beside it as `<name>_before`, never lost.
+fn merge(mut v: Value, files: &Value) -> (Value, bool) {
+    let mut changed = false;
+    for (k, x) in files.as_object().into_iter().flatten() {
+        if v[k] == *x {
+            continue;
+        }
+        if !v[k].is_null() {
+            v[format!("{k}_before")] = v[k].clone();
+        }
+        v[k] = x.clone();
+        changed = true;
+    }
+    (v, changed)
 }
 
 fn remove_files(data: &Path) {
@@ -250,6 +261,21 @@ pub fn place(data: &Path) -> &'static str {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_file_that_differs_from_the_keychain_wins_and_nothing_is_lost() {
+        let old = json!({ "secrets": { "db": "old" }, "backup_code": "same" });
+        let (v, changed) = merge(
+            old,
+            &json!({ "secrets": { "db": "now" }, "backup_code": "same", "tunnel": "t" }),
+        );
+        assert!(changed);
+        assert_eq!(v["secrets"], json!({ "db": "now" }));
+        assert_eq!(v["secrets_before"], json!({ "db": "old" }));
+        assert_eq!(v["tunnel"], "t");
+        assert!(v["backup_code_before"].is_null());
+        assert!(!merge(json!({ "a": 1 }), &json!({ "a": 1 })).1);
+    }
 
     /// Tests never use the keychain: values go to private files, survive a fresh read, and the old files are what's read.
     #[test]

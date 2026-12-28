@@ -280,20 +280,18 @@ pub fn desk_set_lang(app: AppHandle, webview: Webview, lang: String) -> Result<(
     crate::menu::set_lang(&app, &lang).map_err(|e| e.to_string())
 }
 
-/// Start at login, from the first run (so the morning brief is ready) or a settings switch: set when `on` is given.
+/// Start at login, from the first run's question or a settings switch: set when `on` is given.
 #[tauri::command]
 pub async fn desk_start_at_login(
     app: AppHandle,
     webview: Webview,
     on: Option<bool>,
 ) -> Result<Value, String> {
-    use tauri_plugin_autostart::ManagerExt;
     guard(&app, &webview)?;
-    let a = app.autolaunch();
     if let Some(on) = on {
-        if on { a.enable() } else { a.disable() }.map_err(|e| e.to_string())?;
+        crate::login::set(&app, on)?;
     }
-    let now = a.is_enabled().unwrap_or(false);
+    let now = crate::login::on(&app);
     if let Some(t) = app.try_state::<crate::tray::Tray>() {
         t.set_login(now);
     }

@@ -397,7 +397,7 @@ pub fn columns(v: &Value) -> (String, Option<i16>, Option<i16>, String, Option<S
 }
 
 /// The company's own time zone, for a schedule being made (New York until one is known: the first run saves the
-/// browser's, `chief.firstNote`).
+/// browser's, `frame.saveSetup` chief.welcome).
 pub async fn company_tz(db: &PgPool, company: &str) -> String {
     match db.acquire().await {
         Ok(mut c) => company_tz_in(&mut c, company).await,

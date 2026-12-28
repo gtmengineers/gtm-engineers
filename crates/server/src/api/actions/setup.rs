@@ -83,6 +83,20 @@ pub async fn run(cx: &Cx<'_>, name: &str, b: &Value) -> AR {
                 return Err(bad("That's too much to save at once"));
             }
             put_one(cx, "frame", &format!("setup.{id}"), v.clone()).await?;
+            // The company's time zone from the browser that set it up, once: its schedules run in it.
+            let tz = str_(g(v, "tz"), 60);
+            if id == "chief.welcome"
+                && !tz.is_empty()
+                && gtm_areas::competitors::sched::valid_tz(Some(&tz)) == tz
+            {
+                sqlx::query(
+                    "update workspaces set tz = $2 where id::text = $1 and coalesce(tz, '') = ''",
+                )
+                .bind(cx.co())
+                .bind(&tz)
+                .execute(cx.db())
+                .await?;
+            }
             if let Some((area, kind)) = feeds {
                 match arr(v) {
                     Some(rows) => records::put_list(cx.db(), cx.co(), area, kind, rows).await?,

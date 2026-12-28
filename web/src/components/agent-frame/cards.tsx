@@ -83,7 +83,7 @@ export function CardView({ c }: { c: CardSpec }) {
     case "closest": return <Closest c={c} />;
     case "thinking": return <Thinking slow={c.slow} />;
     case "setup-left": return <SetupLeft />;
-    case "first-run": return <FirstRun chat={c.chat} />;
+    case "first-run": return <FirstRun />;
     case "welcome": return <Card title={t("Welcome, {name}", { name: c.name })} from="chief"><Line>{tx(c.can)}</Line></Card>;
     case "facts": return <Decide c={{ k: "decide", title: t("{count} new facts from your site", { count: c.n }), line: t("Your pricing page changed and a new customer story is up. Nothing changes what agents believe until you keep them."), primary: t("Keep all"), secondary: t("Review"), result: t("Kept {count} facts", { count: c.n }), open: "company:knowledge" }} />;
     case "brand-check": return <Decide c={{ k: "decide", title: t("Check your brand"), line: t("From fernway.io: logo, 4 colors, Inter Tight and Inter."), primary: t("Looks right"), secondary: t("Edit"), result: t("Brand confirmed"), open: "company:brand" }} />;

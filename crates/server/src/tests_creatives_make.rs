@@ -179,8 +179,11 @@ async fn creatives_makes_from_chat() {
         "{sys}"
     );
     assert!(sys.contains("Settings › Pictures"), "{sys}");
-    assert!(sys.contains("Fresh angles"), "{sys}");
-    assert!(sys.contains("never say you can't draw"), "{sys}");
+    assert!(
+        sys.contains("don't hand back a page or a post they have already published"),
+        "{sys}"
+    );
+    assert!(sys.contains("so never say you can't"), "{sys}");
 
     // ---- no key: the maker opens filled in, one line on where to add a key, nothing made ----
     script::set(

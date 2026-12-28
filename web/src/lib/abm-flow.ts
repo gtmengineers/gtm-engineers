@@ -357,7 +357,7 @@ const stillWriting = (st: AbmFlow, x: { play: Play; accountId: string; step: str
   const ask = (st.asks ?? []).find((y) => y.playId === x.play.id && y.accountId === x.accountId && y.stepKey === x.step);
   return ask ? ask.status === "writing" : /writing/i.test(x.play.cells[x.accountId]?.[x.step]?.v ?? "");
 };
-/** How many drafts are still being written (Home shows "Writing (n)",). */
+/** How many drafts are still being written (Home shows "Writing (n)"). */
 export const writingCount = (st: AbmFlow) => pagesWaiting(st).filter((x) => x.step !== "page" && stillWriting(st, x)).length;
 export const approvals = (st: AbmFlow) => {
   const cells = pagesWaiting(st).filter((x) => x.step !== "page" && !stillWriting(st, x)).map((x) => ({ kind: (/page/i.test(x.play.steps.find((s) => s.key === x.step)?.name ?? "") ? "page" : "step") as "page" | "step", title: `${x.play.steps.find((s) => s.key === x.step)?.name ?? "Step"} for ${st.accounts.find((a) => a.id === x.accountId)?.name ?? ""}`, href: `/abm/plays/${x.play.id}?account=${x.accountId}&step=${x.step}` }));

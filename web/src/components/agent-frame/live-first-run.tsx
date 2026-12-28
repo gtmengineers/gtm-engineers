@@ -1,18 +1,16 @@
 "use client";
 // The first open of a new company: a conversation with the Chief of staff, not a form. It shows its work and asks you to confirm rather than fill in: your name, your AI (found on this Mac), your
 // website (guessed from a work email), a read of the whole site on your own AI with a line per thing found, one card of
-// what it learned to fix in place plus your CRM, one goal, the CRM read-only (or skip), then the Chief's first message in this
-// chat (chief.firstNote): where it would start and why, what it's still reading, or which tools to connect
-// first. The first jobs' cards are gone. Each Chief line types itself out. Finished or skipped, it's saved as
-// chief.welcome and the chat carries on as usual. Only a real company sees it; the demo is untouched.
+// what it learned to fix in place plus your CRM, whether to start with the Mac, then what matters most this quarter. That
+// answer goes to the person's own AI as a normal chat message, and the chat carries on from there: the set-up questions
+// here are the app's, everything after them is the AI's. Each set-up line types itself out. Finished or skipped, it's
+// saved as chief.welcome. Only a real company sees it; the demo is untouched.
 import { useEffect, useRef, useState } from "react";
 import { runAction, UserMsg, useView } from "@/components/agent-ui/kit";
 import type { SiteFacts, SiteRead, SiteReadProgress } from "@/contracts/frame";
 import { everyVisible } from "@/lib/poll";
 import { msg, t } from "@/lib/i18n";
 import { useSession } from "./frame-api";
-import { keepChat } from "./past-chats";
-import { syncChat } from "./chat-sync";
 import { desktop, useAis } from "./ai-models";
 import { AI_NAME, KEY_NAME, useAI } from "@/lib/ai-connections";
 import { Primary, Warn } from "./ui";
@@ -24,7 +22,6 @@ import { useKeepFirstRun, useSavedFirstRun, type FirstRunSession } from "./first
 const planOf = (a?: { id?: string; name?: string }) => (a?.id === "codex" ? "ChatGPT" : a?.id === "claude" ? "Claude" : a?.name ?? "AI");
 
 const settings = (tab: string) => window.dispatchEvent(new CustomEvent("agent-frame:settings", { detail: tab }));
-const go = (artifact: string) => window.dispatchEvent(new CustomEvent("agent-frame:go", { detail: artifact }));
 
 export const ROLES = [msg("Founder or CEO"), msg("Head of marketing"), msg("Marketer"), msg("Sales")] as const;
 const PUBLIC_MAIL = /^(gmail|googlemail|outlook|hotmail|live|msn|yahoo|ymail|icloud|me|mac|aol|proton|protonmail|pm|gmx|zoho|yandex|mail|fastmail|hey)\./i;
@@ -43,18 +40,10 @@ const rivalsLine = (cs: SiteFacts["competitors"]) => { const n = cs.map((c) => c
 const atLimit = (r: SiteRead) => r.reason === "limit" || /limit|quota|rate|usage|too many/i.test(r.error ?? "");
 
 type Item = { kind: "chief"; text: string } | { kind: "you"; text: string } | { kind: "read"; domain: string; lines: string[]; progress?: SiteReadProgress };
-type Step = "name" | "ai" | "site" | "reading" | "read-failed" | "pitch" | "card" | "goal" | "goal-text" | "crm" | "crm-wait" | "jobs" | "skipped";
+type Step = "name" | "ai" | "site" | "reading" | "read-failed" | "pitch" | "card" | "brief" | "goal" | "jobs" | "skipped";
 type Goal = { kind: "demos" | "search" | "compete" | "other"; text: string };
 type Field = "sell" | "buyers" | "proof" | "competitors" | "tone" | "topics";
 
-/** One line that shows the read went past the homepage: a proof point or a topic, with the page it came from. */
-function provenLine(f: SiteFacts): string {
-  const proof = f.proof.find((p) => p.length > 8 && p.length < 140);
-  if (proof && f.sources.proof) return t("One I'd use straight away: \u201c{proof}\u201d, from {page}.", { proof, page: f.sources.proof });
-  const topic = f.topics.find((x) => x.length > 3 && x.length < 80);
-  if (topic && f.sources.topics) return t("You write a lot about {topic} ({page}), so I'd start there.", { topic, page: f.sources.topics });
-  return "";
-}
 /** The Chief's one-line yes to the person's own correction. */
 function editedLine(f: SiteFacts, edited: Field[]): string {
   const k = edited[0]; if (!k) return "";
@@ -63,13 +52,13 @@ function editedLine(f: SiteFacts, edited: Field[]): string {
 }
 
 /** The first run, carrying on from its saved progress (first-run/session.ts) after a reload or a restart. */
-export function FirstRun({ chat }: { /** The chat it's in: the Chief's first message is said there. */ chat?: string }) {
+export function FirstRun() {
   const saved = useSavedFirstRun();
   if (saved === undefined) return null;
-  return <FirstRunFlow saved={saved} chat={chat} />;
+  return <FirstRunFlow saved={saved} />;
 }
 
-function FirstRunFlow({ saved, chat }: { saved: FirstRunSession | null; chat?: string }) {
+function FirstRunFlow({ saved }: { saved: FirstRunSession | null }) {
   const ses = useView("frame.session");
   const welcome = useView("frame.setup", { agent: "chief", part: "welcome" });
   const { me, company } = useSession();
@@ -176,7 +165,7 @@ function FirstRunFlow({ saved, chat }: { saved: FirstRunSession | null; chat?: s
     if (r.state === "done" && r.facts) {
       const f = { ...EMPTY_FACTS, ...r.facts, sources: r.facts.sources ?? {} };
       setFacts(f);
-      say(t("Here's what I learned about {company}. Fix anything that's off.", { company: f.name || companyName }), provenLine(f));
+      say(t("Here's what I learned about {company}. Fix anything that's off.", { company: f.name || companyName }));
       setStep("card");
     } else if (noAi(r) && !atLimit(r)) {
       say(r.error || t("I need your AI to read your site."));
@@ -195,6 +184,13 @@ function FirstRunFlow({ saved, chat }: { saved: FirstRunSession | null; chat?: s
     say(t("Got it. Fill in what you can, or leave it for later.")); setStep("card");
   };
 
+  const askGoal = () => { say(t("What matters most this quarter?")); setStep("goal"); };
+  // Starting with the Mac is asked, never switched on by itself; the menu bar's "Start at login" changes it later.
+  const pickBrief = (yes: boolean) => void act(async () => {
+    if (yes) await desktop()?.startAtLogin?.(true);
+    answer(yes ? t("Yes, every morning") : t("No thanks"));
+    askGoal();
+  });
   const confirm = () => void act(async () => {
     const real = crm !== "none" && crm !== "other";
     await runAction("frame.confirmProfile", { facts: { ...facts, name: companyName }, edited: pitched && !edited.includes("sell") ? [...edited, "sell"] : edited, crm: crm || null });
@@ -202,8 +198,9 @@ function FirstRunFlow({ saved, chat }: { saved: FirstRunSession | null; chat?: s
     ses.refetch();
     const crmName = CRMS.find(([id]) => id === crm)?.[1];
     answer(real && crmName ? t("Looks right. We use {crm}.", { crm: crmName }) : crm === "none" ? t("Looks right. No CRM yet.") : t("Looks right."));
-    say(editedLine(facts, edited), t("What matters most this quarter?"));
-    setStep("goal");
+    say(editedLine(facts, edited));
+    if (desktop()?.startAtLogin) { say(t("Want a brief ready every morning at 9? I'd open quietly in the menu bar when you log in to your Mac.")); setStep("brief"); }
+    else askGoal();
   });
 
   const named = facts.competitors.filter((c) => !c.guess);
@@ -213,63 +210,26 @@ function FirstRunFlow({ saved, chat }: { saved: FirstRunSession | null; chat?: s
     // Named only when the site compares itself with one or two; with many, no favourite (and never a guess).
     ...(facts.competitors[0] ? [{ kind: "compete" as const, text: named.length && named.length <= 2 ? t("Win more deals against {competitor}", { competitor: rivalsLine(named) }) : t("Win more deals against your competitors") }] : []),
   ];
-  const crmLabel = CRMS.find(([id]) => id === crm)?.[1] ?? "";
-  const hasCrm = !!crm && crm !== "none" && crm !== "other";
-  const startJobs = (g: Goal | null = goal) => {
-    // Start at login (owner: yes), so the morning brief is ready when they open the Mac.
-    const d = desktop();
-    if (d?.startAtLogin) void d.startAtLogin(true).catch(() => {});
-    // The start-at-login note first, then "Here's where I'd start." right above the jobs it introduces.
-    if (d?.startAtLogin) say(t("I'll start when your Mac starts, so your brief is ready around 9am. You can turn that off in the menu bar."));
-    setStep("jobs");
-    void saveWelcome({ done: true, goal: g?.text ?? null, goalKind: g?.kind ?? null, crm: crm || null, skipped: false }).then(() => { ses.refetch(); welcome.refetch(); }).catch(() => {});
-  };
+  // Their goal, in their words, is the chat's first message: their own AI answers it with its tools, like any other.
   const pickGoal = (g: Goal) => void act(async () => {
-    setGoal(g); answer(g.text);
-    await saveWelcome({ done: false, goal: g.text, goalKind: g.kind, crm: crm || null });
-    if (hasCrm) { say(t("Want me to use {crm}? I'll look at your won deals to find more accounts like them. Read-only, I won't change records or email anyone.", { crm: crmLabel })); setStep("crm"); }
-    else startJobs(g);
+    setGoal(g);
+    await saveWelcome({ done: true, goal: g.text, goalKind: g.kind, crm: crm || null, skipped: false, tz: Intl.DateTimeFormat().resolvedOptions().timeZone });
+    ses.refetch(); welcome.refetch();
+    setStep("jobs");
+    window.dispatchEvent(new CustomEvent("agent-frame:answer", { detail: g.text }));
   });
-
-  // The CRM: the same sign-in as Settings › Connections (frame.connectTool), opened in a new tab; carries on once it's on.
-  const connectCrm = () => void act(async () => {
-    setCrmSay("");
-    try {
-      const r = await runAction("frame.connectTool", { id: crm });
-      if (r.state === "link" && r.url) { window.open(r.url, "_blank", "noopener"); answer(t("Connect {crm}", { crm: crmLabel })); say(t("Sign in to {crm} in the tab I opened. I'll carry on when it's connected.", { crm: crmLabel })); setStep("crm-wait"); }
-      else setCrmSay(r.say ?? t("I can't connect {crm} from here yet.", { crm: crmLabel }));
-    } catch { setCrmSay(t("I can't connect {crm} from here yet.", { crm: crmLabel })); }
-  });
-  const skipCrm = () => { answer(t("Not now, use my website")); startJobs(); };
   // The read names the company as soon as the home page says it: the company switcher picks the name up mid-read.
   const refetchSes = useRef(ses.refetch); refetchSes.current = ses.refetch;
   useEffect(() => (step === "reading" ? everyVisible(() => refetchSes.current(), 4000) : undefined), [step]);
-  const connections = useView("frame.connections");
-  const connected = (connections.data?.rows ?? []).some((c) => c.id === crm && c.state === "on");
-  const refetchConn = useRef(connections.refetch); refetchConn.current = connections.refetch;
-  useEffect(() => (step === "crm-wait" ? everyVisible(() => refetchConn.current(), 2000) : undefined), [step]);
-  useEffect(() => { if (step === "crm-wait" && connected) { say(t("Connected.")); startJobs(); } }, [step, connected]);   // eslint-disable-line react-hooks/exhaustive-deps
-
   const skipAll = () => void act(async () => {
-    await saveWelcome({ done: true, skipped: true, goal: goal?.text ?? null, goalKind: goal?.kind ?? null, crm: crm || null });
+    await saveWelcome({ done: true, skipped: true, goal: goal?.text ?? null, goalKind: goal?.kind ?? null, crm: crm || null, tz: Intl.DateTimeFormat().resolvedOptions().timeZone });
     ses.refetch(); welcome.refetch();
     answer(t("Skip setup, I'll look around"));
-    say(t("Sure. When you start a job, I'll ask only for what it needs."));
+    say(t("Sure. What should we work on?"));
     setStep("skipped");
   });
 
   const done = step === "jobs" || step === "skipped";
-  // Finished or skipped: the Chief's first message, said in this chat by the server (so it stays in the chat and the
-  // AI reads it with the next question), then the chat reads it in. A follow-up comes the same way when what it's
-  // still reading is done.
-  const [note, setNote] = useState<"" | "busy" | "said" | "failed">("");
-  const sayNote = () => {
-    if (!chat) return;
-    setNote("busy"); setErr("");
-    runAction("chief.firstNote", { chat, tz: Intl.DateTimeFormat().resolvedOptions().timeZone }).then(() => { keepChat("chief", chat); syncChat("chief", chat); setNote("said"); },
-      (e: Error) => { setErr(e?.message || t("I couldn't finish that · try again")); setNote("failed"); });
-  };
-  useEffect(() => { if (done && idle && !note) sayNote(); }, [done, idle]);   // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="flex w-full flex-col gap-4">
       {/* One place to answer: while set-up asks its questions here, the chat box below is hidden, so
@@ -319,27 +279,20 @@ function FirstRunFlow({ saved, chat }: { saved: FirstRunSession | null; chat?: s
         {step === "card" && <ReadBack company={companyName} domain={domain} facts={facts} busy={busy}
           onChange={(f, k) => { setFacts(f); setEdited((e) => (e.includes(k) ? e : [...e, k])); }} crm={crm} onCrm={setCrm} onConfirm={confirm} onMarket={(market) => setFacts((f) => ({ ...f, market, marketGuessed: false }))} />}
 
-        {step === "goal" && <div className="flex flex-wrap gap-2">
-          {goals.map((g) => <button key={g.text} type="button" disabled={busy} onClick={() => pickGoal(g)} className={chip()}>{g.text}</button>)}
-          <button type="button" onClick={() => setStep("goal-text")} className={chip()}>{t("Something else")}</button>
+        {step === "brief" && <div className="flex flex-wrap gap-2">
+          <Primary label={t("Yes, every morning")} busy={busy} disabled={busy} onClick={() => pickBrief(true)} />
+          <Primary label={t("No thanks")} variant="secondary" disabled={busy} onClick={() => pickBrief(false)} />
         </div>}
 
-        {step === "goal-text" && <form className="flex w-full max-w-[520px] gap-2" onSubmit={(e) => { e.preventDefault(); if (goalText.trim()) pickGoal({ kind: "other", text: goalText.trim() }); }}>
-          <input autoFocus className={field} value={goalText} onChange={(e) => setGoalText(e.target.value)} placeholder={t("Your goal this quarter")} aria-label={t("Your goal this quarter")} />
-          <Primary label={t("Save my goal")} busy={busy} disabled={!goalText.trim() || busy} onClick={() => pickGoal({ kind: "other", text: goalText.trim() })} />
-        </form>}
-
-        {step === "crm" && <div className="flex flex-col gap-2">
+        {step === "goal" && <div className="flex flex-col gap-3">
           <div className="flex flex-wrap gap-2">
-            <Primary label={t("Connect {crm}", { crm: crmLabel })} busy={busy} disabled={busy} onClick={connectCrm} />
-            <Primary label={t("Not now, use my website")} variant="secondary" onClick={skipCrm} />
+            {goals.map((g) => <button key={g.text} type="button" disabled={busy} onClick={() => pickGoal(g)} className={chip()}>{g.text}</button>)}
           </div>
-          {crmSay && <p className="flex flex-wrap items-center gap-2 text-body-2-regular text-text-secondary">{crmSay}<button type="button" onClick={() => go("connections")} className="cursor-pointer text-text-primary underline">{t("Open Connections")}</button></p>}
+          <form className="flex w-full max-w-[520px] gap-2" onSubmit={(e) => { e.preventDefault(); if (goalText.trim() && !busy) pickGoal({ kind: "other", text: goalText.trim() }); }}>
+            <input autoFocus className={field} value={goalText} onChange={(e) => setGoalText(e.target.value)} placeholder={t("Or say it in your own words")} aria-label={t("Your goal this quarter")} />
+            <Primary label={t("Send")} busy={busy} disabled={!goalText.trim() || busy} onClick={() => pickGoal({ kind: "other", text: goalText.trim() })} />
+          </form>
         </div>}
-
-        {step === "crm-wait" && <div className="flex flex-wrap gap-2"><Primary label={t("Not now, use my website")} variant="secondary" onClick={skipCrm} /></div>}
-
-        {done && note === "failed" && <div className="flex flex-wrap gap-2"><Primary label={t("Try again")} onClick={sayNote} /></div>}
 
         {err && <Warn>{err}</Warn>}
       </div>}

@@ -30,7 +30,7 @@ export async function seedPage(data, name) {
   const port = JSON.parse(readFileSync(join(data, "desktop.json"), "utf8")).pg_port;
   const { title, text } = fixtureText(name);
   const path = "/" + title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const c = new PG.Client({ host: "127.0.0.1", port, user: "postgres", password: pw, database: "pipeline" });
+  const c = new PG.Client({ host: "127.0.0.1", port, user: "postgres", password: pw, database: process.env.GTM_WALK_DB ?? "pipeline" });
   await c.connect();
   try {
     await c.query(

@@ -9,7 +9,8 @@
 //!   and read on every request. Jobs come in three kinds: deep, everyday, quick (AI_MODEL_FAST=auto-fast is quick; the
 //!   rest go by the ask's words, as engines.js jobKind). Auto takes the best model the person has for the kind; a pick
 //!   goes first. If one can't answer (signed out, its limit), the next one does (at most 3) and the answer names who
-//!   answered ("Codex · GPT-6.2-Sol").
+//!   answered ("Codex · GPT-6.2-Sol"). A chat on Auto is never sorted into a kind: it runs on the model the person's own
+//!   Claude Code uses (`chat_plan`).
 //! - The CLIs run with their own tools off, in a private folder, with only the person's basic environment (none of the
 //!   app's secrets). Pictures go to Claude Code inline, to Codex as files.
 //! - Tool calls (the build agent): the tools are described in the prompt and the answer comes back in a fixed JSON
@@ -907,6 +908,39 @@ pub struct Try {
     pub engine_name: String,
     pub model: String,
     pub model_name: String,
+}
+
+impl Try {
+    /// "Codex · GPT-6.3"; only "Claude Code" when it answers on its own default model.
+    fn by(&self) -> String {
+        if self.model_name.is_empty() {
+            self.engine_name.clone()
+        } else {
+            format!("{} · {}", self.engine_name, self.model_name)
+        }
+    }
+}
+
+/// What answers a chat message: the model the person picked, else the one their own Claude Code answers with (no model
+/// named, so its default for their plan), else Codex's best. Never a smaller one chosen from the message's words.
+pub fn chat_plan(rows: &[Row], choice: &str) -> Vec<Try> {
+    let picked = choice
+        .split_once(':')
+        .filter(|(_, m)| !m.is_empty())
+        .map(|(e, _)| e);
+    let mut n = 0;
+    plan(rows, choice, "deep")
+        .into_iter()
+        .map(|mut t| {
+            let theirs = n == 0 && picked == Some(t.engine.id());
+            n += 1;
+            if t.engine == Engine::Claude && !theirs {
+                t.model.clear();
+                t.model_name.clear();
+            }
+            t
+        })
+        .collect()
 }
 
 fn pick_for<'a>(r: &'a Row, kind: &str) -> Option<&'a Model> {
@@ -2172,7 +2206,7 @@ impl Bridge {
             };
             match r {
                 Ok(mut ans) => {
-                    ans.by = format!("{} · {}", t.engine_name, t.model_name);
+                    ans.by = t.by();
                     eprintln!(
                         "ai: {} answered in {} ms",
                         ans.by,
@@ -2226,7 +2260,6 @@ pub struct AgentRun {
     pub mcp_url: String,
     pub mcp_token: String,
     pub cap: Duration,
-    pub kind: String,
     pub choice: String,
 }
 
@@ -3266,12 +3299,14 @@ async fn codex_run(
                 );
             }
             "item.completed" if item["type"] == "agent_message" => {
-                let t = item["text"].as_str().unwrap_or("").to_owned();
+                // What was shown while it worked stays when it ends: every message, not only the last.
+                let t = item["text"].as_str().unwrap_or("");
                 if !last.is_empty() {
                     send_event(tx, "text", json!({ "t": "\n\n" }));
+                    last.push_str("\n\n");
                 }
                 send_event(tx, "text", json!({ "t": t }));
-                last = t;
+                last.push_str(t);
             }
             "turn.completed" => completed = true,
             "turn.failed" => {
@@ -3386,7 +3421,7 @@ impl Bridge {
     async fn agent_inner(&self, r: &AgentRun, stop: Arc<Stop>, tx: &Sink) -> Value {
         let rows = self.rows_for_ask().await;
         let only = std::env::var("GTM_DESKTOP_AI_ENGINE").unwrap_or_default();
-        let tries: Vec<Try> = plan(&rows, &r.choice, &r.kind)
+        let tries: Vec<Try> = chat_plan(&rows, &r.choice)
             .into_iter()
             .filter(|t| matches!(t.engine, Engine::Claude | Engine::Codex))
             .filter(|t| only.is_empty() || t.engine.id() == only)
@@ -3407,11 +3442,7 @@ impl Bridge {
             else {
                 continue;
             };
-            send_event(
-                tx,
-                "status",
-                json!({ "state": "running", "by": format!("{} · {}", t.engine_name, t.model_name) }),
-            );
+            send_event(tx, "status", json!({ "state": "running", "by": t.by() }));
             let started = Instant::now();
             let r = &for_engine(r, t.engine.id());
             let out = match t.engine {
@@ -3425,7 +3456,7 @@ impl Bridge {
                 }
                 _ => codex_run(&bin, &self.work, r, &t.model, stop.clone(), tx).await,
             };
-            let by = format!("{} · {}", t.engine_name, t.model_name);
+            let by = t.by();
             match out {
                 Outcome::Done { text } => {
                     eprintln!(
@@ -3501,11 +3532,6 @@ async fn agent_run(State(b): State<Bridge>, Json(body): Json<Value>) -> axum::re
         mcp_url: s("mcp_url"),
         mcp_token: s("mcp_token"),
         cap: Duration::from_secs(cap),
-        kind: if body["kind"].is_string() {
-            s("kind")
-        } else {
-            "everyday".into()
-        },
         choice: read_choice(&b.data),
     };
     if r.run.is_empty() || r.mcp_url.is_empty() {
@@ -4025,7 +4051,6 @@ mod run_tests {
             mcp_url: "u".into(),
             mcp_token: "t".into(),
             cap: Duration::from_secs(30),
-            kind: "everyday".into(),
             choice: "auto".into(),
         };
         let on_codex = for_engine(&r, "codex");
@@ -4401,6 +4426,30 @@ mod tests {
         assert_eq!(
             ids(&plan(&r, "openrouter:openai/gpt-6.2:free", "deep"))[0],
             "openrouter:openai/gpt-6.2:free"
+        );
+    }
+
+    /// A chat is answered by what their own Claude Code answers with.
+    #[test]
+    fn a_chat_never_gets_a_smaller_model_than_their_claude_code() {
+        let r = mine();
+        let p = chat_plan(&r, "auto");
+        assert_eq!(
+            (p[0].model.as_str(), p[0].by().as_str()),
+            ("", "Claude Code")
+        );
+        assert_eq!(p[1].model, "gpt-6.3-astra");
+        assert_eq!(chat_plan(&r, "claude:")[0].model, "");
+        let p = chat_plan(&r, "claude:haiku");
+        assert_eq!(
+            (p[0].model.as_str(), p[0].by().as_str()),
+            ("haiku", "Claude Code · Claude Haiku")
+        );
+        // Picked Codex, Claude next: on its own default.
+        let p = chat_plan(&r, "codex:gpt-6.2-sol");
+        assert_eq!(
+            (p[0].model.as_str(), p[1].model.as_str()),
+            ("gpt-6.2-sol", "")
         );
     }
 

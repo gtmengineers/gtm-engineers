@@ -20,6 +20,7 @@ pub const NAMES: &[&str] = &[
     "tools.setKind",
     "tools.runCall",
     "tools.declineCall",
+    "tools.run",
 ];
 
 /// One-click tools: (id, name, address). Instantly's own hosted MCP takes the API key as a bearer header
@@ -318,11 +319,179 @@ pub async fn run(cx: &Cx<'_>, name: &str, b: &Value) -> AR {
         }
         "tools.runCall" => run_call(cx, &sv(g(b, "callId"))).await,
         "tools.declineCall" => decline_call(cx, &sv(g(b, "callId"))).await,
+        "tools.run" => run_approved(cx, b).await,
         _ => Err(AErr::Other(format!("no action {name}"))),
     }
 }
 
-// ---- in chat -------------------------------------------------------------------------------------------------------
+// ---- in the person's own Claude Code or Codex ----------------------------------------------------------------------
+
+/// A tool the team added, as the running AI sees it beside the app's own.
+pub struct Offered {
+    pub name: String,
+    pub server: store::Added,
+    pub tool: Value,
+}
+
+impl Offered {
+    fn kind(&self) -> Kind {
+        Kind::parse(self.tool["kind"].as_str().unwrap_or("")).unwrap_or(Kind::Change)
+    }
+
+    /// Its line in the run's tool list: the tool's own words and whole input schema.
+    pub fn listed(&self) -> Value {
+        let how = match self.kind() {
+            Kind::Read => "Looks only.",
+            Kind::Change => {
+                "Asks first: shows the person an Approve card and waits; nothing runs until their yes."
+            }
+        };
+        let schema = &self.tool["schema"];
+        json!({ "name": self.name,
+                "description": format!("{} › {} (a tool the team added). {} {how}", self.server.name,
+                    self.tool["name"].as_str().unwrap_or(""), self.tool["description"].as_str().unwrap_or("")),
+                "inputSchema": if schema.is_object() { schema.clone() } else { json!({ "type": "object", "additionalProperties": true }) } })
+    }
+}
+
+/// "t_1a2b3c_4_create_campaign": which added tool (its id and place) and a readable end, within the 64 characters a
+/// tool name may have once the CLI adds its own prefix.
+fn offered_name(id: &str, at: usize, tool: &str) -> String {
+    let id: String = id
+        .chars()
+        .filter(char::is_ascii_alphanumeric)
+        .take(6)
+        .collect();
+    let end: String = tool
+        .chars()
+        .map(|c| if c.is_ascii_alphanumeric() { c } else { '_' })
+        .take(36)
+        .collect();
+    format!("t_{id}_{at}_{end}")
+}
+
+/// The tools switched on for this agent. The conversation itself picks and combines them (a side script used to
+/// pick one from the last message alone and answer in a few lines, without the chat or the company).
+pub async fn offered(db: &gtm_db::PgPool, co: &str, agent: &str) -> Vec<Offered> {
+    let mut seen: std::collections::HashMap<String, usize> = Default::default();
+    match store::for_agent(db, co, agent).await {
+        Ok(l) => l
+            .into_iter()
+            .map(|(server, tool)| {
+                let n = seen.entry(server.id.clone()).or_default();
+                *n += 1;
+                let name = offered_name(&server.id, *n, tool["name"].as_str().unwrap_or(""));
+                Offered { name, server, tool }
+            })
+            .collect(),
+        Err(e) => {
+            eprintln!("[added tools] {agent}: {e}");
+            vec![]
+        }
+    }
+}
+
+/// Use one from a chat run: a read runs and gives back what the tool said; a change is an Approve card (`tools.run`).
+pub async fn use_offered(
+    db: &gtm_db::PgPool,
+    co: &str,
+    user: &str,
+    agent: &str,
+    job: &str,
+    o: &Offered,
+    args: &Value,
+) -> super::chat_tools::Used {
+    use super::chat_tools::{Out, Used};
+    let tool = o.tool["name"].as_str().unwrap_or("").to_owned();
+    if o.kind() == Kind::Change {
+        return Used::Ask(Out::Asked {
+            title: format!("Run {tool} in {}", o.server.name),
+            line: args_line(args),
+            text: format!(
+                "{} › {tool} changes something there, so it needs your yes.",
+                o.server.name
+            ),
+            action: json!({ "name": "tools.run", "body": { "toolId": o.server.id, "tool": tool, "agent": agent, "args": args } }),
+        });
+    }
+    let ran = async {
+        let e = |x: sqlx::Error| x.to_string();
+        let call = store::log_call(
+            db,
+            co,
+            &store::NewCall {
+                tool_id: &o.server.id,
+                server_name: &o.server.name,
+                tool: &tool,
+                agent,
+                kind: Kind::Read,
+                args,
+                state: "running",
+                ask_id: (job.len() == 36).then_some(job),
+                chat_id: None,
+                asked_by: (user.len() == 36).then_some(user),
+            },
+        )
+        .await
+        .map_err(e)?;
+        let tr = store::transport(db, co, &o.server).await.map_err(e)?;
+        let (state, said) = match mcp::call_tool(&tr, &tool, args).await {
+            Ok(r) if !r.is_error => ("done", r.text),
+            Ok(r) => ("failed", r.text),
+            Err(mcp::CallErr { why, .. }) => ("failed", why),
+        };
+        let (ok, err) = if state == "done" {
+            (Some(said.as_str()), None)
+        } else {
+            (None, Some(mcp::cut(&said, 300)))
+        };
+        store::finish_call(db, co, &call, state, ok, err.as_deref(), None)
+            .await
+            .map_err(e)?;
+        if state == "done" { Ok(said) } else { Err(said) }
+    }
+    .await;
+    match ran {
+        Ok(said) => {
+            Used::Got(json!({ "from": format!("{} › {tool}", o.server.name), "result": said }))
+        }
+        Err(why) => Used::Failed(format!("{} › {tool} didn't work: {why}", o.server.name)),
+    }
+}
+
+/// The yes to a change proposed in a chat run: logged as the person's own call, then run as any added tool's is
+/// (`run_call`: still there, still on for this agent, once only). What didn't run is an error, never "done".
+async fn run_approved(cx: &Cx<'_>, b: &Value) -> AR {
+    let (db, co) = (cx.db(), cx.co());
+    let (id, tool, agent) = (sv(g(b, "toolId")), sv(g(b, "tool")), sv(g(b, "agent")));
+    let a = store::get(db, co, &id)
+        .await?
+        .ok_or_else(|| bad(cx.tr("That tool is gone", &[])))?;
+    let call = store::log_call(
+        db,
+        co,
+        &store::NewCall {
+            tool_id: &id,
+            server_name: &a.name,
+            tool: &tool,
+            agent: &agent,
+            kind: Kind::Change,
+            args: g(b, "args"),
+            state: "asked",
+            ask_id: None,
+            chat_id: None,
+            asked_by: cx.user_id(),
+        },
+    )
+    .await?;
+    let out = run_call(cx, &call).await?;
+    match out["failed"].as_str() {
+        Some(why) => Err(bad(why)),
+        None => Ok(json!({ "ok": true, "said": out["result"] })),
+    }
+}
+
+// ---- in chat, on an API key ----------------------------------------------------------------------------------------
 
 /// What a chat turn with added tools came to.
 #[derive(Debug, Clone, PartialEq)]
@@ -468,8 +637,8 @@ where
                 .await
                 .map_err(e)?;
             let system = format!(
-                "You are the {} agent of a B2B marketing team. Answer the person's ask from what the tool gave back. \
-                 Two to four short sentences, plain words. Say only what the tool's answer shows.",
+                "You are the {} agent of a B2B marketing team. Answer the person's ask from what the tool gave back, \
+                 as fully as they need, in plain words. Never make up what it doesn't show.",
                 t.agent_name
             );
             let prompt = format!(

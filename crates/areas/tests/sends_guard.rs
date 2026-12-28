@@ -146,6 +146,11 @@ const REASONS: &[(&str, &str, &str)] = &[
         "chat_turn",
         "tools labelled read; a change asks and goes through run_call",
     ),
+    (
+        "server/src/api/actions/added_tools.rs",
+        "use_offered",
+        "tools labelled read; a change asks and goes through run_approved to run_call",
+    ),
     ("server/src/slack.rs", "say", "the raw call"),
 ];
 

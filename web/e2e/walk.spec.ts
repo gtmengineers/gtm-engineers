@@ -22,6 +22,7 @@ test.beforeAll(async () => {
   app = await new Stack().start();
   // Recorded answers for this walk (anything else gets the default "Fake answer N").
   await fetch(`${app.aiBase}/__script`, { method: "POST", body: JSON.stringify({ answers: [
+    { match: "establish my personal brand", text: "GOAL-ANSWER: what do you believe that most of your market gets wrong?" },
     { match: "capital of atlantis", text: "WALK-ANSWER-1: The capital of Atlantis is Poseidonia." },
     { match: "who bids on our name", tools: [{ name: "ads_brand_check", args: {} }], text: "I can check that." },
     { match: "a long answer to stop", text: "STOP-ANSWER: this one is stopped before it ends." },
@@ -47,11 +48,16 @@ test("front door, first run, chat, reload, restart", async ({ page }) => {
   await page.getByLabel("Your website").fill("fernway.com");
   await page.getByRole("button", { name: "Read it" }).click();
   await expect(page.getByText(/Here's what I learned about/)).toBeVisible({ timeout: 30_000 });
-  await page.getByRole("radio", { name: "None yet" }).click();
+  // The CRM may be left out; starting with the Mac is asked, never switched on by itself.
   await page.getByRole("button", { name: "Looks right" }).click();
+  await page.getByRole("button", { name: "No thanks" }).click();
   await expect(page.getByText("What matters most this quarter?")).toBeVisible({ timeout: 30_000 });
-  await page.getByRole("button", { name: /More demos/ }).click();
-  await expect(page.getByText(/here's where I'd start/i)).toBeVisible({ timeout: 30_000 });
+  // Their goal in their own words goes to their AI as the chat's first message, and its answer is what they read.
+  await page.getByLabel("Your goal this quarter").fill("I need to establish my personal brand");
+  await page.getByRole("button", { name: "Send", exact: true }).first().click();
+  await expect(page.getByText(/GOAL-ANSWER/)).toBeVisible({ timeout: 60_000 });
+  const goal = (await app.aiCalls()).find((c: { ask: string }) => /personal brand/i.test(c.ask));
+  expect(JSON.stringify(goal), "the AI is told it's the first conversation").toMatch(/first conversation/);
   await page.unroute("**/api/a/frame.readSite"); await page.unroute("**/api/v/frame.siteRead*");
 
   // Chat: one ask, its answer from the fake AI through the server.

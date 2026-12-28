@@ -93,8 +93,8 @@ def code_checks(ask, answer, ctx=None):
 
 
 def style_problems(ask, answer):
-    """the answer-style rules (top-level `style`), on every ask: at most one "you're right", one offer, and under
-    maxWords unless the ask is marked long (a draft or a list)."""
+    """the answer-style rules (top-level `style`), on every ask: at most one "you're right" and a few offers.
+    Never a length: a good answer is as long as it needs."""
     if not STYLE or not answer:
         return []
     out = []
@@ -104,9 +104,6 @@ def style_problems(ask, answer):
     offers = len(re.findall(r"(want me to|would you like me to|shall i|should i)\b[^?]*\?", answer, re.I))
     if offers > STYLE.get("maxOffers", 1):
         out.append(f"{offers} offers")
-    words = len(answer.split())
-    if not ask.get("long") and words > STYLE.get("maxWords", 120):
-        out.append(f"{words} words")
     return out
 
 

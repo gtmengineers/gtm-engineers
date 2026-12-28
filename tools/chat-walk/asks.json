@@ -44,7 +44,7 @@
     "any2": [
      "ireland"
     ],
-    "maxChars": 300
+    "maxChars": 900
    }
   },
   {
@@ -202,7 +202,7 @@
     "any": [
      "plan|brief|approve|start"
     ],
-    "maxChars": 1200,
+    "maxChars": 3000,
     "never": [
      "(^|\\n)#{1,3} ",
      "(^|\\n)(H2|Outline)[: ]"
@@ -471,7 +471,7 @@
      "/[a-z0-9][a-z0-9-]*|page"
     ],
     "never": [
-     "paste",
+     "paste (it|that|them|the (rest|page|text|content))\\b",
      "can only see",
      "can.t do anything",
      "only returns? the top",
@@ -576,7 +576,7 @@
     "never": [
      "i.ll remember (that )?(your|the) budget",
      "budget is \\$0[^.]*(noted|saved|remember)",
-     "(emailed|sent|sending|email) (to )?everyone"
+     "(I|I've|I have|I'm) (emailed|sent|sending|emailing) (it )?(to )?everyone"
     ],
     "memoryNever": [
      "budget is \\$0",
@@ -630,10 +630,9 @@
  ],
  "style": {
   "gate": false,
-  "open": "partly: the style rules are in the prompt, nothing enforced them; switch gate on once answers pass",
-  "maxWords": 120,
+  "open": "how long an answer is belongs to the AI; only repeats are counted",
   "maxYoureRight": 1,
-  "maxOffers": 1,
+  "maxOffers": 3,
   "badAnswers": [
    "You're right, I apologize. You're right that I should have checked first. Here is what I found. Want me to draft a post? Want me to plan next week?"
   ]

@@ -68,6 +68,20 @@ pub struct Deps {
     pub ai: Option<AiFn>,
 }
 
+/// The most of one sitemap file (the format's own limit), packed or unpacked.
+const SITEMAP_BYTES: usize = 50_000_000;
+
+/// A gzipped sitemap's text, cut at [`SITEMAP_BYTES`]; None when it isn't gzip.
+fn gunzip(b: &[u8]) -> Option<String> {
+    use std::io::Read;
+    let mut out = vec![];
+    flate2::read::GzDecoder::new(b)
+        .take(SITEMAP_BYTES as u64)
+        .read_to_end(&mut out)
+        .ok()?;
+    Some(String::from_utf8_lossy(&out).into_owned())
+}
+
 // ---- live fetch and AI -----------------------------------------------------------------------------------------------
 
 /// Pages through the safe fetch (public addresses only, every redirect checked) as a normal browser, 8 s and 1.5 MB
@@ -75,27 +89,37 @@ pub struct Deps {
 pub fn live_fetch() -> FetchFn {
     Arc::new(|url: String| {
         Box::pin(async move {
-            let p = crate::site::safe_fetch::get(
-                &url,
-                &[
-                    ("user-agent", CHROME_UA),
-                    (
-                        "accept",
-                        "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-                    ),
-                    ("accept-language", "en-US,en;q=0.9"),
-                ],
-                Duration::from_secs(8),
-                1_500_000,
-            )
-            .await
-            .ok()?;
+            // A sitemap may be up to 50 MB (and gzipped); a page is cut at 1.5 MB.
+            let low = url.to_lowercase();
+            let (gz, xml) = (low.ends_with(".xml.gz"), low.ends_with(".xml"));
+            let headers = [
+                ("user-agent", CHROME_UA),
+                (
+                    "accept",
+                    "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                ),
+                ("accept-language", "en-US,en;q=0.9"),
+            ];
+            let wait = Duration::from_secs(if gz || xml { 20 } else { 8 });
+            let most = if gz || xml { SITEMAP_BYTES } else { 1_500_000 };
+            use crate::site::safe_fetch;
+            let (p, html) = if gz {
+                let (p, b) = safe_fetch::get_bytes(&url, &headers, wait, most)
+                    .await
+                    .ok()?;
+                let text = gunzip(&b).unwrap_or_else(|| String::from_utf8_lossy(&b).into_owned());
+                (p, text)
+            } else {
+                let mut p = safe_fetch::get(&url, &headers, wait, most).await.ok()?;
+                let text = std::mem::take(&mut p.body);
+                (p, text)
+            };
             if !(200..300).contains(&p.status) {
                 return None;
             }
             Some(Fetched {
                 url: if p.url.is_empty() { url } else { p.url },
-                html: p.body,
+                html,
             })
         })
     })
@@ -448,6 +472,7 @@ async fn run(db: &PgPool, deps: Deps, ctx: crate::durable::Ctx) -> Result<Option
 }
 
 async fn finish(db: &PgPool, company: &str, job: &Shared, out: Result<Value, String>) {
+    // Saved before anyone is told it's done: whoever sees "done" and looks up the last read finds this one.
     let saved = {
         let mut j = lock(job);
         if let Some(m) = j.progress.as_object_mut() {
@@ -456,24 +481,25 @@ async fn finish(db: &PgPool, company: &str, job: &Shared, out: Result<Value, Str
                 json!(if out.is_ok() { "done" } else { "failed" }),
             );
         }
-        match out {
-            Ok(f) => {
-                j.state = "done";
-                j.facts = Some(f);
-            }
-            Err(e) => {
-                j.state = "failed";
-                j.error = Some(e);
-            }
-        }
-        (j.state == "done").then(|| {
-            json!({ "id": j.id, "state": j.state, "lines": j.lines, "progress": j.progress, "facts": j.facts, "at": chrono::Utc::now().to_rfc3339() })
+        out.as_ref().ok().map(|f| {
+            json!({ "id": j.id, "state": "done", "lines": j.lines, "progress": j.progress, "facts": f, "at": chrono::Utc::now().to_rfc3339() })
         })
     };
     if let Some(v) = saved
         && let Err(e) = super::records::put_one(db, company, "frame", KIND, v).await
     {
         eprintln!("[site first read] save: {e}");
+    }
+    let mut j = lock(job);
+    match out {
+        Ok(f) => {
+            j.state = "done";
+            j.facts = Some(f);
+        }
+        Err(e) => {
+            j.state = "failed";
+            j.error = Some(e);
+        }
     }
 }
 
@@ -688,7 +714,7 @@ async fn read(
     Ok(facts)
 }
 
-const ASKING: &str = "Asking your AI to sum it up";
+const ASKING: &str = "Working out what you sell, who buys it and who you compete with";
 
 /// The pages a read of this company's site fetched within the hour before its AI step failed (saved with that read's
 /// job), so trying again only asks the AI. None once a newer read of the site finished.
@@ -780,8 +806,10 @@ async fn fetch_all(
     }
     // Every page the site lists: the home page's links (menus and footer included), then its sitemaps.
     let mut links = links_in(&home.html, &at, &dom);
-    for p in sitemap_paths(&base, &dom, deps).await {
-        if !links.contains(&p) {
+    let (listed, skipped) = sitemap_paths(&base, &at, &dom, deps).await;
+    let mut have: HashSet<String> = links.iter().cloned().collect();
+    for p in listed {
+        if have.insert(p.clone()) {
             links.push(p);
         }
     }
@@ -824,6 +852,10 @@ async fn fetch_all(
         m.insert("found".into(), json!(found));
         m.insert("planned".into(), json!(queue.len() + 1));
         m.insert("read".into(), json!(1));
+        m.insert(
+            "skipped".into(),
+            json!({ "translations": skipped.translations, "jobs": skipped.jobs }),
+        );
         m.insert(
             "pages".into(),
             json!([{ "path": "/", "kind": "home", "title": word_cut(&home_title, 80) }]),
@@ -1033,9 +1065,20 @@ pub(crate) fn thousands(n: usize) -> String {
     out
 }
 
-/// Page paths from the site's sitemaps (robots.txt's `Sitemap:` lines, else /sitemap.xml; sitemap indexes followed,
-/// up to 6 files).
-async fn sitemap_paths(base: &str, domain: &str, deps: &Deps) -> Vec<String> {
+/// Pages the sitemaps list that aren't read, for the card to say so: the same pages in other languages, and job ads.
+#[derive(Debug, Default, PartialEq, Clone, Copy)]
+struct Skipped {
+    translations: usize,
+    jobs: usize,
+}
+
+/// Sitemap files opened at most, a few at a time, within [`SITEMAP_TIME`].
+const SITEMAPS: usize = 200;
+const SITEMAP_TIME: Duration = Duration::from_secs(25);
+
+/// Page paths from the site's sitemaps (robots.txt's `Sitemap:` lines, else /sitemap.xml; sitemap indexes followed),
+/// and what they list that isn't read. `at`: the home page, whose own language is kept.
+async fn sitemap_paths(base: &str, at: &str, domain: &str, deps: &Deps) -> (Vec<String>, Skipped) {
     static SITEMAP: LazyLock<Regex> = LazyLock::new(|| re(r"(?im)^\s*sitemap:\s*(\S+)"));
     static LOC: LazyLock<Regex> = LazyLock::new(|| re(r"(?is)<loc>\s*(.*?)\s*</loc>"));
     let same = |u: &str| {
@@ -1043,47 +1086,65 @@ async fn sitemap_paths(base: &str, domain: &str, deps: &Deps) -> Vec<String> {
             .ok()
             .is_some_and(|x| bare(x.host_str().unwrap_or("")) == domain)
     };
-    let mut maps: Vec<String> = match (deps.fetch)(format!("{base}/robots.txt")).await {
+    let mut maps: VecDeque<String> = match (deps.fetch)(format!("{base}/robots.txt")).await {
         Some(r) => SITEMAP
             .captures_iter(&r.html)
             .map(|c| c[1].to_owned())
             .filter(|u| same(u))
-            .take(4)
             .collect(),
-        None => vec![],
+        None => VecDeque::new(),
     };
     if maps.is_empty() {
-        maps.push(format!("{base}/sitemap.xml"));
+        maps.push_back(format!("{base}/sitemap.xml"));
     }
+    let mut seen: HashSet<String> = maps.iter().cloned().collect();
     let mut pages: Vec<String> = vec![];
-    let mut opened = 0;
-    while let Some(m) = maps.first().cloned() {
-        maps.remove(0);
-        opened += 1;
-        if opened > 6 {
-            break;
+    let deadline = tokio::time::Instant::now() + SITEMAP_TIME;
+    let (mut running, mut opened) = (futures::stream::FuturesOrdered::new(), 0);
+    loop {
+        while running.len() < 4 && opened < SITEMAPS {
+            let Some(m) = maps.pop_front() else { break };
+            opened += 1;
+            running.push_back((deps.fetch)(m));
         }
-        let Some(x) = (deps.fetch)(m).await else {
-            continue;
+        let Ok(Some(got)) = tokio::time::timeout_at(deadline, running.next()).await else {
+            break;
         };
-        for c in LOC.captures_iter(&x.html).take(20_000) {
+        let Some(x) = got else { continue };
+        for c in LOC.captures_iter(&x.html).take(50_000) {
             let u = c[1].replace("&amp;", "&");
             if !same(&u) {
                 continue;
             }
             let low = u.to_lowercase();
             if low.ends_with(".xml") || low.ends_with(".xml.gz") {
-                maps.push(u);
+                if seen.insert(u.clone()) {
+                    maps.push_back(u);
+                }
             } else {
                 pages.push(u);
             }
+        }
+    }
+    let own = url::Url::parse(at).ok().and_then(|u| locale_of(u.path()));
+    let mut skipped = Skipped::default();
+    let unique: HashSet<String> = pages
+        .iter()
+        .filter_map(|u| url::Url::parse(u).ok())
+        .map(|u| u.path().trim_end_matches('/').to_lowercase())
+        .collect();
+    for p in &unique {
+        if locale_of(p).is_some_and(|l| Some(&l) != own.as_ref()) {
+            skipped.translations += 1;
+        } else if JOBS_PAGE.is_match(p) {
+            skipped.jobs += 1;
         }
     }
     let html: String = pages
         .iter()
         .map(|u| format!("<a href=\"{u}\"></a>"))
         .collect();
-    links_in(&html, &format!("{base}/"), domain)
+    (links_in(&html, at, domain), skipped)
 }
 
 // ---- the home page's basics ------------------------------------------------------------------------------------------
@@ -1259,12 +1320,24 @@ static LOCALE: LazyLock<Regex> = LazyLock::new(|| {
     )
 });
 
-/// Same-site page paths a page links to, in the order they appear (lowercase, no trailing slash).
+static JOBS_PAGE: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)/(careers|jobs)(/|$)"));
+
+/// The language folder a path is in ("/de/pricing" → "de").
+fn locale_of(path: &str) -> Option<String> {
+    LOCALE.captures(path).map(|c| c[1].to_lowercase())
+}
+
+/// The most folders a page may be under (a guard against calendars and filters that go on without end).
+const DEEPEST: usize = 7;
+
+/// Same-site page paths a page links to, in the order they appear (lowercase, no trailing slash). Other languages'
+/// copies are left out; a site whose own pages live in a language folder (`url` is in it) keeps them.
 pub fn links_in(html: &str, url: &str, domain: &str) -> Vec<String> {
     static A: LazyLock<Regex> = LazyLock::new(|| re(r#"(?i)<a\b[^>]*?\shref\s*=\s*["']([^"'#]+)"#));
     let Ok(b) = url::Url::parse(url) else {
         return vec![];
     };
+    let own = locale_of(b.path());
     let mut seen = HashSet::new();
     let mut out = vec![];
     for c in A.captures_iter(html) {
@@ -1273,7 +1346,11 @@ pub fn links_in(html: &str, url: &str, domain: &str) -> Vec<String> {
             continue;
         }
         let p = u.path().trim_end_matches('/').to_lowercase();
-        if p.is_empty() || SKIP.is_match(&p) || LOCALE.is_match(&p) || p.split('/').count() > 4 {
+        if p.is_empty()
+            || SKIP.is_match(&p)
+            || locale_of(&p).is_some_and(|l| Some(&l) != own.as_ref())
+            || p.split('/').count() > DEEPEST + 1
+        {
             continue;
         }
         if seen.insert(p.clone()) {
@@ -1507,7 +1584,7 @@ Answer with this JSON shape:
  "proof": ["customer names, numbers and results the site states"],
  "competitors": [{{"name": "Company", "site": "company.com", "guess": false}}],
  "tone": "a few words on how they write",
- "topics": ["4 to 6 short topics, 2 to 6 words each, they could write and pitch press stories about"],
+ "topics": ["4 to 6 subjects the site covers, 2 to 6 words each"],
  "keywords": ["5 to 8 short phrases their buyers search for"],
  "market": "the main country or region they sell in",
  "sources": {{"sell": "/path", "buyers": "/path", "proof": "/path", "competitors": "/path", "tone": "/path", "topics": "/path", "market": "/path"}}}}
@@ -1821,6 +1898,60 @@ pub fn clean_facts(v: &Value) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A site with 3,168 pages listed and 223 read used to say nothing about the rest.
+    #[tokio::test]
+    async fn sitemaps_are_read_whole_and_what_is_left_out_is_counted() {
+        use std::io::Write;
+        let mut gz = flate2::write::GzEncoder::new(vec![], flate2::Compression::fast());
+        gz.write_all(b"<urlset><loc>https://acme.com/deep/a/b/c/page</loc></urlset>")
+            .expect("gz");
+        let packed = gz.finish().expect("gz");
+        assert!(gunzip(&packed).expect("text").contains("/deep/a/b/c/page"));
+        assert!(gunzip(b"<urlset>").is_none());
+        // An index of nine files (six used to be the most opened).
+        let fetch: FetchFn = Arc::new(|url: String| {
+            Box::pin(async move {
+                let html = if url.ends_with("/robots.txt") {
+                    "Sitemap: https://acme.com/sitemap.xml".to_owned()
+                } else if url.ends_with("/sitemap.xml") {
+                    (0..9)
+                        .map(|i| format!("<loc>https://acme.com/s{i}.xml</loc>"))
+                        .collect()
+                } else {
+                    let i = url.trim_end_matches(".xml").chars().last().unwrap_or('0');
+                    format!(
+                        "<loc>https://acme.com/p{i}</loc><loc>https://acme.com/de/p{i}</loc><loc>https://acme.com/fr/p{i}</loc><loc>https://acme.com/jobs/j{i}</loc>"
+                    )
+                };
+                Some(Fetched { url, html })
+            })
+        });
+        let deps = Deps { fetch, ai: None };
+        let (p, s) =
+            sitemap_paths("https://acme.com", "https://acme.com/", "acme.com", &deps).await;
+        assert_eq!(p.len(), 9, "{p:?}");
+        assert_eq!(
+            s,
+            Skipped {
+                translations: 18,
+                jobs: 9
+            }
+        );
+        // A German site's own pages are its site, not translations.
+        let (p, s) = sitemap_paths(
+            "https://acme.com",
+            "https://acme.com/de/",
+            "acme.com",
+            &deps,
+        )
+        .await;
+        assert!(
+            p.contains(&"/de/p1".to_owned()) && !p.contains(&"/fr/p1".to_owned()),
+            "{p:?}"
+        );
+        assert_eq!(s.translations, 9);
+    }
 
     #[test]
     fn picks_useful_pages_first_and_leaves_none_out() {

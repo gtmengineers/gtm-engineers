@@ -49,12 +49,13 @@ async function firstRun(page: Page, a: App) {
   await page.getByLabel("Your website").fill("fernway.com");
   await page.getByRole("button", { name: "Read it" }).click();
   await expect(page.getByText(/Here's what I learned about/)).toBeVisible({ timeout: 30_000 });
-  await page.getByRole("radio", { name: "None yet" }).click();
+  // The CRM may be left out; starting with the Mac is asked, never switched on by itself.
   await page.getByRole("button", { name: "Looks right" }).click();
+  await page.getByRole("button", { name: "No thanks" }).click();
   await expect(page.getByText("What matters most this quarter?")).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: /More demos/ }).click();
-  // The Chief's first message, said in the chat, instead of first-job cards.
-  await expect(page.getByText(/here's where I'd start/i)).toBeVisible({ timeout: 30_000 });
+  // Their AI's own answer to the goal, never a script.
+  await expect(page.getByText(/Fake answer \d+|GOAL-ANSWER/).first()).toBeVisible({ timeout: 60_000 });
   await page.unroute("**/api/a/frame.readSite"); await page.unroute("**/api/v/frame.siteRead*");
 }
 
@@ -509,31 +510,20 @@ test.describe("after first run", () => {
   test.afterAll(async () => { await fresh?.stop(); });
 
   // (partly) the "You're set" screen greeted with "A few quick questions"; "Write an article" showed twice.
-  // : the first run ends with the Chief's first message in the chat, never cards: one start drawn
-  // from the site read with its reason, the tools that matter linked to Settings › Connections (no tools connected
-  // yet), Composio and treg named, no cartoons, and it stays after a reload.
-  test("064 the end of first run: the Chief's first message, one start with its reason, connections, no cards", async ({ page }) => {
+  // The first message used to be a script pretending to be the Chief (a post on a topic already on the site, for any
+  // goal). What they say matters most is now a normal chat message, answered by their own AI, once, and it stays.
+  test("the end of first run: their goal is said in the chat and their own AI answers it, no script, no cards", async ({ page }) => {
     await firstRun(page, fresh);
     const log = page.getByRole("log", { name: "Conversation" });
     const text = await page.locator("main").innerText();
-    expect(text).not.toMatch(/A few quick questions/i);
-    expect(text).not.toMatch(/Start something|Nothing goes out without your OK/);
+    expect(text).not.toMatch(/A few quick questions|Start something|where I'd start|connect these first|data comes from/i);
     expect(await log.getByRole("button", { name: /^(Start|Run)\b/ }).count(), "first-job cards").toBe(0);
-    // From the site read (buyers "Heads of legal") and the goal picked ("More demos").
-    await expect(log.getByText(/so here's where I'd start: a week of LinkedIn posts for Heads of legal/)).toBeVisible();
-    await expect(log.getByText(/Heads of legal are who your site speaks to/)).toBeVisible();
-    await expect(log.getByText(/Your tools connect through Composio/)).toBeVisible();
-    await expect(log.getByText(/data comes from treg/)).toBeVisible();
-    expect(text.toLowerCase()).not.toContain("cartoon");
-    expect((text.match(/here's where I'd start/gi) ?? []).length, "said once").toBe(1);
-    // Its tools link to Settings › Connections.
-    await log.getByRole("link", { name: "LinkedIn" }).first().click();
-    await expect(page.getByRole("dialog")).toBeVisible({ timeout: 10_000 });
-    await expect(page.getByRole("dialog").getByText(/Connections/).first()).toBeVisible();
-    await page.keyboard.press("Escape");
-    // Kept in the chat: a reload shows it again.
+    expect((text.match(/More demos/g) ?? []).length, "their goal is said once").toBe(1);
+    const goals = (await fresh.aiCalls()).filter((c: { ask: string }) => /^More demos/.test(c.ask));
+    expect(goals.length, "one run for one goal").toBe(1);
     await page.reload();
-    await expect(page.getByText(/Here's where I'd start: a week of LinkedIn posts|so here's where I'd start/).first()).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/More demos/).first()).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/Fake answer \d+|GOAL-ANSWER/).first()).toBeVisible();
   });
 
   // Open item 5b: "Add a company" in the company menu makes a second company, switches to it, and the Chief's first

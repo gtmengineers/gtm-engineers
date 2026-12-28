@@ -179,21 +179,17 @@ pub fn prompt() -> String {
         })
         .collect();
     format!(
-        "Ready-made plans: when the goal is one of these (in any words), start from it: ask its questions (skip any \
-         the notes or the company already answer), then adapt the steps, channels and repeat to the answers and the \
-         company before plan_goal; never show it unchanged when an answer changes it. {}.",
+        "Example plans, for when somebody wants exactly one of these; borrow what helps and change anything, and for any other \
+         goal think it out yourself: {}.",
         list.join(". ")
     )
 }
 
 /// The Chief's words for an outcome goal: plan broadly across channels.
-pub const BROAD: &str = "Outcome goals (more meetings, demos, pipeline, leads, sign-ups, customers): unless the person \
-     named the channels or the steps, plan across channels, not every step in one agent. Pick the 3 to 5 that fit the \
-     company and its buyers from: search (an article or comparison page for what the buyers search), linkedin (posts for \
-     the ICP), outbound (a list and an email sequence, sent after the person's yes), abm (the top accounts with ads and \
-     pages), pr (a pitch or a podcast), newsletter, ads (a paused campaign), creatives (the pictures for them). One step \
-     per channel at first; each step says how it helps the outcome. What the person asked for always wins: \"just \
-     outbound\", or steps they set out themselves, are planned exactly so.";
+pub const BROAD: &str = "Outcome goals (more meetings, demos, pipeline, sign-ups, customers): unless the person named the \
+     channels, think across channels rather than defaulting to one, and choose what fits this company and its buyers, few or \
+     many, with the reason for each. What the person asked for always wins: \"just outbound\", or steps they set out \
+     themselves, are planned exactly so.";
 
 /// What `plan_goal` tells the Chief when an outcome goal's plan uses one agent (the Chief's own steps aside). Advice
 /// beside the plan, never a refusal: the plan is shown either way.
@@ -309,7 +305,7 @@ mod tests {
         assert!(one_agent_note(goal, &[one("search"), one("linkedin"), one("outbound")]).is_none());
         // Not an outcome goal: a weekly video in one agent is fine.
         assert!(one_agent_note("Weekly video", &[one("creatives")]).is_none());
-        assert!(BROAD.contains("plan across channels") && BROAD.contains("always wins"));
+        assert!(BROAD.contains("think across channels") && BROAD.contains("always wins"));
     }
 
     /// "the idea is to not offer predetermined cartoon stuff". Nothing ready-made names one.

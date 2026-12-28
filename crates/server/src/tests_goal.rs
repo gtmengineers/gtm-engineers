@@ -4766,7 +4766,7 @@ async fn a_meetings_goal_plans_across_agents() {
     );
     // The Chief's prompt says so, and offers the ready-made plans.
     let sys = crate::api::actions::chat_tools::goals_prompt_for_test();
-    assert!(sys.contains("plan across channels"), "{sys}");
+    assert!(sys.contains("think across channels"), "{sys}");
     for n in ["Build a content system", "Build a video system"] {
         assert!(sys.contains(n), "{n}");
     }

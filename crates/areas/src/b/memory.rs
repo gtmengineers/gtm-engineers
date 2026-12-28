@@ -999,7 +999,7 @@ pub async fn work_drafts(db: &PgPool, co: &str) -> R<String> {
 }
 
 /// The heading and rule of the drafts-in-Work block.
-pub const WORK_DRAFTS_RULE: &str = "Drafts already in Work, waiting for the person's review (newest first). Before you write a draft, check these and the drafts tool: when one is about the same thing, say what is already drafted and continue from it (\"You have pillar 1 drafted; continuing with pillar 2\"), or improve that draft and save it under the same title; never write the same draft again. Start a fresh one only when the person asks for that:";
+pub const WORK_DRAFTS_RULE: &str = "Drafts already in Work, waiting for the person's review (newest first), so you know what exists and don't write one twice by accident:";
 
 /// What the agents finished in the last 7 days, a few lines (Chief: every agent's).
 async fn lately(db: &PgPool, co: &str, agent: &str) -> R<String> {
@@ -1038,13 +1038,13 @@ async fn lately(db: &PgPool, co: &str, agent: &str) -> R<String> {
     ))
 }
 
-pub const RULES: &str = "Use everything above. Never ask again for anything it already says or the person already said. If you don't know something, say \"I don't know\" rather than make it up. When the person asks to pick up, continue or resume something they started, first give where every part of it stands, from everything above, one short line per part: done, waiting for their review, or not started yet, with its name and date (\"Pillar 1: drafted, waiting for you. Pillar 2: drafted. Pillar 3: no topic yet. Issue 1: drafted, out Jan 6\"). Every part, not only the newest or the next one. Then the next step or your question. Something the person asked you to forget is no longer true, even where a draft or plan written before still says it: never give it as a current rule or fact; if such a draft comes up, say that part of it is out of date.";
+pub const RULES: &str = "Use everything above. Never ask again for anything it already says or the person already said. If you don't know something, say \"I don't know\" rather than make it up. When they pick up something they started, carry on from where every part of it stands (done, waiting for their review, not started yet), so no part of it is forgotten. Something the person asked you to forget is no longer true, even where a draft or plan written before still says it: never give it as a current rule or fact; if such a draft comes up, say that part of it is out of date.";
 
 #[cfg(test)]
 mod resume_rule_tests {
     /// A test run (content-system try 2): "Pick up the content system where we left off" got only "Pillar 2
-    /// and issue 2 are drafted, so next is pillar 3's topic", with no word on pillar 1 or issue 1. The rule asked for
-    /// "one or two lines"; now every part, each with its state, then the next step.
+    /// and issue 2 are drafted, so next is pillar 3's topic", with no word on pillar 1 or issue 1. Every part counts; how
+    /// it is said is the AI's to decide.
     /// A test run (a test run.b, try 2): after "Forget the rule about Ireland", a new chat answered "The only country marked
     /// off-limits is Ireland", quoting the January account plan drafted before the forget as a standing rule.
     #[test]
@@ -1055,17 +1055,10 @@ mod resume_rule_tests {
     }
 
     #[test]
-    fn resume_gives_every_part_then_the_next_step() {
+    fn resume_knows_every_part() {
         let r = super::RULES;
         assert!(!r.contains("one or two lines"), "{r}");
-        for w in [
-            "every part",
-            "one short line per part",
-            "waiting for their review",
-            "not started yet",
-            "Every part, not only the newest",
-            "Then the next step",
-        ] {
+        for w in ["every part", "waiting for their review", "not started yet"] {
             assert!(r.contains(w), "missing {w:?}");
         }
     }

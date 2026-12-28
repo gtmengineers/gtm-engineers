@@ -742,8 +742,8 @@ async fn desktop_chat_uses_added_tools() {
     );
     // The person's own AI did the picking and the answering.
     let asked = seen.lock().expect("lock").len();
-    // The search ask (the app's own tools offered, one turn), then pick + answer for the read, pick for the change.
-    assert_eq!(asked, 4, "the bridge was asked {asked} times");
+    // The search ask only (the app's own tools offered, one turn): no side script asks the AI which added tool to use.
+    assert_eq!(asked, 1, "the bridge was asked {asked} times");
     assert!(
         seen.lock()
             .expect("lock")
@@ -847,36 +847,69 @@ async fn desktop_child() {
     let p = progress(id).await;
     assert_eq!(p["text"], "A plain answer.", "{p}");
 
-    // Outbound has a tool: the server's job answers, through the person's own AI, and reads freely.
-    let r = ask("outbound", "How many campaigns do we have?").await;
-    assert_eq!(r["via"], "server", "{r}");
-    let id = r["id"].as_str().expect("id").to_owned();
-    crate::api::actions::runner::run_job(&api, &id)
-        .await
-        .expect("run");
-    let p = progress(id).await;
-    assert_eq!(
-        p["text"], "You have 3 campaigns.\n\nUsed Acme › list_campaigns",
-        "{p}"
+    // Outbound has added tools: they are in the same conversation as the app's own (a side script used to pick
+    // one from the last message and answer in its place), each with its whole schema; the AI picks and combines them.
+    use crate::api::actions::{added_tools, chat_mcp};
+    let on = added_tools::offered(&db, &co, "outbound").await;
+    assert!(added_tools::offered(&db, &co, "search").await.is_empty());
+    let named = |end: &str| {
+        let o = on.iter().find(|o| o.name.ends_with(end)).expect("offered");
+        let l = o.listed();
+        assert!(o.name.len() <= 53 && l["inputSchema"].is_object(), "{l}");
+        o.name.clone()
+    };
+    let (list, create) = (named("list_campaigns"), named("create_campaign"));
+    let job: String = sqlx::query_scalar("insert into jobs (company_id, kind, why, input, state, created_by) values ($1::uuid, 'chief.ask', 'asked', '{\"agent\":\"outbound\",\"via\":\"server\"}'::jsonb, 'running', $2::uuid) returning id::text")
+        .bind(&co).bind(&ann.id).fetch_one(&db).await.expect("job");
+    let g = chat_mcp::Grant {
+        company: co.clone(),
+        user: ann.id.clone(),
+        agent: "outbound".into(),
+        agent_name: "Outbound".into(),
+        ask: "How many campaigns, and make one called Q2 CFOs".into(),
+        ask_job: job.clone(),
+        asked: Default::default(),
+        fence: None,
+        replay_root: job.clone(),
+    };
+    let r = chat_mcp::call(&api, &g, &list, &json!({})).await;
+    assert!(
+        r["isError"].is_null() && r.to_string().contains("3 campaigns"),
+        "{r}"
     );
-    assert_eq!(p["by"], "your AI");
     assert!(called("list_campaigns"));
 
-    // A change asks first, then runs after the yes.
-    let r = ask("outbound", "Make a campaign called Q2 CFOs").await;
-    let id = r["id"].as_str().expect("id").to_owned();
-    crate::api::actions::runner::run_job(&api, &id)
-        .await
-        .expect("run");
-    let p = progress(id.clone()).await;
-    assert_eq!(p["approve"]["state"], "asked", "{p}");
+    // A change asks first, on the same Approve card as everything else, then runs after the yes and says what came back.
+    let r = chat_mcp::call(&api, &g, &create, &json!({ "name": "Q2 CFOs" })).await;
+    assert!(r.to_string().contains("Nothing has run yet"), "{r}");
     assert!(!called("create_campaign"));
-    let call_id = p["approve"]["callId"].as_str().expect("call").to_owned();
-    let (s, r) = post(&app, "tools.runCall", json!({ "callId": call_id }), &ca).await;
+    let p = progress(job.clone()).await;
+    assert_eq!(p["approve"]["state"], "asked", "{p}");
+    let card = p["approve"]["callId"].as_str().expect("card").to_owned();
+    sqlx::query("update jobs set state = 'done' where id::text = $1")
+        .bind(&job)
+        .execute(&db)
+        .await
+        .expect("done");
+    let (s, r) = post(&app, "chief.runCall", json!({ "callId": card }), &ca).await;
     assert_eq!(s, StatusCode::OK, "{r}");
     assert!(called("create_campaign"));
-    let p = progress(id).await;
+    let p = progress(job).await;
     assert_eq!(p["approve"]["state"], "done", "{p}");
+    assert!(p["text"].as_str().unwrap_or("").contains("Done: "), "{p}");
+
+    // Switched off since: a tool the AI still remembers isn't there any more.
+    let tool = on[0].server.id.clone();
+    let (_, r) = post(
+        &app,
+        "tools.setAgents",
+        json!({ "id": tool, "agents": ["search"] }),
+        &ca,
+    )
+    .await;
+    assert_eq!(r["ok"], true, "{r}");
+    let r = chat_mcp::call(&api, &g, &list, &json!({})).await;
+    assert_eq!(r["isError"], true, "{r}");
 }
 
 /// A tool whose server gives no read-only label always asks, whatever its name (get_, list_, search_), also one saved as

@@ -510,7 +510,7 @@ async fn walk_fixes() {
     );
     let seen = last_prompt();
     assert!(
-        seen.contains("Goals: when the person wants something with several steps"),
+        seen.contains("you can run work across the whole team from this chat"),
         "{seen}"
     );
     script::set(
@@ -652,11 +652,7 @@ async fn walk_fixes() {
         "Settings › Connections",
         "Company › Brain, Brand, ICPs and Memory",
         "Help › Ask Chief, Book a call with our team",
-        "lead with the answer in the first sentence",
-        "Two to four short sentences",
-        "say \"You're right.\" once",
-        "at most one specific next step",
-        "Don't restate status",
+        "as long as the question needs and no longer",
         "\"guide\"",
     ] {
         assert!(seen.contains(want), "{want}: {seen}");
@@ -684,7 +680,7 @@ async fn walk_fixes() {
     assert!(
         script::seen(&co)
             .iter()
-            .any(|(s, _)| s.contains("Goals: when the person wants something with several steps"))
+            .any(|(s, _)| s.contains("you can run work across the whole team from this chat"))
     );
 }
 

@@ -1,6 +1,6 @@
 // The first run's progress, kept on the server (set-up part chief.firstRun) as it goes: a reload, a restart or the
 // other window carries on where it was (the conversation, the site read in progress by its id, the corrections, the
-// goal, the CRM) instead of starting over. Cleared by chief.welcome done/skipped, which ends the
+// goal) instead of starting over. Cleared by chief.welcome done/skipped, which ends the
 // first run anyway.
 import { useEffect, useRef } from "react";
 import { runAction, useView } from "@/components/agent-ui/kit";
@@ -12,7 +12,7 @@ export type FirstRunSession = {
   crm: string; goal: { kind: string; text: string } | null; pitched: boolean; at?: string;
 };
 /** Steps worth coming back to (before them there's nothing to lose; after them the first run is over). */
-export const RESUMABLE = ["site", "reading", "read-failed", "pitch", "card", "goal", "goal-text", "crm", "crm-wait"];
+export const RESUMABLE = ["site", "reading", "read-failed", "pitch", "card", "brief", "goal"];
 
 /** The saved session (undefined while loading; null when there's none to resume). */
 export function useSavedFirstRun(): FirstRunSession | null | undefined {

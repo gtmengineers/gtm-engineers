@@ -4,6 +4,7 @@
 //! next message, so earlier tool results stay with it); its built-in tools are all off. A tool that sends or spends
 //! doesn't run: it shows an Approve card, as in the step loop. The server keeps the API-key path's own loop
 //! (`chat_tools::turn`) for when there is no CLI.
+use super::added_tools;
 use super::chat_tools::{self, At, Out, Used};
 use super::{Cx, runner::JobCtx};
 use crate::api::Api;
@@ -331,6 +332,9 @@ pub(crate) async fn call(api: &Api, g: &Grant, name: &str, args: &Value) -> Valu
                 .to_string(),
         );
     }
+    if name.starts_with("t_") {
+        return call_added(api, g, name, args).await;
+    }
     // Only what this agent is offered in this company (tools/list).
     let Some(tool) = chat_tools::for_company(&g.agent, &g.company)
         .into_iter()
@@ -524,6 +528,43 @@ pub(crate) async fn call(api: &Api, g: &Grant, name: &str, args: &Value) -> Valu
     }
 }
 
+/// One of the team's own tools (added_tools.rs): the same checks as the app's own, a change is an Approve card.
+async fn call_added(api: &Api, g: &Grant, name: &str, args: &Value) -> Value {
+    let Some(o) = added_tools::offered(&api.db, &g.company, &g.agent)
+        .await
+        .into_iter()
+        .find(|o| o.name == name)
+    else {
+        return fail("That tool isn't available here any more");
+    };
+    if !still_ours(&api.db, &g.ask_job, g.fence).await {
+        return fail("This answer was stopped: nothing was done");
+    }
+    if !matches!(
+        super::runner::person(&api.db, &json!(g.user), &g.company).await,
+        Ok(Some(_))
+    ) {
+        return fail("No access to this company");
+    }
+    let offset = args["_offset"]
+        .as_u64()
+        .map_or(0, |o| usize::try_from(o).unwrap_or(0));
+    let mut args = args.clone();
+    if let Some(m) = args.as_object_mut() {
+        m.remove("_offset");
+    }
+    let used = tokio::select! {
+        u = added_tools::use_offered(&api.db, &g.company, &g.user, &g.agent, &g.ask_job, &o, &args) => u,
+        () = lost(&api.db, &g.ask_job, g.fence) => return fail("This answer was stopped while that was running."),
+    };
+    match used {
+        Used::Got(v) => text(chat_tools::whole(&v, offset)),
+        Used::Ask(out) => propose(api, g, out).await,
+        Used::Failed(m) => fail(&m),
+        Used::NoTool => fail("No such tool here"),
+    }
+}
+
 /// A reserved call that ended without a result: taken off when it changed nothing (it may run again), else kept as
 /// started (a retry then says it may have gone through). True when it had changed something.
 async fn release(db: &gtm_db::PgPool, key: Option<&str>) -> bool {
@@ -646,7 +687,13 @@ pub async fn handle(
                 "protocolVersion": m.pointer("/params/protocolVersion").and_then(Value::as_str).unwrap_or(gtm_mcp::PROTOCOL),
                 "capabilities": { "tools": {} }, "serverInfo": { "name": "gtm", "version": "0.1.0" } })),
             "ping" => ok(json!({})),
-            "tools/list" => ok(json!({ "tools": tools(&g.agent, &g.company) })),
+            "tools/list" => {
+                let mut l = tools(&g.agent, &g.company);
+                if let Some(l) = l.as_array_mut() {
+                    l.extend(added_tools::offered(&api.db, &g.company, &g.agent).await.iter().map(added_tools::Offered::listed));
+                }
+                ok(json!({ "tools": l }))
+            },
             "tools/call" => {
                 let name = m
                     .pointer("/params/name")

@@ -21,6 +21,7 @@ mod disk;
 mod durable;
 mod instance;
 mod keys;
+mod login;
 mod logs;
 mod menu;
 mod pg;
@@ -564,7 +565,11 @@ fn stop_on_signal(h: tauri::AppHandle) {
 /// A second copy of the app on the same data folder: with the usual folder the single-instance plugin hands the click
 /// to the first copy and this one ends before its window; otherwise a short message, then it quits. Nothing in the
 /// data folder is touched.
-fn second_copy(context: tauri::Context<tauri::Wry>) -> ! {
+fn second_copy(context: tauri::Context<tauri::Wry>, data: &std::path::Path) -> ! {
+    #[cfg(target_os = "macos")]
+    if !own_data_folder() {
+        frozen_copy(&context.config().identifier, data);
+    }
     let mut b = tauri::Builder::default();
     if !own_data_folder() {
         b = b.plugin(tauri_plugin_single_instance::init(|_, _, _| {}));
@@ -587,6 +592,69 @@ fn second_copy(context: tauri::Context<tauri::Wry>) -> ! {
         .unwrap_or_else(|e| fail(&e.to_string()));
     app.run(|_, _| {});
     std::process::exit(0)
+}
+
+/// The usual folder's first copy is asked to come forward. When it does, this one ends; when it's frozen, the person
+/// is told and can restart it (before, a click on the icon did nothing at all). Returns only when nobody is listening.
+#[cfg(target_os = "macos")]
+fn frozen_copy(identifier: &str, data: &std::path::Path) {
+    use std::io::Write;
+    use std::time::{Duration, SystemTime};
+    // The single-instance plugin's own socket and message: folder, arguments.
+    let socket = format!("/tmp/{}_si.sock", identifier.replace(['.', '-'], "_"));
+    let ask = || {
+        std::os::unix::net::UnixStream::connect(&socket)
+            .and_then(|mut s| s.write_all(b"/\0\0GTM Engineers"))
+            .is_ok()
+    };
+    loop {
+        // One second back: the file's time may be coarser than the clock.
+        let asked = SystemTime::now() - Duration::from_secs(1);
+        if !ask() {
+            return;
+        }
+        if instance::came_forward(data, asked, Duration::from_secs(8)) {
+            std::process::exit(0);
+        }
+        let Some(pid) = instance::holder(data) else {
+            return;
+        };
+        let restart = std::process::Command::new("/usr/bin/osascript")
+            .args([
+                "-e",
+                "button returned of (display dialog \"GTM Engineers is open but not responding. Your work is saved.\" with title \"GTM Engineers\" buttons {\"Keep waiting\", \"Restart it\"} default button \"Restart it\")",
+            ])
+            .output()
+            .is_ok_and(|o| String::from_utf8_lossy(&o.stdout).trim() == "Restart it");
+        if !restart {
+            std::process::exit(0);
+        }
+        // Asked to stop first; forced only when it doesn't. The next start puts the database right, as after a crash.
+        let send = |sig: libc::c_int| {
+            // SAFETY: a plain signal to the process that wrote itself down as holding this folder.
+            unsafe { libc::kill(pid.cast_signed(), sig) };
+        };
+        let gone = |tries: u32| {
+            (0..tries).any(|_| {
+                std::thread::sleep(Duration::from_millis(250));
+                // SAFETY: signal 0 only asks whether the process is there.
+                unsafe { libc::kill(pid.cast_signed(), 0) != 0 }
+            })
+        };
+        // The holder may have changed while the question was open: only ever the same one.
+        if instance::holder(data) != Some(pid) {
+            continue;
+        }
+        send(libc::SIGTERM);
+        if !gone(40) {
+            send(libc::SIGKILL);
+            gone(20);
+        }
+        if let Ok(exe) = std::env::current_exe() {
+            let _ = std::process::Command::new(exe).spawn();
+        }
+        std::process::exit(0);
+    }
 }
 
 /// The AI bridge alone, no window, database or server (`--bridge-only --data=<folder>`, port and key from
@@ -640,7 +708,7 @@ fn main() {
     // One copy per data folder, before anything touches it (instance.rs).
     let _lock = match instance::take(&data) {
         Ok(l) => l,
-        Err(instance::Taken::ByAnother) => second_copy(context),
+        Err(instance::Taken::ByAnother) => second_copy(context, &data),
         Err(instance::Taken::Failed(e)) => fail(&format!("can't use {}: {e}", data.display())),
     };
     let log_dir = logs::dir(IDENTIFIER, own_data_folder().then_some(data.as_path()));
@@ -846,8 +914,11 @@ fn main() {
     // Registered first: a second launch (usual data folder) brings this copy's window forward instead (instance.rs
     // keeps the data folder to one copy whatever happens).
     if !own_data_folder() {
-        builder = builder.plugin(tauri_plugin_single_instance::init(|app, _, _| {
+        let folder = data.clone();
+        builder = builder.plugin(tauri_plugin_single_instance::init(move |app, _, _| {
             tray::show(app);
+            let folder = folder.clone();
+            let _ = app.run_on_main_thread(move || instance::answered(&folder));
         }));
     }
     let app = builder
@@ -892,7 +963,6 @@ fn main() {
             quick::desk_open_main,
             quick::desk_quick_hide
         ])
-        .plugin(tauri_plugin_autostart::init(tauri_plugin_autostart::MacosLauncher::LaunchAgent, Some(vec!["--hidden"])))
         .on_window_event(|w, e| {
             // The menu bar panel goes when it loses focus, like a menu (quick.rs).
             if w.label() == quick::LABEL {
@@ -916,6 +986,7 @@ fn main() {
         })
         .setup(move |app| {
             stop_on_signal(app.handle().clone());
+            login::init(app.handle());
             tray::make(app.handle(), config.clone())?;
             // A click on one of our notifications opens the menu bar panel on that card (quick.rs).
             {

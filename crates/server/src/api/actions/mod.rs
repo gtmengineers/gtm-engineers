@@ -14,7 +14,7 @@ pub mod chat_tools;
 pub mod creatives_make;
 pub mod delegate;
 pub mod effects;
-pub mod first_note;
+pub mod first_run;
 pub mod goal;
 pub mod goal_skip;
 mod outbound;
@@ -315,6 +315,7 @@ const NEEDS: &[(&str, Role)] = &[
     ("tools.setKind", Role::Owner),
     ("tools.runCall", Role::Editor),
     ("tools.declineCall", Role::Editor),
+    ("tools.run", Role::Editor),
     // External actions (effects.rs): an uncertain send is resolved by a person; standing rules are switched by an owner.
     ("effects.resolve", Role::Editor),
     ("effects.restored", Role::Editor),
@@ -349,8 +350,7 @@ const NEEDS: &[(&str, Role)] = &[
     // A skipped repeating run's choice (goal_skip.rs).
     ("chief.skipChoice", Role::Editor),
     // The Chief's first message in a new company's first chat, and a second company from the company menu
-    // (first_note.rs): adding one makes the person its owner, whatever their role here.
-    ("chief.firstNote", Role::Editor),
+    // (first_run.rs): adding one makes the person its owner, whatever their role here.
     ("frame.addCompany", Role::Viewer),
 ];
 
@@ -364,6 +364,7 @@ pub const PERSON_ONLY: &[&str] = &[
     "chief.startPlan",
     "chief.runCall",
     "tools.runCall",
+    "tools.run",
     "tools.setKind",
     "outbound.approveDrafts",
     "outbound.approveCampaignPlan",
@@ -481,7 +482,7 @@ pub fn run<'a>(cx: &'a Cx<'a>, name: &'a str, b: &'a Value) -> Fut<'a> {
             n if auto_spend::NAMES.contains(&n) => auto_spend::run(cx, name, b).await,
             n if recheck::NAMES.contains(&n) => recheck::run(cx, name, b).await,
             n if goal_skip::NAMES.contains(&n) => goal_skip::run(cx, name, b).await,
-            n if first_note::NAMES.contains(&n) => first_note::run(cx, name, b).await,
+            n if first_run::NAMES.contains(&n) => first_run::run(cx, name, b).await,
             n if runs::NAMES.contains(&n) => runs::run(cx, name, b).await,
             n if playbooks::NAMES.contains(&n) => playbooks::run(cx, name, b).await,
             "abm.buildAccounts"

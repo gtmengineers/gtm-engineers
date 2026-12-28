@@ -892,7 +892,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-ai"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "futures-util",
  "gtm-providers",
@@ -905,7 +905,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-areas"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "ab_glyph",
  "base64 0.22.1",
@@ -949,7 +949,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-auth"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "aes-gcm",
  "base64 0.22.1",
@@ -973,7 +973,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64 0.22.1",
  "form_urlencoded",
@@ -986,7 +986,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-connections"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64 0.22.1",
  "chrono",
@@ -1010,7 +1010,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "jiff",
  "regex",
@@ -1019,7 +1019,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-db"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "hex",
  "regex",
@@ -1031,7 +1031,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-engine"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "futures-util",
@@ -1056,7 +1056,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-files"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "gtm-providers",
@@ -1070,7 +1070,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-jobs"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "futures-util",
@@ -1083,7 +1083,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-lp-render"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64 0.22.1",
  "chrono",
@@ -1100,7 +1100,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-mcp"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "getrandom 0.4.4",
  "gtm-db",
@@ -1112,7 +1112,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-providers"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64 0.22.1",
  "regex",
@@ -1126,7 +1126,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-server"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "axum",
  "base64 0.22.1",
@@ -1173,7 +1173,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-telemetry"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "gtm-db",
@@ -1188,7 +1188,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-tools"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "getrandom 0.4.4",
@@ -3766,7 +3766,7 @@ checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 
 [[package]]
 name = "xtask"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64 0.22.1",
  "csv",

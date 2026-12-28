@@ -44,9 +44,65 @@ pub fn take(data: &Path) -> Result<Lock, Taken> {
     }
 }
 
+/// The first copy's sign that its window thread is working: written when a second launch asks it to come forward.
+const SHOWN: &str = "app.shown";
+
+/// Called on the first copy's main thread.
+pub fn answered(data: &Path) {
+    let _ = std::fs::write(data.join(SHOWN), std::process::id().to_string());
+}
+
+/// Whether the first copy came forward after `asked`, looked for until `wait` is over.
+pub fn came_forward(data: &Path, asked: std::time::SystemTime, wait: std::time::Duration) -> bool {
+    let until = std::time::Instant::now() + wait;
+    loop {
+        if std::fs::metadata(data.join(SHOWN))
+            .and_then(|m| m.modified())
+            .is_ok_and(|m| m >= asked)
+        {
+            return true;
+        }
+        if std::time::Instant::now() >= until {
+            return false;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(100));
+    }
+}
+
+/// The process holding the folder, as it wrote itself down.
+pub fn holder(data: &Path) -> Option<u32> {
+    std::fs::read_to_string(data.join("app.lock"))
+        .ok()?
+        .trim()
+        .parse()
+        .ok()
+        .filter(|p| *p > 1 && *p != std::process::id())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_copy_that_answers_is_told_from_a_frozen_one() {
+        use std::time::{Duration, SystemTime};
+        let d = std::env::temp_dir().join(format!("gtm-shown-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).expect("dir");
+        let asked = SystemTime::now() - Duration::from_secs(1);
+        assert!(!came_forward(&d, asked, Duration::from_millis(150)));
+        answered(&d);
+        assert!(came_forward(&d, asked, Duration::from_millis(150)));
+        // An answer from before this launch doesn't count.
+        assert!(!came_forward(
+            &d,
+            SystemTime::now() + Duration::from_secs(5),
+            Duration::from_millis(150)
+        ));
+        std::fs::write(d.join("app.lock"), "4242").expect("lock");
+        assert_eq!(holder(&d), Some(4242));
+        let _ = std::fs::remove_dir_all(&d);
+    }
 
     #[test]
     fn a_second_copy_cannot_take_the_folder() {

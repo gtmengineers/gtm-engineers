@@ -1975,7 +1975,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-ai"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "futures-util",
  "gtm-providers",
@@ -1987,7 +1987,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-areas"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "ab_glyph",
  "base64 0.22.1",
@@ -2030,7 +2030,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-auth"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "aes-gcm",
  "base64 0.22.1",
@@ -2054,7 +2054,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-connections"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64 0.22.1",
  "chrono",
@@ -2076,7 +2076,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "jiff",
  "regex",
@@ -2085,7 +2085,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-db"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "hex",
  "regex",
@@ -2097,9 +2097,10 @@ dependencies = [
 
 [[package]]
 name = "gtm-desktop"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "aes-gcm",
+ "auto-launch",
  "axum",
  "base64 0.22.1",
  "chrono",
@@ -2127,7 +2128,6 @@ dependencies = [
  "sqlx",
  "tauri",
  "tauri-build",
- "tauri-plugin-autostart",
  "tauri-plugin-dialog",
  "tauri-plugin-global-shortcut",
  "tauri-plugin-notification",
@@ -2140,7 +2140,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-engine"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "futures-util",
@@ -2165,7 +2165,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-files"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "gtm-providers",
@@ -2178,7 +2178,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-jobs"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "futures-util",
@@ -2191,7 +2191,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-lp-render"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "fancy-regex",
@@ -2207,7 +2207,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-mcp"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "getrandom 0.4.4",
  "gtm-db",
@@ -2219,7 +2219,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-providers"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64 0.22.1",
  "regex",
@@ -2232,7 +2232,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-server"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "axum",
  "base64 0.22.1",
@@ -2277,7 +2277,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-telemetry"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "gtm-providers",
@@ -2290,7 +2290,7 @@ dependencies = [
 
 [[package]]
 name = "gtm-tools"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "getrandom 0.4.4",
@@ -5709,20 +5709,6 @@ dependencies = [
  "serde_json",
  "tauri-utils",
  "walkdir",
-]
-
-[[package]]
-name = "tauri-plugin-autostart"
-version = "2.7.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bce56ceb0a99b8ab5eebc977ba9ffc62391b862648cb9ab76fc8bc7231b8f7e2"
-dependencies = [
- "auto-launch",
- "serde",
- "serde_json",
- "tauri",
- "tauri-plugin",
- "thiserror 2.0.21",
 ]
 
 [[package]]

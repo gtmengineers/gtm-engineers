@@ -313,6 +313,8 @@ export type SiteReadProgress = {
   failed: string[]; pages: { path: string; kind: string; title?: string }[]; facts: string[]; thinkingSince?: string;
   /** Pages past the first 1,000 (or cut off by the time limit), read in the background: how many, and how it's going. */
   rest?: number; restState?: "queued" | "reading" | "done"; restFailed?: boolean;
+  /** Pages the sitemap lists that aren't read: the same pages in other languages, and job ads. */
+  skipped?: { translations: number; jobs: number };
 };
 /** The set-up parts a company can save, by agent (frame.saveSetup). */
 export type SetupPart = { agent: "outbound" | "abm" | "linkedin" | "newsletter" | "creatives" | "pr" | "ads" | "search" | "chief"; part: string };
@@ -447,6 +449,7 @@ declare module "./shape" {
     "tools.setKind": Action<{ id: string; tool: string; kind: "read" | "change" }, { ok: true }>;
     "tools.runCall": Action<{ callId: string }, { ok: true; result?: string; failed?: string; changed?: string }>;
     "tools.declineCall": Action<{ callId: string }, { ok: true }>;
+    "tools.run": Action<{ toolId: string; tool: string; agent: string; args: unknown }, { ok: true; said?: string }>;
     /** Yes / not now to work an agent asked to start in its chat (callId: the ask's id). */
     "chief.runCall": Action<{ callId: string; seen?: number }, { ok: true; jobId?: string; failed?: string; changed?: string }>;
     "chief.prepareAgain": Action<{ callId: string }, { ok: true }>;
@@ -464,7 +467,6 @@ declare module "./shape" {
     "chief.planAutoSpend": Action<{ id: string; on: boolean; usd?: number | null }, { ok: true; on: boolean; autoUsd: number; say: string }>;
     "chief.skipChoice": Action<{ plan: string; occurrence: string; choice: "finish" | "anyway" | "skip" }, { ok: true; already?: boolean; choice: string; say?: string }>;
     /** The Chief's first message in a new company's first chat (said in `chat` once, unless post is false). */
-    "chief.firstNote": Action<{ chat?: string; post?: boolean; tz?: string }, { text: string; pending: boolean }>;
     /** A second company of the person's, switched to at once; it opens with the first run. */
     "frame.addCompany": Action<{ name?: string }, { ok: true; id: string }>;
     "chief.ask": Action<{ agent: string; ask: string; via: "desktop" | "server"; model?: string; /** The conversation on screen, oldest first. */ history?: { role: "user" | "assistant"; text: string }[]; /** The chat it belongs to; the server keeps each chat's whole conversation. */ chatId?: string; /** One id per send: the same send again returns the first one's answer. */ clientKey?: string; /** Continue a stopped answer (its AI session carries on). */ continueFrom?: string }, { id: string | null; /** Desktop asks: the agent's open cards for the prompt. */ context?: string; /** Where it's answered: "server" for every new ask (the Mac app's own AI answers through the server). */ via?: "desktop" | "server" }>;
@@ -617,6 +619,7 @@ export const frameContracts: AreaContracts = {
     "tools.setAgents": { note: "Which agents may use an added tool" },
     "tools.setKind": { note: "Flip a tool between read (runs freely) and change (asks first)" },
     "tools.runCall": { note: "Yes to an agent's change through an added tool: it runs now" },
+    "tools.run": { note: "Yes to a change an agent proposed in a chat, through an added tool: it runs now" },
     "tools.declineCall": { note: "Not now to an agent's change through an added tool" },
     "chief.prepareAgain": { note: "A card nobody answered in 30 days: checked against today's price and state, and waiting for a yes again" },
     "chief.runCall": { note: "Yes to work an agent asked to start in chat (sends, posts, spends): it starts now, as you" },
@@ -629,7 +632,6 @@ export const frameContracts: AreaContracts = {
     "chief.raisePlanLimit": { note: "The person's yes to a higher monthly limit: from the old one shown to the new one; a plan or step the limit stopped carries on" },
     "chief.planAutoSpend": { note: "A plan's \"Spend up to $X a month without asking\" switch: paid data, pictures, videos and research inside the plan are approved automatically while they fit; sends and posts still ask" },
     "chief.skipChoice": { note: "A repeating plan's skipped run: finish the last run first, run the new one now anyway, or skip it" },
-    "chief.firstNote": { note: "The Chief's first message: where to start, from the profile, connections and data key" },
     "frame.addCompany": { note: "Add a company from the company menu: made, switched to, set up with the first run" },
     "chief.ask": { note: "Ask the AI (in the Mac app the model picked or Auto's for the job; else the company AI, model = a Claude model id or Auto)" },
     "chief.askDone": { note: "The Mac app returns a desktop ask's answer and which model gave it" },
