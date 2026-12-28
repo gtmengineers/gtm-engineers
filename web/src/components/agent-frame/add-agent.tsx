@@ -17,6 +17,8 @@ import { Dialog } from "@/components/agent-ui/kit/a11y";
 import { addCustomAgent, customById, FACE_SHAPES, skillBySlug, skillFromLink, skills, TOOL_WORDS, updateCustomAgent, useCustomAgents, useSkills } from "./frame-api";
 import type { Skill, SkillTool } from "@/contracts/frame";
 import { Primary } from "./ui";
+import { AddAgentLive } from "./add-agent-live";
+import { isLive } from "@/lib/data/api";
 import { toast } from "@/components/agent-ui/base/toast/toast";
 import { agentOf } from "./registry";
 import { Accordion, AccordionItem } from "@/components/agent-ui/base/accordion/accordion";
@@ -24,10 +26,10 @@ import { SearchField } from "@/components/agent-ui/base/search-field/search-fiel
 import { SpinnerGlyph } from "@/components/agent-ui/base/spinner/spinner";
 import { Textarea } from "@/components/agent-ui/base/textarea/textarea";
 
-const box = "flex flex-col rounded-2xl bg-background-secondary-default";
-const h4 = "px-1 text-[14px] leading-5 font-medium text-text-primary";
+export const box = "flex flex-col rounded-2xl bg-background-secondary-default";
+export const h4 = "px-1 text-[14px] leading-5 font-medium text-text-primary";
 
-function Shell({ title, onBack, onClose, children, footer }: { title: string; onBack?: () => void; onClose: () => void; children: ReactNode; footer?: ReactNode }) {
+export function Shell({ title, onBack, onClose, children, footer }: { title: string; onBack?: () => void; onClose: () => void; children: ReactNode; footer?: ReactNode }) {
   return (
     <Dialog label={title} onClose={onClose} overlayClassName="gtm-agent fixed inset-0 z-[100] flex items-center justify-center bg-black/50 sm:p-4" className="relative flex h-dvh w-full flex-col overflow-clip bg-background-full shadow-xs sm:h-[614px] sm:max-h-[calc(100dvh-32px)] sm:w-[871px] sm:max-w-[calc(100vw-32px)] sm:rounded-3xl">
         <div className="flex shrink-0 items-center gap-2 px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-3 sm:px-8 sm:pt-8">
@@ -46,6 +48,8 @@ export function AddAgentModal({ id, onNav, onClose }: { id: string; onNav: (id: 
   const step = parts[1] ?? "start";
   const arg = parts.slice(2).join(":");
   if (typeof document === "undefined") return null;
+  // A real company: the skill as it really is, saved on the server (add-agent-live.tsx). The rest here is the demo.
+  if (isLive("frame.session")) return <AddAgentLive id={id} onNav={onNav} onClose={onClose} />;
   const [slugArg, , forAgent] = arg.split(":");
   if (step === "addskill") return <FindSkill onNav={onNav} onClose={onClose} forAgent={arg} />;
   if (step === "skill") return <FindSkill onNav={onNav} onClose={onClose} />;
@@ -66,7 +70,7 @@ export function AddAgentModal({ id, onNav, onClose }: { id: string; onNav: (id: 
   );
 }
 
-function Start({ icon, title, line, onClick }: { icon: ReactNode; title: string; line: string; onClick: () => void }) {
+export function Start({ icon, title, line, onClick }: { icon: ReactNode; title: string; line: string; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} className="flex min-h-[132px] cursor-pointer flex-col items-start gap-3 rounded-2xl bg-background-secondary-default p-4 text-start transition-colors hover:bg-background-secondary-hover">
       <span className="flex size-9 items-center justify-center rounded-xl bg-background-primary-default text-foreground-icon-secondary ring-1 ring-inset ring-border-button-default">{icon}</span>
@@ -178,7 +182,7 @@ function Reading({ slug, forAgent, onNav, onClose }: { slug: string; forAgent?: 
 }
 
 const TONES: BlobAgent[] = ["search", "abm", "outbound", "linkedin", "newsletter", "creatives", "pr", "ads", "chief"];
-function FacePicker({ face, setFace }: { face: AgentFace; setFace: (f: AgentFace) => void }) {
+export function FacePicker({ face, setFace }: { face: AgentFace; setFace: (f: AgentFace) => void }) {
   return (
     <div className="flex flex-col gap-3">
       <div role="radiogroup" aria-label={t("Shape")} className="flex flex-wrap gap-1.5">

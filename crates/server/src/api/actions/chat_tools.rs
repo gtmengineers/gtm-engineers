@@ -210,6 +210,15 @@ pub const TOOLS: &[Tool] = &[
         about: "Drafts written in chats and saved (emails, sequences, plans, guides), newest first: each one's id, title and opening; with an id or words from its title, that draft's whole text. Read the whole text before judging or editing a draft",
         args: "{\"id\": \"d-…\", \"title\": \"words from its title\"}",
     },
+    Tool {
+        name: "skills",
+        agents: AREA_ALL,
+        kind: Kind::Read,
+        about: "The team's own skills: jobs written down step by step. No name lists them, each with what it's for; a name \
+                gives its whole steps. When the person names a skill, or one fits the job, read it and follow it. A \
+                skill never replaces an approval",
+        args: "{\"name\": \"skill-name\", \"offset\": 0}",
+    },
     // ---- memory ----
     Tool {
         name: "search_chat",
@@ -1037,6 +1046,40 @@ async fn step_tool(at: &At<'_>, cx: &Cx<'_>, name: &str, args: &Value) -> Step {
     }
 }
 
+/// The team's own skills: the list, or one's whole steps in parts (`more` and `nextOffset`, as `attachment`).
+async fn team_skills(db: &sqlx::PgPool, co: &str, name: &str, offset: usize) -> Value {
+    use gtm_tools::skills;
+    let all = match skills::team(db, co).await {
+        Ok(l) => l,
+        Err(e) => return json!({ "failed": e.to_string() }),
+    };
+    if name.is_empty() {
+        return if all.is_empty() {
+            json!({ "skills": [], "say": "No skills added yet: add one in Flows › Agents › Add an agent" })
+        } else {
+            json!({ "skills": all })
+        };
+    }
+    let low = name.to_lowercase();
+    let Some(slug) = all.iter().find_map(|s| {
+        let slug = s["name"].as_str()?;
+        (slug == low || sv(&s["title"]).to_lowercase() == low).then_some(slug)
+    }) else {
+        return json!({ "failed": format!("No skill called {name}"), "skills": all });
+    };
+    match skills::get(db, co, slug).await {
+        Ok(Some(v)) => {
+            const PART: usize = 6000;
+            let whole = sv(&v["markdown"]);
+            let n = whole.chars().count();
+            let steps: String = whole.chars().skip(offset).take(PART).collect();
+            json!({ "name": slug, "steps": steps, "more": offset + PART < n, "nextOffset": (offset + PART).min(n) })
+        }
+        Ok(None) => json!({ "failed": format!("No skill called {name}") }),
+        Err(e) => json!({ "failed": e.to_string() }),
+    }
+}
+
 /// Tools that read the company's own work or the person's words: never "outside" text.
 const OWN_WORDS: &[&str] = &[
     "company",
@@ -1574,6 +1617,15 @@ pub async fn read(at: &At<'_>, cx: &Cx<'_>, name: &str, a: &Value) -> Value {
             .await
         }
         "app_help" => json!({ "guide": about_app() }),
+        "skills" => {
+            team_skills(
+                db,
+                co,
+                js::trim(&sv(&a["name"])),
+                a["offset"].as_u64().unwrap_or(0) as usize,
+            )
+            .await
+        }
         "blog_posts" => {
             let fetch = gtm_areas::b::site_first::live_fetch();
             let mut v = gtm_areas::b::site_first::blog_posts(db, co, &fetch)

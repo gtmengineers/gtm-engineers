@@ -1537,3 +1537,37 @@ test("064 a cartoon series invented in the chat: planned Monday, Wednesday and F
   await expect.poll(async () => (await mine())?.when, { timeout: 20_000 }).toBe("Mon and Fri 08:00");
   expect(errors, "browser errors").toEqual([]);
 });
+
+// Found 28 Dec before the release: on a real company "Describe an agent" showed the demo's "Webinar follow-up" whatever
+// was typed, and "From a skill" opened nothing. A skill written here is saved as written, its agent is on the team, the
+// chat can read its steps, and removing the agent puts the skill away (Undo brings both back).
+test("A person's own skill is saved as written, becomes an agent, and the chat can follow it", async ({ page }) => {
+  await openApp(page, app);
+  await page.goto(`${app.base}/agent?open=add-agent`);
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: /Write your own/ }).click();
+  await dialog.getByRole("button", { name: "Review it" }).click();
+  await expect(dialog.getByRole("alert")).toHaveText("Give it a name.");
+  await dialog.getByLabel("Name", { exact: true }).fill("Renewal Watcher");
+  await dialog.getByLabel("When to use it").fill("Every month, to see which customers renew soon.");
+  await dialog.getByLabel("The steps").fill("1. List customers whose contract ends in 90 days.\n2. Write one short note for each account owner.");
+  await dialog.getByRole("button", { name: "Review it" }).click();
+  await expect(dialog.getByText("List customers whose contract ends in 90 days.")).toBeVisible();
+  await expect(page.getByText(/Webinar follow-up|Sarah Kim/)).toHaveCount(0);
+  await dialog.getByRole("button", { name: "Add agent" }).click();
+  await expect(dialog.getByText("Renewal Watcher is on your team.")).toBeVisible();
+  expect(JSON.stringify((await app.api("GET", "/api/skills?slug=renewal-watcher")).body)).toContain("List customers whose contract ends in 90 days.");
+  await dialog.getByRole("button", { name: "Open Renewal Watcher" }).click();
+  const box = page.getByRole("textbox", { name: "Message" });
+  await box.fill("Who renews in March SK1"); await box.press("Enter");
+  await expect(async () => { expect((await app.aiCalls()).some((c: { ask?: string }) => /follow our “renewal-watcher” skill: Who renews in March SK1/.test(c.ask ?? ""))).toBe(true); }).toPass({ timeout: 60_000 });
+  // A link to nowhere says so, in words.
+  const bad = await app.api("POST", "/api/skills", { action: "read", url: "http://127.0.0.1/a/b/SKILL.md" });
+  expect(bad.status).toBe(400); expect(bad.body.error).toMatch(/GitHub or skills\.sh/);
+  // Removed with its agent, back with it.
+  const team = async () => (await app.api("GET", "/api/skills")).body.skills.filter((s: { slug: string }) => s.slug === "renewal-watcher").length;
+  const agents = (await app.view("frame.customAgents")).body.rows;
+  const it = agents.find((a: { name: string }) => a.name === "Renewal Watcher")!;
+  await app.action("frame.removeCustomAgent", { id: it.id }); expect(await team()).toBe(0);
+  const { id: _id, ...keep } = it; await app.action("frame.addCustomAgent", keep); expect(await team()).toBe(1);
+});

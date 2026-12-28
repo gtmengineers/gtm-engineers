@@ -373,7 +373,7 @@
   },
   " · flagged": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:250"
+      "web/src/components/agent-frame/add-agent.tsx:254"
     ]
   },
   " · from {from}": {
@@ -2433,10 +2433,16 @@
       "crates/areas/src/b/coworker.rs:157"
     ]
   },
+  "{count} line": {
+    "plural": "{count} lines",
+    "refs": [
+      "web/src/components/agent-frame/add-agent-live.tsx:154"
+    ]
+  },
   "{count} line · SKILL.md": {
     "plural": "{count} lines · SKILL.md",
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:259"
+      "web/src/components/agent-frame/add-agent.tsx:263"
     ]
   },
   "{count} LinkedIn ad": {
@@ -5604,7 +5610,7 @@
   },
   "{value1} · new": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:317"
+      "web/src/components/agent-frame/add-agent.tsx:321"
     ]
   },
   "{value1} · no day yet": {
@@ -5716,7 +5722,7 @@
   },
   "{value1} · version {value2}": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:238"
+      "web/src/components/agent-frame/add-agent.tsx:242"
     ]
   },
   "{value1} · why: {value2}": {
@@ -5856,7 +5862,7 @@
   },
   "{value1} added to {value2}": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:212"
+      "web/src/components/agent-frame/add-agent.tsx:216"
     ]
   },
   "{value1} added to Legal tech press": {
@@ -6383,7 +6389,7 @@
   },
   "{value1} is on the newest version.": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:305"
+      "web/src/components/agent-frame/add-agent.tsx:309"
     ]
   },
   "{value1} is on this computer": {
@@ -6393,7 +6399,8 @@
   },
   "{value1} is on your team.": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:293"
+      "web/src/components/agent-frame/add-agent-live.tsx:171",
+      "web/src/components/agent-frame/add-agent.tsx:297"
     ]
   },
   "{value1} is thinking": {
@@ -6785,7 +6792,7 @@
   },
   "{value1} published version {value2}. Nothing changes until you say yes.": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:310"
+      "web/src/components/agent-frame/add-agent.tsx:314"
     ]
   },
   "{value1} ran on {value2} · {value3} in all{value4}": {
@@ -8529,6 +8536,11 @@
       "web/src/app/agent/pr/_ui/pitch.tsx:162"
     ]
   },
+  "1. Sort the sign-ups into came, left early and no-show.\n2. Write one short email for each group.": {
+    "refs": [
+      "web/src/components/agent-frame/add-agent-live.tsx:119"
+    ]
+  },
   "1.91:1 · LinkedIn's landscape": {
     "refs": [
       "web/src/app/agent/creatives/_ui/live.tsx:108"
@@ -10068,7 +10080,7 @@
   },
   "A new version of the skill waits for your yes before it's used.": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:84"
+      "web/src/components/agent-frame/add-agent.tsx:88"
     ]
   },
   "A new version of this agent's skill is out. It keeps using the old one until you say yes.": {
@@ -11642,7 +11654,7 @@
   },
   "Add {value1} to {value2}": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:219"
+      "web/src/components/agent-frame/add-agent.tsx:223"
     ]
   },
   "Add {value1} to drafts": {
@@ -11971,7 +11983,7 @@
   },
   "Add a skill to {value1}": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:99"
+      "web/src/components/agent-frame/add-agent.tsx:103"
     ]
   },
   "Add a sort": {
@@ -12080,7 +12092,8 @@
   },
   "Add agent": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:221"
+      "web/src/components/agent-frame/add-agent-live.tsx:142",
+      "web/src/components/agent-frame/add-agent.tsx:225"
     ]
   },
   "Add an “or” rule": {
@@ -12102,8 +12115,10 @@
   },
   "Add an agent": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:59",
-      "web/src/components/agent-frame/add-agent.tsx:288",
+      "web/src/components/agent-frame/add-agent-live.tsx:48",
+      "web/src/components/agent-frame/add-agent-live.tsx:166",
+      "web/src/components/agent-frame/add-agent.tsx:63",
+      "web/src/components/agent-frame/add-agent.tsx:292",
       "web/src/components/agent-frame/app.tsx:61",
       "web/src/components/agent-frame/flows-modal.tsx:300",
       "web/src/components/agent-frame/views-more.tsx:204",
@@ -12113,7 +12128,8 @@
   },
   "Add an agent from a skill": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:99"
+      "web/src/components/agent-frame/add-agent-live.tsx:73",
+      "web/src/components/agent-frame/add-agent.tsx:103"
     ]
   },
   "Add an alert": {
@@ -12158,7 +12174,8 @@
   },
   "Add another": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:290"
+      "web/src/components/agent-frame/add-agent-live.tsx:168",
+      "web/src/components/agent-frame/add-agent.tsx:294"
     ]
   },
   "Add another {noun}": {
@@ -12349,7 +12366,7 @@
   },
   "Add it to a team chat": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:290"
+      "web/src/components/agent-frame/add-agent.tsx:294"
     ]
   },
   "Add item": {
@@ -12605,7 +12622,7 @@
   },
   "Add skill": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:221"
+      "web/src/components/agent-frame/add-agent.tsx:225"
     ]
   },
   "Add someone": {
@@ -13093,7 +13110,8 @@
   "Added": {
     "refs": [
       "web/src/app/agent/linkedin/_ui/spec.tsx:210",
-      "web/src/components/agent-frame/add-agent.tsx:290",
+      "web/src/components/agent-frame/add-agent-live.tsx:168",
+      "web/src/components/agent-frame/add-agent.tsx:294",
       "web/src/components/agent-frame/views-playbooks.tsx:468",
       "web/src/components/agent-search/page-view.tsx:431"
     ]
@@ -13366,7 +13384,7 @@
   },
   "Adding accounts…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:46"
+      "web/src/components/agent-frame/steps.ts:47"
     ]
   },
   "Adding Canada makes each read $0.44 a site · $0.88 → $1.76 for 4 sites a month.": {
@@ -13386,7 +13404,7 @@
   },
   "Adding keywords to track…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:40"
+      "web/src/components/agent-frame/steps.ts:41"
     ]
   },
   "Adding…": {
@@ -13812,6 +13830,11 @@
       "web/src/app/agent/pr/_ui/profile.tsx:50"
     ]
   },
+  "After a webinar, to write a follow-up for each group.": {
+    "refs": [
+      "web/src/components/agent-frame/add-agent-live.tsx:115"
+    ]
+  },
   "After Drafts": {
     "refs": [
       "web/src/components/agent-outbound/live-columns.tsx:359"
@@ -13891,7 +13914,8 @@
   },
   "Agent name": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:275"
+      "web/src/components/agent-frame/add-agent-live.tsx:148",
+      "web/src/components/agent-frame/add-agent.tsx:279"
     ]
   },
   "Agent profile": {
@@ -14708,9 +14732,9 @@
   "Already decided: {state}": {
     "refs": [
       "crates/server/src/api/actions/added_tools.rs:591",
-      "crates/server/src/api/actions/chat_tools.rs:3413",
-      "crates/server/src/api/actions/chat_tools.rs:3434",
-      "crates/server/src/api/actions/chat_tools.rs:3467"
+      "crates/server/src/api/actions/chat_tools.rs:3465",
+      "crates/server/src/api/actions/chat_tools.rs:3486",
+      "crates/server/src/api/actions/chat_tools.rs:3519"
     ]
   },
   "Already done": {
@@ -15467,6 +15491,11 @@
     "refs": [
       "web/src/components/agent-frame/views-playbooks.tsx:223",
       "web/src/components/agent-frame/views-playbooks.tsx:245"
+    ]
+  },
+  "Anything it sends, posts or spends waits for your yes.": {
+    "refs": [
+      "web/src/components/agent-frame/add-agent-live.tsx:32"
     ]
   },
   "Anything posted here becomes a row": {
@@ -17204,7 +17233,7 @@
   },
   "Asking for your yes…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:55"
+      "web/src/components/agent-frame/steps.ts:56"
     ]
   },
   "Asking Gemini": {
@@ -17224,7 +17253,7 @@
   },
   "Asking you a question…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:58"
+      "web/src/components/agent-frame/steps.ts:59"
     ]
   },
   "Asking your AI to sum it up": {
@@ -17497,7 +17526,7 @@
   },
   "Author": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:268",
+      "web/src/components/agent-frame/add-agent.tsx:272",
       "web/src/components/agent-search/scenes/views-publish.tsx:181"
     ]
   },
@@ -17665,7 +17694,7 @@
       "web/src/components/abm-flow/campaign.tsx:347",
       "web/src/components/abm-flow/tour.tsx:61",
       "web/src/components/agent-abm/views-reach.tsx:82",
-      "web/src/components/agent-frame/add-agent.tsx:34",
+      "web/src/components/agent-frame/add-agent.tsx:36",
       "web/src/components/agent-frame/proof-panels.tsx:124",
       "web/src/components/agent-search/plan-upload.tsx:121",
       "web/src/components/agent-search/start.tsx:99",
@@ -20228,12 +20257,12 @@
   },
   "Changing a schedule…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:64"
+      "web/src/components/agent-frame/steps.ts:65"
     ]
   },
   "Changing the plan…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:60"
+      "web/src/components/agent-frame/steps.ts:61"
     ]
   },
   "Changing the steps turns the goal off until you approve the new plan": {
@@ -20248,7 +20277,7 @@
   },
   "Changing what I tell you about…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:53"
+      "web/src/components/agent-frame/steps.ts:54"
     ]
   },
   "Channel": {
@@ -20639,7 +20668,7 @@
   },
   "Check this skill": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:219"
+      "web/src/components/agent-frame/add-agent.tsx:223"
     ]
   },
   "Check what the plays do": {
@@ -20894,7 +20923,7 @@
   },
   "Checking for anything that sends your data elsewhere": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:159"
+      "web/src/components/agent-frame/add-agent.tsx:163"
     ]
   },
   "Checking for mentions · {value1}": {
@@ -20909,7 +20938,7 @@
   },
   "Checking how your plans are going…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:65"
+      "web/src/components/agent-frame/steps.ts:66"
     ]
   },
   "Checking it's live": {
@@ -20924,7 +20953,7 @@
   },
   "Checking replies…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:39"
+      "web/src/components/agent-frame/steps.ts:40"
     ]
   },
   "Checking the page is live at the link you gave us…": {
@@ -20939,7 +20968,7 @@
   },
   "Checking what's been spent…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:17"
+      "web/src/components/agent-frame/steps.ts:18"
     ]
   },
   "Checking what's waiting for you…": {
@@ -20975,7 +21004,7 @@
   },
   "Checking your drafts…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:28"
+      "web/src/components/agent-frame/steps.ts:29"
     ]
   },
   "Checking your Meta key…": {
@@ -20996,7 +21025,7 @@
   },
   "Checking your schedules…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:18"
+      "web/src/components/agent-frame/steps.ts:19"
     ]
   },
   "Checking…": {
@@ -21815,7 +21844,7 @@
       "web/src/components/agent-abm/live-plays.tsx:97",
       "web/src/components/agent-abm/live-plays.tsx:195",
       "web/src/components/agent-abm/live-setup.tsx:451",
-      "web/src/components/agent-frame/add-agent.tsx:36",
+      "web/src/components/agent-frame/add-agent.tsx:38",
       "web/src/components/agent-frame/always-on.tsx:71",
       "web/src/components/agent-frame/flows-modal.tsx:131",
       "web/src/components/agent-frame/flows-modal.tsx:347",
@@ -21999,7 +22028,7 @@
   },
   "Color {value1}": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:194"
+      "web/src/components/agent-frame/add-agent.tsx:198"
     ]
   },
   "Colors": {
@@ -22017,7 +22046,7 @@
   },
   "Colour": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:192"
+      "web/src/components/agent-frame/add-agent.tsx:196"
     ]
   },
   "Column": {
@@ -22769,7 +22798,7 @@
   },
   "Competitors, case studies, leads…": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:111"
+      "web/src/components/agent-frame/add-agent.tsx:115"
     ]
   },
   "Competitors' landing pages": {
@@ -26296,12 +26325,12 @@
   },
   "Describe an agent": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:148"
+      "web/src/components/agent-frame/add-agent.tsx:152"
     ]
   },
   "Describe it": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:62",
+      "web/src/components/agent-frame/add-agent.tsx:66",
       "web/src/components/agent-frame/landing.tsx:101",
       "web/src/components/agent-outbound/live-columns.tsx:178"
     ]
@@ -27585,7 +27614,7 @@
   },
   "Draft the agent": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:149"
+      "web/src/components/agent-frame/add-agent.tsx:153"
     ]
   },
   "Draft the email": {
@@ -27909,7 +27938,7 @@
   },
   "Dropping a note…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:33"
+      "web/src/components/agent-frame/steps.ts:34"
     ]
   },
   "Dropping it on Wed Dec 10 moves its start; your pace stays 2 a week, so nothing else moves.": {
@@ -29435,7 +29464,7 @@
   },
   "Every connected tool at once": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:250"
+      "web/src/components/agent-frame/add-agent.tsx:254"
     ]
   },
   "Every day": {
@@ -29690,7 +29719,7 @@
   },
   "Every write (a post, an email, a change to a tool) still waits for your yes.": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:84"
+      "web/src/components/agent-frame/add-agent.tsx:88"
     ]
   },
   "Everyday": {
@@ -30162,7 +30191,7 @@
   },
   "Fetching the skill": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:159"
+      "web/src/components/agent-frame/add-agent.tsx:163"
     ]
   },
   "Few sellers reach out to them": {
@@ -30297,7 +30326,7 @@
   },
   "Filling in the maker…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:68"
+      "web/src/components/agent-frame/steps.ts:69"
     ]
   },
   "Fills {company} in the copy": {
@@ -31706,6 +31735,11 @@
       "web/src/components/agent-frame/custom-app.tsx:34"
     ]
   },
+  "For {agent}, follow our “{skill}” skill: {ask}": {
+    "refs": [
+      "web/src/components/agent-frame/custom-app.tsx:34"
+    ]
+  },
   "for {count} day": {
     "plural": "for {count} days",
     "refs": [
@@ -32403,7 +32437,8 @@
   },
   "From a skill": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:61"
+      "web/src/components/agent-frame/add-agent-live.tsx:50",
+      "web/src/components/agent-frame/add-agent.tsx:65"
     ]
   },
   "From a skill · {value1}": {
@@ -33242,17 +33277,17 @@
   },
   "Getting a scheduled job ready…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:54"
+      "web/src/components/agent-frame/steps.ts:55"
     ]
   },
   "Getting due posts ready…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:36"
+      "web/src/components/agent-frame/steps.ts:37"
     ]
   },
   "Getting emails ready to send…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:38"
+      "web/src/components/agent-frame/steps.ts:39"
     ]
   },
   "Getting results from Mailchimp…": {
@@ -33267,22 +33302,22 @@
   },
   "Getting the newsletter ready to send…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:48"
+      "web/src/components/agent-frame/steps.ts:49"
     ]
   },
   "Getting the picture ready…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:66"
+      "web/src/components/agent-frame/steps.ts:67"
     ]
   },
   "Getting the plan ready to start…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:61"
+      "web/src/components/agent-frame/steps.ts:62"
     ]
   },
   "Getting the video ready…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:67"
+      "web/src/components/agent-frame/steps.ts:68"
     ]
   },
   "Getting your machine ready · the first time takes a minute or two": {
@@ -33363,6 +33398,11 @@
   "Give each ICP a name or a title": {
     "refs": [
       "web/src/components/agent-search/start.tsx:274"
+    ]
+  },
+  "Give it a name.": {
+    "refs": [
+      "web/src/components/agent-frame/add-agent-live.tsx:94"
     ]
   },
   "Give me talking points on contract AI": {
@@ -33536,7 +33576,7 @@
   },
   "Going through your website…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:14"
+      "web/src/components/agent-frame/steps.ts:15"
     ]
   },
   "Good": {
@@ -34149,7 +34189,7 @@
   },
   "Handing it to an agent…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:62"
+      "web/src/components/agent-frame/steps.ts:63"
     ]
   },
   "Hands hot accounts to sales with the why": {
@@ -34778,7 +34818,8 @@
   },
   "How added agents run": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:83"
+      "web/src/components/agent-frame/add-agent-live.tsx:31",
+      "web/src/components/agent-frame/add-agent.tsx:87"
     ]
   },
   "How are my campaigns doing?": {
@@ -36185,7 +36226,7 @@
   },
   "In your sidebar and in Flows › Agents. @{value1} in any team chat asks it something.": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:294"
+      "web/src/components/agent-frame/add-agent.tsx:298"
     ]
   },
   "In your voice, checked before it goes": {
@@ -36949,7 +36990,7 @@
   },
   "It uses {value1} of {value2} tools; writes still wait for your yes.": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:212"
+      "web/src/components/agent-frame/add-agent.tsx:216"
     ]
   },
   "It waits in Needs you. Connect any time.": {
@@ -36995,7 +37036,7 @@
   },
   "It works in its own private space, using only the tools you allow.": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:84"
+      "web/src/components/agent-frame/add-agent.tsx:88"
     ]
   },
   "It writes the findings and ideas; nothing is written until it is": {
@@ -37400,7 +37441,7 @@
   },
   "Keep {value1}": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:309",
+      "web/src/components/agent-frame/add-agent.tsx:313",
       "web/src/components/agent-search/prompts.tsx:48"
     ]
   },
@@ -39081,7 +39122,7 @@
       "web/src/app/agent/pr/_ui/live.tsx:208",
       "web/src/components/agent-abm/live-settings.tsx:371",
       "web/src/components/agent-abm/views-reach.tsx:299",
-      "web/src/components/agent-frame/add-agent.tsx:267",
+      "web/src/components/agent-frame/add-agent.tsx:271",
       "web/src/components/agent-frame/live-setup.tsx:43",
       "web/src/components/agent-frame/live-setup.tsx:233",
       "web/src/components/agent-outbound/live-columns.tsx:44",
@@ -39753,7 +39794,7 @@
   },
   "Listing the tools it asks for": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:159"
+      "web/src/components/agent-frame/add-agent.tsx:163"
     ]
   },
   "Listings": {
@@ -40409,12 +40450,12 @@
   },
   "Looking for journalists…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:50"
+      "web/src/components/agent-frame/steps.ts:51"
     ]
   },
   "Looking for story ideas…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:49"
+      "web/src/components/agent-frame/steps.ts:50"
     ]
   },
   "Looking for your AIs…": {
@@ -40430,7 +40471,7 @@
   },
   "Looking through your past chats…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:31"
+      "web/src/components/agent-frame/steps.ts:32"
     ]
   },
   "Looking up how the app works…": {
@@ -40440,7 +40481,7 @@
   },
   "Looking up what I can start for you…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:29"
+      "web/src/components/agent-frame/steps.ts:30"
     ]
   },
   "Looking…": {
@@ -43043,6 +43084,8 @@
       "web/src/components/agent-abm/views-accounts.tsx:254",
       "web/src/components/agent-abm/views-accounts.tsx:298",
       "web/src/components/agent-abm/views-table.tsx:29",
+      "web/src/components/agent-frame/add-agent-live.tsx:110",
+      "web/src/components/agent-frame/add-agent-live.tsx:111",
       "web/src/components/agent-frame/added-tools.tsx:105",
       "web/src/components/agent-frame/live-setup.tsx:34",
       "web/src/components/agent-frame/live-setup.tsx:45",
@@ -43083,7 +43126,8 @@
   },
   "Name and face": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:273"
+      "web/src/components/agent-frame/add-agent-live.tsx:144",
+      "web/src/components/agent-frame/add-agent.tsx:277"
     ]
   },
   "Name and title": {
@@ -45203,7 +45247,7 @@
   "No longer current: this step was started again, so this card won't run. Approve the newer one.": {
     "refs": [
       "crates/server/src/api/actions/added_tools.rs:576",
-      "crates/server/src/api/actions/chat_tools.rs:3374"
+      "crates/server/src/api/actions/chat_tools.rs:3426"
     ]
   },
   "no mailboxes": {
@@ -46859,7 +46903,7 @@
   },
   "Not safe to add as it is": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:226"
+      "web/src/components/agent-frame/add-agent.tsx:230"
     ]
   },
   "Not saved": {
@@ -47679,7 +47723,7 @@
   },
   "Nothing runs yet. You review it first.": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:175"
+      "web/src/components/agent-frame/add-agent.tsx:179"
     ]
   },
   "Nothing runs. Contact your GTM Engineers team.": {
@@ -47788,8 +47832,8 @@
     "refs": [
       "crates/server/src/api/actions/added_tools.rs:592",
       "crates/server/src/api/actions/added_tools.rs:693",
-      "crates/server/src/api/actions/chat_tools.rs:3414",
-      "crates/server/src/api/actions/chat_tools.rs:3653"
+      "crates/server/src/api/actions/chat_tools.rs:3466",
+      "crates/server/src/api/actions/chat_tools.rs:3705"
     ]
   },
   "Nothing to change right now": {
@@ -48226,7 +48270,7 @@
   },
   "Off unless you allow it": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:317"
+      "web/src/components/agent-frame/add-agent.tsx:321"
     ]
   },
   "Off unless you turn it on. Keys, passwords and your files are never included. From the next start.": {
@@ -48271,7 +48315,7 @@
   },
   "off. If it needs one, it asks you in its chat.": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:255"
+      "web/src/components/agent-frame/add-agent.tsx:259"
     ]
   },
   "Off. Turn it on to start.": {
@@ -49483,7 +49527,8 @@
     "refs": [
       "web/src/app/agent/creatives/_ui/spec.tsx:65",
       "web/src/app/agent/pr/_ui/live.tsx:242",
-      "web/src/components/agent-frame/add-agent.tsx:290",
+      "web/src/components/agent-frame/add-agent-live.tsx:168",
+      "web/src/components/agent-frame/add-agent.tsx:294",
       "web/src/components/agent-frame/bring-company.tsx:89",
       "web/src/components/agent-frame/live-setup.tsx:321",
       "web/src/components/agent-search/repurpose-view.tsx:122",
@@ -49914,6 +49959,11 @@
     "refs": [
       "web/src/components/agent-search/live-tools.tsx:355",
       "web/src/components/agent-search/live-tools.tsx:647"
+    ]
+  },
+  "Open it to ask for something. You can also name its skill in any chat.": {
+    "refs": [
+      "web/src/components/agent-frame/add-agent-live.tsx:172"
     ]
   },
   "Open its page": {
@@ -51030,6 +51080,11 @@
       "web/src/components/agent-search/plan-upload.tsx:97"
     ]
   },
+  "Or paste its text": {
+    "refs": [
+      "web/src/components/agent-frame/add-agent-live.tsx:80"
+    ]
+  },
   "Or say “plan it” and I'll plan it across channels: search, LinkedIn, outbound and more.": {
     "refs": [
       "crates/server/src/api/actions/first_note.rs:406"
@@ -51043,7 +51098,7 @@
   },
   "Or search for a skill": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:110"
+      "web/src/components/agent-frame/add-agent.tsx:114"
     ]
   },
   "Or start from": {
@@ -52272,7 +52327,8 @@
   },
   "Paste a link": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:101"
+      "web/src/components/agent-frame/add-agent-live.tsx:76",
+      "web/src/components/agent-frame/add-agent.tsx:105"
     ]
   },
   "Paste a link · $0.0015 to read it": {
@@ -52282,7 +52338,7 @@
   },
   "Paste a link to a skill page.": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:107"
+      "web/src/components/agent-frame/add-agent.tsx:111"
     ]
   },
   "Paste a screenshot (⌘V), drop a picture, or add a link.": {
@@ -52292,7 +52348,12 @@
   },
   "Paste a skill link, or search for one.": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:61"
+      "web/src/components/agent-frame/add-agent.tsx:65"
+    ]
+  },
+  "Paste a skill's link or its text.": {
+    "refs": [
+      "web/src/components/agent-frame/add-agent-live.tsx:50"
     ]
   },
   "Paste a transcript": {
@@ -52624,6 +52685,11 @@
   "Pasted": {
     "refs": [
       "web/src/app/agent/creatives/_ui/live-more.tsx:292"
+    ]
+  },
+  "Pasted by you": {
+    "refs": [
+      "web/src/components/agent-frame/add-agent-live.tsx:69"
     ]
   },
   "Path": {
@@ -54959,7 +55025,7 @@
   },
   "Planning your LinkedIn week…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:35"
+      "web/src/components/agent-frame/steps.ts:36"
     ]
   },
   "Planning your week": {
@@ -57668,7 +57734,8 @@
   },
   "Read the skill": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:105"
+      "web/src/components/agent-frame/add-agent-live.tsx:74",
+      "web/src/components/agent-frame/add-agent.tsx:109"
     ]
   },
   "Read the text": {
@@ -57892,12 +57959,12 @@
   },
   "Reading a page of your website…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:15"
+      "web/src/components/agent-frame/steps.ts:16"
     ]
   },
   "Reading a web page…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:72"
+      "web/src/components/agent-frame/steps.ts:73"
     ]
   },
   "Reading again": {
@@ -57953,7 +58020,7 @@
   },
   "Reading the file you attached…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:30"
+      "web/src/components/agent-frame/steps.ts:31"
     ]
   },
   "Reading the file…": {
@@ -57978,7 +58045,7 @@
   },
   "Reading the skill": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:165"
+      "web/src/components/agent-frame/add-agent.tsx:169"
     ]
   },
   "Reading the top 10 · 6 of 10 · 2 min ago · $0.03 so far": {
@@ -58036,7 +58103,7 @@
   },
   "Reading what it says it does": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:159"
+      "web/src/components/agent-frame/add-agent.tsx:163"
     ]
   },
   "Reading what your competitors bid on": {
@@ -58046,12 +58113,12 @@
   },
   "Reading your ads…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:26"
+      "web/src/components/agent-frame/steps.ts:27"
     ]
   },
   "Reading your blog…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:13"
+      "web/src/components/agent-frame/steps.ts:14"
     ]
   },
   "Reading your company profile…": {
@@ -58086,7 +58153,7 @@
   },
   "Reading your CRM…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:27"
+      "web/src/components/agent-frame/steps.ts:28"
     ]
   },
   "Reading your last 10 sends in Mailchimp…": {
@@ -58096,22 +58163,22 @@
   },
   "Reading your LinkedIn posts…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:23"
+      "web/src/components/agent-frame/steps.ts:24"
     ]
   },
   "Reading your newsletter…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:24"
+      "web/src/components/agent-frame/steps.ts:25"
     ]
   },
   "Reading your outbound lists and results…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:21"
+      "web/src/components/agent-frame/steps.ts:22"
     ]
   },
   "Reading your PR work…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:25"
+      "web/src/components/agent-frame/steps.ts:26"
     ]
   },
   "Reading your public files": {
@@ -58121,7 +58188,7 @@
   },
   "Reading your search traffic…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:20"
+      "web/src/components/agent-frame/steps.ts:21"
     ]
   },
   "Reading your segments…": {
@@ -58156,7 +58223,12 @@
   },
   "Reading your target accounts…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:22"
+      "web/src/components/agent-frame/steps.ts:23"
+    ]
+  },
+  "Reading your team's skills…": {
+    "refs": [
+      "web/src/components/agent-frame/steps.ts:13"
     ]
   },
   "Reading…": {
@@ -58165,6 +58237,7 @@
       "web/src/app/agent/pr/_ui/live-more.tsx:311",
       "web/src/app/agent/pr/_ui/live-more.tsx:333",
       "web/src/app/agent/pr/_ui/settings.tsx:130",
+      "web/src/components/agent-frame/add-agent-live.tsx:74",
       "web/src/components/agent-frame/views-more.tsx:156",
       "web/src/components/agent-search/import-article.tsx:78",
       "web/src/components/agent-search/live-competitors.tsx:190",
@@ -59011,7 +59084,7 @@
   },
   "Remove it": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:230"
+      "web/src/components/agent-frame/add-agent.tsx:234"
     ]
   },
   "Remove it from the library?": {
@@ -59090,7 +59163,7 @@
   },
   "Remove the line that sends data to another address": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:230"
+      "web/src/components/agent-frame/add-agent.tsx:234"
     ]
   },
   "Remove the sign-ins key? Connected tools stop syncing.": {
@@ -59210,7 +59283,7 @@
   },
   "Removing tracked keywords…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:41"
+      "web/src/components/agent-frame/steps.ts:42"
     ]
   },
   "Removing…": {
@@ -60200,7 +60273,8 @@
   },
   "Review before adding": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:219"
+      "web/src/components/agent-frame/add-agent-live.tsx:141",
+      "web/src/components/agent-frame/add-agent.tsx:223"
     ]
   },
   "Review draft": {
@@ -60224,6 +60298,11 @@
   "Review issue #8": {
     "refs": [
       "web/src/app/agent/newsletter/_ui/spec.tsx:27"
+    ]
+  },
+  "Review it": {
+    "refs": [
+      "web/src/components/agent-frame/add-agent-live.tsx:108"
     ]
   },
   "Review my last 8 weeks": {
@@ -61317,7 +61396,7 @@
   },
   "Runs with {value1} of {value2} tools · writes wait for your yes": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:222"
+      "web/src/components/agent-frame/add-agent.tsx:226"
     ]
   },
   "SaaS contracts: a buyer's guide · 212 clicks in 28 days": {
@@ -62353,7 +62432,7 @@
   },
   "Saving a note…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:32"
+      "web/src/components/agent-frame/steps.ts:33"
     ]
   },
   "Saving changes the email for everyone and takes back {approved} approvals.": {
@@ -62378,7 +62457,7 @@
   },
   "Saving the draft…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:52",
+      "web/src/components/agent-frame/steps.ts:53",
       "web/src/components/agent-search/publish-blocks.tsx:75"
     ]
   },
@@ -62429,6 +62508,11 @@
       "web/src/components/agent-frame/views-playbooks.tsx:710"
     ]
   },
+  "Say how your team does the job, step by step.": {
+    "refs": [
+      "web/src/components/agent-frame/add-agent-live.tsx:51"
+    ]
+  },
   "Say the change": {
     "refs": [
       "web/src/app/agent/creatives/_ui/make.tsx:237"
@@ -62446,7 +62530,7 @@
   },
   "Say what it should do. Your AI drafts the skill; you check it.": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:62"
+      "web/src/components/agent-frame/add-agent.tsx:66"
     ]
   },
   "Say what it's about": {
@@ -62468,6 +62552,11 @@
   "Say what you sell": {
     "refs": [
       "web/src/app/agent/creatives/_ui/live-video.tsx:151"
+    ]
+  },
+  "Say when to use it, in a sentence.": {
+    "refs": [
+      "web/src/components/agent-frame/add-agent-live.tsx:94"
     ]
   },
   "Say who gave permission to use their face": {
@@ -63112,7 +63201,7 @@
   },
   "Search skills": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:111"
+      "web/src/components/agent-frame/add-agent.tsx:115"
     ]
   },
   "Search terms": {
@@ -63283,18 +63372,18 @@
   },
   "Searching the web…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:70",
-      "web/src/components/agent-frame/steps.ts:71"
+      "web/src/components/agent-frame/steps.ts:71",
+      "web/src/components/agent-frame/steps.ts:72"
     ]
   },
   "Searching your tracked keywords…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:19"
+      "web/src/components/agent-frame/steps.ts:20"
     ]
   },
   "Searching your website…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:16"
+      "web/src/components/agent-frame/steps.ts:17"
     ]
   },
   "Searching…": {
@@ -65140,32 +65229,32 @@
   },
   "Setting up a brand search check…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:51"
+      "web/src/components/agent-frame/steps.ts:52"
     ]
   },
   "Setting up a people search…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:37"
+      "web/src/components/agent-frame/steps.ts:38"
     ]
   },
   "Setting up a rank check…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:44"
+      "web/src/components/agent-frame/steps.ts:45"
     ]
   },
   "Setting up a schedule…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:63"
+      "web/src/components/agent-frame/steps.ts:64"
     ]
   },
   "Setting up an AI answers check…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:45"
+      "web/src/components/agent-frame/steps.ts:46"
     ]
   },
   "Setting up keyword research…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:43"
+      "web/src/components/agent-frame/steps.ts:44"
     ]
   },
   "Setting up your private computer…": {
@@ -65286,12 +65375,12 @@
   },
   "Shape": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:184"
+      "web/src/components/agent-frame/add-agent.tsx:188"
     ]
   },
   "Shape {value1}": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:186"
+      "web/src/components/agent-frame/add-agent.tsx:190"
     ]
   },
   "Shape {width}×{height}: LinkedIn shows 1.91:1 (1200×627) or 1:1 (1080×1080) best; this one will be cropped": {
@@ -66630,7 +66719,13 @@
   },
   "Skill link": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:103"
+      "web/src/components/agent-frame/add-agent-live.tsx:77",
+      "web/src/components/agent-frame/add-agent.tsx:107"
+    ]
+  },
+  "Skill text": {
+    "refs": [
+      "web/src/components/agent-frame/add-agent-live.tsx:81"
     ]
   },
   "Skills": {
@@ -68051,12 +68146,12 @@
   },
   "Starting a brief…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:42"
+      "web/src/components/agent-frame/steps.ts:43"
     ]
   },
   "Starting the newsletter draft…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:47"
+      "web/src/components/agent-frame/steps.ts:48"
     ]
   },
   "Starting the plan": {
@@ -69941,8 +70036,9 @@
   },
   "That agent isn't here any more.": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:288",
-      "web/src/components/agent-frame/add-agent.tsx:305"
+      "web/src/components/agent-frame/add-agent-live.tsx:166",
+      "web/src/components/agent-frame/add-agent.tsx:292",
+      "web/src/components/agent-frame/add-agent.tsx:309"
     ]
   },
   "That brief is gone. Start from the maker instead.": {
@@ -70024,6 +70120,7 @@
       "web/src/app/agent/pr/_ui/suggest.tsx:11",
       "web/src/components/abm-flow/lp.tsx:24",
       "web/src/components/abm-flow/oneads.tsx:22",
+      "web/src/components/agent-frame/add-agent-live.tsx:24",
       "web/src/components/agent-frame/proof-panels.tsx:29",
       "web/src/components/agent-outbound/live-bits.tsx:25",
       "web/src/components/agent-search/live-competitors.tsx:52",
@@ -71302,11 +71399,14 @@
   },
   "The skill's full text": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:259"
+      "web/src/components/agent-frame/add-agent-live.tsx:154",
+      "web/src/components/agent-frame/add-agent.tsx:263"
     ]
   },
   "The steps": {
     "refs": [
+      "web/src/components/agent-frame/add-agent-live.tsx:118",
+      "web/src/components/agent-frame/add-agent-live.tsx:119",
       "web/src/components/agent-frame/flows-modal.tsx:240"
     ]
   },
@@ -71926,7 +72026,7 @@
   },
   "this agent": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:327"
+      "web/src/components/agent-frame/add-agent.tsx:331"
     ]
   },
   "This brief": {
@@ -71947,7 +72047,7 @@
   },
   "This card doesn't say what it costs, so it can't run. Ask for it again to get a priced card.": {
     "refs": [
-      "crates/server/src/api/actions/chat_tools.rs:3342"
+      "crates/server/src/api/actions/chat_tools.rs:3394"
     ]
   },
   "This card was updated: look at it once more, then approve": {
@@ -72285,7 +72385,7 @@
   },
   "this version": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:309"
+      "web/src/components/agent-frame/add-agent.tsx:313"
     ]
   },
   "this video": {
@@ -73192,7 +73292,7 @@
   },
   "Tools it asks for": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:246"
+      "web/src/components/agent-frame/add-agent.tsx:250"
     ]
   },
   "Tools the company runs, from its site": {
@@ -73634,7 +73734,7 @@
   },
   "Trim what's flagged to add it.": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:222"
+      "web/src/components/agent-frame/add-agent.tsx:226"
     ]
   },
   "Trimmed to the sentence": {
@@ -73897,7 +73997,7 @@
   },
   "Turn off:": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:229"
+      "web/src/components/agent-frame/add-agent.tsx:233"
     ]
   },
   "Turn on": {
@@ -74693,7 +74793,7 @@
   "Up to date": {
     "refs": [
       "web/src/components/abm-flow/play.tsx:203",
-      "web/src/components/agent-frame/add-agent.tsx:305",
+      "web/src/components/agent-frame/add-agent.tsx:309",
       "web/src/components/agent-frame/views-more.tsx:178",
       "web/src/components/agent-search/app.tsx:82",
       "web/src/components/agent-ui/kit/blob.tsx:166"
@@ -74706,7 +74806,7 @@
   },
   "Update {value1}?": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:308"
+      "web/src/components/agent-frame/add-agent.tsx:312"
     ]
   },
   "Update draft": {
@@ -74776,7 +74876,7 @@
   },
   "Update to {value1}": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:309",
+      "web/src/components/agent-frame/add-agent.tsx:313",
       "web/src/components/agent-frame/custom-app.tsx:85"
     ]
   },
@@ -75641,7 +75741,7 @@
   },
   "Using one of your tools…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:78"
+      "web/src/components/agent-frame/steps.ts:79"
     ]
   },
   "Using these 2 ICPs": {
@@ -75853,7 +75953,7 @@
     "refs": [
       "web/src/components/abm-flow/play.tsx:149",
       "web/src/components/agent-abm/live-ads.tsx:358",
-      "web/src/components/agent-frame/add-agent.tsx:269",
+      "web/src/components/agent-frame/add-agent.tsx:273",
       "web/src/components/agent-outbound/things.tsx:38"
     ]
   },
@@ -77004,6 +77104,11 @@
       "web/src/app/agent/creatives/_ui/video.tsx:256"
     ]
   },
+  "Webinar follow-up": {
+    "refs": [
+      "web/src/components/agent-frame/add-agent-live.tsx:111"
+    ]
+  },
   "Webinar leads Nov": {
     "refs": [
       "web/src/components/agent-ui/kit/table/panels.tsx:84"
@@ -77375,7 +77480,7 @@
   "What changed": {
     "refs": [
       "web/src/components/agent-abm/live-abm.tsx:248",
-      "web/src/components/agent-frame/add-agent.tsx:312",
+      "web/src/components/agent-frame/add-agent.tsx:316",
       "web/src/components/agent-frame/views-more.tsx:96",
       "web/src/components/agent-search/flows.tsx:37",
       "web/src/components/agent-search/refresh-view.tsx:52",
@@ -77584,7 +77689,7 @@
   },
   "What it says it does": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:242"
+      "web/src/components/agent-frame/add-agent.tsx:246"
     ]
   },
   "What it used": {
@@ -77767,7 +77872,7 @@
   "What should it do?": {
     "refs": [
       "web/src/components/agent-abm/live-abm.tsx:402",
-      "web/src/components/agent-frame/add-agent.tsx:150"
+      "web/src/components/agent-frame/add-agent.tsx:154"
     ]
   },
   "What should this playbook do?": {
@@ -78370,6 +78475,12 @@
       "web/src/app/agent/pr/_ui/live-more.tsx:449"
     ]
   },
+  "When to use it": {
+    "refs": [
+      "web/src/components/agent-frame/add-agent-live.tsx:114",
+      "web/src/components/agent-frame/add-agent-live.tsx:115"
+    ]
+  },
   "When two pages chase one keyword": {
     "refs": [
       "web/src/components/agent-search/scenes/views-plan.tsx:41"
@@ -78442,7 +78553,7 @@
   },
   "Where it comes from": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:265"
+      "web/src/components/agent-frame/add-agent.tsx:269"
     ]
   },
   "Where it goes": {
@@ -80085,6 +80196,11 @@
       "web/src/components/agent-search/scenes/views-doc.tsx:87"
     ]
   },
+  "Write the steps, a sentence or two at least.": {
+    "refs": [
+      "web/src/components/agent-frame/add-agent-live.tsx:94"
+    ]
+  },
   "Write the storyboard": {
     "refs": [
       "web/src/app/agent/creatives/_ui/spec.tsx:107"
@@ -80133,6 +80249,12 @@
   "Write your instruction": {
     "refs": [
       "web/src/components/abm-flow/lp.tsx:373"
+    ]
+  },
+  "Write your own": {
+    "refs": [
+      "web/src/components/agent-frame/add-agent-live.tsx:51",
+      "web/src/components/agent-frame/add-agent-live.tsx:107"
     ]
   },
   "Write your own answer, or connect your AI to draft one.": {
@@ -80223,7 +80345,7 @@
   },
   "Writing a LinkedIn post…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:34"
+      "web/src/components/agent-frame/steps.ts:35"
     ]
   },
   "Writing ads · 4 of {length}": {
@@ -80309,7 +80431,7 @@
   },
   "Writing the plan…": {
     "refs": [
-      "web/src/components/agent-frame/steps.ts:59"
+      "web/src/components/agent-frame/steps.ts:60"
     ]
   },
   "Writing: on hold": {
@@ -80336,6 +80458,11 @@
   "Written and waiting for you to read and approve.": {
     "refs": [
       "web/src/app/agent/linkedin/_shared/hints.ts:9"
+    ]
+  },
+  "Written by you": {
+    "refs": [
+      "web/src/components/agent-frame/add-agent-live.tsx:103"
     ]
   },
   "written by your AI": {
@@ -81653,7 +81780,7 @@
   },
   "Your AI writes it as a skill. You see the full text and its tools before anything runs.": {
     "refs": [
-      "web/src/components/agent-frame/add-agent.tsx:151"
+      "web/src/components/agent-frame/add-agent.tsx:155"
     ]
   },
   "Your AI writes it fresh; it lands in drafts": {
@@ -81973,6 +82100,11 @@
   "Your Chief of staff answers for {agent} for now, on your own AI.": {
     "refs": [
       "web/src/components/agent-frame/custom-app.tsx:44"
+    ]
+  },
+  "Your Chief of staff follows the skill, with your company's data and tools.": {
+    "refs": [
+      "web/src/components/agent-frame/add-agent-live.tsx:32"
     ]
   },
   "Your Claude account": {
@@ -82931,7 +83063,8 @@
   },
   "Your team": {
     "refs": [
-      "web/src/app/agent/quick/page.tsx:110"
+      "web/src/app/agent/quick/page.tsx:110",
+      "web/src/components/agent-frame/add-agent-live.tsx:136"
     ]
   },
   "your text": {

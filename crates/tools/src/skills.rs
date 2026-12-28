@@ -33,9 +33,27 @@ pub fn parse(md: &str) -> Result<Parsed, String> {
     let c = DOC
         .captures(md.trim())
         .ok_or("A skill starts with --- name: … description: … ---, then the steps")?;
-    let mut fm = BTreeMap::new();
+    let mut fm: BTreeMap<String, String> = BTreeMap::new();
+    // A value on the lines below its key (`description: >`): joined into one line.
+    let mut folded: Option<String> = None;
     for l in c[1].split('\n') {
+        if let Some(k) = &folded
+            && l.starts_with([' ', '\t'])
+        {
+            let v = fm.entry(k.clone()).or_default();
+            if !v.is_empty() {
+                v.push(' ');
+            }
+            v.push_str(l.trim());
+            continue;
+        }
+        folded = None;
         if let Some(x) = LINE.captures(l) {
+            if matches!(x[2].trim(), "" | ">" | ">-" | ">+" | "|" | "|-" | "|+") {
+                folded = Some(x[1].to_lowercase());
+                fm.insert(x[1].to_lowercase(), String::new());
+                continue;
+            }
             let v = x[2].trim();
             let v = v.strip_prefix(['"', '\'']).unwrap_or(v);
             let v = v.strip_suffix(['"', '\'']).unwrap_or(v);
@@ -59,6 +77,128 @@ pub fn parse(md: &str) -> Result<Parsed, String> {
         description: description.chars().take(600).collect(),
         body: body.to_owned(),
     })
+}
+
+/// The longest skill kept. A longer one is refused, never cut: half the steps would run as if they were all of them.
+pub const MAX_CHARS: usize = 40_000;
+const TOO_LONG: &str = "This skill is too long: 40,000 characters at most";
+
+/// Where a skill's SKILL.md can be, for a link a person pastes: a GitHub page (repo, folder or file) or a skills.sh page
+/// (`skills.sh/<owner>/<repo>/<skill>`, which lists GitHub repos). Every address is on raw.githubusercontent.com, so
+/// a pasted link can't make the server open anything else.
+pub fn addresses(link: &str) -> Vec<String> {
+    let l = link.trim();
+    let l = l.split(['?', '#']).next().unwrap_or("");
+    let l = l
+        .strip_prefix("https://")
+        .or_else(|| l.strip_prefix("http://"))
+        .unwrap_or(l);
+    let l = l.strip_prefix("www.").unwrap_or(l);
+    let parts: Vec<&str> = l.split('/').filter(|p| !p.is_empty()).collect();
+    let plain = |p: &&str| {
+        *p != ".."
+            && *p != "."
+            && p.chars()
+                .all(|c| c.is_ascii_alphanumeric() || "-_.%".contains(c))
+    };
+    if parts.len() < 3 || !parts[1..].iter().all(plain) {
+        return vec![];
+    }
+    let at = |owner: &str, repo: &str, git_ref: &str, path: &str| {
+        let repo = repo.strip_suffix(".git").unwrap_or(repo);
+        format!("https://raw.githubusercontent.com/{owner}/{repo}/{git_ref}/{path}")
+    };
+    let file = |p: &[&str]| {
+        let p = p.join("/");
+        if p.to_lowercase().ends_with(".md") {
+            p
+        } else if p.is_empty() {
+            "SKILL.md".to_owned()
+        } else {
+            format!("{p}/SKILL.md")
+        }
+    };
+    let (owner, repo) = (parts[1], parts[2]);
+    match (parts[0].to_lowercase().as_str(), &parts[3..]) {
+        ("github.com", []) => vec![at(owner, repo, "HEAD", "SKILL.md")],
+        ("github.com", ["blob" | "tree" | "raw", git_ref, path @ ..]) => {
+            vec![at(owner, repo, git_ref, &file(path))]
+        }
+        ("raw.githubusercontent.com", [git_ref, path @ ..]) if !path.is_empty() => {
+            vec![at(owner, repo, git_ref, &file(path))]
+        }
+        ("skills.sh", [skill]) => ["skills/", "", ".claude/skills/"]
+            .iter()
+            .map(|d| at(owner, repo, "HEAD", &format!("{d}{skill}/SKILL.md")))
+            .chain([at(owner, repo, "HEAD", "SKILL.md")])
+            .collect(),
+        _ => vec![],
+    }
+}
+
+/// A skill made ready to save from its text: a name as people write it ("Competitor Watch") becomes the saved form.
+pub fn ready(md: &str) -> Result<Value, String> {
+    if md.chars().count() > MAX_CHARS {
+        return Err(TOO_LONG.into());
+    }
+    let md = md.replace("\r\n", "\n");
+    let mut named = false;
+    let md = md
+        .trim()
+        .split('\n')
+        .map(|l| match l.strip_prefix("name:") {
+            Some(n) if !named => {
+                named = true;
+                format!("name: {}", slug_of(n))
+            }
+            _ => l.to_owned(),
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
+    let p = parse(&md)?;
+    Ok(
+        json!({ "slug": p.name, "title": title_of(&p.name), "description": p.description,
+        "markdown": format!("---\nname: {}\ndescription: {}\n---\n\n{}", p.name, p.description, p.body) }),
+    )
+}
+
+fn slug_of(name: &str) -> String {
+    let s: String = name
+        .to_lowercase()
+        .chars()
+        .map(|c| if c.is_ascii_alphanumeric() { c } else { '-' })
+        .collect();
+    let s = s
+        .split('-')
+        .filter(|w| !w.is_empty())
+        .collect::<Vec<_>>()
+        .join("-");
+    s.chars()
+        .take(49)
+        .collect::<String>()
+        .trim_matches('-')
+        .to_owned()
+}
+
+/// The skills this company added (not ours): name, what it's for.
+pub async fn team(db: &PgPool, company: &str) -> Result<Vec<Value>, sqlx::Error> {
+    sqlx::query_scalar(
+        "select jsonb_build_object('name', slug, 'title', title, 'for', description) from skills where company_id::text = $1 and archived_at is null order by slug",
+    )
+    .bind(company)
+    .fetch_all(db)
+    .await
+}
+
+/// Puts a team skill away with the agent it came with, or brings it back when the agent is (Undo).
+pub async fn keep(db: &PgPool, company: &str, slug: &str, on: bool) -> Result<(), sqlx::Error> {
+    sqlx::query("update skills set archived_at = case when $3 then null else now() end where company_id::text = $1 and slug = $2 and (archived_at is null) <> $3")
+        .bind(company)
+        .bind(slug)
+        .bind(on)
+        .execute(db)
+        .await?;
+    Ok(())
 }
 
 /// Brand casing for words a slug lowercases ("ai-prompts" → "AI prompts", "linkedin-post" → "LinkedIn post").
@@ -181,8 +321,10 @@ pub enum SaveError {
 
 /// A team skill: new, or a new version of the company's own. Ours can be copied under a new name, not overwritten.
 pub async fn save(db: &PgPool, company: &str, md: &str, who: &str) -> Result<Value, SaveError> {
-    let md: String = md.chars().take(40_000).collect();
-    let p = parse(&md).map_err(SaveError::Bad)?;
+    if md.chars().count() > MAX_CHARS {
+        return Err(SaveError::Bad(TOO_LONG.into()));
+    }
+    let p = parse(md).map_err(SaveError::Bad)?;
     let mut tx = db.begin().await.map_err(SaveError::Db)?;
     let cur: Option<(uuid::Uuid,)> = sqlx::query_as(
         "select id from skills where company_id::text = $1 and slug = $2 for update",
@@ -286,4 +428,58 @@ async fn save_tool(a: &Value, ctx: &Ctx<'_>) -> Result<Value, String> {
             SaveError::Bad(m) => m,
             SaveError::Db(e) => db_err(e),
         })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_pasted_link_opens_only_github_text() {
+        let raw = "https://raw.githubusercontent.com/acme/skills/";
+        assert_eq!(
+            addresses("https://github.com/acme/skills/blob/main/watch/SKILL.md?plain=1"),
+            [format!("{raw}main/watch/SKILL.md")]
+        );
+        assert_eq!(
+            addresses("github.com/acme/skills/tree/main/watch"),
+            [format!("{raw}main/watch/SKILL.md")]
+        );
+        assert_eq!(
+            addresses("https://github.com/acme/skills"),
+            [format!("{raw}HEAD/SKILL.md")]
+        );
+        assert_eq!(
+            addresses("https://skills.sh/acme/skills/watch")[0],
+            format!("{raw}HEAD/skills/watch/SKILL.md")
+        );
+        for l in [
+            "http://127.0.0.1/a/b/SKILL.md",
+            "https://evil.com/github.com/a/b",
+            "https://github.com@evil.com/a/b",
+            "https://github.com/a/b/blob/main/../../../x/SKILL.md",
+            "https://github.com/a",
+            "",
+        ] {
+            assert!(addresses(l).is_empty(), "{l}");
+        }
+    }
+
+    #[test]
+    fn a_skill_from_outside_is_made_ready() {
+        let md = "---\nname: Competitor Watch\ndescription: >\n  Checks competitors every week\n  and says what changed.\nlicense: MIT\n---\n\n1. Read each competitor's pricing page.\n2. Say what changed since last week.";
+        let v = ready(md).expect("ready");
+        assert_eq!(v["slug"], "competitor-watch");
+        assert_eq!(
+            v["description"],
+            "Checks competitors every week and says what changed."
+        );
+        let again = parse(v["markdown"].as_str().unwrap_or_default()).expect("saves as it is");
+        assert!(again.body.starts_with("1. Read each"));
+        assert!(
+            ready(&"x".repeat(MAX_CHARS + 1))
+                .expect_err("refused")
+                .contains("too long")
+        );
+    }
 }

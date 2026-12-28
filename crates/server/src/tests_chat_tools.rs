@@ -2615,3 +2615,60 @@ async fn work_from_a_private_chat_stays_out_of_team_chats() {
         assert_eq!(got, want, "reader {reader:?}");
     }
 }
+
+/// A skill the team added can be followed in any chat: listed, read whole in parts by its name or title, gone when
+/// it's put away. Ours, written for other tools, aren't offered here.
+#[tokio::test]
+async fn the_chat_reads_the_teams_own_skills() {
+    let Some(d) = desk("skills").await else {
+        return;
+    };
+    let none = d
+        .tool("chief", "c1", "skills", json!({}))
+        .await
+        .expect("none");
+    assert_eq!(none["skills"], json!([]), "{none}");
+    let long = "Write one short note for each account owner. ".repeat(200);
+    let md = format!(
+        "---\nname: renewal-watcher\ndescription: Every month, to see which customers renew soon.\n---\n\n1. List contracts ending in 90 days.\n{long}\nLAST STEP"
+    );
+    gtm_tools::skills::save(&d.db, &d.co, &md, "sam@skills.example")
+        .await
+        .unwrap_or_else(|_| panic!("saved"));
+    let all = d
+        .tool("outbound", "c1", "skills", json!({}))
+        .await
+        .expect("list");
+    assert_eq!(all["skills"].as_array().map(Vec::len), Some(1), "{all}");
+    assert_eq!(all["skills"][0]["name"], "renewal-watcher");
+    let (mut got, mut offset) = (String::new(), json!(0));
+    loop {
+        let part = d
+            .tool(
+                "chief",
+                "c1",
+                "skills",
+                json!({ "name": "Renewal watcher", "offset": offset }),
+            )
+            .await
+            .expect("part");
+        got.push_str(part["steps"].as_str().unwrap_or_default());
+        if part["more"] != true {
+            break;
+        }
+        offset = part["nextOffset"].clone();
+    }
+    assert!(got.contains("1. List contracts") && got.trim_end().ends_with("LAST STEP"));
+    gtm_tools::skills::keep(&d.db, &d.co, "renewal-watcher", false)
+        .await
+        .expect("put away");
+    let gone = d
+        .tool(
+            "chief",
+            "c1",
+            "skills",
+            json!({ "name": "renewal-watcher" }),
+        )
+        .await;
+    assert!(!format!("{gone:?}").contains("List contracts"), "{gone:?}");
+}

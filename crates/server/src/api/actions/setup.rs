@@ -129,6 +129,8 @@ pub async fn run(cx: &Cx<'_>, name: &str, b: &Value) -> AR {
             if str_(&a["name"], 80).is_empty() {
                 return Err(bad("Name the agent"));
             }
+            // Undo after Remove brings its skill back with it.
+            gtm_tools::skills::keep(cx.db(), cx.co(), &str_(&a["skill"]["slug"], 60), true).await?;
             let key = js::string(&a["id"]);
             records::put(
                 cx.db(),
@@ -175,7 +177,19 @@ pub async fn run(cx: &Cx<'_>, name: &str, b: &Value) -> AR {
             Ok(json!({ "ok": true }))
         }
         "frame.removeCustomAgent" => {
-            delete_rec(cx, "frame.CUSTOM_AGENTS", &str_(g(b, "id"), 60)).await?;
+            let id = str_(g(b, "id"), 60);
+            let all = records::of_kind(cx.db(), cx.co(), "frame.CUSTOM_AGENTS").await?;
+            let slug = |r: &Rec| str_(&r.doc["value"]["skill"]["slug"], 60);
+            let its = all
+                .iter()
+                .find(|r| r.key == id)
+                .map(slug)
+                .unwrap_or_default();
+            delete_rec(cx, "frame.CUSTOM_AGENTS", &id).await?;
+            // Its skill goes with it, unless another agent works from the same one.
+            if !its.is_empty() && !all.iter().any(|r| r.key != id && slug(r) == its) {
+                gtm_tools::skills::keep(cx.db(), cx.co(), &its, false).await?;
+            }
             Ok(json!({ "ok": true }))
         }
         _ => Err(super::AErr::Other(format!("no action {name}"))),

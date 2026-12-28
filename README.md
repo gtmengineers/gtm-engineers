@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="./.github/readme/hero.webp" width="100%" alt="AI agents that do your marketing. The app, with nine agents down the side and the Chief of staff's message for today" />
+  <img src="./.github/readme/hero.webp" width="100%" alt="AI agents that do your marketing. The app, with the agents down the side and the pipeline they made, week by week" />
 </p>
 
 A team of marketing agents for B2B companies. They do the research, make the work, and wait for your OK. Then they check
@@ -25,29 +25,29 @@ whether it paid off. It all runs in an app on your Mac.
 
 Most tools stop when the work goes out. These agents come back to see if it worked, and tell you what to do next.
 
-<img src="./.github/readme/heal.webp" alt="The agent finds the problem, does the work, waits for your OK, checks the results, tells you more, then starts again" width="100%">
+<img src="./.github/readme/heal.webp" alt="A pricing guide slips from number 4 to number 9 on Google, the agent rewrites it, you approve, and it climbs back to number 3. Next to it, other work the agents checked again this week" width="100%">
 
 ## Meet your agents
 
 ### Search: get found on Google and named by ChatGPT
 
-<img src="./.github/readme/search.webp" alt="Search reads page one and who ChatGPT names, writes a scored article for you to approve, then tracks its place on Google from 14 to 4" width="100%">
+<img src="./.github/readme/search.webp" alt="Search: clicks from Google, keywords on page one, and how often ChatGPT names you next to your rivals" width="100%">
 
 ### Outbound: a real reason to write to every person
 
-<img src="./.github/readme/outbound.webp" alt="Outbound finds why to write now, uses that reason in the email, then compares replies by reason and says what to pause" width="100%">
+<img src="./.github/readme/outbound.webp" alt="Outbound: 36 people ready for your OK, each with a reason to write now, and which reasons get replies" width="100%">
 
 ### ABM: know which account to call, and why
 
-<img src="./.github/readme/abm.webp" alt="ABM watches one account warm up, makes a landing page and ads for it, then tells sales who to call and what to say" width="100%">
+<img src="./.github/readme/abm.webp" alt="ABM: the accounts warming up this week, their scores, and why to call one of them today" width="100%">
 
 ### LinkedIn: post what your buyers care about
 
-<img src="./.github/readme/linkedin.webp" alt="LinkedIn finds the topics buyers react to, writes the post and its picture, then shows which people who reacted fit your ICP" width="100%">
+<img src="./.github/readme/linkedin.webp" alt="LinkedIn: reactions by post, the best post, and how many people who reacted fit your ICP" width="100%">
 
 ### Creatives and Ads: find the gap, fill it, fund what works
 
-<img src="./.github/readme/creatives.webp" alt="Creatives reads what competitors' ads say, makes new pictures, then compares cost per lead and suggests what to pause" width="100%">
+<img src="./.github/readme/creatives.webp" alt="Creatives and Ads: four ads with the cost per lead of each, and which to pause or give more budget" width="100%">
 
 **Also on the team:** Newsletter, PR & Media, and a Chief of staff who runs one plan across all of them.
 
@@ -57,9 +57,17 @@ Most tools stop when the work goes out. These agents come back to see if it work
 
 ## Playbooks run the whole job
 
-Pick one, set a schedule, and approve what comes back. Or describe your own, and an agent builds it.
+Pick one, set a schedule, and approve what comes back.
 
 <img src="./.github/readme/playbook.webp" alt="A playbook: a competitor's LinkedIn post gets 300 comments, 42 people fit your ICP, 36 emails are found, 36 drafts are ready to approve, 5 people reply" width="100%">
+
+## Make it work your way
+
+- **Write your own playbook** in plain English. The app turns it into steps and tells you if it can't do one.
+- **Add your own skills.** Write down how your team does a job, or paste a skill from GitHub. It becomes an agent.
+- **Connect your own tools** that support MCP. You choose which agents can use them.
+
+<img src="./.github/readme/yours.webp" alt="A playbook typed in plain English becomes four steps, next to a list of agents added from your own skills" width="100%">
 
 <sub>All pictures use made-up companies, people and numbers.</sub>
 
@@ -100,7 +108,7 @@ The app writes with Claude Code or Codex, signed in on your Mac. You can use an 
 ## Works with your tools
 
 HubSpot, Google Search Console, Google Ads, Meta, LinkedIn, Instantly, Slack, Webflow, WordPress, GitHub, Mailchimp and
-Kit. You can add other tools that support MCP in Settings › Connections.
+Kit.
 
 ## Languages
 

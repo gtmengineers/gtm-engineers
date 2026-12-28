@@ -10,6 +10,7 @@ const STEPS: Record<string, string> = {
   needs: msg("Checking what's waiting for you…"),
   connections: msg("Checking your connections…"),
   app_help: msg("Looking up how the app works…"),
+  skills: msg("Reading your team's skills…"),
   blog_posts: msg("Reading your blog…"),
   site_pages: msg("Going through your website…"),
   site_page: msg("Reading a page of your website…"),

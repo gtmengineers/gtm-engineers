@@ -31,7 +31,7 @@ function Chat({ id }: { id: string }) {
   const live = isLive("frame.session");
   const send = (att: Attached[] = []) => {
     const translationValue = input.trim(); if (!translationValue && !(live && att.length)) return; setInput("");
-    const go = (words: string) => goInApp((h) => router.push(h), { agent: "chief", ask: t("For {agent} ({does}): {ask}", { agent: a.name, does: a.does[0] ?? a.name, ask: words }) });
+    const go = (words: string) => goInApp((h) => router.push(h), { agent: "chief", ask: a.skill?.slug ? t("For {agent}, follow our “{skill}” skill: {ask}", { agent: a.name, skill: a.skill.slug, ask: words }) : t("For {agent} ({does}): {ask}", { agent: a.name, does: a.does[0] ?? a.name, ask: words }) });
     // Files go to the app first; the question names them for the Chief to read (agent-frame/attach.ts).
     if (live && att.length) { void attachForAi(att).then((lines) => go(withFiles(translationValue, lines))).catch((e: Error) => setMsgs((p) => [...p, { you: translationValue || att.map((x) => x.name).join(", ") }, { say: e.message }])); return; }
     if (live) { go(translationValue); return; }
@@ -79,7 +79,7 @@ export function CustomAgentApp({ id }: { id: string }) {
     { icon: RiSettings4Line, label: msg("Settings"), onClick: () => setSettings("account") },
   ];
   return (
-    <AgentFrame agents={agents} agent={me} state={state} onState={setState} onSettings={setSettings} links={links} profile={profile ? <ProfileCard agent={me} spec={profile} /> : null}
+    <AgentFrame agents={agents} agent={me} state={state} onState={setState} onSettings={setSettings} links={links} profile={profile && !isLive("frame.session") ? <ProfileCard agent={me} spec={profile} /> : null}
       resolve={(x) => resolveFrameArtifact(x, state.expanded, "chief")}
       team={teamPill}
       header={<FrameHeader agent={me} menu={[...(a.update ? [{ label: t("Update to {value1}", { value1: a.update.version }), onSelect: () => setState({ open: [`add-agent:update:${a.id}`], expanded: false, profile: false }, "push") }] : []),

@@ -57,6 +57,38 @@ pub async fn get(
     }
 }
 
+/// A skill's text from its link. Only GitHub's plain-text host is ever opened (`skills::addresses`).
+async fn fetch(link: &str) -> Result<String, &'static str> {
+    let at = skills::addresses(link);
+    if at.is_empty() {
+        return Err("Paste a link to a skill on GitHub or skills.sh, or paste the skill's text");
+    }
+    let http = gtm_providers::safe_fetch::public_client(std::time::Duration::from_secs(15));
+    let mut reached = false;
+    for u in at {
+        let Ok(mut r) = http.get(&u).send().await else {
+            continue;
+        };
+        reached = true;
+        if !r.status().is_success() {
+            continue;
+        }
+        let mut body = Vec::new();
+        while let Ok(Some(part)) = r.chunk().await {
+            body.extend_from_slice(&part);
+            if body.len() > skills::MAX_CHARS * 4 {
+                break;
+            }
+        }
+        return Ok(String::from_utf8_lossy(&body).into_owned());
+    }
+    Err(if reached {
+        "There's no skill at that link. Open the skill's SKILL.md file on GitHub and paste that link"
+    } else {
+        "Couldn't reach GitHub. Check your internet and try again, or paste the skill's text"
+    })
+}
+
 pub async fn post(State(api): State<Api>, headers: HeaderMap, body: Bytes) -> Response {
     let m = match api.member(&headers).await {
         Ok(m) => m,
@@ -69,6 +101,20 @@ pub async fn post(State(api): State<Api>, headers: HeaderMap, body: Bytes) -> Re
         v => v.to_string(),
     };
     match b["action"].as_str() {
+        // A skill read before anything is saved: from a link, or from text the person pasted or wrote.
+        Some("read") => {
+            let md = match text("url") {
+                u if u.trim().is_empty() => text("markdown"),
+                u => match fetch(&u).await {
+                    Ok(md) => md,
+                    Err(m) => return error(StatusCode::BAD_REQUEST, m),
+                },
+            };
+            match skills::ready(&md) {
+                Ok(v) => Json(v).into_response(),
+                Err(m) => error(StatusCode::BAD_REQUEST, &m),
+            }
+        }
         Some("save") => {
             if m.role == Role::Member {
                 return error(StatusCode::FORBIDDEN, "Ask an admin to add skills");
