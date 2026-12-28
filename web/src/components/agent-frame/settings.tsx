@@ -94,9 +94,23 @@ export function SettingsModal({ open, onClose, initial = "account" }: { open: bo
           </div>
           <div key={tab} onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 0)} className="min-h-0 flex-1 overflow-y-auto px-4 pt-1 pb-8 sm:px-8">
             <div className="flex flex-col gap-5">{inPanel ? (inPanel[3] === "flows:connections" ? <LiveConnections /> : <LiveCompany section={inPanel[3].split(":")[1]} />) : tab === "setup" ? <SetupChecklist go={go} close={onClose} /> : tab === "providers" ? <DataSources /> : tab === "pictures" ? <PictureKeys /> : tab === "alwayson" ? <AlwaysOn /> : tab === "backups" ? <Backups /> : tab === "public" ? <PublicTab /> : tab === "bring" ? <BringCompany /> : tab === "install" ? <EmailFiles /> : tab === "org" ? <>{page("org", variant, setVariant)}<p className="px-1 pt-2 text-body-medium text-text-secondary">{t("Workspaces")}</p>{page("workspaces", variant, setVariant)}</> : page(tab, variant, setVariant)}</div>
+            <LegalNotice />
           </div>
         </div>
     </Dialog>
+  );
+}
+
+/** The license notice at the foot of every Settings page. ADDITIONAL-TERMS.md: a changed version keeps it and adds
+ *  "Based on GTM Engineers"; SOURCE must point to the source of the version people are using (AGPL section 13). */
+const SOURCE = "https://github.com/gtmengineers/gtm-engineers";
+function LegalNotice() {
+  const link = "underline underline-offset-2 hover:text-text-secondary";
+  return (
+    <p className="mt-8 px-1 text-body-2-regular text-text-tertiary">
+      {"© 2026 GTM Engineers"} · {t("Free to use and share, with credit. No warranty.")}{" "}
+      <a className={link} href={`${SOURCE}#license`} target="_blank" rel="noreferrer">{t("License")}</a> · <a className={link} href={SOURCE} target="_blank" rel="noreferrer">{t("Source code")}</a>
+    </p>
   );
 }
 

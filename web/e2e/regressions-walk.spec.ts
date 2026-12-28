@@ -202,6 +202,16 @@ test("Settings opened from ?settings= closes and leaves the page clickable", asy
   await expect(dlg).toBeVisible({ timeout: 20_000 });
 });
 
+// The license (ADDITIONAL-TERMS.md) makes every copy keep the notice in Settings, so ours has to be there.
+test("Settings shows the copyright, the license and the source code", async ({ page }) => {
+  await openApp(page, app);
+  await page.goto(`${app.base}/agent?settings=account`);
+  const dlg = page.getByRole("dialog", { name: "Settings" });
+  await expect(dlg.getByText("© 2026 GTM Engineers")).toBeVisible({ timeout: 20_000 });
+  await expect(dlg.getByRole("link", { name: "License", exact: true })).toHaveAttribute("href", /gtmengineers\/gtm-engineers/);
+  await expect(dlg.getByRole("link", { name: "Source code" })).toHaveAttribute("href", "https://github.com/gtmengineers/gtm-engineers");
+});
+
 // Settings › Connections was messy: a raw key form open, an empty box, the first row cut off under the header.
 test("Settings › Connections with no keys: no open key form, no empty box, first row below the header", async ({ page }) => {
   await openApp(page, app);

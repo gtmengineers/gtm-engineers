@@ -25,4 +25,5 @@ Leave out keys, passwords, customer names and email addresses. Check your screen
 - **Test with made-up companies.** Never put real customer data in code, tests or pictures.
 - **Database changes are new files.** Add a numbered file in `migrations/`. Never edit one that has shipped.
 
-By contributing, you agree that your work is released under this project's license, [AGPL-3.0](./LICENSE).
+By contributing, you agree that your work is released under this project's license: [AGPL-3.0](./LICENSE) with its
+[additional terms](./ADDITIONAL-TERMS.md).
