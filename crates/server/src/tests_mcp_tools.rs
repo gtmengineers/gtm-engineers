@@ -413,8 +413,16 @@ async fn customer_ai_tools() {
     ai.fails(
         "presenter_video_make",
         json!({ "script": "hi", "presenter_id": "x" }),
-        // Two words are fine: it goes on to the key it films with.
-        "key",
+        // Two words are fine: it goes on to the key it films with; with no AI signed in here, it asks for that first.
+        if gtm_areas::video::Video::from_env(db.clone())
+            .engine()
+            .await
+            .is_some()
+        {
+            "key"
+        } else {
+            gtm_areas::video::NEED_AI
+        },
     )
     .await;
     ai.fails(

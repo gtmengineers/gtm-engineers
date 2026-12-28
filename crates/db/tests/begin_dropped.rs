@@ -9,12 +9,13 @@ use std::{
     time::{Duration, Instant},
 };
 
-/// Starts a transaction and drops it the moment `begin` is sent.
-async fn drop_midway(db: &PgPool) {
+/// Starts a transaction and drops it the moment `begin` is sent. True: its answer was still on the way (a fast machine
+/// can have it already, and then an open transaction is what's dropped).
+async fn drop_midway(db: &PgPool) -> bool {
     let mut c = db.acquire().await.expect("connection");
     let mut begin = std::pin::pin!(c.begin());
     let first = begin.as_mut().poll(&mut Context::from_waker(Waker::noop()));
-    assert!(matches!(first, Poll::Pending), "its answer is on the way");
+    matches!(first, Poll::Pending)
 }
 
 /// A request like the app's: the person's own row, then a save.
@@ -51,8 +52,10 @@ async fn work_dropped_midway_leaves_no_transaction_open() {
     ] {
         sqlx::query(q).execute(&other).await.expect("table");
     }
+    let mut midway = 0;
     for round in 0..40 {
-        tokio::join!(drop_midway(&db), drop_midway(&db), drop_midway(&db));
+        let (a, b, c) = tokio::join!(drop_midway(&db), drop_midway(&db), drop_midway(&db));
+        midway += usize::from(a) + usize::from(b) + usize::from(c);
         // The next requests, more than the pool has connections.
         let t = Instant::now();
         let next: Vec<_> = (0..6)
@@ -72,6 +75,7 @@ async fn work_dropped_midway_leaves_no_transaction_open() {
         assert_eq!(kept, i64::from(round + 1) * 6, "every save is kept");
         assert_eq!(open_transactions(&other).await, 0, "nothing left open");
     }
+    assert!(midway > 0, "some were dropped with the answer on its way");
     // Dropped at any other point of a transaction: all of it or none of it, and nothing left open.
     for i in 0..60_u64 {
         let db = db.clone();

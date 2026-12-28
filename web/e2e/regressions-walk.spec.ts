@@ -353,14 +353,14 @@ test("a custom agent's ask lands in the Chief's chat and reaches the AI", async 
   await openApp(page, app);
   await page.goto(`${app.base}/agent/${id}`);
   const box = page.getByRole("textbox", { name: "Message" });
-  await box.fill("Draft a post about contract review ");
+  await box.fill("Draft a post about contract review clauses");
   await box.press("Enter");
   await expect(page, "the ask moved to the Chief's chat").toHaveURL(/\/agent(\/chief)?(\?|$)/, { timeout: 20_000 });
   await expect(page.getByText(/I'll do that with/)).toHaveCount(0);
   let reached = false;
-  for (let i = 0; i < 120 && !reached; i++) { reached = (await app.aiCalls()).some((c: { ask?: string }) => /contract review /.test(c.ask ?? "")); if (!reached) await page.waitForTimeout(500); }
+  for (let i = 0; i < 120 && !reached; i++) { reached = (await app.aiCalls()).some((c: { ask?: string }) => /contract review clauses/.test(c.ask ?? "")); if (!reached) await page.waitForTimeout(500); }
   expect(reached, "the ask reached the AI").toBe(true);
-  await expect(page.getByRole("log", { name: "Conversation" }).getByText(/contract review /).first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("log", { name: "Conversation" }).getByText(/contract review clauses/).first()).toBeVisible({ timeout: 30_000 });
 });
 
 // ------------------------------------------------------------------------------------------------ the desktop start page

@@ -24,7 +24,12 @@ jobs:
       # Database tests FAIL when their Postgres can't be set up (crates/db/src/testing.rs): never skipped here.
       - name: Postgres for the tests (the runner image's own)
         run: echo "PG_BIN=$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1)" >> "$GITHUB_ENV"
-      - run: cargo test --workspace --no-fail-fast  # every failure in one run
+      # Each test in a process of its own: the app keeps one database per process, the tests one each.
+      - uses: taiki-e/install-action@b36b4e6350e00acc48a8ae693c5e5a637a0b4786 # v2.91.11
+        with:
+          tool: nextest@0.9.154
+      - run: cargo nextest run --locked --workspace --no-fail-fast  # every failure in one run
+      - run: cargo test --locked --workspace --doc
   licences:
     runs-on: ubuntu-latest
     steps:
@@ -86,8 +91,10 @@ jobs:
       - name: Screen walks (first run, chat, reload, restart, every route) on WebKit and Chromium
         run: cd web && npm run check:walk
       - name: Fault walks (killed mid-answer, double Send, network off)
+        if: ${{ !cancelled() }}  # even when a walk above failed: every failure in one run
         run: cd web && npm run check:faults
       - name: Long-chat memory test (5,000 messages, deterministic) and its speed budget
+        if: ${{ !cancelled() }}  # even when a walk above failed: every failure in one run
         run: node tools/memory-test/run.mjs
       - name: What the walks saw (on failure)
         if: failure()
