@@ -112,9 +112,10 @@ impl Ports for Fake {
     }
 }
 
+/// Every picture is made and its cost is final (the cost is recorded just after the picture is).
 async fn settle_all(db: &sqlx::PgPool) {
     for _ in 0..100 {
-        let n: i64 = sqlx::query_scalar("select count(*) from creatives where status = 'making' and created_at > now() - interval '5 minutes'").fetch_one(db).await.expect("count");
+        let n: i64 = sqlx::query_scalar("select (select count(*) from creatives where status = 'making' and created_at > now() - interval '5 minutes') + (select count(*) from ledger where action_key = 'creatives.ad_image' and status = 'reserved')").fetch_one(db).await.expect("count");
         if n == 0 {
             return;
         }
