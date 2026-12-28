@@ -873,6 +873,7 @@ pub fn about_app() -> String {
     };
     format!(
         "About this app:\n{place}\n\
+         - Sending cold email: {SENDING}.\n\
          - Where things are: Settings › Connections (tools and data sources), Settings › Pictures (your own picture \
          and video key), Settings › Where data comes from (data keys), Settings › Notifications, Settings › What \
          I watch, Settings › Spend & budgets, Settings › Backups; Company › Brain, Brand, ICPs and Memory (what the \
@@ -1997,6 +1998,12 @@ fn tool_label(k: &str) -> &str {
     }
 }
 
+/// Which tool cold emails go out through (the chat once sent a Smartlead owner off to buy a
+/// bigger plan for a key Outbound can't use: `sender_for` has Instantly only).
+pub(crate) const SENDING: &str = "Outbound's cold emails go out through the person's own Instantly only (its API key). \
+This app can't send Outbound emails or campaigns through Smartlead yet: never suggest buying or connecting Smartlead for that. \
+With Smartlead, the list can be exported as a CSV and brought into Smartlead by hand";
+
 /// What is and isn't connected: every tool, the data sources and the person's AI.
 pub async fn connections(db: &gtm_db::PgPool, co: &str) -> Value {
     use gtm_connections::tools::{ROUTES, Via};
@@ -2071,6 +2078,7 @@ pub async fn connections(db: &gtm_db::PgPool, co: &str) -> Value {
         "yourAI": your_ai,
         "pictures": pictures_key(db, co).await,
         "where": "Settings › Connections",
+        "sendingEmail": SENDING,
     })
 }
 
@@ -3907,6 +3915,15 @@ pub mod script {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The chat once said "Connect Smartlead with an API key, which needs its Pro plan" so the app could send a
+    /// campaign, which only Instantly can. The chat is told so; when `sender_for` learns Smartlead, change SENDING.
+    #[test]
+    fn the_chat_knows_only_instantly_sends() {
+        assert!(about_app().contains("never suggest buying or connecting Smartlead"));
+        let sender = include_str!("../../../../areas/src/outbound/sender/mod.rs");
+        assert!(sender.contains("if app != \"instantly\" {\n        return Ok(None);"));
+    }
 
     /// every app tool shows its own plain-words step line. The plan and
     /// creatives tools (054) were added without one, so the Chief's questions, plan card and picture asks

@@ -218,6 +218,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: mkdir out && gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D out
+      # The website and emails link to releases/latest/download/<these names>: the same for every version.
+      - name: Installers under names that never change
+        run: |
+          cd out
+          cp -- *_aarch64.dmg GTM-Engineers-Mac.dmg
+          for f in *-setup.exe; do if [ -f "$f" ]; then cp -- "$f" GTM-Engineers-Windows-setup.exe; fi; done
       - name: Checksums (SHA256SUMS)
         run: cd out && sha256sum -- * | grep -v ' SHA256SUMS$' > SHA256SUMS && cat SHA256SUMS
       - name: Parts list (SBOM) of the source
@@ -235,7 +241,9 @@ jobs:
       - name: Add checksums and the parts list to the release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber out/SHA256SUMS "out/gtm-engineers-$TAG.spdx.json"
+        run: |
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber out/SHA256SUMS "out/gtm-engineers-$TAG.spdx.json" out/GTM-Engineers-Mac.dmg
+          if [ -f out/GTM-Engineers-Windows-setup.exe ]; then gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber out/GTM-Engineers-Windows-setup.exe; fi
       - name: Publish the release (installed apps see it from now)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1957,9 +1957,7 @@ pub async fn goal_send_emails(ctx: &JobCtx<'_>) -> Result<Done, E> {
         .and_then(|w| tools.iter().find(|(n, t)| *n == w && t.is_some()))
         .or_else(|| tools.iter().find(|(_, t)| t.is_some()));
     let Some((name, Some(s))) = pick else {
-        return Err(
-            "Connect Instantly or Smartlead first: Outbound › Settings › Connections".into(),
-        );
+        return Err("Connect Instantly first: Outbound › Settings › Connections".into());
     };
     let boxes: Vec<_> = s
         .mailboxes()

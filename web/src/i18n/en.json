@@ -14732,9 +14732,9 @@
   "Already decided: {state}": {
     "refs": [
       "crates/server/src/api/actions/added_tools.rs:591",
-      "crates/server/src/api/actions/chat_tools.rs:3465",
-      "crates/server/src/api/actions/chat_tools.rs:3486",
-      "crates/server/src/api/actions/chat_tools.rs:3519"
+      "crates/server/src/api/actions/chat_tools.rs:3473",
+      "crates/server/src/api/actions/chat_tools.rs:3494",
+      "crates/server/src/api/actions/chat_tools.rs:3527"
     ]
   },
   "Already done": {
@@ -45247,7 +45247,7 @@
   "No longer current: this step was started again, so this card won't run. Approve the newer one.": {
     "refs": [
       "crates/server/src/api/actions/added_tools.rs:576",
-      "crates/server/src/api/actions/chat_tools.rs:3426"
+      "crates/server/src/api/actions/chat_tools.rs:3434"
     ]
   },
   "no mailboxes": {
@@ -47832,8 +47832,8 @@
     "refs": [
       "crates/server/src/api/actions/added_tools.rs:592",
       "crates/server/src/api/actions/added_tools.rs:693",
-      "crates/server/src/api/actions/chat_tools.rs:3466",
-      "crates/server/src/api/actions/chat_tools.rs:3705"
+      "crates/server/src/api/actions/chat_tools.rs:3474",
+      "crates/server/src/api/actions/chat_tools.rs:3713"
     ]
   },
   "Nothing to change right now": {
@@ -71863,7 +71863,7 @@
       "web/src/components/agent-outbound/live-settings.tsx:145"
     ]
   },
-  "They go from your Instantly or Smartlead inboxes, spread at each one's daily limit.": {
+  "They go from your Instantly inboxes, spread at each one's daily limit.": {
     "refs": [
       "web/src/components/agent-frame/views-playbooks.tsx:780"
     ]
@@ -72047,7 +72047,7 @@
   },
   "This card doesn't say what it costs, so it can't run. Ask for it again to get a priced card.": {
     "refs": [
-      "crates/server/src/api/actions/chat_tools.rs:3394"
+      "crates/server/src/api/actions/chat_tools.rs:3402"
     ]
   },
   "This card was updated: look at it once more, then approve": {

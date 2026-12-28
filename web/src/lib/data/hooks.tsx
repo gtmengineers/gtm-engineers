@@ -91,5 +91,7 @@ export function peekView<K extends ViewId>(id: K, params?: Params): ViewContract
   const key = viewKey(id, params);
   return (queryClient().getQueryData(key) as ViewContracts[K] | undefined) ?? seed<ViewContracts[K]>(key);
 }
+/** Read a view again now, outside React: for a screen told by another answer that its copy is old. */
+export const refreshView = (id: ViewId): void => { void client?.invalidateQueries({ queryKey: ["view", id] }); };
 /** Make sure an area's data is ready outside React (registries that name things from the data at load). */
 export const preloadArea = (area: string): Promise<void> => adapter.preload?.(area) ?? Promise.resolve();

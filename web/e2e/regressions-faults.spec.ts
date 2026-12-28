@@ -49,7 +49,7 @@ async function settled(id: string, chat: string, ms = 150_000) {
 // "Carry on from where you stopped" (chat_mcp.rs:382), so the AI had nothing to carry on from.
 test("Continue after Stop, with the CLI session gone, gives the new run the question and the partial answer", async () => {
   test.setTimeout(240_000);
-  await app.fault("slow", 1, 15_000);
+  await app.fault("slow", 1, 15_000, "Write me a long essay about contract review");
   const chat = crypto.randomUUID();
   const id = await ask("Write me a long essay about contract review", chat);
   let partial = "";
@@ -96,7 +96,7 @@ test("a refused send keeps the exact words with Retry, in the Chief, LinkedIn, A
 // in memory (chat_mcp.rs:33) and only written with the finished answer.
 test("an Approve card announced mid-answer is still there after the app is killed and restarted", async () => {
   test.setTimeout(300_000);
-  await app.fault("slow", 1, 20_000);   // the tool call goes through, then the answer streams for 20 s
+  await app.fault("slow", 1, 20_000, "Run the briefing before the crash");   // the tool call goes through, then the answer streams for 20 s
   const chat = crypto.randomUUID();
   const before = (await app.aiCalls()).length;
   const id = await ask("Run the briefing before the crash", chat);

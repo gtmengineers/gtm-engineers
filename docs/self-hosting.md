@@ -51,7 +51,7 @@ the same image, and `migrate` before each release.
 | Feature | Set up |
 |---|---|
 | Customers' tools (Search Console, Analytics, HubSpot, Slack, LinkedIn posting, …) | See "Customer tool connections" in `.env.example`. |
-| Sending outbound email | Nothing on the server: each company adds its own Instantly or Smartlead API key in Outbound › Settings. |
+| Sending outbound email | Nothing on the server: each company adds its own Instantly API key in Outbound › Settings. Smartlead isn't supported for sending yet. |
 | Google Ads | Your own Google Cloud OAuth client and Ads developer token (`GOOGLE_ADS_*`). Redirect URI `<APP_URL>/api/connections/google-ads/callback`. |
 | LinkedIn Ads (ABM) | Your own LinkedIn app with the Advertising API (`LINKEDIN_*`). Redirect URI `<APP_URL>/api/abm/linkedin/callback`. |
 | X bookmarks import | Your own X app, OAuth 2.0 with PKCE (`X_*`). |

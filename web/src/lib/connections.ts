@@ -62,7 +62,7 @@ export const TOOLS: Tool[] = [
   { key: "hubspot", name: "HubSpot", logo: "HubSpot", group: "Sales", agents: ["outbound", "abm", "home"], why: "Customers to skip, and deals from replies; ABM reads owners and deals and writes the ABM card", outbound: "hubspot" },
   { key: "zoho-crm", name: "Zoho CRM", logo: "Zoho CRM", group: "Sales", agents: ["outbound", "home"], why: "Accounts and deals, kept up to date" },
   { key: "salesforce", name: "Salesforce", logo: "Salesforce", group: "Sales", agents: ["outbound", "home"], why: "Customers to skip, and deals from replies", outbound: "salesforce" },
-  { key: "smartlead", name: "Smartlead", logo: "Smartlead", group: "Sales", agents: ["outbound"], why: "Sends approved messages from your inboxes", outbound: "smartlead" },
+  { key: "smartlead", name: "Smartlead", logo: "Smartlead", group: "Sales", agents: ["outbound"], why: "Coming soon for sending: Outbound sends through Instantly for now", outbound: "smartlead" },
   { key: "instantly", name: "Instantly", logo: "Instantly", group: "Sales", agents: ["outbound"], why: "Sends approved messages from your inboxes", outbound: "instantly" },
   { key: "claude", name: "Your AI · Claude or ChatGPT", logo: "Claude", group: "AI", agents: ["search", "social", "newsletter", "outbound", "pr"], why: "Writes everything, on your own plan. Connect one or both", outbound: "claude" },
   { key: "image-gen", name: "Your own image & video key", logo: "fal", group: "AI", agents: ["creatives"], why: "Optional: make pictures and video on your own fal or Higgsfield account instead of the wallet", href: "/creatives/connections#who-pays" },

@@ -116,7 +116,7 @@ test("an answer with a table, bold and a nested list renders as table, strong an
 // "Open …" shows under Thinking and the answer comes, with no chip after it either.
 test("the routed 'Open …' chip waits for the answer, never under Thinking", async ({ page }) => {
   await openApp(page, app);
-  await app.fault("slow", 1, 8_000);
+  await app.fault("slow", 1, 8_000, "What can I do with the board view?");
   await send(page, "What can I do with the board view?");
   const chip = page.getByRole("log", { name: "Conversation" }).getByRole("button", { name: /^Open\b/ });
   const thinking = page.getByText(/^(Thinking|Still working on it|Working: .*)$/);
@@ -591,7 +591,7 @@ test("C5-6 ask, leave, come back: the same chat shows, with its answer's Stop, a
     await send(page, first);
     await expect(page.getByText(/Fake answer \d+/).last(), `${path}: answered`).toBeVisible({ timeout: 60_000 });
     // A slow answer still going when we leave.
-    await app.fault("slow", 1, 25_000);
+    await app.fault("slow", 1, 25_000, `A long answer C5 ${tag}`);
     const slow = `A long answer C5 ${tag}`;
     await send(page, slow);
     await expect(page.getByRole("button", { name: "Stop", exact: true }), `${path}: Stop while it runs`).toBeVisible({ timeout: 30_000 });
@@ -798,11 +798,11 @@ test("C8-3 Search: a chat opened on a fresh browser keeps its Approve, Continue 
   const stop = (p: Page) => p.getByRole("button", { name: "Stop", exact: true });
   await send(page, "Find keyword ideas C8R");
   await expect(approve(page)).toBeVisible({ timeout: 60_000 });
-  await app.fault("slow", 1, 20_000);
+  await app.fault("slow", 1, 20_000, "A long answer to stop C8R");
   await send(page, "A long answer to stop C8R");
   await stop(page).click({ timeout: 30_000 });
   await expect(cont(page)).toBeVisible({ timeout: 30_000 });
-  await app.fault("slow", 1, 30_000);
+  await app.fault("slow", 1, 30_000, "A running answer C8R");
   await send(page, "A running answer C8R");
   await expect(stop(page)).toBeVisible({ timeout: 30_000 });
 
@@ -1132,7 +1132,7 @@ test("AC3 Continue on a reopened stopped answer shows its continuation once", as
     await page.locator('button[aria-label="More"]').first().click();
     await page.getByRole("menuitem", { name: "New chat", exact: true }).or(page.getByRole("button", { name: "New chat", exact: true })).first().click();
     await page.waitForTimeout(800);
-    await app.fault("slow", 1, 20_000);
+    await app.fault("slow", 1, 20_000, `Write the AC3 essay for ${tag}`);
     await send(page, `Write the AC3 essay for ${tag}`);
     const stop = page.getByRole("button", { name: "Stop", exact: true });
     await expect(stop, `${path}: Stop while it streams`).toBeVisible({ timeout: 30_000 });
@@ -1239,7 +1239,7 @@ test("AC5 a draft and a waiting follow-up survive a reload; a failed team post k
   await page.locator('button[aria-label="More"]').first().click();
   await page.getByRole("menuitem", { name: "New chat", exact: true }).or(page.getByRole("button", { name: "New chat", exact: true })).first().click();
   await page.waitForTimeout(800);
-  await app.fault("slow", 1, 20_000);
+  await app.fault("slow", 1, 20_000, "A long first answer AC5");
   await send(page, "A long first answer AC5");
   await expect(page.getByRole("button", { name: "Stop", exact: true })).toBeVisible({ timeout: 30_000 });
   const follow = "The follow-up AC5 that waits its turn";
@@ -1544,6 +1544,37 @@ test("064 a cartoon series invented in the chat: planned Monday, Wednesday and F
 // Found 28 Dec before the release: on a real company "Describe an agent" showed the demo's "Webinar follow-up" whatever
 // was typed, and "From a skill" opened nothing. A skill written here is saved as written, its agent is on the team, the
 // chat can read its steps, and removing the agent puts the skill away (Undo brings both back).
+// Stop pressed, the server done at once, and the chat stayed on "Thinking" for good: the one "changed" signal that says
+// an answer ended was missed. Here none arrives at all.
+test("An answer that ends shows as ended even when the change signal is missed", async ({ page }) => {
+  await page.route("**/api/live", (r) => r.abort());
+  await openApp(page, app);
+  await page.goto(`${app.base}/agent/linkedin`);
+  await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  for (const ask of ["First question SIG1", "Second question SIG2"]) {
+    const had = await page.getByText(/^Fake answer \d+/).count();
+    await send(page, ask);
+    await expect(page.getByText(/^Fake answer \d+/), `${ask}: its answer shows`).toHaveCount(had + 1, { timeout: 15_000 });
+    await expect(page.getByText(/^Thinking/), `${ask}: nothing says it's still thinking`).toHaveCount(0, { timeout: 5_000 });
+  }
+});
+
+// A page opened (or reloaded) with a dialog already in its address showed the dialog, and nothing on it could be clicked
+// (Chromium): it was drawn on the page body first, which locked the rest of the page, then moved into the locked part.
+test("A dialog in the page's address can be used once the page loads", async ({ page }) => {
+  await openApp(page, app);
+  for (const open of ["add-agent", "flows"]) for (let i = 0; i < 3; i++) {
+    await page.goto(`${app.base}/agent?open=${open}`);
+    const dialog = page.getByRole("dialog").first();
+    await expect(dialog).toBeVisible();
+    await page.waitForTimeout(600);
+    expect(await dialog.evaluate((d) => !!d.closest("[inert]")), `${open}: the dialog takes clicks`).toBe(false);
+  }
+  await page.goto(`${app.base}/agent?open=add-agent`);
+  await page.getByRole("dialog").getByRole("button", { name: /Write your own/ }).click();
+  await expect(page.getByRole("dialog").getByLabel("The steps")).toBeVisible();
+});
+
 test("A person's own skill is saved as written, becomes an agent, and the chat can follow it", async ({ page }) => {
   await openApp(page, app);
   await page.goto(`${app.base}/agent?open=add-agent`);
@@ -1561,6 +1592,7 @@ test("A person's own skill is saved as written, becomes an agent, and the chat c
   await expect(dialog.getByText("Renewal Watcher is on your team.")).toBeVisible();
   expect(JSON.stringify((await app.api("GET", "/api/skills?slug=renewal-watcher")).body)).toContain("List customers whose contract ends in 90 days.");
   await dialog.getByRole("button", { name: "Open Renewal Watcher" }).click();
+  await expect(page.getByText("Renewal Watcher. What should we work on?")).toBeVisible();
   const box = page.getByRole("textbox", { name: "Message" });
   await box.fill("Who renews in March SK1"); await box.press("Enter");
   await expect(async () => { expect((await app.aiCalls()).some((c: { ask?: string }) => /follow our “renewal-watcher” skill: Who renews in March SK1/.test(c.ask ?? ""))).toBe(true); }).toPass({ timeout: 60_000 });

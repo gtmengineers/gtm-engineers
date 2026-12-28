@@ -95,7 +95,7 @@ test("a reload keeps an answer's Approve card, and Continue after Stop", async (
     });
   });
   await resumable("**/api/v/chief.chat?*"); await resumable("**/api/v/chief.asks?*");
-  await app.fault("slow", 1, 20_000);
+  await app.fault("slow", 1, 20_000, "A long answer to stop");
   await send(page, "A long answer to stop");
   await page.getByRole("button", { name: "Stop", exact: true }).click({ timeout: 30_000 });
   const cont = page.getByRole("button", { name: "Continue", exact: true });

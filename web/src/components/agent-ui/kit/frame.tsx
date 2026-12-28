@@ -694,17 +694,17 @@ export function AgentFrame({
               )}
               {/* Only once the pop-over spot below exists: a dialog drawn before it went to the page body, hid the
                   whole page (#root, itself included) as "outside the dialog", then moved here with the page still unclickable.
-                  A Settings link in a chat answer did exactly that. */}
+                  A Settings link in a chat answer did exactly that. The same for every dialog below. */}
               {portal && overlay}
-              {!onSettings && settingsTab && <FrameSettings open initial={settingsTab} onClose={() => setSettingsTab(null)} />}
-              <HelpChat open={help} onClose={() => setHelp(false)} links={[...supportLinks, ...(supportLinks.some((l) => /docs/i.test(l.label)) ? [] : [{ label: t("Docs"), href: "https://docs.example.com" }])]} />
-              {teamId && <TeamChatModal onClose={() => onState({ ...state, open: state.open.filter((x) => x !== teamId), active: state.active === teamId ? undefined : state.active }, "replace")} />}
-              {addId && (
+              {portal && !onSettings && settingsTab && <FrameSettings open initial={settingsTab} onClose={() => setSettingsTab(null)} />}
+              <HelpChat open={!!portal && help} onClose={() => setHelp(false)} links={[...supportLinks, ...(supportLinks.some((l) => /docs/i.test(l.label)) ? [] : [{ label: t("Docs"), href: "https://docs.example.com" }])]} />
+              {portal && teamId && <TeamChatModal onClose={() => onState({ ...state, open: state.open.filter((x) => x !== teamId), active: state.active === teamId ? undefined : state.active }, "replace")} />}
+              {portal && addId && (
                 <AddAgentModal id={addId}
                   onNav={(next) => onState({ ...state, open: [...state.open.filter((x) => x !== addId), next], active: state.active === addId ? undefined : state.active }, "replace")}
                   onClose={() => onState({ ...state, open: state.open.filter((x) => x !== addId), active: state.active === addId ? undefined : state.active }, "replace")} />
               )}
-              {flowsId && (
+              {portal && flowsId && (
                 <FlowsModal id={flowsId} current={agent?.id}
                   onNav={(next) => onState({ ...state, open: [...state.open.filter((x) => x !== flowsId), next], active: state.active === flowsId ? undefined : state.active }, "replace")}
                   onClose={() => onState({ ...state, open: state.open.filter((x) => x !== flowsId), active: state.active === flowsId ? undefined : state.active }, "replace")} />

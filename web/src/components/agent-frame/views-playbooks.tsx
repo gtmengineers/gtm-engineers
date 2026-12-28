@@ -776,7 +776,7 @@ function Today({ t: translationValue, busy, step, dm, mail, warm }: { t: FinderT
             {translationValue.emailed > 0 && <p className="text-body-regular text-text-secondary">{t("{value1} emailed. One follow-up after 3 days; anyone quiet after 2 days goes on your DM list too.", { value1: fmt(translationValue.emailed) })}</p>}
             {translationValue.emailReady > 0 ? (
               <>
-                <p className="text-body-regular text-text-secondary">{fmt(translationValue.emailReady)} {translationValue.emailed ? t("more ") : ""}{t("list an email.")} {translationValue.sender ? t("{value1} spreads them over your inboxes at each one's daily limit.", { value1: translationValue.sender }) : t("They go from your Instantly or Smartlead inboxes, spread at each one's daily limit.")}</p>
+                <p className="text-body-regular text-text-secondary">{fmt(translationValue.emailReady)} {translationValue.emailed ? t("more ") : ""}{t("list an email.")} {translationValue.sender ? t("{value1} spreads them over your inboxes at each one's daily limit.", { value1: translationValue.sender }) : t("They go from your Instantly inboxes, spread at each one's daily limit.")}</p>
                 {read ? translationValue.emailPreview.map((x) => { const m = mail(x); return (
                   <div key={x.key} className="w-full rounded-xl bg-background-tertiary-default px-3 py-2.5 text-body-2-regular text-text-primary">
                     <span className="block text-text-tertiary">{t("To {value1} · {value2}", { value1: x.name, value2: x.email })}</span>

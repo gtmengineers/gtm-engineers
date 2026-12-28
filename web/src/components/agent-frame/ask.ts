@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ChiefAsk, RunEvent } from "@/contracts/frame";
 import type { ActionRes } from "@/contracts/shape";
 import { everyVisible } from "@/lib/poll";
-import { runAction, useView } from "@/lib/data/hooks";
+import { refreshView, runAction, useView } from "@/lib/data/hooks";
 
 import { desktop, getChoice, jobKind } from "./ai-models";
 import { chatOwner } from "./owner";
@@ -203,11 +203,14 @@ export function useLive(id: string | undefined, running: boolean): Live {
   useEffect(() => {
     if (!id || !running) return;
     if (seen.current.id !== id) seen.current = { id, seq: 0, text: "", step: undefined, steps: [], retryIn: undefined, by: undefined, lastAt: Date.now() };
-    let busy = false;
+    let busy = false, told = 0;
     const read = () => {
       if (busy) return; busy = true;
       runAction("chief.runEvents", { id, after: seen.current.seq }).then((r) => {
         const s = seen.current; if (s.id !== id) return;
+        // It ended, and this screen still shows it going: the "changed" signal didn't reach it (Stop pressed, the
+        // server done at once, the chat on "Thinking" for good). Read the answer again, once a second until it shows.
+        if ((r.state === "done" || r.state === "failed") && Date.now() - told > 1000) { told = Date.now(); refreshView("chief.asks"); }
         for (const e of (r.events ?? []) as RunEvent[]) {
           s.seq = Math.max(s.seq, e.seq); s.lastAt = Date.now();
           if (e.kind === "text" && e.data.t) { s.text += e.data.t; s.retryIn = undefined; }

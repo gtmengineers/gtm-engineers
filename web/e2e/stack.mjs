@@ -140,8 +140,9 @@ export class Stack {
     await Promise.all([this.stopProc("server", sig), this.stopProc("worker", sig), this.stopProc("bridge", sig)]);
     await this.startBridge(); await this.startServer(); this.startWorker();
   }
-  async fault(name, times, delayMs) {
-    await fetch(`${this.aiBase}/__fault`, { method: "POST", body: JSON.stringify({ fault: name, times, delayMs }) });
+  /** `only`: words of the ask it is for (else the next AI call of any kind takes it). */
+  async fault(name, times, delayMs, only) {
+    await fetch(`${this.aiBase}/__fault`, { method: "POST", body: JSON.stringify({ fault: name, times, delayMs, only }) });
   }
   async aiCalls() { return (await (await fetch(`${this.aiBase}/__calls`)).json()).calls; }
   async aiList() { return (await fetch(`${this.aiBase}/__ai/list`)).json(); }

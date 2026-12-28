@@ -48,7 +48,7 @@ async function settled(id: string, chat: string, ms = 150_000) {
 
 test("the app is killed mid-answer and restarted: the answer recovers or says Interrupted with Try again", async ({ page }) => {
   await openApp(page, app);
-  await app.fault("slow", 1, 8_000);          // the AI takes 8 s: the crash lands mid-answer
+  await app.fault("slow", 1, 8_000, "Here is the crash question");          // the AI takes 8 s: the crash lands mid-answer
   await send(page, "Here is the crash question");
   await page.waitForTimeout(2_500);
   await app.restart({ crash: true });         // kill -9 server and worker (a crash, a force quit, a power cut)
@@ -95,7 +95,7 @@ test("double-click on Send sends one question and gets one answer", async ({ pag
 
 test("the network drops mid-answer: the answer still arrives when it's back", async ({ page, context }) => {
   await openApp(page, app);
-  await app.fault("slow", 1, 6_000);
+  await app.fault("slow", 1, 6_000, "An offline question");
   await send(page, "An offline question");
   await page.waitForTimeout(1_500);
   await context.setOffline(true);
@@ -148,7 +148,7 @@ test("an asks-first tool shows one Approve card; approving runs it once", async 
 
 test("Stop keeps what was written; Continue carries on in the same session", async () => {
   test.setTimeout(240_000);
-  await app.fault("slow", 1, 15_000);        // the answer takes 15 s to stream: Stop lands in the middle
+  await app.fault("slow", 1, 15_000, "Write me a long essay");        // the answer takes 15 s to stream: Stop lands in the middle
   const chat = crypto.randomUUID();
   const id = await ask("Write me a long essay", chat);
   let partial = "";

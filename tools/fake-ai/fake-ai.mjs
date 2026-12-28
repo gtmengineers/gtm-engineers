@@ -37,11 +37,13 @@ const home = (args = []) => resolve(opt(args, "--home", process.env.FAKE_AI_HOME
 function ensure(h) { mkdirSync(join(h, "sessions"), { recursive: true }); return h; }
 function readJson(f, d) { try { return JSON.parse(readFileSync(f, "utf8")); } catch { return d; } }
 
-/** The fault for this call (and use one of its "times"). */
-export function takeFault(h) {
+/** The fault for this call (and use one of its "times"). With `only`, it waits for the ask that has those words: a
+ *  background job must not use up the one slow answer a test is about to press Stop on. */
+export function takeFault(h, ask = "") {
   const f = join(h, "control.json");
   const c = readJson(f, { fault: "none" });
   if (!c.fault || c.fault === "none") return { fault: "none" };
+  if (c.only && !String(ask).includes(c.only)) return { fault: "none" };
   if (typeof c.times === "number") {
     if (c.times <= 0) return { fault: "none" };
     writeFileSync(f, JSON.stringify({ ...c, times: c.times - 1 }));
@@ -49,9 +51,9 @@ export function takeFault(h) {
   return c;
 }
 const peekFault = (h) => { const c = readJson(join(h, "control.json"), { fault: "none" }); return c.times === 0 ? "none" : c.fault || "none"; };
-export function setFault(h, fault, times, delayMs) {
+export function setFault(h, fault, times, delayMs, only) {
   if (!FAULTS.includes(fault)) throw new Error(`unknown fault ${fault}; one of ${FAULTS.join(", ")}`);
-  writeFileSync(join(ensure(h), "control.json"), JSON.stringify({ fault, times: times ?? null, delayMs: delayMs ?? null }));
+  writeFileSync(join(ensure(h), "control.json"), JSON.stringify({ fault, times: times ?? null, delayMs: delayMs ?? null, only: only ?? null }));
 }
 function log(h, entry) { appendFileSync(join(ensure(h), "calls.jsonl"), JSON.stringify({ at: new Date().toISOString(), ...entry }) + "\n"); }
 
@@ -241,7 +243,7 @@ async function claude(argv, h) {
     const pos = argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[i + 1] : "";
     prompt = pos || stdin;
   }
-  const fault = takeFault(h);
+  const fault = takeFault(h, prompt);
   const resume = opt(argv, "--resume", opt(argv, "-r", ""));
   let session = resume || opt(argv, "--session-id", "") || randomUUID();
   const sfile = join(ensure(h), "sessions", `${session.replace(/[^\w-]/g, "")}.json`);
@@ -362,7 +364,7 @@ async function codex(argv, h) {
   // `exec … resume <thread> -`, as the app resumes a chat's session.
   const ri = argv.indexOf("resume");
   const resume = ri > 0 ? argv[ri + 1] : "";
-  const fault = takeFault(h), ask = askOf(prompt), thread = resume || randomUUID();
+  const fault = takeFault(h, prompt), ask = askOf(prompt), thread = resume || randomUUID();
   const sfile = join(ensure(h), "sessions", `codex-${thread.replace(/[^\w-]/g, "")}.json`);
   const prior = resume ? readJson(sfile, null) : { turns: [] };
   const entry = { mode: "codex", argv, ask, prompt, fault: fault.fault, problems, session: thread, resumed: !!resume, priorTurns: prior?.turns?.length ?? 0 };
@@ -434,7 +436,7 @@ function serve(args) {
     const json = (code, o) => { res.writeHead(code, { "content-type": "application/json" }); res.end(JSON.stringify(o)); };
     const url = new URL(req.url, "http://x");
     if (url.pathname === "/__fault") {
-      if (req.method === "POST") { const b = JSON.parse(body || "{}"); try { setFault(h, b.fault || "none", b.times, b.delayMs); } catch (e) { return json(400, { error: String(e.message) }); } }
+      if (req.method === "POST") { const b = JSON.parse(body || "{}"); try { setFault(h, b.fault || "none", b.times, b.delayMs, b.only); } catch (e) { return json(400, { error: String(e.message) }); } }
       return json(200, readJson(join(h, "control.json"), { fault: "none" }));
     }
     if (url.pathname === "/__calls") {
