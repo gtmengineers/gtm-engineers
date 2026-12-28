@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="./.github/readme/hero.webp" width="100%" alt="AI agents that do your marketing. The app, with the agents down the side and the pipeline they made, week by week" />
+  <img src="./.github/readme/hero.webp" width="100%" alt="AI agents that do your marketing. The app, with the agents down the side and the Chief of staff's message for today" />
 </p>
 
 A team of marketing agents for B2B companies. They do the research, make the work, and wait for your OK. Then they check
@@ -25,29 +25,29 @@ whether it paid off. It all runs in an app on your Mac.
 
 Most tools stop when the work goes out. These agents come back to see if it worked, and tell you what to do next.
 
-<img src="./.github/readme/heal.webp" alt="A pricing guide slips from number 4 to number 9 on Google, the agent rewrites it, you approve, and it climbs back to number 3. Next to it, other work the agents checked again this week" width="100%">
+<img src="./.github/readme/heal.webp" alt="The agent finds the problem, does the work, waits for your OK, checks the results, tells you more, then starts again" width="100%">
 
 ## Meet your agents
 
 ### Search: get found on Google and named by ChatGPT
 
-<img src="./.github/readme/search.webp" alt="Search: clicks from Google, keywords on page one, and how often ChatGPT names you next to your rivals" width="100%">
+<img src="./.github/readme/search.webp" alt="Search researches a keyword and who ChatGPT names, writes the article for you to approve, then checks its place on Google, from 14 to 4" width="100%">
 
 ### Outbound: a real reason to write to every person
 
-<img src="./.github/readme/outbound.webp" alt="Outbound: 36 people ready for your OK, each with a reason to write now, and which reasons get replies" width="100%">
+<img src="./.github/readme/outbound.webp" alt="Outbound finds a reason to write now, writes the email for you to approve, then checks which reasons get replies and says what to stop" width="100%">
 
 ### ABM: know which account to call, and why
 
-<img src="./.github/readme/abm.webp" alt="ABM: the accounts warming up this week, their scores, and why to call one of them today" width="100%">
+<img src="./.github/readme/abm.webp" alt="ABM watches one account warm up, makes a page just for it, then tells sales who to call and what to say" width="100%">
 
 ### LinkedIn: post what your buyers care about
 
-<img src="./.github/readme/linkedin.webp" alt="LinkedIn: reactions by post, the best post, and how many people who reacted fit your ICP" width="100%">
+<img src="./.github/readme/linkedin.webp" alt="LinkedIn researches what your buyers react to, writes the post and its picture, then checks who reacted and could buy from you" width="100%">
 
 ### Creatives and Ads: find the gap, fill it, fund what works
 
-<img src="./.github/readme/creatives.webp" alt="Creatives and Ads: four ads with the cost per lead of each, and which to pause or give more budget" width="100%">
+<img src="./.github/readme/creatives.webp" alt="Creatives and Ads reads what rivals' ads say, makes new ads for you to approve, then checks what each lead costs and what to pause" width="100%">
 
 **Also on the team:** Newsletter, PR & Media, and a Chief of staff who runs one plan across all of them.
 
