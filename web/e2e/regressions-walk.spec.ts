@@ -8,7 +8,7 @@ import { mkdtempSync, mkdirSync, renameSync, utimesSync, writeFileSync } from "n
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { FAKE_AI, Stack, serverBin } from "./stack.mjs";
-import { expect, openApp, pageProblems, routes, send, skipFirstRun, stubSiteRead, watch, type App } from "./helpers";
+import { editReply, expect, openApp, pageProblems, routes, send, skipFirstRun, stubSiteRead, watch, type App } from "./helpers";
 
 const HERE = dirname(new URL(import.meta.url).pathname);
 const ROOT = resolve(HERE, "../..");
@@ -319,7 +319,7 @@ test("Brief out of the chat: no For today or brief in a chat, no opening mid-con
     source: "s", action: { label: "BRIEF-CARD go", open: { agent: "chief" }, done: "ok" }, paid: null, urgent: false, evidence: [], created_at: new Date().toISOString() };
   await page.route("**/api/v/chief.suggestions*", (r) => r.fulfill({ json: { version: 1, summary: { items: [card], open_count: 1, checked_at: new Date().toISOString(), brief: { id: "b1", day: "2026-12-25", made_at: new Date().toISOString(), title: "BRIEF-TEXT your morning brief", happened: ["BRIEF-TEXT happened"], needs: [], open: 1, today: [] }, brief_at: new Date().toISOString() }, rows: [card], nextCursor: null, updatedAt: new Date().toISOString() } }));
   await page.route("**/api/v/chief.brief*", (r) => r.fulfill({ json: { version: 1, summary: { text: "Morning, Sam. BRIEF-TEXT nothing needs you today." }, rows: [], nextCursor: null, updatedAt: new Date().toISOString() } }));
-  await page.route("**/api/v/frame.work*", async (r) => { const res = await r.fetch(); const b = await res.json().catch(() => null); if (b?.summary && typeof b.summary === "object") b.summary.done = Math.max(1, Number(b.summary.done) || 0); await r.fulfill({ response: res, json: b }); });
+  await page.route("**/api/v/frame.work*", (r) => editReply(r, (b) => { if (b?.summary && typeof b.summary === "object") b.summary.done = Math.max(1, Number(b.summary.done) || 0); }));
   // 7 PM in the browser.
   await page.clock.setFixedTime(new Date(2026, 11, 25, 19, 0, 0));
   await openApp(page, app);
@@ -781,9 +781,9 @@ test("C8-3 Search: a chat opened on a fresh browser keeps its Approve, Continue 
   const errors = watch(page);
   // The walk's AI is the HTTP fake, which leaves no session to carry on; a Claude Code run does (as walk.spec).
   const resumable = async (p: Page) => { for (const path of ["**/api/v/chief.chat?*", "**/api/v/chief.asks?*"]) await p.route(path, async (r) => {
-    const res = await r.fetch(); const body = await res.json();
-    for (const row of body.rows ?? []) if (row.stopped) row.canContinue = true;
-    await r.fulfill({ response: res, json: body });
+    await editReply(r, (body) => {
+      for (const row of body.rows ?? []) if (row.stopped) row.canContinue = true;
+    });
   }); };
   await resumable(page);
   await openApp(page, app);
@@ -839,9 +839,9 @@ test("C8-3 every agent's reopened chat reaches its earlier pages", async ({ page
   const paged = async (p: Page, tag: string) => p.route("**/api/v/chief.chat?*", async (r) => {
     const u = new URL(r.request().url());
     if (u.searchParams.get("before") === "1") { await r.fulfill({ json: { version: 1, summary: { chatId: u.searchParams.get("chatId"), more: false }, rows: [{ seq: 0, role: "user", text: `Earliest message C8P ${tag}`, at: new Date(0).toISOString() }], nextCursor: null, updatedAt: new Date().toISOString() } }); return; }
-    const res = await r.fetch(); const body = await res.json();
-    if ((body.rows ?? []).length) { body.nextCursor = 1; body.summary = { ...body.summary, more: true }; }
-    await r.fulfill({ response: res, json: body });
+    await editReply(r, (body) => {
+      if ((body.rows ?? []).length) { body.nextCursor = 1; body.summary = { ...body.summary, more: true }; }
+    });
   });
   await openApp(page, app);
   for (const path of ["/agent/abm", "/agent/outbound", "/agent/linkedin"]) {
@@ -1119,9 +1119,9 @@ test("AC3 Continue on a reopened stopped answer shows its continuation once", as
   const errors = watch(page);
   // The walk's answer leaves no CLI session; the server is told it has one, so Continue shows (as walk.spec).
   for (const path of ["**/api/v/chief.chat?*", "**/api/v/chief.asks?*"]) await page.route(path, async (r) => {
-    const res = await r.fetch(); const body = await res.json();
-    for (const row of body.rows ?? []) if (row.stopped) row.canContinue = true;
-    await r.fulfill({ response: res, json: body });
+    await editReply(r, (body) => {
+      for (const row of body.rows ?? []) if (row.stopped) row.canContinue = true;
+    });
   });
   await openApp(page, app);
   for (const path of ["/agent/abm", "/agent/linkedin", "/agent/search"]) {

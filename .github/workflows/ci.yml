@@ -53,9 +53,14 @@ jobs:
       - name: Known vulnerabilities in the web packages (high and up fail)
         run: cd web && npm audit --omit=dev --audit-level=high
   # The app the way a customer uses it, on every change (deterministic: the fake AI, never a model or a key).
+  # In four parts side by side: each spec file starts its own app, so no part needs another.
   walks:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [webkit-regressions, webkit-walk, chromium, faults-memory]
     steps:
       - name: Room on the disk (SDKs the image brings that nothing here uses)
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL && df -h /
@@ -89,18 +94,25 @@ jobs:
       - name: Browsers (WebKit, Chromium)
         run: cd web && npx playwright install --with-deps webkit chromium
       - name: Screen walks (first run, chat, reload, restart, every route) on WebKit and Chromium
-        run: cd web && npm run check:walk
+        if: ${{ !cancelled() && matrix.part != 'faults-memory' }}
+        run: |
+          cd web
+          case "${{ matrix.part }}" in
+            webkit-regressions) npm run check:walk:regressions -- --project=webkit ;;
+            webkit-walk) npm run check:walk:first -- --project=webkit ;;
+            chromium) npm run check:walk -- --project=chromium ;;
+          esac
       - name: Fault walks (killed mid-answer, double Send, network off)
-        if: ${{ !cancelled() }}  # even when a walk above failed: every failure in one run
+        if: ${{ !cancelled() && matrix.part == 'faults-memory' }}
         run: cd web && npm run check:faults
       - name: Long-chat memory test (5,000 messages, deterministic) and its speed budget
-        if: ${{ !cancelled() }}  # even when a walk above failed: every failure in one run
+        if: ${{ !cancelled() && matrix.part == 'faults-memory' }}
         run: node tools/memory-test/run.mjs
       - name: What the walks saw (on failure)
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: walk-results
+          name: walk-results-${{ matrix.part }}
           path: |
             web/e2e-results/
             tools/memory-test/results.json

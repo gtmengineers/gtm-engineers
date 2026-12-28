@@ -1,6 +1,6 @@
 // Shared steps for the screen walks: the Mac app's window.gtmDesktop (answered by the fake CLI), signing in with the
 // launch's pairing code, a browser-error gate, the app's route list, and known failures.
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Page, test, type Route } from "@playwright/test";
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 // @ts-expect-error plain JS module
@@ -130,4 +130,15 @@ export async function send(page: Page, text: string, how: "enter" | "double-clic
   await box.fill(text);
   if (how === "enter") await box.press("Enter");
   else await page.getByRole("button", { name: "Send message" }).dblclick();
+}
+
+/** Changes a JSON answer on its way to the page. A page that moved on before the answer came no longer waits for it:
+ *  Playwright then says the route is already handled, which is not a failure of what's tested. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export async function editReply(r: Route, edit: (body: any) => void) {
+  try {
+    const res = await r.fetch(); const body = await res.json();
+    edit(body);
+    await r.fulfill({ response: res, json: body });
+  } catch (e) { if (!/already handled|has been closed|Request context disposed|Test ended/i.test(String(e))) throw e; }
 }

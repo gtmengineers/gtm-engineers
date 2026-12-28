@@ -3,7 +3,7 @@
 // answer → reload: chat still there → restart the server: chat still there → every route opens with no browser error.
 import { test } from "@playwright/test";
 import { Stack } from "./stack.mjs";
-import { expect, known, openApp, pageProblems, routes, send, stubSiteRead, watch, type App } from "./helpers";
+import { editReply, expect, known, openApp, pageProblems, routes, send, stubSiteRead, watch, type App } from "./helpers";
 
 // words every agent chat used to answer itself (a canned card, a screen opening,
 // "Here's pages.") or lose ("make it shorter" opened Creatives). Each must reach that agent's AI and stay in its chat.
@@ -90,9 +90,9 @@ test("a reload keeps an answer's Approve card, and Continue after Stop", async (
   // The walk's AI is the HTTP fake, which leaves no Claude Code session to carry on; a Claude Code run does. The
   // server says the answer was stopped; here it is given the session a CLI run would leave, so Continue can show.
   const resumable = async (path: string) => page.route(path, async (r) => {
-    const res = await r.fetch(); const body = await res.json();
-    for (const row of body.rows ?? []) if (row.stopped) row.canContinue = true;
-    await r.fulfill({ response: res, json: body });
+    await editReply(r, (body) => {
+      for (const row of body.rows ?? []) if (row.stopped) row.canContinue = true;
+    });
   });
   await resumable("**/api/v/chief.chat?*"); await resumable("**/api/v/chief.asks?*");
   await app.fault("slow", 1, 20_000);
