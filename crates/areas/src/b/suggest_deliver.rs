@@ -228,7 +228,7 @@ pub async fn live_writer(db: &PgPool, co: &str, writer: &str) -> Option<Writer> 
                     system: Some(&system),
                     prompt: &prompt,
                     max_tokens: Some(2000),
-                    effort: Some("low"),
+                    effort: Some("medium"),
                     ..Default::default()
                 },
             )

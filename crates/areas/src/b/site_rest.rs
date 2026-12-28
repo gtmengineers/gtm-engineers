@@ -150,6 +150,8 @@ pub async fn run(db: &PgPool, company: &str, fetch: &FetchFn) -> R<String> {
                     super::site_pages::save_one(db, company, &site, &page).await;
                     done += 1;
                 }
+                // A dead link: no such page, so nothing failed.
+                None if f.as_ref().is_some_and(|f| f.html.is_empty()) => {}
                 None => failed.push(json!(path)),
             }
         }

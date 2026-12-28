@@ -52,7 +52,11 @@ pub async fn get_bytes(
         let mut at = raw.to_owned();
         for _ in 0..=5 {
             let (u, host, pin) = vet(&at).await?;
+            // Compressed, as a browser asks: a 4 MB sitemap came in 35 s plain and 1 s compressed, and slow pages timed out.
+            // The size limit below counts the bytes after they are opened up.
             let c = gtm_providers::http_builder()
+                .gzip(true)
+                .brotli(true)
                 .redirect(reqwest::redirect::Policy::none())
                 .resolve(&host, pin)
                 .build()

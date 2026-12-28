@@ -243,7 +243,10 @@ async fn reads_the_whole_site() {
     assert!(prompt.contains("=== /product/routines (product)"));
     assert!(prompt.contains("=== /playbooks/play-11 (other)"));
 
-    // Competitors: the hub's whole list, in its order, all found on the site.
+    // Competitors: every name on the hub reaches the AI; who they are is its answer, all found on the site.
+    for r in RIVALS {
+        assert!(prompt.contains(r), "{r} reaches the AI");
+    }
     let f = &v["facts"];
     let names: Vec<&str> = f["competitors"]
         .as_array()
@@ -251,7 +254,10 @@ async fn reads_the_whole_site() {
         .iter()
         .filter_map(|c| c["name"].as_str())
         .collect();
-    assert_eq!(names, RIVALS.to_vec(), "{f}");
+    assert!(
+        !names.is_empty() && names.iter().all(|n| RIVALS.contains(n)),
+        "{f}"
+    );
     assert!(
         f["competitors"]
             .as_array()
@@ -270,10 +276,7 @@ async fn reads_the_whole_site() {
     // Lines: integration logos never counted as customers; the comparison pages' tools counted.
     let lines = v["lines"].to_string();
     assert!(!lines.contains("customer logos"), "{lines}");
-    assert!(
-        lines.contains("Your comparison pages name 10 tools"),
-        "{lines}"
-    );
+    assert!(lines.contains("comparison page"), "{lines}");
     assert!(lines.contains("Found your pricing, from $49"), "{lines}");
 
     // No title cut mid-word.

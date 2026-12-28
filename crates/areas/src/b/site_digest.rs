@@ -475,12 +475,20 @@ pub fn named_rivals(pages: &[Page], domain: &str) -> Vec<String> {
             out.push(n);
         }
     };
-    // List items only on a hub or a page about one competitor: a page weighing two ways of working
-    // ("/diy-vs-done-for-you") lists its own features, never competitors.
-    for p in pages.iter().filter(|p| {
-        p.kind == "compare" && (compare_hub(&p.path) || rival_slug(&p.path, &root).is_some())
-    }) {
+    // List items only on a hub that names tools without linking to a page for each. A page about one competitor lists
+    // features and headings ("In Clay", "Sequences"), and one weighing two ways of working lists its own.
+    for p in pages
+        .iter()
+        .filter(|p| p.kind == "compare" && compare_hub(&p.path))
+    {
         let body = body_only(&p.html);
+        let links = A.captures_iter(&body).any(|c| {
+            let path = c[1].split(['?', '#']).next().unwrap_or("");
+            rival_slug(path.trim_end_matches('/'), &root).is_some()
+        });
+        if links {
+            continue;
+        }
         for c in LI.captures_iter(&body) {
             if let Some(n) = first_name(&c[1])
                 && !common.contains(&squash(&n))
@@ -651,7 +659,7 @@ pub fn customer_logos(pages: &[Page], domain: &str) -> usize {
 /// Short lines from the pages themselves. Each says only what the pages show: customer logos from a customers
 /// section, pricing from the pricing page, case studies, comparisons (with how many tools they name), integrations,
 /// the posts read.
-pub fn findings(pages: &[Page], domain: &str, rivals: &[String]) -> Vec<String> {
+pub fn findings(pages: &[Page], domain: &str) -> Vec<String> {
     static PRICE: LazyLock<Regex> = LazyLock::new(|| {
         re(
             r"(?i)([$€£])\s?(\d[\d,]*(?:\.\d+)?)\s*(?:/|per|an?|each)?\s*(mo\b|month|monthly|yr\b|year|annually|user|seat|member)",
@@ -694,9 +702,7 @@ pub fn findings(pages: &[Page], domain: &str, rivals: &[String]) -> Vec<String> 
         out.push(format!("Found {} customer stories", stories.len()));
     }
     let compare = pages.iter().filter(|p| p.kind == "compare").count();
-    if rivals.len() >= 2 {
-        out.push(format!("Your comparison pages name {} tools", rivals.len()));
-    } else if compare > 0 {
+    if compare > 0 {
         out.push(if compare == 1 {
             "Found a comparison page".into()
         } else {
@@ -776,7 +782,7 @@ pub fn digest(pages: &[Page], found: usize, rivals: &[String]) -> String {
     );
     if !rivals.is_empty() {
         out.push_str(&format!(
-            "Tools the site's comparison pages name ({}): {}.\n",
+            "Names found on the comparison pages ({}; some are headings or topics, not companies): {}.\n",
             rivals.len(),
             rivals.join(", ")
         ));
@@ -929,6 +935,26 @@ mod tests {
         );
     }
 
+    /// A page about one competitor: its lists are features and headings, never more competitors.
+    #[test]
+    fn a_page_about_one_competitor_names_only_that_one() {
+        let page = |path: &str, html: &str| Page {
+            path: path.into(),
+            kind: kind_of(path),
+            title: String::new(),
+            html: html.into(),
+            text: String::new(),
+        };
+        let pages = vec![
+            page("/", r#"<a href="/alternatives/clay">Clay</a>"#),
+            page(
+                "/alternatives/clay",
+                "<main><ul><li>In Clay</li><li>Sequences</li><li>Meetings</li></ul><a href='/alternatives/apollo'>Apollo</a></main>",
+            ),
+        ];
+        assert_eq!(named_rivals(&pages, "acme.com"), vec!["Clay", "Apollo"]);
+    }
+
     #[test]
     fn customer_logos_only_from_a_customers_section() {
         let img = |n: &str| format!(r#"<img src="/l/{n}.png" alt="{n} logo">"#);
@@ -954,7 +980,7 @@ mod tests {
         };
         // Northwind, Globex, Initech, Umbrella: Salesforce is a tool, Hooli is under Pricing, the first strip is tools.
         assert_eq!(customer_logos(std::slice::from_ref(&p), "acme.com"), 4);
-        let f = findings(&[p], "acme.com", &[]);
+        let f = findings(&[p], "acme.com");
         assert_eq!(f, vec!["Found 4 customer logos".to_owned()]);
         let none = Page {
             path: "/".into(),

@@ -23,12 +23,19 @@ static ROOTS: std::sync::LazyLock<Vec<reqwest::Certificate>> = std::sync::LazyLo
 /// `reqwest::Client::builder()`.
 pub fn http_builder() -> reqwest::ClientBuilder {
     if ROOTS.is_empty() {
-        return reqwest::Client::builder();
+        return plain();
     }
-    ROOTS.iter().fold(
-        reqwest::Client::builder().tls_built_in_root_certs(false),
-        |b, c| b.add_root_certificate(c.clone()),
-    )
+    ROOTS
+        .iter()
+        .fold(plain().tls_built_in_root_certs(false), |b, c| {
+            b.add_root_certificate(c.clone())
+        })
+}
+
+/// Answers as they are sent. Only reading websites asks for compressed pages (`safe_fetch::get_bytes` in areas): anything
+/// that passes an answer on needs its headers and bytes to match.
+fn plain() -> reqwest::ClientBuilder {
+    reqwest::Client::builder().gzip(false).brotli(false)
 }
 
 /// A shared plain HTTP client (instead of `reqwest::Client::new()`). It keeps no idle connections, like the

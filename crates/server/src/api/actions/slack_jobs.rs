@@ -286,7 +286,7 @@ async fn reply(ctx: &JobCtx<'_>) -> Result<Done, E> {
                 gtm_areas::b::coworker::chat_cards(db, co, &agent, reader).await
             )),
             prompt: &ask,
-            effort: Some("low"),
+            effort: Some("medium"),
             max_tokens: Some(600),
             fixture: Some(("chat_answer", vec![("agent", name.to_owned())])),
             ..Default::default()

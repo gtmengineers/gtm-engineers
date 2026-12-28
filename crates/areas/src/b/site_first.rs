@@ -84,7 +84,7 @@ fn gunzip(b: &[u8]) -> Option<String> {
 
 // ---- live fetch and AI -----------------------------------------------------------------------------------------------
 
-/// Pages through the safe fetch (public addresses only, every redirect checked) as a normal browser, 8 s and 1.5 MB
+/// Pages through the safe fetch (public addresses only, every redirect checked) as a normal browser, 15 s and 1.5 MB
 /// each.
 pub fn live_fetch() -> FetchFn {
     Arc::new(|url: String| {
@@ -100,7 +100,7 @@ pub fn live_fetch() -> FetchFn {
                 ),
                 ("accept-language", "en-US,en;q=0.9"),
             ];
-            let wait = Duration::from_secs(if gz || xml { 20 } else { 8 });
+            let wait = Duration::from_secs(if gz || xml { 20 } else { 15 });
             let most = if gz || xml { SITEMAP_BYTES } else { 1_500_000 };
             use crate::site::safe_fetch;
             let (p, html) = if gz {
@@ -114,6 +114,13 @@ pub fn live_fetch() -> FetchFn {
                 let text = std::mem::take(&mut p.body);
                 (p, text)
             };
+            // The site says there is no such page (a dead link on it): empty, so it isn't counted as one that failed.
+            if matches!(p.status, 404 | 410) {
+                return Some(Fetched {
+                    url,
+                    html: String::new(),
+                });
+            }
             if !(200..300).contains(&p.status) {
                 return None;
             }
@@ -144,7 +151,7 @@ pub async fn ai_ready(db: &PgPool, company: &str, user: Option<&str>) -> bool {
             .configured()
 }
 
-/// The live fetch and, when one is ready, the company's AI (its quick tier: this is reading, not writing).
+/// The live fetch and, when one is ready, the company's AI (its best model: every agent works from what this read says).
 pub async fn live_deps(db: &PgPool, company: &str, user: Option<&str>) -> Deps {
     let ai: Option<AiFn> = if ai_ready(db, company, user).await {
         let (db, co, u) = (db.clone(), company.to_owned(), user.map(str::to_owned));
@@ -159,7 +166,7 @@ pub async fn live_deps(db: &PgPool, company: &str, user: Option<&str>) -> Deps {
                         system: Some(&system),
                         prompt: &prompt,
                         max_tokens: Some(4000),
-                        effort: Some("low"),
+                        effort: Some("medium"),
                         ..Default::default()
                     },
                 )
@@ -280,7 +287,7 @@ impl Ready {
                 .map(|p| (p.path.clone(), p.kind.to_owned(), p.title.clone()))
                 .collect(),
             rivals: g.rivals.clone(),
-            findings: digest::findings(&g.pages, &g.dom, &g.rivals),
+            findings: digest::findings(&g.pages, &g.dom),
             dom: g.dom.clone(),
             name: g.name.clone(),
             logo: g.logo.clone(),
@@ -753,7 +760,10 @@ async fn fetch_all(
     let started = Instant::now();
     say(job, format!("Opening {domain}"));
     let cant = || format!("Couldn't open {domain} from here · check the address and try again");
-    let home = (deps.fetch)(format!("{origin}/")).await.ok_or_else(cant)?;
+    let home = (deps.fetch)(format!("{origin}/"))
+        .await
+        .filter(|f| !f.html.is_empty())
+        .ok_or_else(cant)?;
     // A redirect to another address (www., a new name) reads that site.
     let at = if home.url.is_empty() {
         format!("{origin}/")
@@ -798,7 +808,7 @@ async fn fetch_all(
             .collect();
         let mut css = vec![];
         for h in sheets {
-            if let Some(f) = (deps.fetch)(h).await {
+            if let Some(f) = (deps.fetch)(h).await.filter(|f| !f.html.is_empty()) {
                 css.push(f.html);
             }
         }
@@ -882,7 +892,14 @@ async fn fetch_all(
             let f = deps.fetch.clone();
             let url = format!("{base}{path}");
             loading.insert(path.clone(), kind);
-            running.push(async move { (path, kind, f(url).await) });
+            running.push(async move {
+                // A page that didn't come is asked for once more: busy sites miss one now and then.
+                let got = match f(url.clone()).await {
+                    Some(x) => Some(x),
+                    None => f(url).await,
+                };
+                (path, kind, got)
+            });
         }
         if running.is_empty() {
             break;
@@ -900,7 +917,8 @@ async fn fetch_all(
             break;
         };
         loading.remove(&path);
-        let guess = guessed.contains(&path);
+        // A dead link counts like a guessed path: there was never a page to read.
+        let guess = guessed.contains(&path) || got.as_ref().is_some_and(|f| f.html.is_empty());
         let Some(f) = got.filter(|f| looks_like_html(&f.html)) else {
             // A path we only guessed at isn't a page that failed.
             if !guess {
@@ -1032,7 +1050,7 @@ async fn fetch_all(
     }
     digest::strip_repeated(&mut pages);
     let rivals = digest::named_rivals(&pages, &dom);
-    let facts = digest::findings(&pages, &dom, &rivals);
+    let facts = digest::findings(&pages, &dom);
     for l in &facts {
         say(job, l.clone());
     }
@@ -1589,7 +1607,7 @@ Answer with this JSON shape:
  "market": "the main country or region they sell in",
  "sources": {{"sell": "/path", "buyers": "/path", "proof": "/path", "competitors": "/path", "tone": "/path", "topics": "/path", "market": "/path"}}}}
 
-Rules: 1 to 3 buyers, from the solutions, industries and product pages as a whole. Competitors: every tool the comparison and alternatives pages name ("guess": false), in no special order; no single comparison page makes one the main competitor. Others you know of have "guess": true. Proof only as the site states it: customer names, numbers and results about this company; never call a logo or a tool a customer unless the site says so, and never add notes about what the site lacks or about other companies' prices. Competitors are company or product names only, never a heading or a feature. Leave a field empty rather than make it up. "sources" names the page each answer came from.
+Rules: 1 to 3 buyers, from the solutions, industries and product pages as a whole. Competitors: every company or product the comparison and alternatives pages compare this one with ("guess": false), the closest first; no single comparison page makes one the main competitor. Others you know of have "guess": true. Proof only as the site states it: customer names, numbers and results about this company; never call a logo or a tool a customer unless the site says so. Made-up example companies on the site are not proof. Leave out what the site lacks and other companies' prices: only strong facts the company would put on a slide, at most 8. Competitors are company or product names only, never a heading or a feature. Leave a field empty rather than make it up. "sources" names the page each answer came from.
 
 Pages:
 {body}"#
@@ -1598,7 +1616,7 @@ Pages:
 }
 
 /// The AI's answer, checked: the shape cleaned, a competitor only counts as found on the site when a comparison page
-/// names it, every tool the comparison pages name is in the list (in the site's order), sources only name pages that
+/// names it, those the site names come first, sources only name pages that
 /// were read.
 fn parse_answer(
     text: &str,
@@ -1647,25 +1665,17 @@ fn parse_answer(
             c["guess"] = json!(true);
         }
     }
-    // The site's own list first, in its order (the AI's entry when it has one, for the address), then the rest.
-    let mut out: Vec<Value> = vec![];
-    for r in rivals {
-        let k = squash(r);
-        match cs
+    // Who the competitors are is the AI's to say, from the pages: names picked out of links and lists by their shape
+    // ("Paid Analytics", "In Clay") are only a hint to it. They stand in alone when it named none.
+    if cs.is_empty() {
+        cs = rivals
             .iter()
-            .position(|c| squash(c["name"].as_str().unwrap_or("")) == k)
-        {
-            Some(i) => {
-                let mut c = cs.remove(i);
-                c["guess"] = json!(false);
-                out.push(c);
-            }
-            None => out.push(json!({ "name": r, "guess": false })),
-        }
+            .map(|r| json!({ "name": r, "guess": false }))
+            .collect();
     }
-    out.extend(cs);
-    out.truncate(digest::MAX_RIVALS);
-    f["competitors"] = Value::Array(out);
+    cs.sort_by_key(|c| c["guess"] == json!(true));
+    cs.truncate(digest::MAX_RIVALS);
+    f["competitors"] = Value::Array(cs);
     if let Some(s) = f["sources"].as_object_mut() {
         s.retain(|_, v| v.as_str().is_some_and(|p| read.contains(p)));
     }

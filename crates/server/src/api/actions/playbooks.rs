@@ -105,7 +105,7 @@ async fn ai_plays(cx: &Cx<'_>, goal: &Value) -> Value {
         Ask {
             system: Some(&system),
             prompt: &ask,
-            effort: Some("low"),
+            effort: Some("medium"),
             max_tokens: Some(900),
             fixture: Some(("goal_plays", vec![])),
             ..Default::default()

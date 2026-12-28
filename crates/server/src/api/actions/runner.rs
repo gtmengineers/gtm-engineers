@@ -617,7 +617,7 @@ async fn brief(ctx: &JobCtx<'_>) -> Result<Done, E> {
             .ask(Ask {
                 system: Some("You are a marketing team's chief of staff. Write a two-sentence morning briefing: what needs the reader first, then what moved. Plain words."),
                 prompt: &prompt,
-                effort: Some("low"),
+                effort: Some("medium"),
                 max_tokens: Some(400),
                 fixture: Some((
                     "brief_day",
@@ -811,7 +811,7 @@ async fn chat_answer(ctx: &JobCtx<'_>) -> Result<Done, E> {
                         ctx.ask(Ask {
                             system: Some(&system),
                             prompt: &prompt,
-                            effort: Some("low"),
+                            effort: Some("medium"),
                             max_tokens: Some(900),
                             fixture: Some(("chat_answer", vec![("agent", name_ref.clone())])),
                             ..Default::default()
@@ -1606,7 +1606,7 @@ async fn weekly(ctx: &JobCtx<'_>) -> Result<Done, E> {
             .ask(Ask {
                 system: Some("You are a B2B marketing team's chief of staff. Write the Monday review in three or four plain sentences: what moved last week, what didn't, and the first thing to do this week. Use only the facts given; no numbers that aren't there."),
                 prompt: &prompt,
-                effort: Some("low"),
+                effort: Some("medium"),
                 max_tokens: Some(500),
                 fixture: Some((
                     "weekly_review",
@@ -2155,7 +2155,7 @@ pub async fn team_review(ctx: &JobCtx<'_>) -> Result<Review, E> {
             .ask(Ask {
                 system: Some("You are the team lead of a B2B marketing and sales team. Read what changed on the target accounts and the moves our rules propose. For each move say in one short line why it matters now, using only the facts given. Drop a move only if the facts say it would be wasted. Answer JSON: {\"moves\":[{\"id\":\"…\",\"keep\":true,\"why\":\"…\"}]}"),
                 prompt: &prompt,
-                effort: Some("low"),
+                effort: Some("medium"),
                 max_tokens: Some(1500),
                 fixture: Some(("team_review", vec![])),
                 ..Default::default()

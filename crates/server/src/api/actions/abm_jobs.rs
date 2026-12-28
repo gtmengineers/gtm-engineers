@@ -153,7 +153,7 @@ async fn ad_copy(ctx: &JobCtx<'_>, who: &str, facts: &str) -> Result<(String, St
         Ask {
             system: Some(&system),
             prompt: &prompt,
-            effort: Some("low"),
+            effort: Some("medium"),
             max_tokens: Some(300),
             fixture: Some(("air_cover_ad", vec![("who", who.to_owned())])),
             ..Default::default()
@@ -482,7 +482,7 @@ async fn draft_rep_email(ctx: &JobCtx<'_>) -> Result<Done, E> {
         Ask {
             system: Some(&system),
             prompt: &prompt,
-            effort: Some("low"),
+            effort: Some("medium"),
             max_tokens: Some(400),
             fixture: Some((
                 "rep_email",

@@ -84,13 +84,15 @@ export function ReadProgressCard({ domain, p, live }: { domain: string; p: SiteR
       {reading && planned > 0 && <div className="h-1 w-full overflow-hidden rounded-full bg-background-tertiary-default" role="progressbar" aria-valuemin={0} aria-valuemax={planned} aria-valuenow={p.read} aria-label={head}>
         <div className="h-full rounded-full bg-accent-500 transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${pct}%` }} />
       </div>}
-      {groups.length > 0 && <div className="flex flex-wrap gap-1.5">
+      {groups.length > 0 && <div className="flex flex-wrap items-center gap-1.5">
         {groups.map((g) => (
           <button key={g.k} type="button" aria-expanded={open === g.k} onClick={() => setOpen(open === g.k ? null : g.k)}
             className={cx("inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-[12px] leading-4 ring-1 ring-border-button-default hover:bg-background-secondary-hover", open === g.k ? "bg-background-tertiary-default text-text-primary" : "text-text-secondary")}>
             {tx(g.label)}<span className="text-text-tertiary">{g.pages.length}</span>
           </button>
         ))}
+        {/* Read after the card's own pages, in the background: counted, so the groups add up to the total. */}
+        {!reading && p.read > p.pages.length && <span className="inline-flex h-7 items-center gap-1.5 px-1 text-[12px] leading-4 text-text-secondary">{t("Read in the background")}<span className="text-text-tertiary">{p.read - p.pages.length}</span></span>}
       </div>}
       {shown && <ul className="flex max-h-48 flex-col gap-0.5 overflow-y-auto ps-1">
         {shown.pages.map((x) => <li key={x.path} className="truncate text-[12px] leading-5 text-text-secondary" title={x.path}>{x.title || x.path}<span className="text-text-tertiary"> · {x.path}</span></li>)}

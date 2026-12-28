@@ -518,7 +518,8 @@ test.describe("after first run", () => {
     const text = await page.locator("main").innerText();
     expect(text).not.toMatch(/A few quick questions|Start something|where I'd start|connect these first|data comes from/i);
     expect(await log.getByRole("button", { name: /^(Start|Run)\b/ }).count(), "first-job cards").toBe(0);
-    expect((text.match(/More demos/g) ?? []).length, "their goal is said once").toBe(1);
+    // The fake AI quotes the ask in its answer: that isn't the goal said again.
+    expect((text.replace(/I heard "[^"]*"/g, "").match(/More demos/g) ?? []).length, "their goal is said once").toBe(1);
     const goals = (await fresh.aiCalls()).filter((c: { ask: string }) => /^More demos/.test(c.ask));
     expect(goals.length, "one run for one goal").toBe(1);
     await page.reload();
