@@ -1,0 +1,5 @@
+# Runs alone: every test program sweeps databases left by dead runs as it starts, and this test makes such a leftover to
+# sweep itself.
+[[profile.default.overrides]]
+filter = "test(=leftover_from_a_dead_run_is_swept)"
+threads-required = "num-test-threads"
