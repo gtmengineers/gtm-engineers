@@ -30,7 +30,8 @@ function LiveAi({ tab }: { tab: string }) {
   const load = useCallback(async () => {
     try {
       const r = await fetch("/api/search/ai-visibility", { cache: "no-store" }); const j = await r.json().catch(() => ({}));
-      if (r.ok) { setD(j); setErr(null); } else setErr(j.error ?? "Couldn't load AI answers. Try again.");
+      // An answer cut off halfway (the page moved on) isn't data: what's shown stays.
+      if (r.ok) { if (j.rows && j.progress) { setD(j); setErr(null); } else setErr("Couldn't load AI answers. Try again."); } else setErr(j.error ?? "Couldn't load AI answers. Try again.");
     } catch { setErr("You're offline."); }
   }, []);
   useEffect(() => { load(); }, [load]);

@@ -35,6 +35,20 @@ export function takeAsk(agent: string): string | null {
   if (!pendingAsk || pendingAsk.agent !== agent) return null;
   const t = pendingAsk.text; pendingAsk = null; return t;
 }
+/** A message handed to this agent's chat (a card, the menu bar panel, ?ask= on a fresh load), sent to its AI once: when
+ *  the chat is `ready` (its own chat open for this person), so opening it can't clear what was just sent. */
+export function useHandedAsk(agent: string, ready: boolean, say: (text: string) => void) {
+  const sayRef = useRef(say); sayRef.current = say;
+  useEffect(() => {
+    if (!ready) return;
+    const id = setTimeout(() => { // ui-timer: after the chat's own first effects
+      const u = new URL(window.location.href); const inUrl = u.searchParams.get("ask")?.trim();
+      if (inUrl) { u.searchParams.delete("ask"); window.history.replaceState(window.history.state, "", u.pathname + u.search + u.hash); }
+      const text = takeAsk(agent) ?? inUrl; if (text) sayRef.current(text);
+    }, 0);
+    return () => clearTimeout(id);
+  }, [agent, ready]);
+}
 /** Go to an agent (a panel, a message for its chat) inside this window. */
 export function goInApp(push: (href: string) => void, o: SuggestionOpen & { ask?: string; attach?: boolean }) {
   if (o.ask) pendingAsk = { agent: o.agent, text: o.ask };

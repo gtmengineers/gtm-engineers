@@ -1,5 +1,6 @@
 "use client";
 import { t, msg, tx, tn } from "@/lib/i18n";
+import { useHandedAsk } from "@/components/agent-frame/suggestions-panel";
 import { useAgentInbox, useArrivalSlots } from "@/components/agent-frame/inbox";
 
 // The Search agent's chat. It greets with what changed and what needs you, then answers plain questions with
@@ -170,6 +171,8 @@ export function useThread(company: string) {
   const hasSaved = msgs.some((m) => m.seq !== undefined);
   return {
     msgs, chatId, jobs, ready: !!scope && !!company && loadedKey === key,
+    /** This person's chat is open (a new company has no search profile yet: `ready` waits for it). */
+    loaded: !!scope && loadedKey === key,
     /** Earlier messages are on the server (Load earlier). */
     more: isLive() && hasSaved && !start, earlier, earlierBusy,
     keep: () => keepChat("search", chatId),
@@ -318,6 +321,7 @@ export function SearchChat({ thread, firstName, empty }: { thread: Thread; first
     thread.add({ role: "you", text }, { role: "agent", text: t("Did you mean:"), card: { kind: "closest", ids: ask.closest.map((i) => i.id) } });
   };
   const sendRef = useRef(send); sendRef.current = send;
+  useHandedAsk("search", thread.loaded, (x) => (isLive() ? thread.add({ role: "you", text: x }, { role: "agent", card: { kind: "ask", pending: true, q: x } }) : sendRef.current(x, "chip")));
   // A chip from an answer (Try again) asks again.
   useEffect(() => { const f = (e: Event) => sendRef.current((e as CustomEvent<string>).detail, "chip"); window.addEventListener("agent-frame:ask", f); return () => window.removeEventListener("agent-frame:ask", f); }, []);
   const startFlow = (id: FlowId, said?: string) => {

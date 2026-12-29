@@ -1,5 +1,7 @@
 "use client";
 import { noPictures } from "@/components/agent-frame/attach";
+import { useHandedAsk } from "@/components/agent-frame/suggestions-panel";
+import { useChatOwner } from "@/components/agent-frame/owner";
 import { t, tx } from "@/lib/i18n";
 // A media agent's chat: grey bubbles with kit cards and our own cards, picture cards and chips in a fresh chat, the
 // composer (Asks before spending · spent today · Run a flow · mic · send). Typed words route to demo answers, flows start
@@ -134,6 +136,8 @@ export function MediaChat({ spec, greeting, msgs, offline, attachMenu, empty }: 
     setTyped((p) => [...p, { you: localT }, { from: key, say: t("Did you mean:"), node: <DidYouMean items={closest.slice(0, 3)} /> }]);
   };
   const sendRef = useRef(send); sendRef.current = send;
+  const owner = useChatOwner();
+  useHandedAsk(spec.key, !!owner || !asksLive(), (x) => sendRef.current(x, asksLive() ? "retry" : "chip"));
 
   ref.current = { setTyped, flowMsgs, ask: send };
   // Arrived from the Flows library on another page (?run=<flow>): start it here, once.

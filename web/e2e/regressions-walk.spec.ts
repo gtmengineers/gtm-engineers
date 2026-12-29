@@ -27,6 +27,7 @@ test.beforeAll(async () => {
       text: `**FLOW-ANSWER** starts here.\n\n${Array.from({ length: 24 }, (_, i) => `- **Point ${i + 1}:** a useful line about how a small team picks what to write next.`).join("\n")}\n\nFLOW-END` },
     { match: "1\\. Who writes the social post", text: "THREE-ANSWERED: here is the plan I'd make." },
     { match: "THREEWALK playbook", tools: [{ name: "ask_choices", args: { questions: [{ question: "Who writes the social post?", choices: ["You draft it, I review", "I write it"] }, { question: "Where do your form fills go today?", choices: ["Email", "HubSpot"] }, { question: "What could you spend on ads each month?" }] } }], text: "THREE-ASKED: I'd judge all of it on calls booked." },
+    { match: "HANDEDWALK", text: "HANDED-ANSWER: got it." },
     { match: "CONNECTWALK", text: "I can't see your deals yet. HubSpot would count your booked demos.\n\n[Connect HubSpot](/agent?connect=hubspot)\n\nEverything else is in [Settings › Connections](/agent?settings=connections)." },
     { match: "list check", tools: [{ name: "connections", args: {} }], text: "LISTCHECK-ANSWER: none yet." },
     { match: "usage notice please", text: "USAGE-ANSWER: here is today." },
@@ -545,6 +546,18 @@ test("Settings › Connections finds any tool and connects it", async ({ page })
   await expect.poll(() => asked).toBe("notion");
   await expect(page.getByText("Notion is connected")).toBeVisible();
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/all-tools.png` });
+});
+
+// The menu bar panel hands an agent a message: every chat says it, once. Only the Chief's did; the others opened and lost it.
+test("a message handed to any agent's chat is sent there, once", async ({ page }) => {
+  test.setTimeout(240_000);
+  await openApp(page, app);
+  for (const a of ["search", "linkedin", "ads", "outbound", "abm"]) {
+    await page.goto(`${app.base}/agent/${a}?ask=${encodeURIComponent(`HANDEDWALK for ${a}`)}`);
+    await expect(page.getByText("HANDED-ANSWER").first(), a).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(`HANDEDWALK for ${a}`, { exact: true })).toHaveCount(1);
+    expect(page.url()).not.toContain("ask=");
+  }
 });
 
 // The small window said "nothing" three times and listed its own housekeeping. Nothing waiting: what to start instead.

@@ -1,5 +1,7 @@
 "use client";
 import { noPictures } from "@/components/agent-frame/attach";
+import { useHandedAsk } from "@/components/agent-frame/suggestions-panel";
+import { useChatOwner } from "@/components/agent-frame/owner";
 import { LoadEarlier } from "@/components/agent-frame/chat";
 import { openingThenSaved, turnsOf } from "@/components/agent-frame/ask";
 import { t, msg, tx } from "@/lib/i18n";
@@ -207,6 +209,8 @@ export function AbmChat({ scene, greeting, role, empty, fresh = false }: { scene
       });
   };
   const askRef = useRef(ask); askRef.current = ask;
+  const owner = useChatOwner();
+  useHandedAsk("abm", !!owner || !asksLive(), (x) => askRef.current(x));
   useEffect(() => { const f = (e: Event) => askRef.current((e as CustomEvent<string>).detail); window.addEventListener("agent-frame:ask", f); return () => window.removeEventListener("agent-frame:ask", f); }, []);
 
   return (

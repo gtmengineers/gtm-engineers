@@ -1,5 +1,7 @@
 "use client";
 import { noPictures } from "@/components/agent-frame/attach";
+import { useHandedAsk } from "@/components/agent-frame/suggestions-panel";
+import { useChatOwner } from "@/components/agent-frame/owner";
 import { LoadEarlier } from "@/components/agent-frame/chat";
 import { openingThenSaved, turnsOf } from "@/components/agent-frame/ask";
 import { msg, t } from "@/lib/i18n";
@@ -179,6 +181,8 @@ export function ObChat({ scene, offline, fresh = false }: { scene?: ObScene; off
       });
   };
   const askRef = useRef(ask); askRef.current = ask;
+  const owner = useChatOwner();
+  useHandedAsk("outbound", !!owner || !asksLive(), (x) => askRef.current(x));
   // A chip from an answer (Try again) asks again.
   useEffect(() => { const f = (e: Event) => askRef.current((e as CustomEvent<string>).detail); window.addEventListener("agent-frame:ask", f); return () => window.removeEventListener("agent-frame:ask", f); }, []);
   return (
