@@ -129,7 +129,7 @@ export function LandingNew({ embedded }: { embedded?: boolean } = {}) {
     const body = way === "link" ? { from: "link", url: translationValue, template: type ? baseOfType(type) : undefined }
       : { from: "brief", brief: `${"prefix" in w ? w.prefix : ""}${translationValue}`, template: type ? baseOfType(type) : templateForBrief(translationValue), name: translationValue.slice(0, 60), write: false };
     void api<{ page: { id: string } }>("/api/abm/lp/pages", body).then(async (r) => {
-      if (way !== "link") await api(`/api/abm/lp/pages/${r.page.id}/brief`, {}).catch(() => toast(t("Your AI writes the words once it's connected"), { description: t("The page is made; open it to edit.") }));
+      if (way !== "link") await api(`/api/abm/lp/pages/${r.page.id}/brief`, {}).catch((e: Error) => toast(t("The page is made, but its words aren't written yet"), { description: e.message }));
       made(r.page);
     }).catch(fail);
   };

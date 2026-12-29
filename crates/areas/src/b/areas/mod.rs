@@ -451,7 +451,27 @@ pub async fn tool(db: &PgPool, company: &str, name: &str, body: &Value) -> R<Val
             "Do this in ABM › {panel}: it shows the price and asks first"
         )));
     }
+    // These answers are recorded ones (made-up people, "Verified" emails, search volumes): only the demo company gets them.
+    if made_up(name) && !super::frame_company::stand_in_ok(company, crate::outbound::wf::app_live())
+    {
+        return Err(Error::Bad(
+            "Ask for this in the chat: it does the real search and shows the price first".into(),
+        ));
+    }
     found(answer(db, i, company, None, Kind::Actions, name, body).await?)
+}
+fn made_up(name: &str) -> bool {
+    [
+        "outbound.tool.",
+        "ads.tool.",
+        "creatives.tool.",
+        "linkedin.tool.",
+        "pr.tool.",
+        "newsletter.tool.",
+        "abm.tool.",
+    ]
+    .iter()
+    .any(|p| name.starts_with(p))
 }
 
 #[cfg(test)]

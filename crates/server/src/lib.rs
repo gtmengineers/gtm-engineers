@@ -441,6 +441,8 @@ mod tests_added_tools;
 #[cfg(test)]
 mod tests_ai_keys;
 #[cfg(test)]
+mod tests_any_tool;
+#[cfg(test)]
 mod tests_area_memory;
 #[cfg(test)]
 mod tests_ask;

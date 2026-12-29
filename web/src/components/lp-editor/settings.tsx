@@ -2,6 +2,7 @@
 // Page settings › Search & sharing: the page's address (with a Taken check), Show on Google, the search title and
 // description, and the link preview (from the headline and brand, or an uploaded picture). Saved in one PATCH with the
 // page's rev; nothing polls.
+import { fitPicture } from "@/lib/fit-picture";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons";
@@ -51,7 +52,7 @@ export function PageSettings({ page, url, domain, onSave, onClose }: { page: LpP
   const upload = async (f: File) => {
     setBusy("up"); setErr("");
     try {
-      const fd = new FormData(); fd.append("file", f);
+      const fd = new FormData(); fd.append("file", await fitPicture(f));
       const r = await fetch(`/api/abm/lp/pages/${page.id}/share`, { method: "POST", body: fd }); const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j?.error ?? "Couldn't upload that picture"); setImage(j.key);
     } catch (e) { setErr((e as Error).message); }

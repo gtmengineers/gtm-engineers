@@ -418,6 +418,7 @@ pub fn routes(api: Api, every: bool) -> Router {
                     chat_attach::MAX_BYTES + 1024,
                 )),
             )
+            .route("/api/chat/attach/{id}", get(chat_attach::show))
             .route("/api/video", get(video::list).post(video::create))
             .route(
                 "/api/video/keys",

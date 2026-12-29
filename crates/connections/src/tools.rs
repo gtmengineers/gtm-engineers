@@ -58,8 +58,11 @@ fn env_name(prefix: &str, tool: &str) -> String {
 
 /// The Composio toolkit for one of our tools (a `COMPOSIO_TOOLKIT_<TOOL>` setting wins).
 pub fn toolkit_for(tool: &str) -> Option<String> {
-    let Some(Via::Composio(slug)) = via(tool) else {
-        return None;
+    let slug = match via(tool) {
+        Some(Via::Composio(slug)) => slug,
+        // Our own Google app, or one click on the company's sign-ins account (the same tool, `google_ads.rs`).
+        Some(Via::Native) if tool == "google-ads" => "googleads",
+        _ => return None,
     };
     Some(
         std::env::var(env_name("COMPOSIO_TOOLKIT_", tool))

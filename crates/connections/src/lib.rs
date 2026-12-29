@@ -5,6 +5,7 @@
 //! where they paste the key.
 
 pub mod actions;
+pub mod apps;
 pub mod composio;
 pub mod google_ads;
 pub mod keys;

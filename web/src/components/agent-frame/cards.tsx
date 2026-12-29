@@ -1,6 +1,7 @@
 "use client";
 // The kit cards every flow is built from (flows.md §0.1): decision, stop, connect, flow (steps), needs-you, hear line,
 // add money, weekly review, results, "closest flows". Data-driven, so every state in flows.md is one entry in scenes.ts.
+import { StepsCard } from "./steps-card";
 import { shownPrice } from "@/lib/job-price";
 import { RiCheckLine, RiCloseCircleLine, RiLoader4Line } from "@remixicon/react";
 import { useState, type ReactNode } from "react";
@@ -34,6 +35,8 @@ export type CardSpec =
   | { k: "today" }
   | { k: "needs"; ids?: string[]; more?: number; empty?: string; grouped?: boolean; teammate?: boolean; fading?: string }
   | { k: "hear"; text: string }
+  /** What an answer did so far, or did (steps-card.tsx). */
+  | { k: "steps"; items: string[] }
   | { k: "money"; need?: string; have?: string; state?: "pick" | "adding" | "added" | "failed" | "off" | "big" | "teammate" | "low"; why?: string }
   | { k: "review"; state?: "ready" | "numbers" | "failed" | "partial" }
   | { k: "results"; noCrm?: boolean }
@@ -77,6 +80,7 @@ export function CardView({ c }: { c: CardSpec }) {
     case "needs": return <NeedsCard c={c} />;
     case "today": return <ForToday fallback={<NeedsCard c={{ k: "needs" }} />} />;
     case "hear": return <p className="ps-1 text-body-2-regular text-text-tertiary">{c.text}</p>;
+    case "steps": return <StepsCard items={c.items} />;
     case "money": return walletOn() ? <Money c={c} /> : null;
     case "review": return <ReviewCard c={c} />;
     case "results": return <ResultsCard noCrm={c.noCrm} />;

@@ -307,6 +307,12 @@ async function claude(argv, h) {
     const id = `toolu_${randomUUID().replace(/-/g, "").slice(0, 20)}`;
     // As the real CLI with partial messages: the call's block starts first, its input is written (writeMs: how long
     // the model takes over it), then the whole message with the call.
+    if (step.say && stream && argv.includes("--include-partial-messages")) {
+      // Said before the call, as the real CLI does ("I'm checking your posts."): a message of its own.
+      out({ type: "stream_event", event: { type: "message_start" }, session_id: session });
+      out({ type: "stream_event", event: { type: "content_block_delta", index: 0, delta: { type: "text_delta", text: step.say } }, session_id: session });
+      if (step.sayMs) await sleep(step.sayMs);
+    }
     if (stream && argv.includes("--include-partial-messages")) out({ type: "stream_event", event: { type: "content_block_start", index: 0, content_block: { type: "tool_use", id, name: full, input: {} } }, session_id: session });
     if (step.writeMs) await sleep(step.writeMs);
     if (stream) out({ type: "assistant", message: { id: `msg_${id}`, role: "assistant", model: "fake", content: [{ type: "tool_use", id, name: full, input: step.args }] }, session_id: session });
@@ -330,6 +336,7 @@ async function claude(argv, h) {
   const words = text.match(/\S+\s*/g) || [text];
   const per = fault.fault === "slow" ? Math.max(50, Math.floor((fault.delayMs ?? 20_000) / words.length)) : 0;
   const partial = argv.includes("--include-partial-messages");
+  if (stream && partial && tools.some((x) => x.say)) out({ type: "stream_event", event: { type: "message_start" }, session_id: session });
   for (let i = 0; i < words.length; i++) {
     if (fault.fault === "cut" && i >= Math.ceil(words.length / 2)) {
       log(h, { ...entry, tools: toolLog, answer: null, cut: words.slice(0, i).join("") });

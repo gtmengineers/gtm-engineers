@@ -96,9 +96,13 @@ impl Connector for SearchConsole {
     fn meta(&self) -> Meta {
         super::meta("search_console")
     }
-    fn run<'a>(&'a self, w: &'a Wh, c: RunCtx) -> BoxFuture<'a, SR<RunResult>> {
+    fn run<'a>(&'a self, w: &'a Wh, mut c: RunCtx) -> BoxFuture<'a, SR<RunResult>> {
         Box::pin(async move {
             let site = site_for(w, &c.company).await?;
+            if cur_str(&c.cursor, "site").is_some_and(|was| was != site) {
+                super::super::store::start_over(&w.db, &c.company, "search_console").await?;
+                c.cursor.clear();
+            }
             let end = gsc::last_day(c.now);
             let (from, to, more) = window(
                 end,

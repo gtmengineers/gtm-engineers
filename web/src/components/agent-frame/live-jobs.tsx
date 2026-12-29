@@ -156,14 +156,14 @@ export function useConnect() {
       else if (!signIns) { window.dispatchEvent(new Event(OPEN_SIGNINS)); setSay(t("Turn on tool sign-ins first, then Connect.")); }
       else setSay(r.say ?? t("This one can't be connected in this version yet."));
     }
-    catch { setSay(t("That didn't work. Please try again.")); }
+    catch (e) { setSay(e instanceof Error && e.message ? tx(e.message) : t("That didn't work. Please try again.")); }
     setBusy(false);
   };
   return { go, say, busy };
 }
 
-export function ConnectButton({ id }: { id: string }) {
+export function ConnectButton({ id, variant = "ghost" }: { id: string; variant?: "ghost" | "secondary" }) {
   const { go: start, say, busy } = useConnect();
   const go = () => start(id);
-  return <span className="flex flex-col items-end gap-1"><Primary label={t("Connect")} busy={busy} variant="ghost" disabled={busy} onClick={() => void go()} />{say && <span className="max-w-[260px] text-end text-body-2-regular text-text-tertiary">{tx(say)}</span>}</span>;
+  return <span className="flex flex-col items-end gap-1"><Primary label={t("Connect")} busy={busy} variant={variant} disabled={busy} onClick={() => void go()} />{say && <span className="max-w-[260px] text-end text-body-2-regular text-text-tertiary">{tx(say)}</span>}</span>;
 }

@@ -313,6 +313,8 @@ const COMPOSIO_TOOLS: &[(&str, &str)] = &[
     ("analytics", "ANALYTICS"),
     ("calendly", "CALENDLY"),
     ("cal-com", "CAL_COM"),
+    ("webflow", "WEBFLOW"),
+    ("kit", "KIT"),
 ];
 const OWN_COMPOSIO: &[(&str, &str)] = &[
     ("gsc", "search-console"),
@@ -324,6 +326,10 @@ const OWN_COMPOSIO: &[(&str, &str)] = &[
     ("analytics", "analytics"),
     ("calendly", "calendly"),
     ("cal-com", "cal-com"),
+    ("webflow", "webflow"),
+    ("kit", "kit"),
+    ("gads", "google-ads"),
+    ("meta-ads", "meta-ads"),
     ("hubspot", "hubspot"),
 ];
 const NANGO_TOOLS: &[(&str, &str)] =
@@ -341,6 +347,18 @@ fn live_for(kind: &str) -> bool {
     gtm_areas::b::ai::live_for(kind)
 }
 
+pub(super) const NO_REACH: &str =
+    "The sign-in service couldn't be reached. Check your internet connection, then try again.";
+/// Why a tool's sign-in didn't start, and what to do about it.
+fn sign_in_failed(status: u16) -> String {
+    match status {
+        401 | 403 => "Your tool sign-ins key was refused. Put in a new one: Settings › Connections, the box at the top.".into(),
+        429 => "Too many sign-ins were started just now. Wait a minute, then try again.".into(),
+        500.. => "The sign-in service is having trouble right now. Try again in a few minutes.".into(),
+        _ => format!("The sign-in service wouldn't start this one (error {status})."),
+    }
+}
+
 /// Start a tool's sign-in for a company (the app's `startConnect`). `tool` is the Connections panel's id.
 async fn start_connect(cx: &Cx<'_>, tool: &str, callback: &str) -> Result<Value, AErr> {
     let db = cx.db();
@@ -350,9 +368,13 @@ async fn start_connect(cx: &Cx<'_>, tool: &str, callback: &str) -> Result<Value,
             json!({ "state": "not-here", "say": "Claude connects in the Mac app, with your own Claude sign-in." }),
         );
     }
-    // Google Ads and LinkedIn Ads sign in on the company's own developer apps.
-    if tool == "gads" || tool == "lads" {
-        let google = tool == "gads";
+    // Google Ads: one click on the company's sign-ins account, unless it has its own Google app. LinkedIn Ads has no
+    // ready sign-in: the company's own developer app.
+    let google = tool == "gads";
+    let one_click = google
+        && client_secret(db, co, "key:composio").await.is_some()
+        && !gtm_connections::own_apps::has_own_app(db, co, "google-ads").await;
+    if (google && !one_click) || tool == "lads" {
         let name = if google { "Google Ads" } else { "LinkedIn" };
         if !has_app(db, co, google).await {
             return Ok(
@@ -384,7 +406,7 @@ async fn start_connect(cx: &Cx<'_>, tool: &str, callback: &str) -> Result<Value,
         let auth = match from_env {
             Some(a) => Some(a),
             None => match lookup(OWN_COMPOSIO, tool) {
-                Some(key) => resolve_auth_config(&api_key, key, own_composio.is_some()).await,
+                Some(key) => resolve_auth_config(&api_key, key, own_composio.is_some()).await?,
                 None => None,
             },
         };
@@ -396,7 +418,9 @@ async fn start_connect(cx: &Cx<'_>, tool: &str, callback: &str) -> Result<Value,
             gtm_connections::composio::Client::base_from_env().trim_end_matches('/')
         );
         let body = json!({ "auth_config_id": auth, "user_id": co, "callback_url": callback });
-        if !live_for("connections") {
+        // The company's own key is its yes (this switch is for a server's shared one: with it, no tool could sign in on
+        // the Mac app at all).
+        if own_composio.is_none() && !live_for("connections") {
             let request = json!({ "method": "POST", "url": format!("{base}/connected_accounts/link"),
                 "headers": { "x-api-key": "•••", "content-type": "application/json" }, "body": body });
             return Ok(json!({ "state": "dry-run", "request": request, "say": NOT_READY }));
@@ -408,14 +432,26 @@ async fn start_connect(cx: &Cx<'_>, tool: &str, callback: &str) -> Result<Value,
             .timeout(std::time::Duration::from_secs(60))
             .send()
             .await
-            .map_err(|e| AErr::Other(e.to_string()))?;
+            .map_err(|e| {
+                eprintln!("[connect] {tool}: {}", e.without_url());
+                bad(NO_REACH)
+            })?;
         let status = res.status().as_u16();
         let j: Value = res.json().await.unwrap_or(Value::Null);
         return match j["redirect_url"].as_str().filter(|u| !u.is_empty()) {
             Some(u) => Ok(json!({ "state": "link", "url": u })),
-            None => Err(AErr::Other(format!(
-                "The sign-in link didn't come back ({status})"
-            ))),
+            None => {
+                let why = j
+                    .pointer("/error/message")
+                    .or_else(|| j.get("message"))
+                    .and_then(Value::as_str)
+                    .unwrap_or("");
+                eprintln!(
+                    "[connect] {tool}: {status} {}",
+                    why.chars().take(300).collect::<String>()
+                );
+                Err(bad(sign_in_failed(status)))
+            }
         };
     }
     if let Some(key_env) = lookup(NANGO_TOOLS, tool) {
@@ -477,25 +513,38 @@ async fn start_connect(cx: &Cx<'_>, tool: &str, callback: &str) -> Result<Value,
 
 /// The Composio auth config for a tool (the app's `resolveAuthConfig`): our white-label one only with our shared key,
 /// else Composio's managed sign-in on the company's key (found or made). None when it can't be had.
-async fn resolve_auth_config(api_key: &str, tool_key: &str, own_key: bool) -> Option<String> {
+async fn resolve_auth_config(
+    api_key: &str,
+    tool_key: &str,
+    own_key: bool,
+) -> Result<Option<String>, AErr> {
     let shared =
         env("COMPOSIO_SHARED").as_deref() == Some("yes") && env("COMPOSIO_API_KEY").is_some();
     if let Some(own) = gtm_connections::tools::auth_config_for(tool_key)
         && shared
         && !own_key
     {
-        return Some(own);
+        return Ok(Some(own));
     }
-    let slug = gtm_connections::tools::toolkit_for(tool_key)?;
+    let Some(slug) = gtm_connections::tools::toolkit_for(tool_key) else {
+        return Ok(None);
+    };
     let c = gtm_connections::composio::Client::new(
         &gtm_connections::composio::Client::base_from_env(),
         api_key,
     );
     match gtm_connections::service::managed_auth_config(&c, &slug).await {
-        Ok(id) => id,
+        Ok(id) => Ok(id),
         Err(e) => {
-            eprintln!("Composio auth config {slug} {e:?}");
-            None
+            eprintln!("[connect] {tool_key}: {e:?}");
+            let said = format!("{e:?}");
+            let status = said
+                .split_once("Connection service ")
+                .and_then(|(_, r)| r.split(':').next())
+                .and_then(|n| n.trim().parse::<u16>().ok());
+            Err(bad(
+                status.map_or_else(|| NO_REACH.to_owned(), sign_in_failed)
+            ))
         }
     }
 }

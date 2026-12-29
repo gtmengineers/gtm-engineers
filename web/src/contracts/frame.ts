@@ -31,7 +31,7 @@ export type WorkRow = {
   name?: string; kind?: string; chat?: string; project?: string; older?: { id: string; name: string; open: string }[];
 };
 export type BoardCard = { id: string; agent: AgentKey; title: string; who?: string; due?: string; price?: string; col: "ideas" | "planned" | "progress" | "turn" | "live" };
-export type Run = { id: string; what: string; agent: AgentKey; when: string; cost: string; tool?: string; why: string; failed?: string; /** When it ran (ISO), shown in this computer's time. */ at?: string };
+export type Run = { id: string; what: string; agent: AgentKey; when: string; cost: string; tool?: string; why: string; failed?: string; /** When it ran (ISO), shown in this computer's time. */ at?: string; /** The chat it was asked in, for somebody who may read it: opens at that message (`said`, and how many times the same words came later). */ chat?: string; chatAgent?: AgentKey; said?: string; saidLater?: number };
 export type Schedule = { id: string; what: string; agent: AgentKey; when: string; price?: string; state: "on" | "off" | "failed" | "money" | "locked" | "connect"; note?: string };
 export type Conn = { id: string; tool: string; domain: string; state: "on" | "off" | "failing" | "soon" | "signedout"; who?: string; used: string; sync?: string; how?: "signin" | "key" };
 export type Member = { id: string; name: string; email: string; role: "Owner" | "Admin" | "Member" | "Viewer" | "Executive"; access: string; state?: "invited" };
@@ -130,7 +130,7 @@ export type Suggestion = {
   ask_mute?: boolean;
 };
 /** Chief of staff's morning brief (once a day, at or after its time): what happened, what needs you, what runs today. */
-export type MorningBrief = { id: string; day: string; made_at: string; title: string; happened: string[]; needs: string[]; open: number; today: string[] };
+export type MorningBrief = { id: string; day: string; made_at: string; title: string; happened: string[]; needs: string[]; open: number; today: string[]; /** Nothing came in since the last one. */ quiet?: boolean };
 export type ChiefSuggestionsView = Page<{ items?: Suggestion[]; open_count: number; checked_at: string; brief?: MorningBrief | null; brief_at?: string; quiet?: boolean }, Suggestion>;
 /** Settings › Notifications: each kind of suggestion (muted or not), quiet hours (local hours, both or neither) and the
  *  morning brief's time ("HH:MM" in the company's time zone, or "off"). */
@@ -198,7 +198,7 @@ export type ChiefAsk = { id: string; agent: AgentKey; ask: string; via: "desktop
   /** The plan this answer showed, as it stands now. */
   plan?: GoalPlan };
 /** A tap-to-answer question (one of up to 3 before a plan). */
-export type PlanQuestion = { q: string; choices: string[]; n: number; of: number };
+export type PlanQuestion = { q: string; choices: string[]; n: number; of: number; /** Every question it has, on one card (older ones have only the first). */ all?: { q: string; choices: string[] }[] };
 /** One step of a goal's plan, with what its latest run came to. */
 export type GoalPlanStep = { n: number; agent: AgentKey; agentName: string; /** What it makes, in a few words (older plans have none). */ title?: string; what: string; cost: string; costUsd: number; /** About what its writing costs on the person's AI key; absent when it's free. */ writingUsd?: number; repeats: boolean; play?: string; count?: number;
   state: "todo" | "running" | "waiting" | "done" | "failed" | "skipped"; round?: number; note?: string; links?: { label: string; href: string }[]; chat?: string;
@@ -237,10 +237,12 @@ export type ChiefPostsView = Page<{ accounts: PostAccount[]; lessons: Lesson[]; 
 export type RunEvent = { seq: number; kind: "status" | "text" | "tool" | "retry" | "session" | "done" | "failed" | "stopped"; data: { t?: string; name?: string; state?: string; in_s?: number; why?: string; message?: string; by?: string }; at: string };
 /** Added tools. */
 export type AddedToolFound = { name: string; title?: string; description?: string; kind: "read" | "change" };
-export type AddedTool = { id: string; name: string; transport: "http" | "stdio"; url?: string | null; command?: string | null; args: string[]; preset?: string | null;
+export type AddedTool = { id: string; name: string; transport: "http" | "stdio" | "app"; url?: string | null; command?: string | null; args: string[]; preset?: string | null;
   agents: string[]; status: "new" | "ok" | "failed"; error?: string | null; checkedAt?: string | null;
   /** Header and setting names only: values never leave the server. */
   headers: string[]; env: string[]; tools: (AddedToolFound & { auto?: "read" | "change"; flipped?: boolean })[] };
+/** A tool in the directory. row: the Connections row that reads it by itself. how: what signing in takes. */
+export type DirectoryTool = { slug: string; name: string; about: string; logo?: string | null; actions?: number | null; how: "sign-in" | "key" | "none" | "own-app"; row?: string | null; on?: boolean };
 export type AddedToolCall = { id: string; server: string; tool: string; agent: string; kind: "read" | "change"; state: string; error?: string | null; at: string };
 export type AddedToolForm = { name?: string; url?: string; command?: string; key?: string; preset?: string; headers?: { name: string; value: string }[]; env?: { name: string; value: string }[] };
 export type AddedToolsView = { tools: AddedTool[]; calls: AddedToolCall[]; presets: { id: string; name: string; url: string; hasKey: boolean }[]; desktop: boolean };
@@ -464,6 +466,8 @@ declare module "./shape" {
     "tools.test": Action<AddedToolForm | { id: string }, { ok: boolean; tools?: AddedToolFound[]; error?: string }>;
     "tools.add": Action<AddedToolForm & { agents: string[] }, { ok: true; tool: AddedTool }>;
     "tools.remove": Action<{ id: string }, { ok: true }>;
+    "tools.directory": Action<{ q?: string; cursor?: string }, { ready: boolean; rows: DirectoryTool[]; next?: string | null; total: number }>;
+    "tools.connectApp": Action<{ slug: string }, { state: "link" | "on" | "need-key"; url?: string }>;
     "tools.setAgents": Action<{ id: string; agents: string[] }, { ok: true }>;
     "tools.setKind": Action<{ id: string; tool: string; kind: "read" | "change" }, { ok: true }>;
     "tools.runCall": Action<{ callId: string }, { ok: true; result?: string; failed?: string; changed?: string }>;
@@ -614,7 +618,7 @@ export const frameContracts: AreaContracts = {
     "frame.saveConnection": { note: "Save a tool's connection record and status", sample: { id: "hubspot", tool: "HubSpot", state: "on", how: "signin" } },
     "frame.removeConnection": { note: "Remove a tool's connection record", sample: { id: "hubspot" } },
     "frame.connectTool": { note: "Start a tool's sign-in from Connections (Composio or Nango); says what's missing when it can't", sample: { id: "gsc" } },
-    "frame.saveKey": { note: "Save a tool's API key (sealed on the server, never sent back)", sample: { tool: "Apollo", key: "not-a-real-key-1234" } },
+    "frame.saveKey": { note: "Save a tool's API key (sealed on the server, never sent back)", sample: { tool: "Firecrawl", key: "not-a-real-key-1234" } },
     "frame.saveAdApp": { note: "Save the company's own Google Ads or LinkedIn developer app (sealed, never sent back)", sample: { platform: "linkedin", values: { client_id: "not-real", client_secret: "not-real-either" } } },
     "frame.removeKey": { note: "Remove a tool's API key", sample: { tool: "Apollo" } },
     "frame.saveSetup": { note: "Save one agent's set-up part (ICPs, voice, topics, offers…)", sample: { agent: "pr", part: "topics", value: ["contract software"] } },

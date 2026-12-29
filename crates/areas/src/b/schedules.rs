@@ -445,6 +445,19 @@ pub fn fmt_when_in(t: DateTime<Utc>, tz: &str) -> String {
     )
 }
 
+/// The first `n` characters of a line, cut after a whole word.
+fn at_a_word(s: &str, n: usize) -> String {
+    if s.chars().count() <= n {
+        return s.to_owned();
+    }
+    let head: String = s.chars().take(n).collect();
+    let cut = head.rfind(' ').unwrap_or(head.len());
+    format!(
+        "{}…",
+        head[..cut].trim_end_matches([' ', ',', '.', ';', ':'])
+    )
+}
+
 /// GET frame.activity for `user`: the latest runs, and the schedules. A chat question's words show only to whoever may
 /// see that chat (a teammate read another person's private question here); its row stays, as
 /// "Ask" with who asked.
@@ -460,6 +473,9 @@ pub async fn activity(db: &PgPool, company: &str, user: &str, q: &ViewQuery) -> 
                        or (c.id is not null and (c.user_id is null or c.user_id::text = $3))
                        or (c.id is null and (j.created_by is null or j.created_by::text = $3))
                      then j.input->>'ask' end as ask,
+                case when c.id is not null and (c.user_id is null or c.user_id::text = $3) then c.id end as chat,
+                c.agent as chat_agent, left(said.text, 200) as said,
+                (select count(*) from chat_message z where z.company_id = j.company_id and z.chat_id = c.id and z.role = 'user' and z.seq > said.seq and z.text = said.text) as said_later,
                 j.input->>'agent' as ask_agent,
                 coalesce(case when j.kind = 'chief.ask' and (j.progress->'approve'->>'sync')::boolean then (j.progress->'approve'->>'auto')::float8 end,
                          (select (d.progress->'approve'->>'auto')::float8 from jobs d where d.company_id = j.company_id and j.kind = 'chief.ask' and d.input->>'cardOf' = j.id::text
@@ -468,6 +484,7 @@ pub async fn activity(db: &PgPool, company: &str, user: &str, q: &ViewQuery) -> 
                            where l.child_job = j.id and l.kind = 'approved' and a.progress->'approve' ? 'auto' limit 1)) as auto_usd
            from jobs j left join agent_schedules s on s.company_id = j.company_id and s.id = j.schedule_id left join users u on u.id = j.created_by
                 left join chat c on c.company_id = j.company_id and c.id = coalesce(nullif(j.chat_id, ''), j.input->>'chatId')
+                left join lateral (select seq, text from chat_message m where m.company_id = j.company_id and m.chat_id = c.id and m.job_id = j.id::text and m.role = 'user' order by seq limit 1) said on true
           where j.company_id = $1::uuid and not (coalesce(j.input, '{}'::jsonb) ? 'cardOf') order by j.created_at desc limit $2",
     )
     .bind(company)
@@ -501,6 +518,7 @@ pub async fn activity(db: &PgPool, company: &str, user: &str, q: &ViewQuery) -> 
             let ask: Option<String> = (kind == "chief.ask")
                 .then(|| j.get::<Option<String>, _>("ask"))
                 .flatten()
+                .map(|a| super::chat_store::without_files(&a))
                 .map(|a| a.split_whitespace().collect::<Vec<_>>().join(" "))
                 .filter(|a| !a.is_empty());
             let ask_agent: Option<String> = j.get("ask_agent");
@@ -510,7 +528,7 @@ pub async fn activity(db: &PgPool, company: &str, user: &str, q: &ViewQuery) -> 
                 "what".into(),
                 json!(match (&schedule_name, &ask) {
                     (Some(n), _) => n.clone(),
-                    (None, Some(a)) => format!("“{}”", crate::toolkit::js::slice(a, 90)),
+                    (None, Some(a)) => format!("“{}”", at_a_word(a, 240)),
                     _ => what(&kind).map_or_else(|| plain_kind(&kind), str::to_owned),
                 }),
             );
@@ -547,6 +565,20 @@ pub async fn activity(db: &PgPool, company: &str, user: &str, q: &ViewQuery) -> 
             );
             if let Some(p) = provider.filter(|p| !p.is_empty()) {
                 m.insert("tool".into(), json!(p));
+            }
+            // The chat it ran in, only for somebody who may read it: the row opens it at that message.
+            if let Some(chat) = j.get::<Option<String>, _>("chat") {
+                m.insert("chat".into(), json!(chat));
+                if let Some(a) = j.get::<Option<String>, _>("chat_agent") {
+                    m.insert("chatAgent".into(), json!(a));
+                }
+                if let Some(said) = j.get::<Option<String>, _>("said") {
+                    m.insert("said".into(), json!(said));
+                    m.insert(
+                        "saidLater".into(),
+                        json!(j.get::<Option<i64>, _>("said_later").unwrap_or(0)),
+                    );
+                }
             }
             let auto_usd: Option<f64> = j.get("auto_usd");
             let why = match why.as_str() {
@@ -752,6 +784,7 @@ pub fn on_cycle(v: &Value, anchor: i64, after: i64, tz: &str) -> Option<i64> {
 
 /// Every minute: queue the schedules that are due (locked so two workers never queue one twice), each with its next run.
 pub async fn tick(db: &PgPool, now: DateTime<Utc>) -> super::R<usize> {
+    follow_zone(db, now).await?;
     let mut tx = db.begin().await?;
     // Not while backing off after sign-in or limit failures (runs.rs after_schedule_run).
     let due = sqlx::query("select *, company_id::text as co from agent_schedules where enabled and next_at <= $1 and (backoff_until is null or backoff_until <= $1) order by next_at limit 200 for update skip locked")
@@ -871,6 +904,34 @@ fn latest_slot(
         }
     }
     (at, n)
+}
+
+/// The schedules every company starts with were made in New York time, whatever the company's own zone: a morning brief
+/// at 19:30 in Bangalore. One nobody has set runs on the company's clock (kept on its workspace).
+pub async fn follow_zone(db: &PgPool, now: DateTime<Utc>) -> super::R<usize> {
+    let rows = sqlx::query(
+        "select s.*, s.company_id::text as co, w.tz as zone from agent_schedules s join workspaces w on w.id = s.company_id
+          where s.updated_by is null and s.tz = 'America/New_York' and coalesce(w.tz, '') <> '' and w.tz <> s.tz",
+    )
+    .fetch_all(db)
+    .await?;
+    for r in &rows {
+        let zone: String = r.get("zone");
+        if jiff::tz::TimeZone::get(&zone).is_err() {
+            continue;
+        }
+        let s = from_row(r);
+        let next = next_run(&value_of(&s), now.timestamp_millis(), &zone)
+            .and_then(DateTime::from_timestamp_millis);
+        sqlx::query("update agent_schedules set tz = $3, next_at = case when enabled then $4 end where company_id = $1::uuid and id = $2 and updated_by is null")
+            .bind(r.get::<String, _>("co"))
+            .bind(&s.id)
+            .bind(&zone)
+            .bind(next)
+            .execute(db)
+            .await?;
+    }
+    Ok(rows.len())
 }
 
 /// next_at for switched-on schedules that have none (new rows from a seed or a setup step).

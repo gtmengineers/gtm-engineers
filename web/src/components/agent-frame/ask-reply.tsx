@@ -15,6 +15,8 @@ import { savedJobs, withoutSaved } from "./chat-sync";
 import { chatOwner, useKeptChat } from "./past-chats";
 import type { ChiefAsk } from "@/contracts/frame";
 import { CardView } from "./cards";
+import { useReveal, wasWatched, watch } from "./reveal";
+import { Working } from "./steps-card";
 import type { AgentKey } from "./registry";
 
 /** True for a real company's session: typed asks go to the AI instead of the demo's scripted answers. */
@@ -38,6 +40,11 @@ export function AskReply({ id, chatId, agent = "chief", saved }: { id: string; /
   const running = !id || !a || a.state === "thinking";
   const live = useLive(id || undefined, !!id && running);
   const now = useNow(running);
+  // Watched from the start: its words flow in evenly, the end of them too once it has finished.
+  if (id && running) watch(id);
+  const watched = !!id && wasWatched(id);
+  const over = !!a && a.state === "done";
+  const flow = useReveal(watched ? id : undefined, over ? pendingLine(a) : live.text, over);
   // Continue after a Stop (the Continue chip sends "agent-frame:continue" with this ask's id): a new ask carries on.
   const [next, setNext] = useState<string | null>(null);
   const [cont, setCont] = useState<"" | "sending" | "failed">("");
@@ -56,14 +63,14 @@ export function AskReply({ id, chatId, agent = "chief", saved }: { id: string; /
   }, [id, agent, chatId]);
   // This screen shows its Continue while it's here; once it's gone, the chat shows it (from the outbox, then saved).
   useEffect(() => { const k = key.current; return () => { if (claimed.current) claimSend(k, false); }; }, []);
-  const shown = id ? askShown(agent as AgentKey, a, now, id, running ? live : undefined) : [{ from: agent as AgentKey, thinking: msg("Thinking") }];
+  const shown = id ? askShown(agent as AgentKey, a, now, id, running || (over && watched && flow.busy) ? { ...live, text: flow.text, busy: over && flow.busy } : undefined) : [{ from: agent as AgentKey, thinking: msg("Thinking") }];
   return (
     <div className="flex flex-col gap-3">
       {shown.map((m, i) => ("you" in m ? null : <Fragment key={i}>
         {/* The same bubble as the Chief's answers (kit AgentMsg), in every agent (LinkedIn, Newsletter, PR,
             Creatives and Ads answers had none). */}
-        {m.say !== undefined && (Array.isArray(m.say) ? m.say : [m.say]).some((x) => x.trim()) && <div data-answer="" className="flex w-fit max-w-[520px] min-w-0 flex-col gap-3 rounded-[20px] bg-background-tertiary-default p-3"><Markdown text={(Array.isArray(m.say) ? m.say : [m.say]).join("\n\n")} className="text-[14px] leading-5 text-text-primary" /></div>}
-        {m.thinking && <p className="text-body-regular text-text-tertiary" role="status">{tx(m.thinking)}</p>}
+        {m.say !== undefined && (Array.isArray(m.say) ? m.say : [m.say]).some((x) => x.trim()) && <div data-answer="" className="flex w-fit max-w-[520px] min-w-0 flex-col gap-3 rounded-[20px] bg-background-tertiary-default p-3 has-[table]:max-w-full"><Markdown text={(Array.isArray(m.say) ? m.say : [m.say]).join("\n\n")} className="text-[14px] leading-5 text-text-primary" /></div>}
+        {m.thinking && <Working status={tx(m.thinking)} work={m.work ?? { items: [] }} />}
         {m.card && <CardView c={m.card} />}
       </Fragment>))}
       {next && !inChat.has(next) && <AskReply id={next} chatId={chatId} agent={agent} />}

@@ -7,6 +7,8 @@ import { msg, t, tn, tx } from "@/lib/i18n";
 // plans it) and opens it. Once set up the same panel is the settings, saved as you type.
 import { useEffect, useState } from "react";
 import { Status, useFrame } from "@/components/agent-ui/kit";
+import { runAction } from "@/lib/data/hooks";
+import { toast } from "@/components/agent-ui/base/toast/toast";
 import { useConnect } from "@/components/agent-frame/live-jobs";
 import { ToolLogo } from "@/components/agent-frame/ui";
 import { cx } from "@/components/agent-ui/utils/cx";
@@ -36,7 +38,7 @@ function Pills<T extends string | number>({ label, options, on, pick }: { label:
 
 /** The connected Mailchimp or Kit and its lists (undefined while reading). Read again when this tab comes back, so a
  *  sign-in finished in the tool's own tab shows here without a reload. */
-function useAudiences(): NlAudiences | undefined {
+function useAudiences(): [NlAudiences | undefined, () => Promise<void>] {
   const [a, setA] = useState<NlAudiences | undefined>(undefined);
   useEffect(() => {
     let on = true;
@@ -46,14 +48,19 @@ function useAudiences(): NlAudiences | undefined {
     document.addEventListener("visibilitychange", back);
     return () => { on = false; document.removeEventListener("visibilitychange", back); };
   }, []);
-  return a;
+  return [a, async () => setA(await loadAudiences(true))];
 }
 
 export function LiveNlSetup() {
   const g = useGtm(); const nl = g.newsletter; const localT = nl.tool; const { openArtifact } = useFrame();
-  const a = useAudiences(); const mc = useConnect(); const [more, setMore] = useState(false); const [busy, setBusy] = useState(false);
+  const [a, readAgain] = useAudiences(); const mc = useConnect(); const [more, setMore] = useState(false); const [busy, setBusy] = useState(false);
   // A Mailchimp or Kit connected on the company's connection moves set-up on, with its real lists (as the old set-up).
   useEffect(() => { if (a?.tool && (nl.setup === "connect" || (localT?.key !== "copy" && localT?.key !== a.tool))) takeTool(a); }, [a, nl.setup, localT?.key]);
+  // Signed out for real first: only clearing it here left the sign-in on, and the next look connected it again.
+  const disconnect = async (name: string) => {
+    try { await runAction("frame.removeConnection", { id: name.toLowerCase() }); await readAgain(); gtm.disconnectTool(); }
+    catch (e) { toast(t("Couldn't disconnect: {value1}", { value1: e instanceof Error && e.message ? tx(e.message) : t("try again") }), { status: "error" }); }
+  };
   const done = nl.setup === "done";
   const lists = a?.lists ?? [];
   const finish = async () => {
@@ -77,7 +84,7 @@ export function LiveNlSetup() {
         {localT ? (
           <Row label={localT.name} sub={localT.key === "copy" ? t("Copy and paste") : t("Drafts, scheduling, tests and results")}
             value={localT.key === "copy" ? <Primary label={t("Pick another tool")} variant="ghost" onClick={() => gtm.disconnectTool()} />
-              : <span className="flex items-center gap-2"><Status size="sm">{t("Connected")}</Status><Primary label={t("Disconnect")} variant="ghost" onClick={() => gtm.disconnectTool()} /></span>} />
+              : <span className="flex items-center gap-2"><Status size="sm">{t("Connected")}</Status><Primary label={t("Disconnect")} variant="ghost" onClick={() => void disconnect(localT.name)} /></span>} />
         ) : (
           <>
             {tools.map((x) => {

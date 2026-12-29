@@ -9,7 +9,7 @@ import { RiFileList3Line, RiUserForbidLine } from "@remixicon/react";
 // closest flows. One composer: Asks before spending · spent today · Run a flow ▾ · mic · send.
 import { useAgentInbox, useArrivalSlots } from "@/components/agent-frame/inbox";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { AgentMsg, afterYou, chatLog, DayChip, EmptyChat, greetingLine, PromptBar, routeAsk, UserMsg, type AgentDef, type Attached, type AttachItem, type BlobState, useDraft, useKeptScroll, useView } from "@/components/agent-ui/kit";
+import { AgentMsg, afterYou, chatLog, DayChip, EmptyChat, greetingLine, PromptBar, routeAsk, UserMsg, type AgentDef, type Attached, type AttachItem, type BlobState, useDraft, useKeptScroll, useFollow, useView } from "@/components/agent-ui/kit";
 import { emptyFor } from "@/components/agent-frame/registry";
 import { liveCompany, session } from "@/components/agent-frame/frame-api";
 import { ChatCtx, OCard, type Msg, type OC } from "./cards";
@@ -44,7 +44,7 @@ export function greeting(kind: ObScene["greeting"], role?: ObScene["role"], need
     case "loading": return [{ card: { k: "frame", c: { k: "skeleton" } } }, { card: { k: "hear", text: t("Still loading…") } }];
     case "first": return [{ say: t("I'm Outbound. What's your website?"), card: { k: "input", title: t("Your website"), placeholder: "fernway.io", value: "fernway.io", primary: msg("Read my site"), then: startMsgs("setup") } }];
     // A new chat opens with one line, no suggestion chips.
-    case "new": return [{ say: greetingLine(first, needs ?? 0) }];
+    case "new": return [{ say: `${greetingLine(first)} ${t("What should we work on?")}` }];
     case "before": return [{ say: t("{value1} Legal ops Q1 is ready for a campaign.", { value1: greetingLine(first) }), card: { k: "d", title: "Write a campaign for Legal ops Q1", line: t("Your AI writes the plan first; you approve it before any email is written."), primary: msg("Write a campaign"), third: msg("Not now"), then: FLOW_START.campaign } }];
     case "short": return [{ say: greetingLine(first) }];
     // Nothing waiting (a new company): the first jobs, never a bare hello with no next step.
@@ -108,7 +108,7 @@ export function ObChat({ scene, offline, fresh = false }: { scene?: ObScene; off
   // The opening is for a new chat only, never added into a conversation.
   // A chat started here keeps its opening on top as its messages come back from the server.
   const msgs = [...openingThenSaved(saved.length && asks.reopened ? [] : greeting(scene?.greeting ?? (scene ? "short" : "home"), scene?.role, needs, first, who?.company.site ?? ""), saved), ...(scene?.msgs ?? []), ...shown];
-  useEffect(() => { const el = scroller.current; if (!el) return; el.scrollTo({ top: el.scrollHeight }); const t = setTimeout(() => el.scrollTo({ top: el.scrollHeight }), 300); return () => clearTimeout(t); }, [typed.length, saved.length]); // ui-timer: scroll again after cards lay out
+  useFollow(scroller, typed.length, asks.chatId);
   const push = (m: Msg[]) => setTyped((p) => [...p, ...m]);
   const start = (id: string) => { const f = obFlow(id); if (!f) return; push([{ you: liveCompany() ? f.name : f.ask }, ...startMsgs(id)]); };
   // Flows started from the Flows panel or a play card.

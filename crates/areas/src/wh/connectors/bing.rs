@@ -39,6 +39,9 @@ impl Connector for Bing {
             let (key, site) = bing::bing_for(s, &c.company, &domain)
                 .await
                 .map_err(mapped)?;
+            if super::super::cur_str(&c.cursor, "site").is_some_and(|was| was != site) {
+                super::super::store::start_over(&w.db, &c.company, "bing_webmaster").await?;
+            }
             let q = [("siteUrl", site.as_str())];
             let (t, qs, ps) = futures::join!(
                 bing::call(s, &key, "GetRankAndTrafficStats", &q),

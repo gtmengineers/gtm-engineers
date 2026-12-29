@@ -385,7 +385,7 @@ export function LiveSendingPlan() {
       {d.error && <Warn>{tx(d.error)}</Warn>}
       {tab === "plan" ? <Planner initial={d.plan} />
         : tab === "hours" ? <Hours />
-        : !d.connected ? <Warn><span className="flex flex-wrap items-center gap-2"><span className="min-w-0 flex-1">{t("Mailboxes, the ramp and checks read from Instantly.")}</span><Primary label={t("Connect Instantly")} variant="secondary" compact onClick={() => openArtifact("sending")} /><Primary label={t("Open Connections")} variant="ghost" onClick={() => openArtifact("connections")} /></span></Warn>
+        : !d.connected ? <Warn><span className="flex flex-wrap items-center gap-2"><span className="min-w-0 flex-1">{t("Mailboxes, the ramp and checks read from Instantly.")}</span><Primary label={t("Connect Instantly")} variant="secondary" compact onClick={() => openArtifact("sending")} /></span></Warn>
         : tab === "mailboxes" ? <Mailboxes d={d} reload={load} />
         : tab === "ramp" ? <Ramps d={d} reload={load} />
         : <Checks d={d} reload={load} />}

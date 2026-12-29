@@ -695,6 +695,49 @@ async fn chat_prompt_is_ready_fast_and_small() {
     );
 }
 
+/// The chat said a competitor was added when it had no way to. It adds and removes on the one list every screen reads,
+/// keeps the others, and a repeat changes nothing.
+#[tokio::test]
+async fn competitors_are_added_and_removed_from_the_chat() {
+    let Some(w) = world().await else { return };
+    let api = crate::api::Api::from_env(w.db.clone());
+    let edit = async |a: Value| {
+        let job = ask_job(&w.db, &w.co, "boot-1", json!({})).await;
+        let g = grant(&w, &job, &job, Some(1), "edit my competitors");
+        call(&api, &g, "edit_competitors", &a).await
+    };
+    let r = edit(json!({ "add": ["https://www.Acme.com/pricing", "beta.io"] })).await;
+    assert!(r.to_string().contains("acme.com"), "{r}");
+    let r = edit(json!({ "add": ["gamma.co", "beta.io"], "remove": ["acme.com"] })).await;
+    let said = r.to_string();
+    assert!(said.contains("beta.io") && said.contains("gamma.co"), "{r}");
+    assert!(!said.contains("acme.com"), "{r}");
+    let doc: Value = sqlx::query_scalar(
+        "select doc->'competitors' from company_state where company_id = $1 and key = 'search'",
+    )
+    .bind(&w.co)
+    .fetch_one(&w.db)
+    .await
+    .expect("list");
+    let on: Vec<&str> = doc
+        .as_array()
+        .expect("array")
+        .iter()
+        .filter(|c| c["on"] == true)
+        .filter_map(|c| c["domain"].as_str())
+        .collect();
+    assert_eq!(on, ["beta.io", "gamma.co"]);
+    let (a, b) = tokio::join!(
+        edit(json!({ "add": ["one.com"] })),
+        edit(json!({ "add": ["two.com"] }))
+    );
+    assert!(a["failed"].is_null() && b["failed"].is_null(), "{a} {b}");
+    let r = edit(json!({ "remove": ["none.com"] })).await.to_string();
+    assert!(r.contains("one.com") && r.contains("two.com"), "{r}");
+    let r = edit(json!({ "add": ["linkedin"] })).await;
+    assert!(r.to_string().contains("say which websites"), "{r}");
+}
+
 /// Untracking a keyword is fenced and accounted like every other change. A Stop that lands while
 /// the call is mid-flight leaves the keyword tracked; a call that goes through marks itself applied in the same
 /// commit (so a crash before its result is never run again). The old code moved the keyword straight on the pool:

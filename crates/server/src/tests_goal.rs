@@ -206,7 +206,7 @@ async fn chief_runs_a_goal_end_to_end() {
     script::set(
         &w.co,
         &[
-            r#"{"use": "ask_choices", "args": {"question": "Company page or your own profile?", "choices": ["Company page", "My profile"], "step": 1, "of": 2}}"#,
+            r#"{"use": "ask_choices", "args": {"questions": [{"question": "Company page or your own profile?", "choices": ["Company page", "My profile"]}, {"question": "What could you spend a month?"}]}}"#,
             r#"{"answer": "Company page or your own profile?"}"#,
         ],
     );
@@ -222,6 +222,10 @@ async fn chief_runs_a_goal_end_to_end() {
         p["question"]["choices"],
         json!(["Company page", "My profile"]),
         "{p}"
+    );
+    assert_eq!(
+        p["question"]["all"][1]["q"], "What could you spend a month?",
+        "every question it has is on the card: {p}"
     );
     let seen = script::seen(&w.co);
     let system = &seen.last().expect("asked").0;

@@ -3,7 +3,10 @@ import { t, tn, tx, msg } from "@/lib/i18n";
 // Chief of staff's Work (all agents), Board and Activity artifacts (flows.md F2, F6, F8). Variants come from the
 // artifact id ("work:empty", "board:huge") so every state has its own address.
 import { decideWork, useActivity, useBoard, useWork } from "./frame-api";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { jumpToMessage } from "./jump";
+import { openChat } from "./past-chats";
+import { useAgentView } from "@/components/agent-ui/kit/patterns/pins";
 import { liveCompany } from "./frame-api";
 import { runAction, useView } from "@/lib/data/hooks";
 import { toast } from "@/components/agent-ui/base/toast/toast";
@@ -17,7 +20,7 @@ import { walletOn } from "@/lib/mode";
 import { shownPrice } from "@/lib/job-price";
 import { planState, whenShown } from "./plan-words";
 import { needsOrder } from "./cards";
-import type { BoardCard, Schedule, WorkGroup, WorkRow } from "@/contracts/frame";
+import type { BoardCard, Run, Schedule, WorkGroup, WorkRow } from "@/contracts/frame";
 import { AGENTS, type AgentKey } from "./registry";
 import { BUDGET_STOP, BudgetStop } from "./budget-stop";
 import { AgentTag, Card, Done, Empty, Group, Line, Primary, Row, Skeleton, Toggle, Warn } from "./ui";
@@ -96,7 +99,33 @@ function HeldLine({ w }: { w: WorkRow }) {
   );
 }
 
-function WorkLine({ w, teammate, lead }: { w: WorkRow; teammate?: boolean; lead?: boolean }) {
+/** The work itself in columns: what each item is, whose, and its own buttons on the card. */
+function WorkColumns({ rows, teammate }: { rows: WorkRow[]; teammate?: boolean }) {
+  const [all, setAll] = useState<WorkGroup[]>([]);
+  const cols = GROUPS.filter(([g]) => g !== "waiting" || rows.some((w) => w.group === g));
+  return (
+    <div role="region" aria-label={t("Work board")} tabIndex={0} data-work-board="" className="grid min-w-0 grid-cols-1 items-start gap-3 @2xl:auto-cols-[minmax(15rem,1fr)] @2xl:grid-flow-col @2xl:grid-cols-none @2xl:overflow-x-auto">
+      {cols.map(([g, label]) => {
+        const list = g === "needs" ? needsOrder(rows) : rows.filter((w) => w.group === g);
+        const shown = all.includes(g) ? list : list.slice(0, 20);
+        return (
+          <section key={g} aria-label={tx(label)} className="flex min-w-0 flex-col gap-2 rounded-2xl bg-background-secondary-default p-2">
+            <h3 className="flex items-center gap-1.5 px-1.5 pt-1 text-body-medium text-text-secondary">{tx(label)}<span className="text-text-tertiary tabular-nums">{list.length}</span></h3>
+            {shown.map((w, i) => (
+              <div key={w.id} className="min-w-0 rounded-xl bg-background-primary-default px-3 shadow-xs">
+                {g === "needs" && w.primary?.items ? <HeldLine w={w} /> : <WorkLine w={w} lead={g === "needs" && i === 0} teammate={teammate} card />}
+              </div>
+            ))}
+            {list.length > shown.length && <button type="button" onClick={() => setAll([...all, g])} className="min-h-11 cursor-pointer px-1.5 text-start text-body-2-medium text-accent-600 hover:underline">{t("Show {count} more", { count: list.length - shown.length })}</button>}
+            {!list.length && <p className="px-1.5 pb-2 text-body-2-regular text-text-tertiary">{g === "needs" ? t("Nothing needs you") : g === "running" ? t("Nothing running") : g === "scheduled" ? t("Nothing scheduled") : t("Nothing finished this week yet")}</p>}
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+function WorkLine({ w, teammate, lead, card }: { w: WorkRow; teammate?: boolean; lead?: boolean; /** On the board: words above, buttons under them. */ card?: boolean }) {
   const { openArtifact, openSettings } = useFrame(); const router = useRouter();
   const [done, setDone] = useState<string | false>(false);
   // The button runs on the server (what the card was made with); the line says what happened.
@@ -109,6 +138,13 @@ function WorkLine({ w, teammate, lead }: { w: WorkRow; teammate?: boolean; lead?
   const schedules = useView("frame.schedules").data?.rows ?? [];
   // Its controls save on the server and show what the server took; not found: read-only.
   const saved = schedules.find((x) => x.id === sched?.id);
+  const [change, setChange] = useState(false);
+  if (w.group === "scheduled" && card && !change) return (
+    <div className="flex min-w-0 flex-col gap-2 py-3">
+      <span className="flex min-w-0 items-start gap-2.5"><span className="pt-0.5"><AgentTag agent={w.agent} name={false} /></span><span className="flex min-w-0 flex-col"><span className="text-body-medium break-words text-text-primary">{w.name ?? w.title}</span><span className="text-body-2-regular text-text-tertiary">{tx(sched?.when ?? w.sub ?? "")}</span></span></span>
+      {sched && <span><Primary compact label={t("Change")} variant="secondary" onClick={() => setChange(true)} /></span>}
+    </div>
+  );
   if (w.group === "scheduled") return <div><ScheduleEditor id={saved?.id ?? sched?.id} name={w.title} price={sched?.price ?? w.sub?.match(/\$[\d.]+(?: a run)?/)?.[0]} value={saved?.value ?? scheduleFrom(sched?.when ?? w.sub ?? "", sched?.state === "off")} nextAt={saved?.nextAt} tz={saved?.tz} readOnly={readonly || !sched}
     onChange={sched ? (value) => runAction("frame.updateSchedule", { id: sched.id, value }).catch((e: Error) => { toast(t("Didn't save"), { description: e.message, status: "error" }); throw e; }) : undefined}
     onRunNow={sched ? () => runAction("frame.runSchedule", { id: sched.id }).catch((e: Error) => { toast(t("Didn't start"), { description: e.message, status: "error" }); throw e; }) : undefined}
@@ -119,7 +155,7 @@ function WorkLine({ w, teammate, lead }: { w: WorkRow; teammate?: boolean; lead?
   const go = (open: string) => router.push(`/agent/${w.agent}?open=${encodeURIComponent(open)}`);
   const older = w.older ?? [];
   return (
-    <div className="flex min-w-0 flex-col gap-2 border-b border-separator-border py-3 last:border-b-0 sm:flex-row sm:items-center sm:gap-3">
+    <div className={cx("flex min-w-0 flex-col gap-2 border-b border-separator-border py-3 last:border-b-0", !card && "sm:flex-row sm:items-center sm:gap-3")}>
       <div className="flex min-w-0 flex-1 items-start gap-2.5">
         <span className="pt-0.5"><AgentTag agent={w.agent} name={false} state={w.group === "running" ? "thinking" : w.group === "waiting" ? "waiting" : w.group === "done" ? "done" : w.urgent === "stopped" ? "stopped" : w.group === "needs" ? "needs" : "idle"} /></span>
         <span className="flex min-w-0 flex-col">
@@ -184,7 +220,7 @@ export function WorkView({ variant }: { variant?: string }) {
   const [q, setQ] = useState("");
   const [who, setWho] = useState<"mine" | "everyone">(variant === "teammate" ? "mine" : "everyone");
   const [agent, setAgent] = useState<AgentKey | "all">("all");
-  const [view, setView] = useState<"list" | "board">(variant === "board" ? "board" : "list");
+  const [view, setView] = useState<"list" | "board">(variant && variant !== "board" ? "list" : "board");
   const [shut, setShut] = useState<Set<WorkGroup>>(new Set(["done"]));
   // "Schedules": only the scheduled jobs; each row opens its editor.
   const [onlySched, setOnlySched] = useState(variant === "schedules");
@@ -202,8 +238,8 @@ export function WorkView({ variant }: { variant?: string }) {
       <PanelTitle title={t("Work")} sub={rows.length ? countLine(count) : undefined}
         right={
           <SegmentedControl aria-label={t("View")} selectedKeys={new Set([view])} onSelectionChange={(k) => setView(String([...k][0] ?? "list") as "list" | "board")}>
-            <SegmentedControlItem id="list">{t("List")}</SegmentedControlItem>
             <SegmentedControlItem id="board">{t("Board")}</SegmentedControlItem>
+            <SegmentedControlItem id="list">{t("List")}</SegmentedControlItem>
           </SegmentedControl>
         } />
       {/* The desktop app, after the laptop slept: when, and the way to keep them running. */}
@@ -221,7 +257,7 @@ export function WorkView({ variant }: { variant?: string }) {
         </div>
       </div>
       {!board && !onlySched && !q && agent === "all" && <Projects />}
-      {board && !onlySched ? <BoardColumns compact /> : !GROUPS.some(([g]) => (!onlySched || g === "scheduled") && count(g) > 0) ? (
+      {board && !onlySched && rows.length > 0 ? <WorkColumns rows={rows} teammate={variant === "teammate"} /> : !GROUPS.some(([g]) => (!onlySched || g === "scheduled") && count(g) > 0) ? (
         // One line for why it's empty and the one step, never a stack of empty groups.
         q || agent !== "all" || onlySched
           ? <Empty title={t("Nothing matches")} line={onlySched ? t("No schedules here. Ask an agent to run something every week.") : t("Try another agent or search.")} />
@@ -404,12 +440,25 @@ function downloadRuns(runs: { what: string; agent: string; when: string; at?: st
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "activity.csv"; a.click(); URL.revokeObjectURL(a.href);
 }
 
+/** Nothing was charged: no amount beside it. */
+const free = (cost: string) => !Number(cost.replace(/[^\d.]/g, ""));
+
 export function ActivityView({ variant }: { variant?: string }) {
   const activity = useActivity();
   const RUNS = activity.rows;
   const SCHEDULES = activity.schedules;
   const { state } = useFrame();
-  const [open, setOpen] = useState<string | null>("u4");
+  const [open, setOpen] = useState<string | null>(null);
+  const router = useRouter();
+  const [, setView] = useAgentView();
+  const here = usePathname();
+  // A run asked for in a chat opens that chat at that message.
+  const toChat = (r: Run) => {
+    const agent = r.chatAgent ?? r.agent; const href = agent === "chief" ? "/agent" : `/agent/${agent}`;
+    openChat(agent, r.chat!);
+    if (here === href) setView(undefined); else router.push(href);
+    jumpToMessage(r.said ?? "", r.saidLater);
+  };
   const [why, setWhy] = useState("all");
   if (variant === "empty") return <div className="flex flex-col gap-4"><PanelTitle title={t("Activity")} /><Empty title={t("Nothing has run yet.")} line={t("Your first runs show here.")} /></div>;
   const live = !!liveCompany();
@@ -439,15 +488,14 @@ export function ActivityView({ variant }: { variant?: string }) {
         <div className="flex flex-col rounded-2xl bg-background-secondary-default ps-3">
           {runs.filter((r) => why === "all" || (why === "schedule" ? r.why === "Schedule" : r.why !== "Schedule")).map((r) => (
             <div key={r.id} className="border-b border-separator-border last:border-b-0">
-              <button type="button" aria-expanded={open === r.id} onClick={() => setOpen(open === r.id ? null : r.id)} className="flex min-h-[52px] w-full cursor-pointer items-center gap-3 py-2.5 pe-3 text-start">
+              <button type="button" aria-expanded={r.chat ? undefined : open === r.id} title={r.chat ? t("Open this chat") : undefined} onClick={() => (r.chat ? toChat(r) : setOpen(open === r.id ? null : r.id))} className="group/run flex min-h-[52px] w-full cursor-pointer items-center gap-3 py-2.5 pe-3 text-start">
                 <AgentTag agent={r.agent} name={false} />
-                <span className="flex min-w-0 flex-1 flex-col"><span className="truncate text-body-regular text-text-primary">{r.what}</span><span className="truncate text-body-2-regular text-text-tertiary">{runWhen(r)} · {tx(r.why)}{r.tool ? ` · ${r.tool}` : ""}</span></span>
-                <span className="text-body-medium text-text-primary tabular-nums">{r.cost}</span>
+                <span className="flex min-w-0 flex-1 flex-col"><span className="line-clamp-2 text-body-regular text-text-primary">{r.what}</span><span className="truncate text-body-2-regular text-text-tertiary">{runWhen(r)} · {tx(r.why)}{r.tool ? ` · ${r.tool}` : ""}{r.failed ? ` · ${t("Failed")}` : ""}</span></span>
+                {free(r.cost) ? null : <span className="text-body-medium text-text-primary tabular-nums">{r.cost}</span>}
+                {r.chat && <span className="flex shrink-0 items-center text-body-2-regular text-text-secondary group-hover/run:text-text-primary">{t("Open chat")}<RiArrowRightSLine className="size-4" aria-hidden /></span>}
               </button>
-              {open === r.id && (
-                <div className="flex flex-col gap-1 pb-3 pe-3 ps-8 text-body-2-regular text-text-secondary">
-                  <span>{t("1 · Read the input")}</span><span>{t("2 · Ask {value1} · {value2}", { value1: r.tool, value2: r.cost })}</span>{r.failed && <span className="text-text-secondary">{r.failed}</span>}
-                </div>
+              {open === r.id && !r.chat && (
+                <p className="pb-3 pe-3 ps-8 text-body-2-regular text-text-secondary">{r.failed ? tx(r.failed) : r.at ? t("Finished {when}.", { when: new Date(r.at).toLocaleString(undefined, { weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) }) : tx(r.when)}</p>
               )}
             </div>
           ))}

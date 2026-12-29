@@ -1,4 +1,5 @@
 "use client";
+import { useOpenWork } from "@/components/agent-ui/kit/work-link";
 import { t } from "@/lib/i18n";
 // Outbound in the shared chat-first frame (Phase A, demo data): agents list from the shared registry, the Outbound chat
 // in the middle, Outbound's artifacts on the right (one resolver), every state from ?state=<scene> (scenes.ts).
@@ -96,6 +97,7 @@ export function OutboundApp() {
   useThemeParam();
   const scene = obSceneById(sp?.get("state"));
   const teamPill = useTeamPill(scene?.role === "rep" ? "jordan@fernway.io" : undefined);
+  const openWork = useOpenWork();
   const [state, setState] = useFrameUrl();
   const [settings, setSettings] = useState<string | null>(null);
   const [chatKey, setChatKey] = useState(0);
@@ -106,7 +108,7 @@ export function OutboundApp() {
   }), [scene, needs]);
   const me = agents.find((x) => x.id === "outbound")!;
   const links: FrameLink[] = [
-    { icon: RiListCheck3, label: work, onClick: () => setState({ open: ["work"], active: "work", expanded: false, profile: false }, "push") },
+    { icon: RiListCheck3, label: work, id: "work", onClick: openWork },
     { icon: RiSettings4Line, label: t("Settings"), onClick: () => setSettings("account") },
   ];
   const workOn = state.open.includes("work") && (state.active ?? state.open.at(-1)) === "work";

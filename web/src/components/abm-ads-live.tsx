@@ -1,6 +1,7 @@
 "use client";
 // ABM LinkedIn Ads, live: Ads list, the campaign wizard (Companies · People · Creative · Budget · Check · Launch) with
 // results per company, and Settings › LinkedIn Ads, on /api/abm/linkedin. No supplier, cost or credit is shown.
+import { fitPicture } from "@/lib/fit-picture";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
@@ -230,7 +231,7 @@ function Creative({ v, save, setV, setMsg }: { v: View; save: (p: Record<string,
   const [post, setPost] = useState(cr.postUrn ?? ""); const [author, setAuthor] = useState(cr.author ?? ""); const [up, setUp] = useState(false); const [landing, setLanding] = useState(false);
   const upload = async (f: File) => {
     setUp(true); setMsg("");
-    try { const fd = new FormData(); fd.set("file", f); const r = await fetch(`/api/abm/linkedin/campaigns/${c.id}/image`, { method: "POST", body: fd }); const j = await r.json(); if (!r.ok) throw new Error(j?.error ?? "That didn't work"); setV(j); }
+    try { const fd = new FormData(); fd.set("file", await fitPicture(f, 4_800_000)); const r = await fetch(`/api/abm/linkedin/campaigns/${c.id}/image`, { method: "POST", body: fd }); const j = await r.json(); if (!r.ok) throw new Error(j?.error ?? "That didn't work"); setV(j); }
     catch (e) { setMsg((e as Error).message); } finally { setUp(false); }
   };
   return (

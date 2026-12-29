@@ -142,6 +142,7 @@ function ToolRow({ x, reload }: { x: AddedTool; reload: () => void }) {
   };
   const reads = x.tools.filter((tl) => tl.kind === "read").length;
   const sub = x.status === "failed" ? t("Not answering: {why}", { why: x.error ?? "" })
+    : x.transport === "app" ? t("Reads freely, asks before changing anything · {agents}", { agents: x.agents.length === AGENTS.length ? t("every agent") : x.agents.length ? x.agents.map(agentName).join(", ") : t("no agent yet") })
     : t("{tools} · {read} read, {change} change things · {agents}", { tools: tn(x.tools.length, "{count} tool", "{count} tools"), read: String(reads), change: String(x.tools.length - reads), agents: x.agents.length ? x.agents.map(agentName).join(", ") : t("no agents yet") });
   return (
     <>

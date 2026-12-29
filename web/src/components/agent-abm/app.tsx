@@ -1,4 +1,5 @@
 "use client";
+import { useOpenWork } from "@/components/agent-ui/kit/work-link";
 import { t } from "@/lib/i18n";
 
 // ABM in the shared chat-first frame (Phase A, phase-a/abm/flows.md): agents left (from the frame's registry), ABM's
@@ -94,6 +95,7 @@ export function AbmApp() {
   const live = !!liveCompany();
   const scene = live ? (sp?.get("state") === "new-chat" ? abmScene("new-chat") : undefined) : abmScene(sp?.get("state"));
   const teamPill = useTeamPill(scene?.role === "viewer" ? "dev@fernway.io" : undefined);
+  const openWork = useOpenWork();
   const [state, setState] = useFrameUrl();
   const [settings, setSettings] = useState<string | null>(sp?.get("settings") ?? null);
   const [chatKey, setChatKey] = useState(0);
@@ -115,7 +117,7 @@ export function AbmApp() {
   const me = agents.find((a) => a.id === "abm")!;
   // Calm pass: Work, Support, Settings (Appearance lives in Settings).
   const links: FrameLink[] = [
-    { icon: RiListCheck3, label: workLabel(), onClick: () => setState({ open: [...state.open.filter((x) => !x.startsWith("work")), "work"], active: "work", expanded: false, profile: false }, "push") },
+    { icon: RiListCheck3, label: workLabel(), id: "work", onClick: openWork },
     { icon: RiSettings4Line, label: t("Settings"), onClick: () => setSettings("account") },
   ];
   const workOn = state.open.includes("work") && (state.active ?? state.open.at(-1))?.startsWith("work");

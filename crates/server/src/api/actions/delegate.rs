@@ -114,7 +114,7 @@ fn plural(n: usize, one: &str) -> String {
 
 /// The competitor list as Company profile and the Competitors page show it: the Search workspace's list (switched on),
 /// named from Company profile's copy; a company without that list keeps its own copy.
-async fn competitors_of(
+pub(super) async fn competitors_of(
     db: &gtm_db::PgPool,
     company: &str,
 ) -> Result<Vec<(String, String)>, sqlx::Error> {

@@ -665,7 +665,12 @@ pub(crate) async fn tool_off(cx: &Cx<'_>, call: &str) -> Result<Option<String>, 
         Some(a) if !a.agents.contains(&agent) => {
             Some(cx.tr("{server} is switched off for this agent", &args))
         }
-        Some(a) if !a.tools.is_empty() && !a.tools.iter().any(|t| t["name"] == json!(tool)) => {
+        // A signed-in tool's actions are looked up as they run.
+        Some(a)
+            if a.transport != "app"
+                && !a.tools.is_empty()
+                && !a.tools.iter().any(|t| t["name"] == json!(tool)) =>
+        {
             Some(cx.tr("{server} no longer has “{tool}”", &args))
         }
         Some(_) => None,

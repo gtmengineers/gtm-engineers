@@ -161,6 +161,7 @@ fn ensure(app: &AppHandle) -> Option<WebviewWindow> {
         .visible(false)
         .focused(false)
         .initialization_script(crate::bridge::script(&q.base))
+        .disable_drag_drop_handler()
         // Never another site in the panel: links open in the browser (security plan, hole 3).
         .on_navigation(move |u| crate::nav_strict(u, port))
         .on_new_window(|u, _| {

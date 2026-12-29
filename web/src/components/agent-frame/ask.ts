@@ -196,13 +196,15 @@ export const stopAsk = (id: string) => runAction("chief.stopAsk", { id });
 /** A running answer as it goes (chief.runEvents, read four times a second while it runs, only while the tab is visible): the
  *  text so far, the step it's on, a retry's wait, and when it last said anything. A reload or a second window reads
  *  it again from the start. */
-export type Live = { text: string; step?: string; /** Every tool step so far, in order (one line each above the answer). */ steps: string[]; retryIn?: number; by?: string; quietFor: number };
+/** Words said before a tool ("I'm checking…") are a note beside the steps, never the answer; a long passage is. */
+export const isNote = (s: string) => s.trim().length <= 280 && !/\n/.test(s.trim());
+export type Live = { text: string; note?: string; step?: string; /** Every tool step so far, in order (one line each above the answer). */ steps: string[]; retryIn?: number; by?: string; quietFor: number };
 export function useLive(id: string | undefined, running: boolean): Live {
   const [live, setLive] = useState<Live>({ text: "", steps: [], quietFor: 0 });
-  const seen = useRef({ id: "", seq: 0, text: "", step: undefined as string | undefined, steps: [] as string[], retryIn: undefined as number | undefined, by: undefined as string | undefined, lastAt: Date.now() });
+  const seen = useRef({ id: "", seq: 0, text: "", kept: 0, note: undefined as string | undefined, step: undefined as string | undefined, steps: [] as string[], retryIn: undefined as number | undefined, by: undefined as string | undefined, lastAt: Date.now() });
   useEffect(() => {
     if (!id || !running) return;
-    if (seen.current.id !== id) seen.current = { id, seq: 0, text: "", step: undefined, steps: [], retryIn: undefined, by: undefined, lastAt: Date.now() };
+    if (seen.current.id !== id) seen.current = { id, seq: 0, text: "", kept: 0, note: undefined, step: undefined, steps: [], retryIn: undefined, by: undefined, lastAt: Date.now() };
     let busy = false, told = 0;
     const read = () => {
       if (busy) return; busy = true;
@@ -214,11 +216,11 @@ export function useLive(id: string | undefined, running: boolean): Live {
         for (const e of (r.events ?? []) as RunEvent[]) {
           s.seq = Math.max(s.seq, e.seq); s.lastAt = Date.now();
           if (e.kind === "text" && e.data.t) { s.text += e.data.t; s.retryIn = undefined; }
-          else if (e.kind === "tool") { s.step = e.data.state === "start" ? e.data.name : undefined; if (e.data.state === "start" && e.data.name && s.steps.at(-1) !== e.data.name) s.steps = [...s.steps, e.data.name]; }
+          else if (e.kind === "tool") { if (e.data.state === "start") { const tail = s.text.slice(s.kept); if (tail.trim()) { if (isNote(tail)) { s.note = tail.trim(); s.text = s.text.slice(0, s.kept); } else s.kept = s.text.length; } } s.step = e.data.state === "start" ? e.data.name : undefined; if (e.data.state === "start" && e.data.name && s.steps.at(-1) !== e.data.name) s.steps = [...s.steps, e.data.name]; }
           else if (e.kind === "retry") s.retryIn = e.data.in_s;
           else if (e.kind === "status" && e.data.by) s.by = e.data.by;
         }
-        setLive({ text: s.text, step: s.step, steps: s.steps, retryIn: s.retryIn, by: s.by, quietFor: Math.round((Date.now() - s.lastAt) / 1000) });
+        setLive({ text: s.text, note: s.note, step: s.step, steps: s.steps, retryIn: s.retryIn, by: s.by, quietFor: Math.round((Date.now() - s.lastAt) / 1000) });
       }).catch(() => {}).finally(() => { busy = false; });
     };
     read();
@@ -226,8 +228,9 @@ export function useLive(id: string | undefined, running: boolean): Live {
     // arriving, not on the next whole second (answers arrived at 2, 3, 4 s).
     return everyVisible(read, 250 /* ui-timer: a running answer's events */);
   }, [id, running]);
-  return live;
+  return seen.current.id === (id ?? seen.current.id) ? live : NOTHING;
 }
+const NOTHING: Live = { text: "", steps: [], quietFor: 0 };
 
 /** Files attached to a question, sent once they're in, to the chat they were attached in.
  *  `stillHere`: that chat is still the one on screen, so `here` sends it the screen's usual way; otherwise it goes to

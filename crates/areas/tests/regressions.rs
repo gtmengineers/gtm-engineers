@@ -64,6 +64,8 @@ async fn first_brief_on_a_fresh_company_says_it_is_the_first() {
     let all = happened.join(" | ");
     assert!(!all.contains("Quiet since the last brief"), "{all}");
     assert!(all.contains("Your first brief"), "{all}");
+    // Nothing in it yet, so the small window offers something to start instead.
+    assert_eq!(v["summary"]["brief"]["quiet"], true);
 }
 
 // the AI's company context kept only 4 proof points and 8 topics; a profile with 12 of each must give the chat

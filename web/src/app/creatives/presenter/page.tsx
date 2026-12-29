@@ -2,6 +2,7 @@
 // Creatives › Make › Presenter video (screen agreed 19 Nov): pick who presents (made-up, or your own
 // with permission), write what they say, see the cost, make it. A 9:16 phone-selfie video with captions in your brand
 // colour; every word is checked and a misread piece is filmed again. Finished videos land in Approved.
+import { fitPicture } from "@/lib/fit-picture";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AgentPage } from "@/components/gtm-ui";
@@ -97,7 +98,7 @@ function AddPresenter({ onClose, onAdded }: { onClose: () => void; onAdded: (id:
     try {
       let r: { id: string };
       if (mode === "made") r = await api({ action: "presenter", persona, setting, name });
-      else { const f = new FormData(); f.set("photo", file!); f.set("name", name); f.set("consent", consent); r = await api(f); }
+      else { const f = new FormData(); f.set("photo", await fitPicture(file!, 8_000_000, 3_000)); f.set("name", name); f.set("consent", consent); r = await api(f); }
       onAdded(r.id);
     } catch (e) { setErr((e as Error).message); setBusy(false); }
   };

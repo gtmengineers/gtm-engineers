@@ -2,6 +2,7 @@
 // The Chief runs a goal: the one plan card in the Chief's chat (steps in order, who does each, the repeat,
 // every cost and the total, the monthly limit, Approve the plan), live as the steps run (each step's state and what it
 // made); and the tap-to-answer question that comes before it (choices + Just go).
+import { keepPress } from "@/lib/keep-press";
 import { plainText } from "@/lib/plain-text";
 import { RiArrowRightSLine, RiCheckLine, RiCloseCircleLine, RiLoader4Line, RiTimeLine } from "@remixicon/react";
 import { useState } from "react";
@@ -64,7 +65,7 @@ function StepAsk({ a }: { a: NonNullable<GoalPlanStep["approve"]> }) {
 const LINE = "flex min-h-12 flex-wrap items-center gap-x-4 gap-y-2 border-b border-separator-border py-3 last:border-b-0";
 
 /** What someone did on a card (an amount typed, a step opened), by plan. The chat draws the card anew when its answer is
- *  saved, which put a just-typed amount back and closed the step. */
+ *  saved, which put a just-typed amount or answer back and closed the step. */
 const kept = new Map<string, unknown>();
 function useKept<T>(key: string, first: T): [T, (v: T) => void] {
   const [v, setV] = useState<T>(() => (kept.has(key) ? (kept.get(key) as T) : first));
@@ -266,7 +267,7 @@ export function PlanCard({ p }: { p: GoalPlan }) {
         {p.skip && <SkipCard s={p.skip} />}
         {p.state === "draft" && !said ? (
           <div className="flex flex-wrap items-center gap-2">
-            <Primary compact label={t("Approve the plan")} busy={busy} disabled={busy || !limitOk} onClick={() => void approve()} />
+            <span className="inline-flex" {...keepPress(`plan:${p.id}:${p.version}`)}><Primary compact label={t("Approve the plan")} busy={busy} disabled={busy || !limitOk} onClick={() => void approve()} /></span>
             <span className="text-body-2-regular text-text-tertiary">{t("Or tell me what to change.")}</span>
           </div>
         ) : p.state === "done" && !said ? (
@@ -280,20 +281,53 @@ export function PlanCard({ p }: { p: GoalPlan }) {
   );
 }
 
-/** The Chief's question before a plan: one tap answers it; Just go skips the rest. Only the newest one can be tapped. */
+/** What the Chief needs to know before a plan: one question at a time, each answered by a tap or in their own words,
+ *  moving on by itself. The numbers go back and forth; the answers go together once the last one is in. */
 export function ChoicesCard({ q, open }: { q: PlanQuestion; open: boolean }) {
-  const [picked, setPicked] = useState("");
-  if (!open && !picked) return null;
-  const say = (text: string) => { setPicked(text); window.dispatchEvent(new CustomEvent("agent-frame:answer", { detail: text })); };
+  const all = q.all?.length ? q.all : [{ q: q.q, choices: q.choices }];
+  const id = `ask:${all.map((x) => x.q).join("|")}`;
+  const [answers, setAnswers] = useKept<Record<number, string>>(id, {});
+  const [seen, setSeen] = useKept(`${id}:at`, 0);
+  const [sent, setSent] = useKept(`${id}:sent`, false);
+  const [typed, setTyped] = useKept<Record<number, string>>(`${id}:typed`, {});
+  if (!open || sent) return null;
+  const at = Math.min(seen, all.length - 1), x = all[at]!, many = all.length > 1;
+  const own = typed[at] ?? (answers[at] && !x.choices.includes(answers[at]) ? answers[at] : "");
+  const say = (text: string) => { setSent(true); window.dispatchEvent(new CustomEvent("agent-frame:answer", { detail: text })); };
+  const send = (a: Record<number, string>) => say(!many ? a[0] ?? "" : all.map((y, i) => `${i + 1}. ${y.q}\n${a[i] || t("You decide.")}`).join("\n\n"));
+  /** Keep this answer ("" leaves it to the Chief) and go on: the next one, else one passed over, else send. */
+  const answer = (v: string) => {
+    const a = { ...answers, [at]: v };
+    setAnswers(a); setTyped({ ...typed, [at]: x.choices.includes(v) ? "" : v });
+    const left = all.map((_, i) => i).filter((i) => a[i] === undefined);
+    if (!left.length) send(a); else setSeen(left.find((i) => i > at) ?? left[0]!);
+  };
   return (
-    <div role="group" aria-label={q.q} className="flex flex-wrap items-center gap-2 ps-1">
-      {q.of > 1 && <span className="text-body-2-regular text-text-tertiary tabular-nums">{t("{n} of {of}", { n: String(q.n), of: String(q.of) })}</span>}
-      {picked ? <span className="text-body-2-regular text-text-secondary">{tx(picked)}</span> : (
-        <>
-          {q.choices.map((c) => <Primary key={c} compact variant="secondary" label={tx(c)} onClick={() => say(c)} />)}
-          <Primary compact variant="ghost" label={t("Just go")} onClick={() => say(t("Just go: use your best guess for the rest."))} />
-        </>
+    <div role="group" aria-label={t("Questions for you")} data-questions="" className="flex w-full max-w-[520px] flex-col gap-3 rounded-[20px] bg-background-primary-default p-4">
+      {many && (
+        <div className="flex items-center gap-1.5">
+          {all.map((y, i) => (
+            <button key={i} type="button" aria-label={t("Question {n}: {question}", { n: String(i + 1), question: y.q })} aria-current={i === at ? "step" : undefined} onClick={() => setSeen(i)}
+              className={`flex size-7 cursor-pointer items-center justify-center rounded-full text-[13px] font-medium tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring max-lg:size-11 ${i === at ? "bg-text-primary text-background-primary-default" : "bg-background-secondary-default text-text-secondary hover:bg-background-secondary-hover"}`}>
+              {answers[i] && i !== at ? <RiCheckLine className="size-4" aria-hidden /> : i + 1}
+            </button>
+          ))}
+        </div>
       )}
+      <p aria-live="polite" className="text-[15px] leading-6 font-medium text-text-primary">{x.q}</p>
+      {x.choices.length > 0 && <div className="flex flex-col gap-1.5">{x.choices.map((c) => (
+        <button key={c} type="button" aria-pressed={answers[at] === c} onClick={() => answer(c)}
+          className={`min-h-10 w-full cursor-pointer rounded-xl px-3 py-2 text-start text-[14px] leading-5 ring-1 outline-none ring-inset focus-visible:ring-2 focus-visible:ring-border-focus-ring max-lg:min-h-11 ${answers[at] === c ? "bg-background-secondary-default text-text-primary ring-text-primary" : "text-text-primary ring-border-button-default hover:bg-background-secondary-hover"}`}>{c}</button>
+      ))}</div>}
+      <form className="flex items-center gap-2" onSubmit={(e) => { e.preventDefault(); if (own.trim()) answer(own.trim()); }}>
+        <input key={at} value={own} onChange={(e) => setTyped({ ...typed, [at]: e.target.value })} aria-label={t("Your answer to: {question}", { question: x.q })} placeholder={x.choices.length ? t("Or in your own words") : t("Your answer")}
+          className="h-10 min-w-0 flex-1 rounded-xl bg-background-secondary-default px-3 text-[14px] text-text-primary outline-none placeholder:text-text-tertiary focus-visible:ring-2 focus-visible:ring-border-focus-ring focus-visible:ring-inset" />
+        {own.trim() && <Primary compact label={many && all.some((_, i) => i !== at && answers[i] === undefined) ? t("Next") : t("Send")} onClick={() => answer(own.trim())} />}
+      </form>
+      <div className="flex flex-wrap items-center gap-2">
+        {many && <Primary compact variant="ghost" label={t("Skip this one")} onClick={() => answer("")} />}
+        <Primary compact variant="ghost" label={t("Just go")} onClick={() => { const got = all.some((_, i) => answers[i]); const go = t("Just go: use your best guess for the rest."); if (got) say(`${all.map((y, i) => answers[i] ? `${i + 1}. ${y.q}\n${answers[i]}` : "").filter(Boolean).join("\n\n")}\n\n${go}`); else say(go); }} />
+      </div>
     </div>
   );
 }

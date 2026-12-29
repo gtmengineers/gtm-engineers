@@ -1,4 +1,5 @@
 "use client";
+import { fitPicture } from "@/lib/fit-picture";
 import { msg, t, tx } from "@/lib/i18n";
 // LinkedIn's pictures (infographics and carousels) on the company's own LinkedIn, in the new look: the
 // list, make one (from a post, content you have or an idea, in a style), a new style from a reference picture, and one
@@ -127,7 +128,7 @@ export function LivePictureNew({ post, kind: asked, look: pick, text: first }: {
 export function LivePictureLook() {
   const g = useGtm(); const { openArtifact } = useFrame();
   const [name, setName] = useState(""); const [desc, setDesc] = useState(""); const [pic, setPic] = useState(""); const [err, setErr] = useState("");
-  const pick = (f?: File) => { if (!f) return; if (f.size > 6_000_000) { setErr(t("That picture is too big (6 MB at most)")); return; } const r = new FileReader(); r.onload = () => { setPic(String(r.result)); setErr(""); }; r.readAsDataURL(f); };
+  const pick = (f?: File) => { if (!f) return; fitPicture(f).then((small) => { const r = new FileReader(); r.onload = () => { setPic(String(r.result)); setErr(""); }; r.readAsDataURL(small); }, (e: Error) => setErr(e.message)); };
   const ok = desc.trim().length > 10 || !!pic;
   const make = () => {
     const nl = { name: name.trim() || t("My style"), layout: desc.trim(), finish: "" };

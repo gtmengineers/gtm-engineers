@@ -186,7 +186,9 @@ impl Store {
     /// R2: a signed link, signed at the start of the hour and valid for two (the same picture keeps the same link for
     /// an hour, so browsers cache it). Local: None (stream it with `read_local`).
     pub fn signed_url(&self, key: &str) -> Option<String> {
-        let r = self.r2.as_ref()?;
+        let Some(r) = self.r2.as_ref() else {
+            return library_url(key);
+        };
         let now = chrono::Utc::now();
         let hour = now
             .date_naive()
@@ -247,6 +249,18 @@ impl Store {
         }
         r.bytes().await.ok().map(|b| b.to_vec())
     }
+}
+
+/// The Ad library's pictures and videos are the same for everybody and too big to come with the app: an install without
+/// cloud storage gets them from our public copy (`ADLIB_URL` for another one, empty for none).
+fn library_url(key: &str) -> Option<String> {
+    if !key.starts_with("adlib/linkedin/") || !safe_key(key) {
+        return None;
+    }
+    let base =
+        std::env::var("ADLIB_URL").unwrap_or_else(|_| "https://library.gtmengineers.si".into());
+    let base = base.trim_end_matches('/');
+    (!base.is_empty()).then(|| format!("{base}/{key}"))
 }
 
 fn client() -> reqwest::Client {

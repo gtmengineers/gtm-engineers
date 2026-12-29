@@ -1,4 +1,6 @@
 "use client";
+import { noAnswer } from "@/lib/no-answer";
+import { toast } from "@/components/agent-ui/base/toast/toast";
 import { t, tx, msg, tn } from "@/lib/i18n";
 
 // Company › Competitors on a real company's own data, in the new look (step 3). Same server routes as the
@@ -44,7 +46,7 @@ const input = "h-10 min-w-0 rounded-xl bg-background-secondary-default px-3 text
 async function getJson<T>(url: string): Promise<{ ok: true; j: T } | { ok: false; error: string }> {
   const r = await fetch(url, { cache: "no-store" }).catch(() => null);
   const j = await r?.json().catch(() => null);
-  return r?.ok ? { ok: true, j: j as T } : { ok: false, error: (j?.error as string) ?? (r ? t("Couldn't load · try again") : t("You're offline")) };
+  return r?.ok ? { ok: true, j: j as T } : { ok: false, error: (j?.error as string) ?? (r ? t("Couldn't load · try again") : noAnswer()) };
 }
 async function postJson(url: string, body: Record<string, unknown>): Promise<{ ok: true; j: any } | { ok: false; error: string }> {
   const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).catch(() => null);
@@ -170,7 +172,7 @@ function CompetitorList() {
     if (!r.ok) { setAsked(false); setMsg(r.error); }
     void g.load();
   };
-  const pause = async (c: Comp) => { setBusy(c.domain); await step("toggleCompetitor", [c.domain]).catch(() => {}); await tr.load(); setBusy(null); };
+  const pause = async (c: Comp) => { setBusy(c.domain); await step("toggleCompetitor", [c.domain]).catch((e) => setMsg(e instanceof Error && e.message ? tx(e.message) : noAnswer())); await tr.load(); setBusy(null); };
   if (tr.err && !textValue) return <LoadFailed what={t("your competitors")} onRetry={() => void tr.load()} />;
   if (!textValue) return <Loading />;
   type R = { id: string; domain: string; you: boolean; c?: Comp; s?: Site };
@@ -354,7 +356,7 @@ export function LiveCompetitor({ domain, tab: start }: { domain: string; tab?: s
   const adsN = running("linkedin") + running("google") + running("meta");
   const tabs = d.mine ? TABS.filter(([k]) => k === "google") : TABS;
   const cur = d.mine ? "google" : tab;
-  const pause = async () => { setBusy(true); await step("toggleCompetitor", [domain]).catch(() => {}); await load(); setBusy(false); };
+  const pause = async () => { setBusy(true); await step("toggleCompetitor", [domain]).catch((e) => toast(t("Couldn't change it"), { description: e instanceof Error && e.message ? tx(e.message) : noAnswer(), status: "error" })); await load(); setBusy(false); };
   return (
     <div className="flex flex-col gap-4">
       <PanelTitle title={<span className="flex items-center gap-2"><SiteLogo domain={domain} size={24} className="rounded-lg" />{d.mine ? t("Your site") : nameOf(domain, c?.name)}{d.paused && <Status size="sm">{t("Paused")}</Status>}</span>}

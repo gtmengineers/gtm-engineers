@@ -19,6 +19,7 @@ import { postMsgs } from "../../linkedin/_shared/chat";
 import { liveCompany } from "@/components/agent-frame/frame-api";
 import { liUrl } from "@/lib/ad-library";
 import { saveSwipe } from "./live-swipe";
+import { LiveAdLibrary } from "./live-adlib";
 
 function Find({ label }: { label: string }) {
   return <label className="flex h-11 min-w-0 flex-1 max-sm:basis-full items-center gap-2 rounded-full bg-background-primary-default px-3 shadow-xs ring-1 ring-border-button-default focus-within:ring-2 focus-within:ring-border-focus-ring lg:h-10"><RiSearchLine className="size-4 shrink-0 text-foreground-icon-tertiary" aria-hidden /><input aria-label={tx(label)} placeholder={tx(label)} className="min-w-0 flex-1 bg-transparent text-body-regular text-text-primary outline-none" /></label>;
@@ -60,6 +61,9 @@ export function ApprovedView({ variant }: { variant?: string }) {
 // ------------------------------------------------------------------ Ad library
 const STAGE_ORDER = ["Awareness", "Consideration", "Conversion"];
 export function AdLibrary({ variant }: { variant?: string }) {
+  return liveCompany() ? <LiveAdLibrary /> : <DemoAdLibrary variant={variant} />;
+}
+function DemoAdLibrary({ variant }: { variant?: string }) {
   const { state, openArtifact } = useFrame();
   const [group, setGroup] = useState("All");
   const [stage, setStage] = useState("All");

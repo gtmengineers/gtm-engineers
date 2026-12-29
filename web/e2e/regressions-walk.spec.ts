@@ -22,6 +22,13 @@ test.beforeAll(async () => {
     { match: "Carry on from where you stopped", text: "AC3-CONTINUED: the rest of it." },
     { match: "AC3 essay", text: Array.from({ length: 80 }, (_, i) => `Line ${i + 1} of the AC3 essay.`).join(" ") },
     { match: "markdown please", text: "Here is the plan.\n\n| Keyword | SV |\n|---|---|\n| contract software | 1200 |\n| clause library | 300 |\n\n**Most important:** start with the first.\n\n- Week one\n  - Write the brief\n  - Approve it\n- Week two" },
+    { match: "FLOWWALK plan", tools: [
+      { name: "search_data", args: {}, say: "I'm checking what you track first.", sayMs: 900, writeMs: 1200, runMs: 600 }, { name: "blog_posts", args: {}, runMs: 1200 }],
+      text: `**FLOW-ANSWER** starts here.\n\n${Array.from({ length: 24 }, (_, i) => `- **Point ${i + 1}:** a useful line about how a small team picks what to write next.`).join("\n")}\n\nFLOW-END` },
+    { match: "1\\. Who writes the social post", text: "THREE-ANSWERED: here is the plan I'd make." },
+    { match: "THREEWALK playbook", tools: [{ name: "ask_choices", args: { questions: [{ question: "Who writes the social post?", choices: ["You draft it, I review", "I write it"] }, { question: "Where do your form fills go today?", choices: ["Email", "HubSpot"] }, { question: "What could you spend on ads each month?" }] } }], text: "THREE-ASKED: I'd judge all of it on calls booked." },
+    { match: "CONNECTWALK", text: "I can't see your deals yet. HubSpot would count your booked demos.\n\n[Connect HubSpot](/agent?connect=hubspot)\n\nEverything else is in [Settings › Connections](/agent?settings=connections)." },
+    { match: "list check", tools: [{ name: "connections", args: {} }], text: "LISTCHECK-ANSWER: none yet." },
     { match: "usage notice please", text: "USAGE-ANSWER: here is today." },
     { match: "board view", text: "CHIP-ANSWER: the board shows ideas, plans and work in progress." },
     { match: "tracked keywords please", tools: [{ name: "search_data", args: {}, writeMs: 4000, runMs: 1000 }], text: "STEP-ANSWER: you track no keywords yet." },
@@ -135,7 +142,7 @@ test("the routed 'Open …' chip waits for the answer, never under Thinking", as
   await app.fault("slow", 1, 8_000, "What can I do with the board view?");
   await send(page, "What can I do with the board view?");
   const chip = page.getByRole("log", { name: "Conversation" }).getByRole("button", { name: /^Open\b/ });
-  const thinking = page.getByText(/^(Thinking|Still working on it|Working: .*)$/);
+  const thinking = page.getByText(/^(Thinking|Thinking this through|Working: .*)$/);
   await expect(thinking.first()).toBeVisible({ timeout: 30_000 });
   // While the answer is still coming: no chip.
   for (let i = 0; i < 10 && (await thinking.count()); i++) {
@@ -182,15 +189,254 @@ test("Steps an answer that starts with a tool shows its step in plain words at o
   const log = page.getByRole("log", { name: "Conversation" });
   const t0 = Date.now();
   await send(page, "My tracked keywords please");
-  const step = log.getByText("Searching your tracked keywords…");
+  const step = log.getByText("Searching your tracked keywords", { exact: true });
   await expect(step, "the step within about 2 s").toBeVisible({ timeout: 2_500 });
   expect(Date.now() - t0).toBeLessThan(3_000);
   await expect(log.getByText(/search_data|search data/i), "never the tool's own name").toHaveCount(0);
   const answer = log.getByText(/STEP-ANSWER/);
   await expect(answer).toBeVisible({ timeout: 30_000 });
-  await expect(step, "the step stays above the answer").toBeVisible();
-  const [s, a] = [await step.boundingBox(), await answer.boundingBox()];
-  expect(s && a && s.y < a.y, "step line above the answer").toBe(true);
+  const fold = log.getByRole("button", { name: "Done in 1 step" });
+  await expect(fold, "one folded line stays above the answer").toBeVisible();
+  const [f, a] = [await fold.boundingBox(), await answer.boundingBox()];
+  expect(f && a && f.y < a.y, "steps above the answer").toBe(true);
+  await fold.click();
+  await expect(step, "opened, it lists the step").toBeVisible();
+});
+
+// An answer used to show half ("I'm checking…"), drop that, then land all at once and lay itself out again. Watched frame
+// by frame: words only ever get added, none pop in as a block, Stop stays in view, and thumbs wait for the end.
+for (const path of ["/agent", "/agent/search", "/agent/linkedin"]) test(`Flow an answer comes in smoothly, start to end (${path})`, async ({ page }) => {
+  await openApp(page, app);
+  await page.goto(app.base + path);
+  await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  await page.waitForTimeout(1500);
+  await page.evaluate(() => {
+    type Seen = { t: number; len: number; stop: boolean | null; thumbs: number; note: boolean; steps: number };
+    const w = window as unknown as { seen: Seen[] }; w.seen = [];
+    const t0 = performance.now();
+    const look = () => {
+      const bubble = [...document.querySelectorAll<HTMLElement>("div")].filter((e) => /rounded-\[20px\]/.test(e.className) && e.textContent?.includes("FLOW-ANSWER") && !e.querySelector("[data-you]")).at(-1);
+      const working = document.querySelector<HTMLElement>("[data-working]");
+      const stop = working?.querySelector("button"); const box = stop?.getBoundingClientRect(); const top = document.querySelector("[data-composer]")?.getBoundingClientRect().top ?? innerHeight;
+      w.seen.push({ t: performance.now() - t0, len: bubble?.textContent?.length ?? 0, stop: box ? box.bottom <= top + 1 && box.top >= 0 : null, thumbs: bubble?.parentElement?.querySelectorAll('[aria-label="Good answer"]').length ?? 0, note: !!working?.textContent?.includes("I'm checking what you track first."), steps: working?.querySelectorAll("li").length ?? 0 });
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  await send(page, "FLOWWALK plan please");
+  await expect(page.getByText("FLOW-END")).toBeVisible({ timeout: 60_000 });
+  await page.waitForTimeout(800);
+  const seen = await page.evaluate(() => (window as unknown as { seen: { t: number; len: number; stop: boolean | null; thumbs: number; note: boolean; steps: number }[] }).seen);
+  const whole = seen.at(-1)!.len;
+  if (process.env.FLOW) console.log(path, JSON.stringify(seen.filter((x, i) => i === 0 || x.len !== seen[i - 1]!.len || (x.stop === null) !== (seen[i - 1]!.stop === null)).map((x) => [Math.round(x.t), x.len, x.stop, x.steps])));
+  expect(whole).toBeGreaterThan(1500);
+  let shrank = 0, jump = 0;
+  for (let i = 1; i < seen.length; i++) { shrank = Math.max(shrank, seen[i - 1]!.len - seen[i]!.len); jump = Math.max(jump, seen[i]!.len - seen[i - 1]!.len); }
+  expect(shrank, "words already shown never go away").toBeLessThanOrEqual(2);
+  expect(jump, "the most that appears in one frame").toBeLessThan(whole * 0.2);
+  const from = seen.find((x) => x.len > 0)!, to = seen.find((x) => x.len >= whole - 2)!;
+  expect(to.t - from.t, "it flows in, not pops in").toBeGreaterThan(700);
+  expect(to.t - from.t, "and doesn't keep them waiting").toBeLessThan(8_000);
+  expect(seen.some((x) => x.note), "what it said it's doing shows beside the steps").toBe(true);
+  expect(seen.some((x) => x.steps > 0), "finished steps are ticked").toBe(true);
+  const stops = seen.filter((x) => x.stop !== null);
+  expect(stops.filter((x) => !x.stop).length / stops.length, "Stop in view").toBeLessThan(0.05);
+  expect(seen.filter((x) => x.len > 0 && x.len < whole * 0.9 && x.thumbs > 0).length, "no thumbs before the end").toBe(0);
+  await expect(page.getByRole("log", { name: "Conversation" }).or(page.locator("main")).first().getByText("I'm checking what you track first."), "the note isn't part of the answer").toHaveCount(0);
+});
+
+// A run in Activity said what was asked and led nowhere. It opens the chat it was asked in, at that message.
+test("Activity a run opens its chat at that message", async ({ page }) => {
+  await openApp(page, app);
+  await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  const ask = "ACTIVITYWALK what should we do first, if we only had one afternoon a week and nobody to help us write any of it down";
+  await send(page, ask);
+  await expect(page.getByText(/Fake answer/).last()).toBeVisible({ timeout: 60_000 });
+  for (let i = 0; i < 4; i++) { await send(page, `ACTIVITYWALK later ${i}: markdown please`); await expect(page.getByText("Most important:")).toHaveCount(i + 1, { timeout: 60_000 }); }
+  // Another chat is open now.
+  await page.locator('button[aria-label="More"]').first().click();
+  await page.getByRole("menuitem", { name: "New chat", exact: true }).or(page.getByRole("button", { name: "New chat", exact: true })).first().click();
+  await expect(page.getByText(ask)).toHaveCount(0);
+  await page.goto(`${app.base}/agent?view=${encodeURIComponent("activity")}`);
+  const run = page.getByRole("button", { name: /ACTIVITYWALK what should we do first/ });
+  await expect(run).toContainText("write any of it down", { timeout: 30_000 });
+  await expect(run, "nothing was charged, so no amount").not.toContainText("$0.00");
+  await run.click();
+  const said = page.locator("[data-you]", { hasText: ask });
+  await expect(said).toBeInViewport({ timeout: 20_000 });
+  await page.waitForTimeout(1500);
+  await expect(said, "it stays there").toBeInViewport();
+});
+
+// "Connect it in Settings › Connections" was only words. A tool to connect is a button; Settings opens over the chat.
+test("Connect a tool named in an answer is a button, and Settings is a link that opens again", async ({ page }) => {
+  await openApp(page, app);
+  await send(page, "CONNECTWALK where are my deals");
+  const log = page.getByRole("log", { name: "Conversation" });
+  const settings = log.getByRole("link", { name: "Settings › Connections" }).last();
+  const dlg = page.getByRole("dialog", { name: "Settings" });
+  for (let i = 0; i < 2; i++) {
+    await settings.click({ timeout: 60_000 });
+    await expect(dlg.getByText("HubSpot").first()).toBeVisible({ timeout: 20_000 });
+    await page.keyboard.press("Escape");
+    await expect(dlg).toHaveCount(0);
+  }
+  const asked = page.waitForRequest((r) => r.url().includes("/api/a/frame.connectTool") && (r.postData() ?? "").includes("hubspot"));
+  await log.getByRole("link", { name: "Connect HubSpot" }).last().click();
+  await asked;
+});
+
+// An iPhone photo (over 5 MB, or HEIC) was turned away, and nothing could be dropped on the chat.
+test("Pictures of any size are attached by dropping them on the chat, and reach the server small enough", async ({ page }) => {
+  await openApp(page, app);
+  await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  await page.route("**/api/chat/attach", async (r) => { sent.push({ name: decodeURIComponent(r.request().headers()["x-file-name"] ?? ""), size: r.request().postDataBuffer()?.length ?? 0 }); await r.fulfill({ json: { id: `att-${sent.length}`, name: "photo.jpg" } }); });
+  const sent: { name: string; size: number }[] = [];
+  const drop = () => page.evaluate(async () => {
+    const c = document.createElement("canvas"); c.width = 2600; c.height = 1900; const g = c.getContext("2d")!;
+    const px = g.createImageData(c.width, c.height); for (let i = 0; i < px.data.length; i++) px.data[i] = i % 4 === 3 ? 255 : Math.random() * 255; g.putImageData(px, 0, 0);
+    const b = await new Promise<Blob>((ok) => c.toBlob((x) => ok(x!), "image/png"));
+    const d = new DataTransfer(); d.items.add(new File([b], "tempImage.png", { type: "image/png" })); d.items.add(new File(["a,b\n1,2"], "list.csv", { type: "text/csv" }));
+    const at = document.querySelector("main") ?? document.body;
+    at.dispatchEvent(new DragEvent("dragover", { bubbles: true, cancelable: true, dataTransfer: d }));
+    const shown = await new Promise<boolean>((ok) => setTimeout(() => ok(!!document.querySelector("[data-drop]")), 60));
+    at.dispatchEvent(new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: d }));
+    return { size: b.size, shown };
+  });
+  const was = await drop();
+  expect(was.size, "a photo well over the old 5 MB").toBeGreaterThan(8_000_000);
+  expect(was.shown, "it says the picture can be dropped").toBe(true);
+  // In a browser (no Mac app) a chat may not see pictures; the spreadsheet always goes.
+  const box = page.locator("[data-composer]");
+  await expect(box.getByText("list.csv")).toBeVisible();
+  await expect(box.getByText(/can be up to|too big/)).toHaveCount(0);
+  const pic = await box.getByText("tempImage.png").count();
+  if (!pic) await expect(box.getByText(/can't see pictures yet/)).toBeVisible();
+  await page.locator("#agent-composer-input").fill("What is in these?");
+  await page.keyboard.press("Enter");
+  await expect.poll(() => sent.length, { timeout: 30_000 }).toBe(pic ? 2 : 1);
+  for (const x of sent) expect(x.size).toBeLessThanOrEqual(3_500_000);
+});
+
+// It said it had three questions and showed one; the first tap sent it off to work and the other two were never asked.
+test("Questions come one after another, can be gone back to, and are sent together", async ({ page }) => {
+  await openApp(page, app);
+  await send(page, "THREEWALK playbook for social");
+  const card = page.locator("[data-questions]");
+  await expect(card.getByText("Who writes the social post?")).toBeVisible({ timeout: 60_000 });
+  await expect(card.getByText("Where do your form fills go today?")).toHaveCount(0);
+  await card.getByRole("button", { name: "I write it" }).click();
+  await expect(card.getByText("Where do your form fills go today?"), "the next one comes by itself").toBeVisible();
+  await card.getByRole("button", { name: /^Question 1:/ }).click();
+  await expect(card.getByRole("button", { name: "I write it" })).toHaveAttribute("aria-pressed", "true");
+  await card.getByRole("button", { name: "You draft it, I review" }).click();
+  await card.getByLabel(/Your answer to: Where do your form fills/).fill("A Google Sheet");
+  // Looking elsewhere draws the card again: what was typed is still there.
+  await page.getByText("Newsletter", { exact: true }).first().click();
+  await expect(card).toHaveCount(0);
+  await page.getByText("Chief of staff", { exact: true }).first().click();
+  await expect(card.getByLabel(/Your answer to: Where do your form fills/)).toHaveValue("A Google Sheet");
+  await card.getByRole("button", { name: "Next" }).click();
+  await card.getByLabel(/Your answer to: What could you spend/).fill("$500");
+  await card.getByRole("button", { name: "Send", exact: true }).click();
+  const you = page.locator("[data-you]").last();
+  for (const x of ["You draft it, I review", "A Google Sheet", "$500"]) await expect(you).toContainText(x);
+  await expect(page.getByText(/THREE-ANSWERED/)).toBeVisible({ timeout: 60_000 });
+  await expect(card).toHaveCount(0);
+});
+
+// A picture that was sent showed as "Attached: IMG_5355.jpg · att-aabfcc7a9c32".
+test("Sent a picture shows in the message, and its code never shows", async ({ page }) => {
+  await openApp(page, app);
+  await page.route("**/api/chat/attach/att-*", (r) => r.fulfill({ contentType: "image/png", body: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64") }));
+  await send(page, "SENTPIC plan this\n\nAttached: IMG_5355.jpg · att-aabfcc7a9c32\nAttached: list.csv · att-aabfcc7a9c33");
+  const log = page.getByRole("log", { name: "Conversation" });
+  await expect(log.getByRole("img", { name: "IMG_5355.jpg" }).last()).toBeVisible({ timeout: 30_000 });
+  await expect(log.getByText("list.csv").last()).toBeVisible();
+  await expect(log.getByText(/Fake answer/).last()).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText(/att-aabf/)).toHaveCount(0);
+  await log.getByRole("button", { name: "Open IMG_5355.jpg" }).last().click();
+  await expect(page.getByRole("dialog", { name: "IMG_5355.jpg" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog", { name: "IMG_5355.jpg" })).toHaveCount(0);
+  await page.reload();
+  await expect(log.getByRole("img", { name: "IMG_5355.jpg" }).last(), "after a restart too").toBeVisible({ timeout: 30_000 });
+  await page.goto(`${app.base}/agent?view=activity`);
+  await expect(page.getByRole("button", { name: /SENTPIC plan this/ })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/att-aabf/)).toHaveCount(0);
+});
+
+// Reading further up while an answer finished threw the person back to the bottom.
+test("Scroll reading further up stays put while the answer comes in and is saved", async ({ page }) => {
+  await openApp(page, app);
+  await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  for (let i = 0; i < 2; i++) { await send(page, `FLOWWALK plan ${i}`); await expect(page.getByText("FLOW-END")).toHaveCount(i + 1, { timeout: 60_000 }); }
+  await send(page, "FLOWWALK plan again");
+  await page.waitForTimeout(1200);
+  const top = () => page.evaluate(() => { const l = document.querySelector('[role=log]')!.parentElement!; return l.scrollTop; });
+  await page.evaluate(() => { const l = document.querySelector('[role=log]')!.parentElement!; l.scrollTop = 40; });
+  await expect(page.getByText("FLOW-END")).toHaveCount(3, { timeout: 60_000 });
+  await page.waitForTimeout(3000);
+  expect(await top(), "still where they were reading").toBeLessThan(60);
+  // Their next message brings them to the end.
+  await send(page, "usage notice please");
+  await expect(page.getByText(/USAGE-ANSWER/).last()).toBeInViewport({ timeout: 30_000 });
+});
+
+// "2 things need you" said nothing about what they were.
+test("Greeting an agent never opens with only a count", async ({ page }) => {
+  await openApp(page, app);
+  for (const p of ["/agent", "/agent/search", "/agent/outbound", "/agent/abm", "/agent/linkedin"]) {
+    await page.goto(app.base + p);
+    await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 }); await page.waitForTimeout(1200);
+    await expect(page.getByText(/\d+ things? needs? you/), p).toHaveCount(0);
+  }
+});
+
+// On another agent the sidebar's Work opened that agent's own list, often empty, under everybody's number.
+test("Work opens the whole team's board from every agent", async ({ page }) => {
+  await openApp(page, app);
+  for (const a of ["search", "outbound", "abm", "linkedin", "creatives"]) {
+    await page.goto(`${app.base}/agent/${a}`);
+    await page.getByRole("button", { name: /^Work( ·|$)/ }).first().click();
+    await expect(page, a).toHaveURL(/\/agent\/chief\?view=work/, { timeout: 30_000 });
+    await expect(page.locator("[data-work-board]").or(page.getByText("No work yet")).first(), a).toBeVisible({ timeout: 30_000 });
+  }
+});
+
+// The Ad library drew made-up pictures, held 64 of its 1,067 ads, and its search and filters did nothing.
+test("Ad library shows the real ads with their own pictures, and search and filters work", async ({ page }) => {
+  await openApp(page, app);
+  const asked: string[] = [];
+  await page.route("**/api/ads/file?k=adlib*", (r) => { asked.push(r.request().url()); return r.fulfill({ contentType: "image/png", body: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64") }); });
+  await page.goto(`${app.base}/agent/creatives?view=ad-library`);
+  const lib = page.locator("[data-ad-library]").last();
+  await expect(lib.getByLabel("Company", { exact: true }).locator("option")).toHaveCount(93, { timeout: 30_000 });
+  await expect(lib.locator("img").first()).toBeVisible();
+  expect(asked.length).toBeGreaterThan(5);
+  await lib.getByRole("searchbox").fill("ahrefs");
+  await expect(lib.getByRole("status")).toContainText(/^\d+ of 1,067 ads/);
+  await lib.getByLabel("Company", { exact: true }).selectOption("Asana");
+  await expect(lib.getByText("No ads match.")).toBeVisible();
+  await lib.getByRole("button", { name: "Clear" }).click();
+  await lib.getByLabel("Look", { exact: true }).selectOption("Data / chart");
+  await expect(lib.getByRole("status")).toContainText(/^\d+ of 1,067 ads/);
+  await lib.locator("img").first().click();
+  await expect(page.getByRole("button", { name: "Make one like this" }).last()).toBeVisible();
+});
+
+// Search opened on an empty screen with a $0.20 button and no word on what it buys.
+test("Search opens by offering to talk it through, with the paid plan explained beside it", async ({ page }) => {
+  await openApp(page, app);
+  await page.goto(`${app.base}/agent/search`);
+  await page.locator('button[aria-label="More"]').first().click();
+  await page.getByRole("menuitem", { name: "New chat", exact: true }).or(page.getByRole("button", { name: "New chat", exact: true })).first().click();
+  const card = page.locator("[data-first-search]");
+  await expect(card.getByText(/what your buyers type into Google/)).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/1 thing needs you/)).toHaveCount(0);
+  await card.getByRole("button", { name: "Talk it through" }).click();
+  await expect(page.getByText(/Where should we start with search\?/)).toBeVisible();
+  await expect(page.getByText(/Fake answer/).last()).toBeVisible({ timeout: 60_000 });
 });
 
 // ------------------------------------------------------------------------------------------------ settings
@@ -234,7 +480,9 @@ test("Settings › Connections with no keys: no open key form, no empty box, fir
   await page.goto(`${app.base}/agent?settings=connections`);
   const dlg = page.getByRole("dialog", { name: "Settings" });
   await expect(dlg.getByText("HubSpot")).toBeVisible({ timeout: 20_000 });
-  // No key field open until "Add a key" is clicked.
+  // No key field open until its own button is clicked.
+  await expect(dlg.getByText("Bing Webmaster Tools")).toBeVisible({ timeout: 20_000 });
+  await expect(dlg.getByText("Meta Ads")).toBeVisible();
   expect(await dlg.locator('input[type="password"], input[placeholder*="key" i], textarea[placeholder*="key" i]').count(), "an open key form").toBe(0);
   // The first tool row sits fully below the panel's header line ("0 of 7 on") and inside the visible panel.
   const head = await dlg.getByText(/^\d+ of \d+ on$/).boundingBox();
@@ -249,21 +497,21 @@ test("Settings › Connections with no keys: no open key form, no empty box, fir
   expect(empty, "empty bordered boxes").toBe(0);
 });
 
-// (partly) two connection lists remain: what Chief reads (its connections tool) and what Settings › Connections
+// two connection lists: what Chief reads (its connections tool) and what Settings › Connections
 // shows. One list: every tool the Chief's connections read names is in Settings › Connections.
 test("Settings › Connections lists every tool the Chief's connections read names", async ({ page }) => {
-  test.fixme(true, "partly: two connection lists remain");
   const chat = crypto.randomUUID();
   await app.action("chief.ask", { agent: "chief", ask: "Which tools are connected, list check", via: "server", chatId: chat, history: [], clientKey: crypto.randomUUID() });
   let result = "";
   for (let i = 0; i < 120 && !result; i++) {
     const c = (await app.aiCalls()).find((x: { ask?: string; tools?: { name: string; result: string }[] }) => /list check/.test(x.ask ?? "") && x.tools?.length);
-    result = c?.tools?.find((t: { name: string }) => t.name === "connections")?.result ?? "";
+    result = c?.tools?.find((t: { name: string }) => /(^|__)connections$/.test(t.name))?.result ?? "";
     if (!result) await page.waitForTimeout(500);
   }
   expect(result, "the Chief's connections tool answered").not.toBe("");
-  // Tool names the Chief can name: every "name"/"tool" string in its result.
-  const names = [...new Set([...result.matchAll(/"(?:name|tool|label)"\s*:\s*"([^"]{2,40})"/g)].map((m) => m[1]!))].filter((n) => !/^(connected|not connected|on|off)$/i.test(n));
+  // Tool names the Chief can name: what it says is on, off, or needs a new sign-in.
+  const list = JSON.parse(result.slice(result.indexOf("{"))) as { connected: string[]; notConnected: string[]; needsReconnecting: { tool: string }[] };
+  const names = [...list.connected, ...list.notConnected, ...list.needsReconnecting.map((x) => x.tool)].map((n) => n.replace(/^Google (Search Console)$/, "$1"));
   expect(names.length, "tools in the Chief's list").toBeGreaterThan(0);
   await openApp(page, app);
   await page.goto(`${app.base}/agent?settings=connections`);
@@ -272,6 +520,42 @@ test("Settings › Connections lists every tool the Chief's connections read nam
   const shown = await dlg.innerText();
   const missing = names.filter((n) => !shown.toLowerCase().includes(n.toLowerCase()));
   expect(missing, "tools the Chief names that Settings › Connections doesn't list").toEqual([]);
+});
+
+// "Why aren't we showing all the tools?": with sign-ins on, every tool can be found and connected, more on a click.
+test("Settings › Connections finds any tool and connects it", async ({ page }) => {
+  await openApp(page, app);
+  const row = (slug: string, name: string, x = {}) => ({ slug, name, about: `${name} for teams`, how: "sign-in", ...x });
+  await page.route("**/api/v/frame.keys*", async (r) => { const res = await r.fetch(); const j = await res.json(); await r.fulfill({ response: res, json: { ...j, rows: [{ tool: "Composio", key: "••••1234", used: "" }] } }); });
+  await page.route("**/api/a/tools.directory", (r) => { const b = r.request().postDataJSON() ?? {}; const q = String(b.q ?? "");
+    void r.fulfill({ json: { ready: true, total: 1512, next: q || b.cursor ? null : "2", rows: q ? [row("notion", "Notion")] : b.cursor ? [row("zoom", "Zoom")] : [row("gmail", "Gmail", { on: true }), row("acme", "Acme", { how: "own-app" })] } }); });
+  let asked = "";
+  await page.route("**/api/a/tools.connectApp", (r) => { asked = r.request().postDataJSON()?.slug; void r.fulfill({ json: { state: "on" } }); });
+  await page.goto(`${app.base}/agent?settings=connections`);
+  const all = page.locator("[data-all-tools]");
+  await expect(all.getByText("All tools · 1,512")).toBeVisible({ timeout: 30_000 });
+  await all.getByRole("button", { name: "Browse all" }).click();
+  await expect(all.getByText("Gmail", { exact: true })).toBeVisible();
+  await expect(all.getByText("Needs your own developer app")).toBeVisible();
+  await all.getByRole("button", { name: "Show more" }).click();
+  await expect(all.getByText("Zoom", { exact: true })).toBeVisible();
+  await all.getByLabel("Find a tool").fill("notion");
+  await expect(all.getByText("Zoom", { exact: true })).toHaveCount(0);
+  await all.getByRole("button", { name: "Connect" }).click();
+  await expect.poll(() => asked).toBe("notion");
+  await expect(page.getByText("Notion is connected")).toBeVisible();
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/all-tools.png` });
+});
+
+// The small window said "nothing" three times and listed its own housekeeping. Nothing waiting: what to start instead.
+test("The small window offers something to start when nothing waits", async ({ page }) => {
+  await openApp(page, app);
+  await page.route("**/api/v/chief.suggestions*", async (r) => { const res = await r.fetch(); const j = await res.json(); await r.fulfill({ response: res, json: { ...j, rows: [], items: [], open_count: 0, brief: { id: "b1", day: "2026-12-29", made_at: new Date().toISOString(), title: "Your morning brief", happened: ["Quiet since the last brief: nothing new came in."], needs: [], open: 0, today: [], quiet: true } } }); });
+  await page.goto(`${app.base}/agent/quick`);
+  await expect(page.getByText("Nothing is waiting for you. What should we work on?")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/morning brief|Nothing new|Nothing needs you/)).toHaveCount(0);
+  await expect(page.getByLabel("Ask Chief of staff")).toBeFocused();
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/quick-quiet.png` });
 });
 
 // No Help and no call booking in the sidebar of any agent. Where a server really is needed
@@ -670,8 +954,9 @@ async function openPast(page: Page, word: string) {
   }
   await expect(panel).toBeVisible({ timeout: 15_000 });
   await panel.getByLabel("Search chats").fill(word);
-  await expect(panel.getByRole("button", { name: "Open", exact: true })).toHaveCount(1, { timeout: 20_000 });
-  await panel.getByRole("button", { name: "Open", exact: true }).first().click();
+  // The search matches on any of the words, so other chats may show too: open the one asked for.
+  const open = panel.locator("div", { hasText: word }).filter({ has: page.getByRole("button", { name: "Open", exact: true }) }).last().getByRole("button", { name: "Open", exact: true });
+  await open.click({ timeout: 20_000 });
 }
 test("switching chats: A's slow load never replaces B; B failing to load never leaves A on screen", async ({ page }) => {
   test.setTimeout(8 * 60_000);
@@ -1506,6 +1791,21 @@ test("064 a skipped repeating run asks what to do in the Chief's chat and on the
   await send(page, "SKIPWALK weekly post");
   const approve = page.getByRole("button", { name: "Approve the plan" });
   await approve.waitFor({ timeout: 60_000 });
+  // The card drawn again in the middle of a press (as when its answer is saved): the press still counts, once.
+  await page.waitForTimeout(1500);
+  const box = (await approve.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.evaluate(() => {
+    const was = document.querySelector("[data-press]")!, now = was.cloneNode(true);
+    const w = window as unknown as { pressed: number; back: () => void };
+    w.pressed = 0;
+    now.addEventListener("click", () => { w.pressed++; });
+    w.back = () => now.parentNode!.replaceChild(was, now);
+    was.parentNode!.replaceChild(now, was);
+  });
+  await page.mouse.up();
+  expect(await page.evaluate(() => { const w = window as unknown as { pressed: number; back: () => void }; w.back(); return w.pressed; }), "a press on a card drawn again").toBe(1);
   // Step 1's answer fails (the person's AI is signed out), so run 1 stops at step 1.
   fault("signedout", 5);
   await approve.click();
@@ -1694,11 +1994,19 @@ test("Your posts: given numbers show, what's read and its price are on the page"
   expect(r.status, JSON.stringify(r.body)).toBe(200);
   await openApp(page, app);
   await page.goto(`${app.base}/agent`);
-  await page.getByRole("link", { name: "How your posts did" }).click({ timeout: 30_000 });
-  await expect(page.getByRole("heading", { name: "How your posts did" })).toBeVisible({ timeout: 30_000 });
+  // Its own item beside Work and Library, in line with them (it sat under Playbooks, a few pixels off).
+  const link = page.getByRole("link", { name: "Post results" }).first(), work = page.getByRole("button", { name: /^Work/ }).first();
+  await expect(link).toBeVisible({ timeout: 30_000 });
+  const left = async (l: typeof link) => (await l.locator("span").last().boundingBox())!.x;
+  expect(Math.abs((await left(link)) - (await left(work)))).toBeLessThanOrEqual(1);
+  await link.click();
+  await expect(page.getByRole("heading", { name: "Post results" })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText("Substack issue 6")).toBeVisible();
   await expect(page.getByText("9.0× usual")).toBeVisible();
-  await expect(page.getByText(/once a day · .* a month on your data key/)).toBeVisible();
+  // Every place is a row of its own with one button; Add opens the field for the name there.
+  for (const place of ["linkedin", "x", "threads", "substack", "instagram"]) await expect(page.locator(`[data-place=${place}]`).getByText(/once a day · .* a month on your data key/)).toBeVisible();
+  await page.locator("[data-place=x]").getByRole("button", { name: "Add", exact: true }).click();
+  await expect(page.locator("[data-place=x]").getByPlaceholder("@yourname")).toBeFocused();
   await page.getByRole("button", { name: "Look for what works now" }).click();
   await page.goto(`${app.base}/agent?open=posts`);
   await expect(page.getByText("Substack issue 6").first()).toBeVisible({ timeout: 30_000 });
@@ -1715,6 +2023,7 @@ test("A playbook's goal is asked once and then counted", async ({ page }) => {
   await expect(goal.getByText(/I can't find where that's counted\. Where do you see that number today\?/)).toBeVisible({ timeout: 60_000 });
   await expect(goal.getByRole("button", { name: "Connect Calendly" })).toBeVisible();
   await expect(goal.getByRole("button", { name: "Connect Cal.com" })).toBeVisible();
+  await expect(goal.getByText(/count each one once/)).toBeVisible();
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/goal-ask.png` });
   await goal.getByRole("button", { name: "I'll tell you the number" }).click();
   await expect(goal.getByText("you give the number")).toBeVisible();

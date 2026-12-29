@@ -130,6 +130,16 @@ pub async fn get(db: &PgPool, company: &str, id: &str) -> Result<Option<Added>, 
 
 /// How to reach it, keys included (server side only).
 pub async fn transport(db: &PgPool, company: &str, a: &Added) -> Result<Transport, sqlx::Error> {
+    if a.transport == "app" {
+        let key = crate::keys::for_company(db, company).await.ok().flatten();
+        return Ok(Transport::App(crate::apps::App {
+            base: crate::composio::Client::base_from_env(),
+            key: key.map(|k| k.value.clone()).unwrap_or_default(),
+            company: company.to_owned(),
+            toolkit: a.args.first().cloned().unwrap_or_default(),
+            account: a.args.get(1).cloned().filter(|x| !x.is_empty()),
+        }));
+    }
     let s = secret(db, company, &a.id).await?;
     Ok(if a.transport == "stdio" {
         Transport::Stdio {

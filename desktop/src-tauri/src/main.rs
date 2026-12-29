@@ -1065,6 +1065,8 @@ fn main() {
                 .inner_size(1280.0, 820.0)
                 // Never smaller than the desktop layout: under 1024 wide the screens switch to the phone app.
                 .min_inner_size(1100.0, 700.0)
+                // Files dropped on the window go to the page (the chat attaches them); the shell took them and did nothing.
+                .disable_drag_drop_handler()
                 // Links to other sites (new tabs, window.open) open in the person's browser; the app's own pages stay.
                 .on_new_window(move |url, _| {
                     if url.scheme() == "http" && url.host_str() == Some("127.0.0.1") && url.port() == Some(port) {

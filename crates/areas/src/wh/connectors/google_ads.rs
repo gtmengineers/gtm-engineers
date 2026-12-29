@@ -61,6 +61,10 @@ impl Connector for GoogleAdsSource {
             ids.sort_unstable();
             let key = ids.join(",");
             let same = cur_str(&c.cursor, "key") == Some(key.as_str());
+            // An account no longer picked must stop counting.
+            if !same && cur_str(&c.cursor, "key").is_some() {
+                super::super::store::start_over(&w.db, co, "google_ads").await?;
+            }
             let end = yesterday(c.now);
             let done = if same {
                 cur_str(&c.cursor, "done_until")

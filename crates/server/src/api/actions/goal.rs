@@ -1,5 +1,5 @@
 //! The Chief of staff runs a goal. In the Chief's chat the person's own AI:
-//! asks what it can't work out (`ask_choices`: tap-to-answer, one at a time, "Just go"), shows ONE plan card
+//! asks what it can't work out (`ask_choices`: tap or type, all on one card, "Just go"), shows ONE plan card
 //! (`plan_goal`: steps in order, which agent does each, a repeat, the cost of each step and in total, a monthly limit),
 //! edits it on request (`update_plan`), and starts it only on the person's yes (the card's Approve, or `start_plan`'s
 //! Approve card). Then each step is handed to its agent as that agent's own chat ask (`hand_to_agent` / chief.delegate's
@@ -339,26 +339,35 @@ pub(crate) fn editor(cx: &Cx<'_>) -> Result<(), String> {
 }
 
 async fn ask_choices(at: &At<'_>, cx: &Cx<'_>, a: &Value) -> TR {
-    let q = js::slice(js::trim(&sv(&a["question"])), 1000);
-    if q.is_empty() {
-        return Err("give the question".into());
+    // One question said the old way is a list of one.
+    let one = [a.clone()];
+    let list: &[Value] = match &a["questions"] {
+        Value::Array(x) => x,
+        _ => &one,
+    };
+    let all: Vec<Value> = list
+        .iter()
+        .filter_map(|x| {
+            let q = js::slice(js::trim(&sv(&x["question"])), 1000);
+            if q.is_empty() {
+                return None;
+            }
+            let choices: Vec<String> = match &x["choices"] {
+                Value::Array(x) => x.iter().map(js::string).collect(),
+                _ => vec![],
+            }
+            .into_iter()
+            .map(|c| js::slice(js::trim(&c), 150))
+            .filter(|c| !c.is_empty())
+            .take(5)
+            .collect();
+            Some(json!({ "q": q, "choices": choices }))
+        })
+        .take(6)
+        .collect();
+    if all.is_empty() {
+        return Err("give the questions".into());
     }
-    let choices: Vec<String> = match &a["choices"] {
-        Value::Array(x) => x.iter().map(js::string).collect(),
-        Value::String(s) => s.split(',').map(str::to_owned).collect(),
-        _ => vec![],
-    }
-    .into_iter()
-    .map(|c| js::slice(js::trim(&c), 150))
-    .filter(|c| !c.is_empty())
-    .take(5)
-    .collect();
-    if choices.len() < 2 {
-        return Err("give 2 to 5 short choices".into());
-    }
-    // About three questions is the Chief's guide, not a limit (its prompt): a fourth is shown like the others.
-    let n = a["step"].as_i64().unwrap_or(1).clamp(1, 99);
-    let of = a["of"].as_i64().unwrap_or(n).clamp(n, 99);
     let Some(job) = at.ask_job else {
         return Ok(
             json!({ "ok": true, "note": "Ask it in words: this answer can't show choices" }),
@@ -370,13 +379,13 @@ async fn ask_choices(at: &At<'_>, cx: &Cx<'_>, a: &Value) -> TR {
         .map_err(db_err)?;
     sqlx::query("update jobs set progress = coalesce(progress, '{}'::jsonb) || jsonb_build_object('question', $2::jsonb) where id::text = $1")
         .bind(job)
-        .bind(json!({ "q": q, "choices": choices, "n": n, "of": of }).to_string())
+        .bind(json!({ "q": all[0]["q"], "choices": all[0]["choices"], "n": 1, "of": all.len(), "all": all }).to_string())
         .execute(&mut *tx)
         .await
         .map_err(db_err)?;
     tx.commit().await.map_err(db_err)?;
     Ok(
-        json!({ "ok": true, "shown": "The person sees your question with these choices as buttons, plus Just go. End your answer now: the question in one short line, nothing else. Their tap comes back as their next message." }),
+        json!({ "ok": true, "shown": "The person gets your questions one after another on a card under your answer, to tap or type, plus Just go. End your answer now. If you haven't yet told them what you found and what you'd do, say it first; don't write the questions out again or say how many there are. Their answers come back together as their next message." }),
     )
 }
 

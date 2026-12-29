@@ -26,6 +26,7 @@ import { whenLine, type AgentTrigger } from "@/lib/playbooks";
 import { runAction } from "@/lib/data/hooks";
 import { OPEN_SIGNINS, useConnect } from "./live-jobs";
 import { toast } from "@/components/agent-ui/base/toast/toast";
+import { AllTools } from "./all-tools";
 
 // "Plays": nearly full screen, every section in a left
 // rail (a side nav, not a tab strip), dense rows three to a line. Addresses stay flows:* so old links keep working.
@@ -111,7 +112,7 @@ export function ComposioKey() {
     catch (e) { setSay(e instanceof Error && e.message ? e.message : t("Not saved. Try again.")); }
     setBusy(false);
   };
-  const remove = async () => { setBusy(true); await runAction("frame.removeKey", { tool: "Composio" }).catch(() => {}); setSay(t("Removed")); setBusy(false); };
+  const remove = async () => { setBusy(true); try { await runAction("frame.removeKey", { tool: "Composio" }); setSay(t("Removed")); } catch (e) { setSay(e instanceof Error && e.message ? e.message : t("Not removed. Try again.")); } setBusy(false); };
   // A Connect pressed before sign-ins are on opens this step.
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -124,7 +125,7 @@ export function ComposioKey() {
       <div className="flex flex-wrap items-center gap-2">
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="text-body-medium text-text-primary">{t("Tool sign-ins")}</span>
-          <span className="text-body-2-regular text-text-secondary" title={t("Search Console, HubSpot and the rest sign in through your own free Composio account")}>{saved ? t("On · Composio key {value1}", { value1: saved.key }) : t("Needed once before Connect works · free, about 2 min")}</span>
+          <span className="text-body-2-regular text-text-secondary" title={t("Search Console, HubSpot and the rest sign in through your own free Composio account")}>{saved ? t("On · Composio key {value1}", { value1: saved.key }) : t("Needed once before Connect works, then 1,500+ tools · free, about 2 min")}</span>
         </span>
         {saved ? <><Primary label={t("Replace key")} variant="ghost" disabled={busy} onClick={() => setOpen(!open)} /><ConfirmButton label={t("Remove key")} question={t("Remove the sign-ins key? Connected tools stop syncing.")} disabled={busy} onConfirm={() => void remove()} /></>
           : <Primary label={open ? t("Close") : t("Turn on sign-ins")} variant={open ? "ghost" : "primary"} onClick={() => setOpen(!open)} />}
@@ -151,7 +152,7 @@ export function ConnectionsInline() {
   const rows = useView("frame.connections").data?.rows ?? [];
   // Sign-ins first while they're off: it's the step every Connect needs.
   const on = useSignInsOn();
-  return <>{!on && <div className="pb-4"><ComposioKey /></div>}{!desktopApp() && <div className="pb-4"><SlackChat /></div>}<ConnectionRows rows={rows} oneColumn />{on && <div className="pt-4"><ComposioKey /></div>}</>;
+  return <>{!on && <div className="pb-4"><ComposioKey /></div>}{!desktopApp() && <div className="pb-4"><SlackChat /></div>}<ConnectionRows rows={rows} oneColumn /><AllTools />{on && <div className="pt-4"><ComposioKey /></div>}</>;
 }
 /** The company's tool sign-ins (its own Composio key) are on. */
 export const useSignInsOn = () => (useView("frame.keys").data?.rows ?? []).some((k) => String(k.tool).toLowerCase() === "composio");
@@ -196,7 +197,7 @@ function CompetitorsNeed() {
     if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(d)) { setErr(t("Type their website, like rival.com")); return; }
     setBusy(true); setErr("");
     try { await runAction("frame.saveCompetitors", { competitors: [...rows.map((r) => ({ name: r.name, domain: r.domain })), { name: d.split(".")[0]!.replace(/^./, (c) => c.toUpperCase()), domain: d }] }); setSite(""); }
-    catch { setErr(t("That didn't save. Please try again.")); }
+    catch (e) { setErr(e instanceof Error && e.message ? tx(e.message) : t("That didn't save. Please try again.")); }
     setBusy(false);
   };
   return (
@@ -277,6 +278,8 @@ export function FlowsModal({ id, current, onNav, onClose }: { id: string; curren
   if (detail) body = <Detail f={detail} onBack={() => onNav("flows")} onRun={() => run(detail)} />;
   // A real company's tool with its own panel (a typed ask lands here too): that panel, never the demo's inputs.
   else if (tool && tool.panel && liveCompany()) body = <OpenToolPanel t={tool} />;
+  // One with no panel of its own is real only in the chat (its form answers for the demo).
+  else if (tool && liveCompany() && !tool.id.startsWith("search.")) body = <AskInChat t={tool} onBack={() => onNav("flows:tools")} />;
   else if (tool) body = <ToolRun t={tool} onBack={() => onNav("flows:tools")} />;
   else if (tab === "tools" && !q) body = <div className={grid3}>{allTools().map((translationValue) => { const a = agentOf(translationValue.agent); return <Row key={translationValue.id} icon={a ? <AgentAvatar tint={a.tint} agent={a.key} size="xs" /> : null} title={tx(translationValue.name)} sub={[a?.name ?? translationValue.agent, paid(priceOf(translationValue)) && priceOf(translationValue)].filter(Boolean).join(" · ")} line={translationValue.line} action={t("Run")} onOpen={() => (translationValue.panel && liveCompany() ? window.location.assign(`/agent/${translationValue.agent}?open=${encodeURIComponent(translationValue.panel)}`) : onNav(`flows:tool:${translationValue.id}`))} />; })}</div>;
   else if (q) {
@@ -385,7 +388,7 @@ function TriggerRow({ t: translationValue }: { t: AgentTrigger }) {
 /** A schedule's on/off switch saves (it used to change only on screen); it flips back if the save fails. */
 function useSavedSwitch(s: Schedule): [boolean, (v: boolean) => void] {
   const [on, setOn] = useState(s.state !== "off");
-  return [on, (v: boolean) => { setOn(v); void runAction("frame.saveSchedule", { id: s.id, state: v ? "on" : "off" }).catch(() => setOn(!v)); }];
+  return [on, (v: boolean) => { setOn(v); void runAction("frame.saveSchedule", { id: s.id, state: v ? "on" : "off" }).catch((e: Error) => { setOn(!v); toast(t("Didn't save"), { description: e.message, status: "error" }); }); }];
 }
 
 function ScheduleRow({ s, onOpen }: { s: Schedule; onOpen?: () => void }) {
@@ -411,6 +414,19 @@ function ScheduleRow({ s, onOpen }: { s: Schedule; onOpen?: () => void }) {
 function OpenToolPanel({ t: translationValue }: { t: ToolDef }) {
   useEffect(() => { window.location.assign(`/agent/${translationValue.agent}?open=${encodeURIComponent(translationValue.panel!)}`); }, [translationValue]);
   return <p className="px-2 text-[15px] text-text-secondary">{t("Opening {value1}…", { value1: translationValue.name })}</p>;
+}
+
+/** A tool a real company uses by asking: its agent does the search and shows the price first. */
+function AskInChat({ t: tool, onBack }: { t: ToolDef; onBack: () => void }) {
+  const agent = agentOf(tool.agent);
+  return (
+    <div className="flex flex-col items-start gap-4" data-ask-in-chat={tool.id}>
+      <button type="button" onClick={onBack} className="-ms-2 flex w-fit cursor-pointer items-center gap-1 rounded-lg px-2 py-1 text-[15px] text-text-secondary hover:bg-background-secondary-hover"><RiArrowLeftSLine className="size-4" aria-hidden />{t("Tools")}</button>
+      <div className="flex flex-col gap-1"><h3 className="text-title-3-medium text-text-primary">{tx(tool.name)}</h3><p className="text-[15px] text-text-tertiary">{tx(tool.line ?? "")}</p></div>
+      <p className="text-[15px] text-text-secondary">{t("Ask {agent} in the chat, in your own words. It shows the price before anything runs.", { agent: tx(agent?.name ?? "") })}</p>
+      <RunPill label={t("Ask {agent}", { agent: tx(agent?.name ?? "") })} onClick={() => window.location.assign(`/agent/${tool.agent}`)} />
+    </div>
+  );
 }
 
 function ToolRun({ t: translationValue, onBack }: { t: ToolDef; onBack: () => void }) {
@@ -440,6 +456,8 @@ function ToolRun({ t: translationValue, onBack }: { t: ToolDef; onBack: () => vo
 function ToolResult({ action, inputs }: { action: ActionName; inputs: Record<string, string> }) {
   const run = useAction(action);
   const [page, setPage] = useState<TablePage | null>(null);
-  useEffect(() => { let live = true; void run.run(inputs as never).then((r) => { if (live) setPage(r as unknown as TablePage); }); return () => { live = false; }; }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const [err, setErr] = useState("");
+  useEffect(() => { let live = true; void run.run(inputs as never).then((r) => { if (live) setPage(r as unknown as TablePage); }).catch((e: unknown) => { if (live) setErr(e instanceof Error && e.message ? e.message : t("That didn't work. Try again.")); }); return () => { live = false; }; }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  if (err) return <p role="alert" className="text-[15px] text-text-secondary">{tx(err)}</p>;
   return page ? <ClayTable spec={tableSpecOf(page)} /> : <ViewSkeleton />;
 }

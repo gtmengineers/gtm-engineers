@@ -164,7 +164,7 @@ function usePlan() {
 // ---- The week --------------------------------------------------------------------------------------------------------
 /** Everything coming up and what needs you, from the real posts. A row opens the post. */
 export function LiveWeek({ view }: { view?: boolean }) {
-  const g = useGtm(); const { state, openArtifact } = useFrame(); const li = useLinkedInPeople(); const wide = useWide();
+  const g = useGtm(); const { state, openArtifact, openSettings } = useFrame(); const li = useLinkedInPeople(); const wide = useWide();
   const [who, setWho] = useState("all"); const pl = usePlan();
   // One week opens on this week until Wednesday, then on next week (what's still to come); two weeks start this Monday.
   const [moved, setStart] = useState<Date | null>(null);
@@ -202,7 +202,7 @@ export function LiveWeek({ view }: { view?: boolean }) {
       <p className="px-1 text-body-2-regular text-text-tertiary">
         {needs.length ? <><button type="button" className="cursor-pointer font-medium text-accent-600 hover:underline" onClick={() => openArtifact(`post:${needs[0]!.id}`)}>{t("{value1} to approve", { value1: needs.length })}</button> · </> : null}
         {writing ? t("{writing} being written · ", { writing }) : ""}
-        {waitingAi ? <><button type="button" className="cursor-pointer hover:underline" title={t("Connect your AI and they get written")} onClick={() => openArtifact("connections")}>{t("{waitingAi} waiting for your AI", { waitingAi })}</button> · </> : null}
+        {waitingAi ? <><button type="button" className="cursor-pointer hover:underline" title={t("Connect your AI and they get written")} onClick={() => openSettings("ai")}>{t("{waitingAi} waiting for your AI", { waitingAi })}</button> · </> : null}
         {g.social.slots.length ? t("Posting {value1}", { value1: g.social.slots.map((s) => tx(DAYS[s.day]!)).join(", ") }) : t("No posting days yet")} · <button type="button" className="cursor-pointer hover:underline" onClick={() => openArtifact("voice")}>{t("Change")}</button>{zone ? t(" · times are {zone}", { zone }) : ""}
       </p>
       {pl.planning && <p className="flex items-center gap-2 px-1 text-body-2-regular text-text-secondary"><RiLoader4Line className="size-4 animate-spin motion-reduce:animate-none" aria-hidden />{t("Your AI is planning next week · it's on Work while it runs")}</p>}

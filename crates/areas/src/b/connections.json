@@ -1,86 +1,130 @@
 [
- {
-  "id": "hubspot",
-  "tool": "HubSpot",
-  "domain": "hubspot.com",
-  "state": "failing",
-  "who": "sarah@fernway.io",
-  "used": "Results, ABM, Outbound",
-  "sync": "Sync failing since Dec 3"
- },
- {
-  "id": "gsc",
-  "tool": "Search Console",
-  "domain": "search.google.com",
-  "state": "on",
-  "who": "sarah@fernway.io",
-  "used": "Search, Results",
-  "sync": "Synced 2h ago"
- },
- {
-  "id": "linkedin",
-  "tool": "LinkedIn",
-  "domain": "linkedin.com",
-  "state": "signedout",
-  "who": "Sarah Kim",
-  "used": "LinkedIn",
-  "sync": "Signed out Dec 4 · 2 posts held"
- },
- {
-  "id": "gads",
-  "tool": "Google Ads",
-  "domain": "ads.google.com",
-  "state": "on",
-  "who": "ads@fernway.io",
-  "used": "Ads, Results",
-  "sync": "Synced 1h ago"
- },
- {
-  "id": "lads",
-  "tool": "LinkedIn Ads",
-  "domain": "linkedin.com",
-  "state": "on",
-  "who": "Sarah Kim",
-  "used": "ABM, Results",
-  "sync": "Synced 3h ago"
- },
- {
-  "id": "claude",
-  "tool": "Claude",
-  "domain": "claude.ai",
-  "state": "on",
-  "who": "sarah@fernway.io",
-  "used": "Writing (every agent)",
-  "sync": "Connected Nov 12"
- },
- {
-  "id": "github",
-  "tool": "GitHub",
-  "domain": "github.com",
-  "state": "on",
-  "who": "fernway/site",
-  "used": "Search publishing",
-  "sync": "Connected Nov 20"
- },
- {
-  "id": "instagram-business",
-  "tool": "Instagram",
-  "domain": "instagram.com",
-  "state": "off",
-  "used": "Your posts' results"
- },
- {
-  "id": "mailchimp",
-  "tool": "Mailchimp",
-  "domain": "mailchimp.com",
-  "state": "off",
-  "used": "Newsletter"
- },
- {
-  "id": "slack",
-  "tool": "Slack",
-  "domain": "slack.com",
-  "state": "off",
-  "used": "Notifications"
- }
+  {
+    "id": "hubspot",
+    "tool": "HubSpot",
+    "domain": "hubspot.com",
+    "state": "failing",
+    "who": "sarah@fernway.io",
+    "used": "Results, ABM, Outbound",
+    "sync": "Sync failing since Dec 3"
+  },
+  {
+    "id": "gsc",
+    "tool": "Search Console",
+    "domain": "search.google.com",
+    "state": "on",
+    "who": "sarah@fernway.io",
+    "used": "Search, Results",
+    "sync": "Synced 2h ago"
+  },
+  {
+    "id": "linkedin",
+    "tool": "LinkedIn",
+    "domain": "linkedin.com",
+    "state": "signedout",
+    "who": "Sarah Kim",
+    "used": "LinkedIn",
+    "sync": "Signed out Dec 4 · 2 posts held"
+  },
+  {
+    "id": "gads",
+    "tool": "Google Ads",
+    "domain": "ads.google.com",
+    "state": "on",
+    "who": "ads@fernway.io",
+    "used": "Ads, Results",
+    "sync": "Synced 1h ago"
+  },
+  {
+    "id": "meta-ads",
+    "tool": "Meta Ads",
+    "domain": "meta.com",
+    "state": "off",
+    "who": "",
+    "used": "Ads, Results",
+    "sync": ""
+  },
+  {
+    "id": "lads",
+    "tool": "LinkedIn Ads",
+    "domain": "linkedin.com",
+    "state": "on",
+    "who": "Sarah Kim",
+    "used": "ABM, Results",
+    "sync": "Synced 3h ago"
+  },
+  {
+    "id": "claude",
+    "tool": "Claude",
+    "domain": "claude.ai",
+    "state": "on",
+    "who": "sarah@fernway.io",
+    "used": "Writing (every agent)",
+    "sync": "Connected Nov 12"
+  },
+  {
+    "id": "github",
+    "tool": "GitHub",
+    "domain": "github.com",
+    "state": "on",
+    "who": "fernway/site",
+    "used": "Search publishing",
+    "sync": "Connected Nov 20"
+  },
+  {
+    "id": "instagram-business",
+    "tool": "Instagram",
+    "domain": "instagram.com",
+    "state": "off",
+    "used": "Your posts' results"
+  },
+  {
+    "id": "mailchimp",
+    "tool": "Mailchimp",
+    "domain": "mailchimp.com",
+    "state": "off",
+    "used": "Newsletter"
+  },
+  {
+    "id": "slack",
+    "tool": "Slack",
+    "domain": "slack.com",
+    "state": "off",
+    "used": "Notifications"
+  },
+  {
+    "id": "analytics",
+    "tool": "Google Analytics",
+    "domain": "analytics.google.com",
+    "state": "off",
+    "used": "Visits and sign-ups, playbook goals"
+  },
+  {
+    "id": "calendly",
+    "tool": "Calendly",
+    "domain": "calendly.com",
+    "state": "off",
+    "used": "Calls booked, playbook goals"
+  },
+  {
+    "id": "cal-com",
+    "tool": "Cal.com",
+    "domain": "cal.com",
+    "state": "off",
+    "used": "Calls booked, playbook goals"
+  },
+  {
+    "id": "webflow",
+    "tool": "Webflow",
+    "domain": "webflow.com",
+    "state": "off",
+    "used": "Search publishing"
+  },
+  {
+    "id": "kit",
+    "tool": "Kit",
+    "domain": "kit.com",
+    "state": "off",
+    "used": "Newsletter"
+  }
 ]

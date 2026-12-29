@@ -803,9 +803,27 @@ pub async fn read_calendars(
     .await?;
     for (co, source) in &due {
         let from = now - Duration::days(BACK_DAYS);
+        let via = crate::wh::store::sign_in_of(db, co, source).await;
         let got = calendar(search, co, source, from).await;
         let error = match &got {
             Ok(rows) => {
+                // One transaction: a booking is one row under its own id, and what the calendar no longer has (deleted
+                // there, or another account signed in now) stops counting.
+                let mut tx = db.begin().await?;
+                let ids: Vec<&str> = rows.iter().map(|r| r.0.as_str()).collect();
+                // Signed in anew and none of what was read before is there: another account, so its older bookings go too.
+                let other: bool = sqlx::query_scalar(
+                    "select coalesce(count(*) > 0 and not bool_or(external_id = any($4)), false)
+                        and exists (select 1 from calendar_reads where company_id = $1::uuid and source = $2 and via is not null and via <> $5)
+                       from calendar_bookings where company_id = $1::uuid and source = $2 and booked_at >= $3",
+                )
+                .bind(co)
+                .bind(source)
+                .bind(from)
+                .bind(&ids)
+                .bind(&via)
+                .fetch_one(&mut *tx)
+                .await?;
                 for (id, event, at, off) in rows {
                     sqlx::query(
                         "insert into calendar_bookings (company_id, source, external_id, event, booked_at, cancelled) values ($1::uuid, $2, $3, $4, $5, $6)
@@ -817,17 +835,42 @@ pub async fn read_calendars(
                     .bind(event)
                     .bind(at)
                     .bind(off)
-                    .execute(db)
+                    .execute(&mut *tx)
                     .await?;
                 }
+                sqlx::query(
+                    "delete from calendar_bookings where company_id = $1::uuid and source = $2 and ($5 or booked_at >= $3) and not (external_id = any($4))",
+                )
+                .bind(co)
+                .bind(source)
+                .bind(from)
+                .bind(&ids)
+                .bind(other)
+                .execute(&mut *tx)
+                .await?;
+                sqlx::query("update calendar_reads set via = coalesce($3, via), covers_from = case when $4 then null else covers_from end where company_id = $1::uuid and source = $2")
+                    .bind(co)
+                    .bind(source)
+                    .bind(&via)
+                    .bind(other)
+                    .execute(&mut *tx)
+                    .await?;
+                tx.commit().await?;
                 None
             }
             Err(e) => {
                 eprintln!("[calendar] {source} {co}: {e}");
-                Some(format!(
-                    "{} couldn't be read just now. It is tried again every hour",
-                    source_name(source)
-                ))
+                let name = source_name(source);
+                Some(
+                    if e.contains("403") || e.contains("401") || e.to_lowercase().contains("scope")
+                    {
+                        format!(
+                            "{name} is signed in, but it didn't let me read the bookings. Connect it again and allow bookings, or count them somewhere else."
+                        )
+                    } else {
+                        format!("{name} couldn't be read just now. It is tried again every hour")
+                    },
+                )
             }
         };
         sqlx::query(

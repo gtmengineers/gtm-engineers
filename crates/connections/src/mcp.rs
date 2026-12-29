@@ -33,6 +33,8 @@ pub enum Transport {
         args: Vec<String>,
         env: Vec<(String, String)>,
     },
+    /// A tool the company signed in to (`apps.rs`).
+    App(crate::apps::App),
 }
 
 /// Read or change: a read tool runs freely, a change asks first.
@@ -173,6 +175,14 @@ static NEXT_ID: AtomicI64 = AtomicI64::new(1);
 
 /// List a server's tools (one short session).
 pub async fn list_tools(t: &Transport) -> Result<Vec<ToolInfo>, String> {
+    if let Transport::App(a) = t {
+        let c = crate::composio::Client::new(&a.base, &a.key);
+        return match crate::apps::account(&c, &a.company, &a.toolkit).await {
+            Ok(None) if a.account.is_some() => Err("Its sign-in ended. Connect it again.".into()),
+            Ok(_) => Ok(crate::apps::abilities(&a.toolkit)),
+            Err(e) => Err(crate::apps::said(&e)),
+        };
+    }
     tokio::time::timeout(LIST_TIMEOUT, async {
         let mut s = Session::open(t).await?;
         let mut out = Vec::new();
@@ -216,6 +226,9 @@ pub async fn list_tools(t: &Transport) -> Result<Vec<ToolInfo>, String> {
 
 /// Call one tool (one short session).
 pub async fn call_tool(t: &Transport, tool: &str, args: &Value) -> Result<CallOut, CallErr> {
+    if let Transport::App(a) = t {
+        return a.call(tool, args).await;
+    }
     // Set once the call itself is on its way: a failure after that may have done it there.
     let sent = AtomicBool::new(false);
     let r = tokio::time::timeout(CALL_TIMEOUT, async {
@@ -295,6 +308,7 @@ impl Session {
             Transport::Stdio { command, args, env } => {
                 Session::Stdio(Stdio::start(command, args, env)?)
             }
+            Transport::App(_) => return Err("That tool has no server of its own".into()),
         };
         let init = json!({
             "protocolVersion": PROTOCOL,

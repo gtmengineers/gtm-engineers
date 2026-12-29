@@ -2,6 +2,7 @@
 // "Your pictures" in the page editor: Upload picture on every picture field, the company's shelf of
 // pictures (uploads + approved creatives), and drop a file on a picture on the page. One list per tab, shared by every
 // picker (module store), so an upload shows everywhere at once.
+import { fitPicture } from "@/lib/fit-picture";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Icon } from "@/components/icons";
 
@@ -28,9 +29,9 @@ export function usePictures() {
   return s;
 }
 /** Uploads one file → the new picture (or throws with a plain message). */
-export async function uploadPicture(f: File): Promise<Picture> {
-  if (!/^image\/(png|jpeg|webp)$/.test(f.type)) throw new Error("Use a PNG, JPG or WebP");
-  if (f.size > 5_000_000) throw new Error("That picture is over 5 MB");
+export async function uploadPicture(picked: File): Promise<Picture> {
+  const f = await fitPicture(picked);
+  if (!/^image\/(png|jpeg|webp)$/.test(f.type)) throw new Error("Use a picture");
   const fd = new FormData(); fd.append("file", f);
   const r = await fetch("/api/abm/lp/pictures", { method: "POST", body: fd }); const j = await r.json().catch(() => null);
   if (!r.ok || !j?.picture) throw new Error(j?.error ?? "Couldn't upload that picture");

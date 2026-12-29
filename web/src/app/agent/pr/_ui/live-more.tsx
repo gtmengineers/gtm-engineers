@@ -131,7 +131,7 @@ type Pitch = { id: string; kind: string; title: string; angleKind: string; subje
 type PitchAct = (what: string, payload: Record<string, unknown>) => void;
 
 export function LivePrPitch({ id }: { id: string }) {
-  const { openArtifact } = useFrame();
+  const { openArtifact, openSettings } = useFrame();
   const { data, setData, err, load } = useLoad<Pitch>(`/api/pr/pitches/${encodeURIComponent(id)}`);
   const b = useBusy();
   const [subject, setSubject] = useState<string | null>(null); const [body, setBody] = useState<string | null>(null);
@@ -149,7 +149,7 @@ export function LivePrPitch({ id }: { id: string }) {
 
       {x.state === "writing" ? <Group><Row label={t("Your AI is writing one opening per journalist")} sub={t("From their recent articles · you can leave this panel")} /></Group>
         : x.state === "waiting_ai" || x.state === "failed" ? <Group><Row label={x.state === "failed" ? t("The draft didn't finish") : t("Waiting for your AI")} sub={x.draftError ?? undefined}
-          value={<span className="flex gap-1"><Primary label={t("Connect your AI")} variant="ghost" onClick={() => openArtifact("connections")} /><Primary label={t("Write it again")} variant="secondary" disabled={!!b.busy} onClick={() => act("redraft", { action: "redraft" })} /></span>} /></Group>
+          value={<span className="flex gap-1"><Primary label={t("Connect your AI")} variant="ghost" onClick={() => openSettings("ai")} /><Primary label={t("Write it again")} variant="secondary" disabled={!!b.busy} onClick={() => act("redraft", { action: "redraft" })} /></span>} /></Group>
         : <>
           <Group title={t("Same for everyone")} action={<Primary label={t("Save for everyone")} variant="ghost" disabled={(subject === null && body === null) || !!b.busy} title={t("Saving takes back every approval")}
             onClick={() => { act("edit", { action: "edit", ...(subject !== null ? { subject } : {}), ...(body !== null ? { body } : {}) }); setSubject(null); setBody(null); }} />}>
@@ -243,7 +243,7 @@ export function LivePrPodcasts() {
 }
 
 function PodGroup({ p, onChange }: { p: Pod; onChange: () => void }) {
-  const { openArtifact } = useFrame();
+  const { openArtifact, openSettings } = useFrame();
   const b = useBusy(); const price = usePrice("pr.journalist_email"); const [name, setName] = useState(""); const [domain, setDomain] = useState("");
   const reachable = p.host && (p.host.emailStatus === "verified" || p.host.emailStatus === "catch_all");
   const state = p.state === "booked" ? t("Booked") : p.state === "pitched" ? t("Pitched") : p.active ? t("Active · {value1}", { value1: short(p.lastEpisodeAt) }) : t("Quiet lately");
@@ -274,7 +274,7 @@ function PodGroup({ p, onChange }: { p: Pod; onChange: () => void }) {
           </span>} />
       </>}
       {p.sheetState === "writing" && <Row label={t("Your AI is writing the guest sheet")} />}
-      {p.sheetState === "waiting_ai" && <Row label={t("Guest sheet waits for your AI")} value={<Primary label={t("Connect your AI")} variant="ghost" onClick={() => openArtifact("connections")} />} />}
+      {p.sheetState === "waiting_ai" && <Row label={t("Guest sheet waits for your AI")} value={<Primary label={t("Connect your AI")} variant="ghost" onClick={() => openSettings("ai")} />} />}
       {p.guestSheet && <Row label={t("Guest sheet")} value={<span className="flex gap-1"><Copy text={p.guestSheet} /><Primary label={t("Download")} variant="ghost" onClick={() => download(`guest-sheet-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.txt`, p.guestSheet!)} /></span>}>
         <details className="w-full pb-2"><summary className="cursor-pointer text-body-2-regular text-text-secondary">{t("Show it")}</summary><pre className="mt-2 whitespace-pre-wrap text-body-2-regular text-text-primary">{p.guestSheet}</pre></details>
       </Row>}
@@ -295,7 +295,7 @@ type Listings = {
 const Bar = ({ n, of }: { n: number; of: number }) => <span className="inline-block h-1.5 w-16 overflow-hidden rounded-full bg-background-primary-default align-middle"><span className="block h-full rounded-full bg-accent-500" style={{ width: `${Math.min(100, (n / Math.max(1, of)) * 100)}%` }} /></span>;
 
 export function LivePrReviews() {
-  const { openArtifact } = useFrame();
+  const { openArtifact, openSettings } = useFrame();
   const { data, setData, err, load } = useLoad<Listings>("/api/pr/listings");
   const b = useBusy(); const pRead = usePrice("pr.listings_check"); const pBest = usePrice("pr.best_lists");
   const knownCat = !!prCategory(useCompanyProfile());
@@ -320,7 +320,7 @@ export function LivePrReviews() {
         })}
         <Row label={t("Ask happy customers for a review")} sub={data.ask.text ? t("You send it from your own email: we never email your customers") : t("A short, no-pressure email with {first name} and {review link} to fill in")}
           value={<Primary busy={data.ask.state === "writing" || b.busy === "ask"} label={data.ask.state === "writing" ? t("Writing…") : data.ask.text ? t("Write it again") : t("Draft the email")} variant="secondary" disabled={!!b.busy || data.ask.state === "writing"} onClick={() => act("ask", { action: "ask" })} />}>
-          {data.ask.state === "waiting_ai" && <span className="flex w-full items-center justify-between gap-2 pb-1"><Quiet>{t("Waiting for your AI")}</Quiet><Primary label={t("Connect your AI")} variant="ghost" onClick={() => openArtifact("connections")} /></span>}
+          {data.ask.state === "waiting_ai" && <span className="flex w-full items-center justify-between gap-2 pb-1"><Quiet>{t("Waiting for your AI")}</Quiet><Primary label={t("Connect your AI")} variant="ghost" onClick={() => openSettings("ai")} /></span>}
           {data.ask.text && data.ask.state !== "writing" && <span className="flex w-full flex-col gap-2 pb-2">
             <textarea key={data.ask.text} aria-label={t("Review request")} rows={6} className={area} defaultValue={data.ask.text} onBlur={(e) => { if (e.target.value !== data.ask.text) act("askEdit", { action: "askEdit", text: e.target.value }); }} />
             <span className="flex justify-end gap-1"><Copy text={data.ask.text} /><Primary label={t("Download")} variant="ghost" onClick={() => download("review-request.txt", data.ask.text)} /></span>
@@ -395,7 +395,7 @@ export function LivePrGuestPosts() {
 }
 
 function SiteDetail({ s, back, onChange }: { s: Site; back: () => void; onChange: () => void }) {
-  const { openArtifact } = useFrame();
+  const { openArtifact, openSettings } = useFrame();
   const b = useBusy(); const [name, setName] = useState(""); const [url, setUrl] = useState("");
   const run = (what: string, action: string, extra?: Record<string, unknown>) => void b.run(what, async () => {
     const r = await api<{ pitchId?: string }>(`/api/pr/guest-posts/${s.id}`, { action, ...extra });
@@ -423,7 +423,7 @@ function SiteDetail({ s, back, onChange }: { s: Site; back: () => void; onChange
             <Primary label={t("Save editor")} variant="secondary" disabled={!name.trim() || !!b.busy} onClick={() => run("editor", "editor", { name })} /></span>
         </Row> : <Row label={s.editor.name} sub={s.editor.email ?? t("No email yet")} value={s.editor.email ? undefined : <Primary label={t("Find their email")} variant="secondary" onClick={() => openArtifact(`journalist:${s.editor!.id}`)} />} />}
         {s.ideasState === "writing" ? <Row label={t("Your AI is writing 3 topic ideas from their recent posts")} />
-          : s.ideasState === "waiting_ai" ? <Row label={t("Ideas wait for your AI")} value={<Primary label={t("Connect your AI")} variant="ghost" onClick={() => openArtifact("connections")} />} />
+          : s.ideasState === "waiting_ai" ? <Row label={t("Ideas wait for your AI")} value={<Primary label={t("Connect your AI")} variant="ghost" onClick={() => openSettings("ai")} />} />
           : s.ideas.length ? s.ideas.map((x, i) => <Row key={i} label={`${i + 1}. ${x.title}${s.chosen === i && s.draft ? " · written" : ""}`} sub={x.why}
             value={yes && !s.draft && s.draftState !== "writing" ? <Primary label={t("Write it")} variant="secondary" disabled={!!b.busy} title={t("They said yes to this one: your AI writes the draft")} onClick={() => run("draft", "draft", { chosen: i })} /> : undefined} />)
           : <Row label={<Quiet>{s.ideasState === "failed" ? t("Couldn't write ideas this time") : t("Three topics that fit their readers, from their recent posts")}</Quiet>} />}
@@ -435,7 +435,7 @@ function SiteDetail({ s, back, onChange }: { s: Site; back: () => void; onChange
         {s.recent.length > 0 && <Row label={t("Recent posts")} sub={s.recent.slice(0, 3).map((r) => r.title).join(" · ")} />}
         <Row label={t("Guidelines")} value={<Ext href={s.guidelinesUrl}>{t("Open their page")}</Ext>} />
         {s.draftState === "writing" && <Row label={t("Your AI is writing the draft")} />}
-        {s.draftState === "waiting_ai" && <Row label={t("The draft waits for your AI")} value={<Primary label={t("Connect your AI")} variant="ghost" onClick={() => openArtifact("connections")} />} />}
+        {s.draftState === "waiting_ai" && <Row label={t("The draft waits for your AI")} value={<Primary label={t("Connect your AI")} variant="ghost" onClick={() => openSettings("ai")} />} />}
         {s.draft && <>
           <Row label={t("Checks")} sub={[t("{value1} words{value2}", { value1: c.words?.toLocaleString("en-US"), value2: over ? ", over their limit" : "" }), c.links_to_us === 1 ? t("one link back to you") : c.links_to_us ? t("{value1} links back, keep one", { value1: c.links_to_us }) : t("no link back to you"), c.em_dashes ? t("{value1} em dashes", { value1: c.em_dashes }) : ""].filter(Boolean).join(" · ")}
             value={over || c.links_to_us !== 1 || c.em_dashes ? t("Fix before sending") : "Clear"} />

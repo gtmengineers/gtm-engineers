@@ -326,6 +326,8 @@ const NEEDS: &[(&str, Role)] = &[
     ("tools.runCall", Role::Editor),
     ("tools.declineCall", Role::Editor),
     ("tools.run", Role::Editor),
+    ("tools.directory", Role::Viewer),
+    ("tools.connectApp", Role::Owner),
     // External actions (effects.rs): an uncertain send is resolved by a person; standing rules are switched by an owner.
     ("effects.resolve", Role::Editor),
     ("effects.restored", Role::Editor),
@@ -559,7 +561,17 @@ static NOT_FOR_CUSTOMERS: LazyLock<regex::Regex> = LazyLock::new(|| {
         .expect("not-for-customers pattern")
 });
 pub const FAILED: &str = "That didn't work · try again";
+/// The supplier names in the pattern above (its first group): they come out of a reason, the reason stays.
+static SUPPLIERS: LazyLock<regex::Regex> = LazyLock::new(|| {
+    let all = include_str!("not_for_customers.txt").trim_end();
+    let names = all.split_once(r")\b|").map_or(all, |(a, _)| a);
+    regex::RegexBuilder::new(&format!(r"{names})\b"))
+        .case_insensitive(true)
+        .build()
+        .expect("supplier names")
+});
 pub fn public_message(m: &str) -> String {
+    let m = &*SUPPLIERS.replace_all(m, "the provider");
     if !m.is_empty() && len16(m) <= 240 && !NOT_FOR_CUSTOMERS.is_match(m) {
         m.to_owned()
     } else {
@@ -578,7 +590,11 @@ mod tests {
             public_message("duplicate key value violates unique constraint"),
             FAILED
         );
-        assert_eq!(public_message("DataForSEO said no"), FAILED);
+        assert_eq!(
+            public_message("Couldn't read it: DataForSEO is out of credit"),
+            "Couldn't read it: the provider is out of credit"
+        );
+        assert_eq!(public_message("Composio: HTTP 500 from it"), FAILED);
         assert_eq!(public_message(""), FAILED);
     }
     #[test]

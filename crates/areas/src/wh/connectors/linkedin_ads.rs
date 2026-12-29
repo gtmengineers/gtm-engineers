@@ -63,9 +63,9 @@ impl Connector for LinkedinAds {
     fn meta(&self) -> Meta {
         super::meta("linkedin_ads")
     }
-    fn run<'a>(&'a self, w: &'a Wh, c: RunCtx) -> BoxFuture<'a, SR<RunResult>> {
+    fn run<'a>(&'a self, w: &'a Wh, mut c: RunCtx) -> BoxFuture<'a, SR<RunResult>> {
         Box::pin(async move {
-            let co = &c.company;
+            let co = &c.company.clone();
             let ad =
                 w.li.row(co)
                     .await
@@ -74,6 +74,10 @@ impl Connector for LinkedinAds {
                     .and_then(|r| r.ad_account_id)
                     .filter(|a| !a.is_empty())
                     .ok_or(SyncError::NotConnected)?;
+            if cur_str(&c.cursor, "account").is_some_and(|was| was != ad) {
+                super::super::store::start_over(&w.db, co, "linkedin_ads").await?;
+                c.cursor.clear();
+            }
             let account = format!("urn:li:sponsoredAccount:{ad}");
             let end = yesterday(c.now);
             let (from, to, more) = window(

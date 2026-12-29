@@ -332,6 +332,7 @@ async fn save_competitors(cx: &Cx<'_>, b: &Value) -> AR {
     // adds and removes. Paused ones aren't on Company profile: kept.
     let who = cx.who();
     let mut tx = cx.db().begin().await?;
+    gtm_areas::b::runs::owned_in(&mut tx).await?;
     let cur: Option<Value> = sqlx::query_scalar(
         "select doc from company_state where company_id = $1 and key = 'search' for update",
     )
@@ -418,7 +419,11 @@ async fn remove_connection(cx: &Cx<'_>, b: &Value) -> AR {
     let id = str_(g(b, "id"), 60);
     let mut revoked: Vec<String> = Vec::new();
     let other = |e: String| super::AErr::Other(e);
+    let mut google_one_click = false;
     if id == "gads" {
+        google_one_click = cx.api.gads.conn.signed_in(cx.co()).await.unwrap_or(false);
+    }
+    if id == "gads" && !google_one_click {
         cx.api
             .gads
             .conn
@@ -437,8 +442,10 @@ async fn remove_connection(cx: &Cx<'_>, b: &Value) -> AR {
     }
     let composio_tool = match id.as_str() {
         "gsc" => Some("search-console"),
+        "gads" if google_one_click => Some("google-ads"),
+        "meta-ads" => Some("meta-ads"),
         "linkedin" | "github" | "slack" | "mailchimp" | "hubspot" | "instagram-business"
-        | "analytics" | "calendly" | "cal-com" => Some(id.as_str()),
+        | "analytics" | "calendly" | "cal-com" | "webflow" | "kit" => Some(id.as_str()),
         _ => None,
     };
     // Revoke the account itself, on the company's own key or the shared one it was connected with: removing only the
@@ -460,6 +467,22 @@ async fn remove_connection(cx: &Cx<'_>, b: &Value) -> AR {
                 .map_err(|e| other(e.to_string()))?;
             revoked.push(format!("{id} sign-in"));
         }
+    }
+    if google_one_click {
+        // The ad accounts picked go with it.
+        cx.api
+            .gads
+            .conn
+            .disconnect(cx.co())
+            .await
+            .map_err(|e| other(e.to_string()))?;
+    }
+    if id == "meta-ads" {
+        cx.api
+            .meta
+            .disconnect(cx.co())
+            .await
+            .map_err(|e| other(e.to_string()))?;
     }
     if id == "hubspot" || id == "zoho" {
         let source = if id == "zoho" { "zoho_crm" } else { "hubspot" };
@@ -521,6 +544,40 @@ async fn save_key(cx: &Cx<'_>, b: &Value) -> AR {
         } else {
             format!("{name} connects by signing in: Settings › Connections › Connect {name}")
         }));
+    }
+    // The keys the app reads (`gtm_providers::sources`, `video::HEAR`); any other tool is signed in to.
+    if ![
+        "treg",
+        "firecrawl",
+        "composio",
+        "cloudflare",
+        "dataforseo",
+        "elevenlabs",
+        "openai",
+    ]
+    .contains(&lower.as_str())
+    {
+        return Err(bad(cx.tr("Nothing here uses a {tool} key. Connect {tool} by signing in: Settings › Connections › All tools", &[("tool", &tool)])));
+    }
+    if lower == "composio" {
+        // One free call: a mistyped key looked saved, and every Connect then failed.
+        let c = gtm_connections::composio::Client::new(
+            &gtm_connections::composio::Client::base_from_env(),
+            &key,
+        );
+        if let Err(e) = c
+            .api("GET", "v3", "/connected_accounts?limit=1", None)
+            .await
+        {
+            eprintln!("[keys] sign-ins key: {e:?}");
+            let refused =
+                matches!(&e, gtm_connections::ConnectError::Refused(m) if m.contains(" 40"));
+            return Err(bad(if refused {
+                "That key didn't work. Check it and paste it again"
+            } else {
+                super::abm::NO_REACH
+            }));
+        }
     }
     put_secret(cx, &format!("key:{lower}"), Some(&key)).await?;
     let units: Vec<u16> = key.encode_utf16().collect();

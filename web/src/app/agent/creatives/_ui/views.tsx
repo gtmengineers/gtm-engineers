@@ -29,6 +29,9 @@ function MakeFocus() {
 }
 
 function LibraryFocus() {
+  return liveCompany() ? <Page><AdLibrary /></Page> : <DemoLibraryFocus />;
+}
+function DemoLibraryFocus() {
   const s = useView("creatives.library", { group: t("All"), stage: "All", proven: false }).data?.summary;
   if (!s) return <ViewSkeleton />;
   return <Page>

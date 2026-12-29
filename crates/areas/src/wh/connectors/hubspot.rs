@@ -371,6 +371,32 @@ impl Connector for Hubspot {
             }
             let co = &ctx.company;
             let mut c: Map<String, Value> = ctx.cursor.clone();
+            // Connected again: another HubSpot's deals must never mix with this one's.
+            let via = super::super::store::sign_in_of(&w.db, co, TOOL).await;
+            if c.get("via").and_then(Value::as_str) != via.as_deref() {
+                let again = c.get("via").is_some_and(|v| !v.is_null());
+                let now = match call(w, co, "GET", "/account-info/v3/details", None).await {
+                    Ok(d) if !d["portalId"].is_null() => Some(d["portalId"].clone()),
+                    // Signed in anew and not known to which HubSpot: nothing is read until that's sure.
+                    Err(e) if again => return Err(e),
+                    Ok(_) if again => {
+                        return Err(SyncError::Failed(
+                            "HubSpot didn't say which account this is · it's tried again".into(),
+                        ));
+                    }
+                    _ => None,
+                };
+                if let Some(now) = now {
+                    if c.get("portal")
+                        .is_some_and(|was| !was.is_null() && *was != now)
+                    {
+                        super::super::store::start_over(&w.db, co, "hubspot").await?;
+                        c.clear();
+                    }
+                    c.insert("portal".into(), now);
+                    c.insert("via".into(), json!(via));
+                }
+            }
             if !c.contains_key("heard") {
                 c.insert(
                     "heard".into(),
@@ -436,7 +462,7 @@ impl Connector for Hubspot {
                         .collect();
                     return Ok(RunResult {
                         rows,
-                        cursor: json!({ "heard": heard, "stage": "changes", "since": since }),
+                        cursor: json!({ "heard": heard, "stage": "changes", "since": since, "portal": c.get("portal"), "via": c.get("via") }),
                         more: false,
                     });
                 };
@@ -523,7 +549,7 @@ impl Connector for Hubspot {
             }
             Ok(RunResult {
                 rows,
-                cursor: json!({ "heard": heard, "stage": "changes", "since": since }),
+                cursor: json!({ "heard": heard, "stage": "changes", "since": since, "portal": c.get("portal"), "via": c.get("via") }),
                 more,
             })
         })

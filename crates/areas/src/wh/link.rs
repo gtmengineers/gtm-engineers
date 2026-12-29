@@ -7,12 +7,12 @@ use super::sync::{disable_source, enable_source};
 use sqlx::PgPool;
 
 /// Connection tool key → warehouse source. HubSpot and Zoho CRM now connect through Composio like the rest (Node
-/// started them from Nango's webhook). Meta Ads is built but off, as in Node: add ("meta-ads", "meta_ads") to switch
-/// it on. Bing: the customer's own API key, saved on Connections.
+/// started them from Nango's webhook), and Meta Ads. Bing: the customer's own API key, saved on Connections.
 pub const WH_SOURCES: &[(&str, &str)] = &[
     ("search-console", "search_console"),
     ("analytics", "google_analytics"),
     ("bing-webmaster", "bing_webmaster"),
+    ("meta-ads", "meta_ads"),
     ("hubspot", "hubspot"),
     ("zoho-crm", "zoho_crm"),
 ];

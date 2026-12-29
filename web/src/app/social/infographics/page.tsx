@@ -2,6 +2,7 @@
 // LinkedIn › Infographics, all AI-made. Start from a post, from content you have, or from an idea; pick a look (ours,
 // or a saved style; the main one is picked already); their AI writes the words and the picture is made and checked. Then Edit (main) or Create
 // new. Every version is kept. Pages: the list, ?new (start one), ?look=new (make a new look), ?id= (one infographic).
+import { fitPicture } from "@/lib/fit-picture";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
@@ -115,7 +116,7 @@ function NewIg({ post, look: suggested, kind: asked }: { post?: string; look?: s
 function NewLook() {
   const g = useGtm(); const router = useRouter();
   const [name, setName] = useState(""); const [desc, setDesc] = useState(""); const [pic, setPic] = useState<string>(""); const [err, setErr] = useState("");
-  const pick = (f?: File) => { if (!f) return; if (f.size > 6_000_000) { setErr("That picture is too big (6 MB at most)"); return; } const r = new FileReader(); r.onload = () => { setPic(String(r.result)); setErr(""); }; r.readAsDataURL(f); };
+  const pick = (f?: File) => { if (!f) return; fitPicture(f).then((small) => { const r = new FileReader(); r.onload = () => { setPic(String(r.result)); setErr(""); }; r.readAsDataURL(small); }, (e: Error) => setErr(e.message)); };
   const ok = (desc.trim().length > 10 || !!pic);
   const make = async () => {
     const id = gtm.newIg({ source: { kind: "idea", text: "Five practical tips for our audience, in a list" }, lookId: "new", kind: "single" });

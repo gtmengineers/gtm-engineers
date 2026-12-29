@@ -3,6 +3,7 @@
 // "Attached: <name> · <id>", and the agent reads it with its `attachment` tool. Pictures are for the desktop app, where
 // the person's own Claude Code or Codex sees them (noPictures).
 import type { Attached } from "@/components/agent-ui/kit";
+import { fitPicture } from "@/lib/fit-picture";
 import { t } from "@/lib/i18n";
 import { desktop } from "./ai-models";
 
@@ -15,7 +16,8 @@ export async function attachForAi(att: Attached[]): Promise<string> {
   const lines: string[] = [];
   for (const a of att) {
     if (!a.file) continue;
-    const r = await fetch("/api/chat/attach", { method: "POST", body: a.file, headers: { "x-file-name": encodeURIComponent(a.name), "content-type": "application/octet-stream" } });
+    const file = await fitPicture(a.file);
+    const r = await fetch("/api/chat/attach", { method: "POST", body: file, headers: { "x-file-name": encodeURIComponent(file.name || a.name), "content-type": "application/octet-stream" } });
     const j = await r.json().catch(() => null) as { id?: string; name?: string; error?: string } | null;
     if (!r.ok || !j?.id) throw new Error(j?.error || t("I couldn't read {name}. Try again, or paste the text.", { name: a.name }));
     lines.push(t("Attached: {name} · {id}", { name: j.name ?? a.name, id: j.id }));

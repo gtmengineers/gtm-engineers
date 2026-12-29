@@ -197,6 +197,15 @@ fn js_str(v: &Value) -> String {
     }
 }
 
+/// A good status with nothing readable in it isn't a yes (`google: false`: what happened there isn't known).
+fn readable(j: Value) -> R<Value> {
+    if j.is_object() || j.is_array() {
+        Ok(j)
+    } else {
+        Err(GadsError::other("Google's answer couldn't be read"))
+    }
+}
+
 /// Google's error: the first error code ("quotaError: RESOURCE_EXHAUSTED") and its message, never the whole body.
 pub fn read_error(status: u16, j: &Value) -> GadsError {
     let err = if j.is_array() {
@@ -785,6 +794,55 @@ impl GoogleAds {
         }
     }
 
+    /// Connected with one click, on the company's sign-ins account (no Google app of its own)?
+    pub async fn signed_in(&self, company: &str) -> R<bool> {
+        let p: Option<String> = sqlx::query_scalar(
+            "select provider from connections where company_id::text = $1 and tool_key = $2",
+        )
+        .bind(company)
+        .bind(TOOL)
+        .fetch_optional(&self.db)
+        .await?;
+        Ok(p.as_deref() == Some("composio"))
+    }
+
+    /// The same call through that sign-in: Google sees the same request, with the account's sign-in added on the way.
+    async fn through_sign_in(
+        &self,
+        company: &str,
+        method: reqwest::Method,
+        path: &str,
+        body: Option<&Value>,
+        login: Option<&str>,
+    ) -> R<Value> {
+        let r = crate::proxy::Req {
+            endpoint: format!("{}{path}", self.api),
+            method: Some(method.to_string()),
+            body: body.cloned(),
+            headers: login
+                .filter(|l| !l.is_empty())
+                .map(|l| ("login-customer-id".to_owned(), l.to_owned()))
+                .into_iter()
+                .collect(),
+            ..Default::default()
+        };
+        let base = crate::composio::Client::base_from_env();
+        let raw = crate::proxy::proxy_raw(&self.db, &base, company, TOOL, &r)
+            .await
+            .map_err(|e| match e.status {
+                404 | 409 => reconnect(),
+                _ => GadsError::other(e.message),
+            })?;
+        if !(200..300).contains(&raw.status) {
+            let e = read_error(raw.status, &raw.data);
+            if e.status == 401 {
+                self.mark_expired(company, "Google signed us out").await;
+            }
+            return Err(e);
+        }
+        readable(raw.data)
+    }
+
     // ---- API calls -------------------------------------------------------------------------------------------
 
     /// One Google Ads call as this company. `login` is the manager account an account is reached through.
@@ -796,6 +854,11 @@ impl GoogleAds {
         body: Option<&Value>,
         login: Option<&str>,
     ) -> R<Value> {
+        if self.signed_in(company).await? {
+            return self
+                .through_sign_in(company, method, path, body, login)
+                .await;
+        }
         let token = self.access_token(company).await?;
         let mut req = self
             .http
@@ -830,7 +893,7 @@ impl GoogleAds {
             }
             return Err(e);
         }
-        Ok(j)
+        readable(j)
     }
 
     /// GAQL through searchStream: every row, flattened from its batches.
@@ -1043,7 +1106,7 @@ impl GoogleAds {
             .bind(SECRET)
             .execute(&self.db)
             .await?;
-        sqlx::query("update connections set status = 'revoked', last_checked_at = now() where company_id::text = $1 and tool_key = $2")
+        sqlx::query("update connections set status = 'revoked', last_checked_at = now(), prefs = coalesce(prefs, '{}'::jsonb) - 'accounts' where company_id::text = $1 and tool_key = $2")
             .bind(company)
             .bind(TOOL)
             .execute(&self.db)
@@ -1102,7 +1165,13 @@ impl GoogleAds {
         } else {
             None
         };
+        let one_click = crate::keys::for_company(&self.db, company)
+            .await
+            .ok()
+            .flatten()
+            .is_some();
         let configured = sa.is_some()
+            || one_click
             || self.configured()
             || crate::own_apps::app_for(&self.db, company, TOOL)
                 .await

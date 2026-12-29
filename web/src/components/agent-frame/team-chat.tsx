@@ -1,4 +1,5 @@
 "use client";
+import { useOpenWork } from "@/components/agent-ui/kit/work-link";
 import { fmtList, t, tn, tx, msg } from "@/lib/i18n";
 // A team chat: one thread for everyone, a pinned goal,
 // @person notifies them (a badge here, an email note), @agent asks that agent and it answers in the chat, agents post
@@ -310,6 +311,7 @@ export function TeamChatApp({ id }: { id: string }) {
   const scene = sp?.get("state");
   const chats = useTeamChats();
   const live = chats.find((c) => c.id === id);
+  const openWork = useOpenWork();
   const [state, setState] = useFrameUrl();
   const [settings, setSettings] = useState<string | null>(null);
   const [earlier, setEarlier] = useState<string[]>([]);
@@ -345,7 +347,7 @@ export function TeamChatApp({ id }: { id: string }) {
   const names = mentionables(c).flatMap((x) => x.names);
   const faces = c.agents.map(defOf).filter((x): x is AgentDef => !!x);
   const links: FrameLink[] = [
-    { icon: RiListCheck3, label: workText, onClick: () => router.push("/agent/chief?open=work") },
+    { icon: RiListCheck3, label: workText, id: "work", onClick: openWork },
     { icon: RiSettings4Line, label: msg("Settings"), onClick: () => setSettings("account") },
   ];
   const resolve = (x: string): FrameArtifact | null => {

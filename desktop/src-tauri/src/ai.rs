@@ -2993,6 +2993,8 @@ async fn claude_run(
         stop: Some(stop),
     };
     let mut text = String::new();
+    // Where each of its messages began in `text`.
+    let mut begins: Vec<usize> = vec![];
     let mut result: Option<Value> = None;
     let mut retry_err: Option<(String, Option<i64>)> = None;
     let mut session: Option<String> = None;
@@ -3037,6 +3039,9 @@ async fn claude_run(
                 if ev["type"] == "message_start" && !text.is_empty() && !text.ends_with("\n\n") {
                     text.push_str("\n\n");
                     send_event(tx, "text", json!({ "t": "\n\n" }));
+                }
+                if ev["type"] == "message_start" {
+                    begins.push(text.len());
                 }
                 if ev["type"] == "content_block_delta" && ev["delta"]["type"] == "text_delta"
                     && let Some(t) = ev["delta"]["text"].as_str()
@@ -3089,7 +3094,36 @@ async fn claude_run(
     if !noticed && let Some(u) = usage_notice(&format!("{}\n{text}", ran.err)) {
         send_event(tx, "notice", json!({ "usage": u }));
     }
-    claude_outcome(&ran, result.as_ref(), retry_err, text)
+    let before = passages(&text, &begins);
+    match claude_outcome(&ran, result.as_ref(), retry_err, text) {
+        Outcome::Done { text } => Outcome::Done {
+            text: whole_answer(&before, &text),
+        },
+        o => o,
+    }
+}
+
+/// What it wrote before its last message, one piece per message.
+fn passages(text: &str, begins: &[usize]) -> Vec<String> {
+    begins
+        .windows(2)
+        .map(|w| text[w[0]..w[1]].trim().to_owned())
+        .filter(|p| !p.is_empty())
+        .collect()
+}
+
+/// The whole answer. Claude Code's result is only its last message: when it writes the answer and then uses a tool
+/// ("Saved it."), the answer itself is in an earlier one. A short line before a tool ("I'm checking…") is a note, as
+/// the chat shows it (ask.ts `isNote`), and stays out.
+fn whole_answer(before: &[String], last: &str) -> String {
+    before
+        .iter()
+        .map(String::as_str)
+        .filter(|p| (p.chars().count() > 280 || p.contains('\n')) && !last.contains(*p))
+        .chain(std::iter::once(last))
+        .filter(|p| !p.trim().is_empty())
+        .collect::<Vec<_>>()
+        .join("\n\n")
 }
 
 /// Claude Code's end: `is_error` is checked even when the subtype says success.
@@ -3972,6 +4006,20 @@ mod run_tests {
             err: String::new(),
             ended,
         }
+    }
+
+    #[test]
+    fn an_answer_written_before_a_tool_is_kept_and_a_note_is_not() {
+        let long = "The plan. ".repeat(40);
+        let text = format!("I'm checking your posts.\n\n{long}\n\nSaved it.");
+        let second = text.find("The plan").unwrap();
+        let third = text.find("Saved").unwrap();
+        let p = passages(&text, &[0, second, third]);
+        assert_eq!(
+            whole_answer(&p, "Saved it."),
+            format!("{}\n\nSaved it.", long.trim())
+        );
+        assert_eq!(whole_answer(&p[..1], "Done."), "Done.");
     }
 
     #[test]

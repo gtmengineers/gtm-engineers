@@ -4,7 +4,7 @@
 // Drafts are also kept on this computer: a reload, a restart or switching company (which
 // reloads the page) never loses words typed and not sent. Each is kept for the company and person signed in, so one
 // company's draft never shows in another's box.
-import { useCallback, useEffect, useLayoutEffect, useState, type RefObject } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { useChatOwner } from "@/components/agent-frame/owner";
 
 const drafts = new Map<string, string>();
@@ -58,4 +58,31 @@ export function useKeptScroll(key: string, ref: RefObject<HTMLElement | null>) {
     const t = setTimeout(() => { if (ref.current) ref.current.scrollTop = at; }, 420); // ui-timer: restore scroll after layout
     return () => clearTimeout(t);
   }, [key, ref]);
+}
+
+/** A chat follows what's being written while the person is at the bottom of it; scrolled up to read, it stays put.
+ *  `sent`: how many messages this window added: one more brings them to the end. `chat`: another chat opens at its end. */
+export function useFollow(ref: RefObject<HTMLElement | null>, sent: number, chat: string) {
+  const atBottom = useRef(true);
+  const was = useRef({ sent, chat });
+  useEffect(() => {
+    const more = sent > was.current.sent, other = chat !== was.current.chat;
+    was.current = { sent, chat };
+    if (!more && !other) return;
+    const end = () => { atBottom.current = true; const el = ref.current; if (el) el.scrollTop = el.scrollHeight; };
+    end();
+    const again = setTimeout(end, 120); // ui-timer: once the message has laid out
+    return () => clearTimeout(again);
+  }, [ref, sent, chat]);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const on = () => { atBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 140; };
+    el.addEventListener("scroll", on, { passive: true });
+    const size = new ResizeObserver(() => { if (atBottom.current) el.scrollTop = el.scrollHeight; });
+    const watch = () => { size.disconnect(); size.observe(el); for (const c of el.children) size.observe(c); };
+    watch();
+    // The empty chat is replaced by the thread at the first message.
+    const kids = new MutationObserver(watch); kids.observe(el, { childList: true });
+    return () => { el.removeEventListener("scroll", on); size.disconnect(); kids.disconnect(); };
+  }, [ref]);
 }

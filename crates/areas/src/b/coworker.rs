@@ -1095,7 +1095,8 @@ pub fn is_quiet(tz: &str, t: DateTime<Utc>, from: Option<i16>, to: Option<i16>) 
 /// "14:30" local.
 fn hhmm(tz: &str, t: DateTime<Utc>) -> String {
     let m = local_min(tz, t);
-    format!("{:02}:{:02}", m / 60, m % 60)
+    let (h, half) = (m / 60, if m < 720 { "AM" } else { "PM" });
+    format!("{}:{:02} {half}", (h + 11) % 12 + 1, m % 60)
 }
 
 /// A schedule's name in the brief.
@@ -1154,12 +1155,14 @@ pub async fn brief(w: &W<'_>, quiet: (Option<i16>, Option<i16>), muted: &[String
     if first
         && let Some(h) = texts["happened"].as_array_mut()
         && h.len() == 1
-        && h[0]["t"] == "Quiet since the last brief: nothing new came in."
+        && h[0]["t"] == QUIET
     {
         h[0] = msg(
             "Your first brief. Each morning I'll put here what changed, what needs you and what runs today.",
             &[],
         );
+        // Nothing in it yet: small screens leave it out.
+        texts["quiet"] = json!(true);
     }
     let r = sqlx::query(
         "insert into suggestion_briefs (company_id, day, made_at, since, texts) values ($1::uuid, $2, $3, $4, $5) on conflict do nothing",
@@ -1336,7 +1339,8 @@ async fn brief_texts(w: &W<'_>, since: DateTime<Utc>, muted: &[String]) -> R<Val
         today.push((t, schedule_name(&r.get::<String, _>("key"), r.get("title"))));
     }
     let rows = sqlx::query(
-        "select name, next_at from agent_schedules where company_id = $1::uuid and enabled and next_at > $2 and next_at <= $3",
+        "select name, next_at from agent_schedules where company_id = $1::uuid and enabled and next_at > $2 and next_at <= $3
+            and id not in ('chief.brief.daily', 'chief.teamReview')",
     )
     .bind(co)
     .bind(now)
@@ -1381,6 +1385,8 @@ async fn brief_texts(w: &W<'_>, since: DateTime<Utc>, muted: &[String]) -> R<Val
     }))
 }
 
+const QUIET: &str = "Quiet since the last brief: nothing new came in.";
+
 /// Today's brief for the screen (in `lang`), or null.
 pub async fn brief_view(db: &PgPool, co: &str, tz: &str, lang: &str) -> R<Value> {
     let day = day_of(tz, Utc::now());
@@ -1410,6 +1416,7 @@ pub async fn brief_view(db: &PgPool, co: &str, tz: &str, lang: &str) -> R<Value>
         "needs": list("needs"),
         "open": t["open"],
         "today": list("today"),
+        "quiet": t["quiet"] == json!(true) || t["happened"].as_array().is_none_or(|h| h.iter().all(|x| x["t"] == QUIET)),
     }))
 }
 

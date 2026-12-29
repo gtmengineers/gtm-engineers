@@ -1,4 +1,5 @@
 "use client";
+import { noAnswer } from "@/lib/no-answer";
 import { t, msg, tx, tn } from "@/lib/i18n";
 
 // Search's tool panels on a real company's own data, in the new look. Same server routes and logic as the
@@ -114,7 +115,7 @@ export function LiveAiSite() {
     if (!site) return; setBusy(true); setErr("");
     fetch(`/api/search/readiness?domain=${enc(site)}${force ? "&force=1" : ""}`, { cache: "no-store" })
       .then(async (x) => { const j = await x.json().catch(() => ({})); if (x.ok && j.data) setR(j.data); else setErr(j.error ?? t("Couldn't read your site · try again")); })
-      .catch(() => setErr(t("You're offline"))).finally(() => setBusy(false));
+      .catch(() => setErr(noAnswer())).finally(() => setBusy(false));
   }, [site]);
   useEffect(() => { load(); }, [load]);
   const makeDraft = async (kind: FixKind, id: string) => {

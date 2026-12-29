@@ -8,12 +8,14 @@ import { t, tn, tx, msg } from "@/lib/i18n";
 import { takeAsk } from "./suggestions-panel";
 import { agentViews } from "@/components/agent-ui/kit/patterns/pins";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { AgentMsg, afterYou, chatLog, DayChip, EmptyChat, routeAsk, greetingLine, PromptBar, UserMsg, useFrame, type AgentDef, type Attached, type BlobState, useDraft, useKeptScroll } from "@/components/agent-ui/kit";
+import { AgentMsg, afterYou, chatLog, DayChip, EmptyChat, routeAsk, greetingLine, PromptBar, UserMsg, useFrame, type AgentDef, type Attached, type BlobState, useDraft, useFollow, useKeptScroll } from "@/components/agent-ui/kit";
 import { CardView, type CardSpec } from "./cards";
 import { session } from "./frame-api";
 import { openingLeft } from "./opening";
-import { askAi, dropPending, newSendKey, sendFilesTo, pendingLine, resendPending, turnsOf, useAsks, useLive, useOutbox, useSendClaims, type Pending } from "./ask";
+import { askAi, dropPending, isNote, newSendKey, sendFilesTo, pendingLine, resendPending, turnsOf, useAsks, useLive, useOutbox, useSendClaims, type Pending } from "./ask";
 import { chatOwner, keepChat } from "./past-chats";
+import { useReveal, wasWatched } from "./reveal";
+import { Working, type Work } from "./steps-card";
 import { keepSteps, keptSteps, stepLine } from "./steps";
 import { adapter } from "@/lib/data";
 import type { ChatMsgRow, ChiefAsk } from "@/contracts/frame";
@@ -29,17 +31,17 @@ import { useAgentInbox, useArrivalSlots } from "./inbox";
 
 const asDef = (k: AgentKey, face?: BlobState): AgentDef & { face?: BlobState } => { const a = agentOf(k)!; return { id: a.key, name: a.name, tint: a.tint, href: a.href, preview: "", face }; };
 
-type Run = { you: string } | { from: AgentKey; say: string[]; cards: CardSpec[]; face?: BlobState; hear?: CardSpec; thinking?: string };
+type Run = { you: string } | { from: AgentKey; say: string[]; cards: CardSpec[]; face?: BlobState; hear?: CardSpec; thinking?: string; work?: Work };
 /** Consecutive messages from one agent become one run: one name line under them (the bar). A bare hear line stands alone. */
 function runs(msgs: Msg[], fallback: AgentKey = "chief"): Run[] {
   const out: Run[] = [];
   for (const m of msgs) {
     if ("you" in m) { out.push({ you: m.you }); continue; }
     const from = m.from ?? fallback;
-    if ((m.card?.k === "hear" || m.card?.k === "first-run") && !m.say) { out.push({ from, say: [], cards: [], hear: m.card }); continue; }
+    if ((m.card?.k === "hear" || m.card?.k === "steps" || m.card?.k === "first-run") && !m.say) { out.push({ from, say: [], cards: [], hear: m.card }); continue; }
     const last = out.at(-1);
     const say = m.say === undefined ? [] : Array.isArray(m.say) ? m.say : [m.say];
-    if (m.thinking) { out.push({ from, say: [], cards: [], thinking: m.thinking }); continue; }
+    if (m.thinking) { out.push({ from, say: [], cards: [], thinking: m.thinking, work: m.work }); continue; }
     if (last && !("you" in last) && !last.hear && last.from === from && !say.length) { if (m.card) last.cards.push(m.card); if (m.face) last.face = m.face; continue; }
     out.push({ from, say, cards: m.card ? [m.card] : [], face: m.face });
   }
@@ -146,23 +148,29 @@ export function useNow(on: boolean) {
 /** An ask in the thread: the answer as it arrives (with the step it's on, or a retry's wait) while it works, never a
  *  give-up of its own: the server says how it's going. Stop keeps what it wrote; Continue picks it up. A stopped or
  *  interrupted answer offers Continue / Try again; a sign-in failure says where to sign in. */
-export function askShown(from: AgentKey, a: ReturnType<ReturnType<typeof useAsks>["get"]>, now: number, id: string, live?: { text: string; step?: string; steps?: string[]; retryIn?: number; quietFor: number }, latest = true): Msg[] {
-  const clean = (x: string) => x.replace(/\*\*(.+?)\*\*/g, "$1").split(/\n{2,}/).map((y) => y.trim()).filter(Boolean);
-  // The steps it took, in plain words, as one small grey line above the answer:
-  // shown the moment a tool starts, and kept above the finished answer for the rest of the visit.
+export function askShown(from: AgentKey, a: ReturnType<ReturnType<typeof useAsks>["get"]>, now: number, id: string, live?: { text: string; note?: string; step?: string; steps?: string[]; retryIn?: number; quietFor: number; busy?: boolean }, latest = true): Msg[] {
+  // The steps it took, in plain words: ticked off while it works, one folded line above the finished answer for the
+  // rest of the visit.
   if (live?.steps?.length) keepSteps(id, live.steps);
   const steps = live?.steps?.length ? live.steps : keptSteps(id);
-  const stepMsg: Msg[] = steps.length ? [{ from, card: { k: "hear", text: [...new Set(steps.map(stepLine))].join(" · ") } }] : [];
-  if (!a || a.state === "thinking") {
+  const plain = (x: string) => stepLine(x).replace(/…$/, "");
+  const all = [...new Set(steps.map(plain))];
+  const stepMsg: Msg[] = all.length ? [{ from, card: { k: "steps", items: all } }] : [];
+  // Its last words are still flowing in (`live.busy`): shown as an answer being written until they're all there.
+  if (!a || a.state === "thinking" || live?.busy) {
     const waited = a?.at ? (now - Date.parse(a.at)) / 1000 : 0;
+    const onNow = live?.step ? plain(live.step) : "";
+    const text = live?.text.trim() ?? "";
+    // The first short words may be a note before a tool: beside the steps until there's more of them.
+    const note = text && isNote(text) && !live?.busy;
+    const writing = !!text && !note;
     const status = live?.retryIn ? t("Your AI is busy: trying again in {value1} s", { value1: String(live.retryIn) })
-      : (live?.quietFor ?? waited) > 180 ? t("Still working. Stop it if it's taking too long")
-      : waited > 45 ? t("Still working on it") : t("Thinking");
-    const out: Msg[] = [...stepMsg];
-    if (live?.text.trim()) out.push({ from, say: clean(live.text) });
-    out.push({ from, thinking: status });
-    if (a) out.push({ from, card: { k: "run", id, act: "stop" } });
-    return out;
+      : (live?.quietFor ?? waited) > 180 ? t("This one's taking longer. You can carry on, I'll keep going")
+      : onNow ? onNow
+      : writing ? t("Writing")
+      : waited > 45 ? t("Thinking this through") : t("Thinking");
+    const work = { note: note ? text : writing ? undefined : live?.note, items: writing ? [] : all.filter((x) => x !== onNow), stop: a?.state === "thinking" ? id : undefined, since: a?.at };
+    return [...(writing ? [...stepMsg, { from, say: [text] } as Msg] : []), ...(live?.busy && a && a.state !== "thinking" ? [] : [{ from, thinking: status, work } as Msg])];
   }
   const line = pendingLine(a);
   if (a.state === "desktop" && /^(Thinking|Carrying on)/.test(line)) return [{ from, thinking: line.replace(/…$/, "") }];
@@ -209,7 +217,7 @@ function fromRows(rows: ChatMsgRow[], agent: AgentKey): Msg[] {
     // An answer whose job still waits on the person (Approve, or Continue after a Stop), kept facts, or the steps it
     // showed in this visit: shown by its job, so the card comes back after a reload, and an answer this window watched
     // looks the same when the chat catches up with the server.
-    if (r.job && (r.approve || r.cards?.length || r.plan || r.question || (r.stopped && r.canContinue) || r.noted?.length || r.usage || r.budgetStop || keptSteps(r.job).length)) return [{ from: agent, ask: r.job } as Msg];
+    if (r.job && (r.approve || r.cards?.length || r.plan || r.question || (r.stopped && r.canContinue) || r.noted?.length || r.usage || r.budgetStop || keptSteps(r.job).length || wasWatched(r.job))) return [{ from: agent, ask: r.job } as Msg];
     // A plan's skipped run: the line, then its card with the choices.
     if (r.skip) return [...(r.text.trim() ? [{ from: agent, say: [r.text.trim()] } as Msg] : []), { from: agent, card: { k: "skip", s: r.skip } } as Msg];
     return r.text.trim() ? [{ from: agent, say: [r.text.trim()] } as Msg] : [];
@@ -278,7 +286,7 @@ export function useSavedHistory(chatId: string, on: boolean, o: { agent: string;
  *  and the media agents showed only the newest page, with no way to the rest). */
 export function LoadEarlier({ saved }: { saved: ReturnType<typeof useSavedHistory> }) {
   return <>
-    {saved.more && <div className="flex justify-center"><Primary label={t("Load earlier")} variant="ghost" busy={saved.state === "loading"} disabled={saved.state === "loading"} onClick={saved.earlier} /></div>}
+    {saved.more && <div data-earlier="" className="flex justify-center"><Primary label={t("Load earlier")} variant="ghost" busy={saved.state === "loading"} disabled={saved.state === "loading"} onClick={saved.earlier} /></div>}
     {saved.state === "failed" && <LoadFailed what={t("this chat")} onRetry={saved.retry} />}
   </>;
 }
@@ -307,15 +315,22 @@ export function FrameChat({ agent, chatId, reopened = false, scene, greeting, em
   // The answer still going: its events (text as it arrives, the step, a retry) every second while it runs.
   const runningId = [...saw].reverse().map((m) => ("ask" in m ? m.ask : undefined)).find((x) => x && x !== FALLBACK && asks.get(x)?.state === "thinking");
   const live = useLive(runningId, !!runningId);
+  // The answer watched last: its words flow in evenly, the end of them too once it has finished.
+  const watched = useRef<string>(undefined); if (runningId) watched.current = runningId;
   // An answer that streamed in shows whole when it's done (no typing it out again).
-  const streamed = useRef(""); if (live.text.trim()) streamed.current = live.text.replace(/\*\*/g, "").replace(/\s+/g, " ").trim().slice(0, 40);
-  const wasStreamed = (say: string[]) => !!streamed.current && say.join(" ").replace(/\s+/g, " ").startsWith(streamed.current);
+  const streamed = useRef(""); const cameIn = live.text.trim() || (watched.current && asks.get(watched.current)?.state === "done" ? pendingLine(asks.get(watched.current)!) : "");
+  if (cameIn) streamed.current = cameIn.replace(/\*\*/g, "").replace(/\s+/g, " ").trim().slice(0, 40);
+  const wasStreamed = (say: string[]) => !!streamed.current && say.join(" ").replace(/\*\*/g, "").replace(/\s+/g, " ").trim().startsWith(streamed.current);
+  const seenAsk = watched.current ? asks.get(watched.current) : undefined;
+  const over = !!seenAsk && seenAsk.state === "done";
+  const flow = useReveal(watched.current, over ? pendingLine(seenAsk) : live.text, over);
+  const shownLive = { ...live, text: flow.text, busy: over && flow.busy };
   // The Chief's question can be tapped until the person says something after it, however many days later: lines the app
   // adds meanwhile (a step done, a run skipped) don't close it.
   const all = [...fromRows(saved.rows, agent), ...typed];
   const unanswered = all.slice(all.findLastIndex((m) => "you" in m) + 1);
   const newestAsk = unanswered.map((m) => ("ask" in m ? m.ask : undefined)).findLast((x) => x && asks.get(x)?.question);
-  const shownAsk = (m: Msg) => ("ask" in m && m.ask ? askShown(m.from ?? agent, asks.get(m.ask), now, m.ask, m.ask === runningId ? live : undefined, m.ask === newestAsk) : []);
+  const shownAsk = (m: Msg) => ("ask" in m && m.ask ? askShown(m.from ?? agent, asks.get(m.ask), now, m.ask, m.ask === runningId || (m.ask === watched.current && shownLive.busy) ? shownLive : undefined, m.ask === newestAsk) : []);
   // The "Open …" chip that goes with an answer waits for it: never under "Thinking".
   const stillThinking = (m?: Msg) => !!m && "ask" in m && !!m.ask && m.ask !== FALLBACK && shownAsk(m).some((x) => "thinking" in x && !!x.thinking);
   const show = (list: Msg[]) => list.flatMap((m, i): Msg[] => ("ask" in m && m.ask && m.ask !== FALLBACK ? shownAsk(m)
@@ -336,8 +351,7 @@ export function FrameChat({ agent, chatId, reopened = false, scene, greeting, em
   const inbox = useAgentInbox(agent, () => scroller.current?.scrollTo({ top: scroller.current.scrollHeight }));
   // A message an agent sends while the chat is open stays where the thread was when it came: turns after it go below.
   const place = useArrivalSlots(inbox.arrivals);
-  const lastSize = JSON.stringify(answered.at(-1) ?? null).length;   // the last bubble growing (Thinking → answer) scrolls too
-  useEffect(() => { const el = scroller.current; if (el) el.scrollTo({ top: el.scrollHeight }); const t = setTimeout(() => el?.scrollTo({ top: el.scrollHeight }), 300); return () => clearTimeout(t); }, [typed.length, answered.length, lastSize, history.length]); // ui-timer: scroll again once late content lays out
+  useFollow(scroller, typed.length, chatId);
   // Flows started from the Flows panel or Work.
   const addRef = useRef(setTyped); addRef.current = setTyped;
   useEffect(() => {
@@ -430,17 +444,17 @@ export function FrameChat({ agent, chatId, reopened = false, scene, greeting, em
           {empty && msgs.length === 0 ? (
             <div className="flex min-h-full w-full flex-col"><EmptyChat agent={asDef(agent)} title={empty.title} line={empty.line} faces={empty.faces} /></div>
           ) : <div {...chatLog()} className="mx-auto flex min-h-full w-full max-w-[800px] flex-col justify-end gap-7 px-3 pt-4 pb-6">
-            {saved.more && <div className="flex justify-center"><Primary label={t("Load earlier")} variant="ghost" busy={saved.state === "loading"} disabled={saved.state === "loading"} onClick={saved.earlier} /></div>}
+            {saved.more && <div data-earlier="" className="flex justify-center"><Primary label={t("Load earlier")} variant="ghost" busy={saved.state === "loading"} disabled={saved.state === "loading"} onClick={saved.earlier} /></div>}
             {saved.state === "failed" && <LoadFailed what={t("this chat")} onRetry={saved.retry} />}
             {reopened && saved.state === "loading" && !saved.rows.length && <Skeleton rows={2} />}
             <DayChip />
-            {(() => { const all = runs(msgs); const draw = (r: Run, i: number, rs: Run[]) => "you" in r ? <UserMsg key={i} text={r.you} /> : r.hear ? <CardView key={i} c={r.hear} /> : (() => {
+            {(() => { const all = runs(msgs); const draw = (r: Run, i: number, rs: Run[]) => "you" in r ? <UserMsg key={i} text={r.you} /> : r.work ? <Working key={i} status={tx(r.thinking!)} work={r.work} /> : r.hear ? <CardView key={i} c={r.hear} /> : (() => {
               const k = `${i}:${r.say.join("\n")}`;
               if (r.thinking) waited.current.add(i);
               if (i < opening || i !== rs.length - 1 || r.thinking || !r.say.length || typedOut.current.has(k) || wasStreamed(r.say)) return null;
               return <AgentMsg key={i} agent={asDef(r.from)} named={r.from !== agent} face={r.face} actions={false}><Typed text={r.say} noDots={waited.current.has(i)} onTick={() => scroller.current?.scrollTo({ top: scroller.current.scrollHeight })} onDone={() => { typedOut.current.add(k); typedTick((n) => n + 1); }} /></AgentMsg>;
             })() ?? (
-              <AgentMsg key={i} agent={asDef(r.from)} named={r.from !== agent} face={r.thinking ? "thinking" : r.face} text={r.say} actions={r.say.length > 0 && afterYou(rs, i)} thinking={r.thinking ? tx(r.thinking) : undefined}>
+              <AgentMsg key={i} agent={asDef(r.from)} named={r.from !== agent} face={r.thinking ? "thinking" : r.face} text={r.say} actions={r.say.length > 0 && afterYou(rs, i) && !(i >= rs.length - 2 && shownLive.busy) && !rs.slice(i + 1).some((x) => !("you" in x) && x.thinking)} thinking={r.thinking ? tx(r.thinking) : undefined}>
                 {r.cards.length > 0 && r.cards.map((c, j) => <CardView key={j} c={c} />)}
               </AgentMsg>
             ); const { at, late } = place(all.length, opening);

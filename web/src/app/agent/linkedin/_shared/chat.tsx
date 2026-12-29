@@ -7,7 +7,7 @@ import { t, tx } from "@/lib/i18n";
 import { useAgentInbox, useArrivalSlots } from "@/components/agent-frame/inbox";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { chatLog } from "@/components/agent-ui/kit/chat";
-import { AgentMsg, afterYou, DayChip, EmptyChat, PromptBar, routeAsk, UserMsg, type AgentDef, type BlobState, useDraft, useKeptScroll } from "@/components/agent-ui/kit";
+import { AgentMsg, afterYou, DayChip, EmptyChat, PromptBar, routeAsk, UserMsg, type AgentDef, type BlobState, useDraft, useKeptScroll, useFollow } from "@/components/agent-ui/kit";
 import { CardView, type CardSpec } from "@/components/agent-frame/cards";
 import { agentOf, emptyFor, type AgentKey } from "@/components/agent-frame/registry";
 import { DidYouMean } from "./cards";
@@ -79,7 +79,7 @@ export function MediaChat({ spec, greeting, msgs, offline, attachMenu, empty }: 
   const all = [...openingThenSaved(saved.length && kept.reopened ? [] : greeting, saved), ...msgs, ...typed, ...restored];
   const inbox = useAgentInbox(key, () => scroller.current?.scrollTo({ top: scroller.current.scrollHeight }));
   const place = useArrivalSlots(inbox.arrivals);   // what an agent says while the chat is open stays in time order
-  useEffect(() => { const el = scroller.current; if (!el) return; el.scrollTo({ top: el.scrollHeight }); const localT = setTimeout(() => el.scrollTo({ top: el.scrollHeight }), 350); /* ui-timer: scroll again after cards grow */ return () => clearTimeout(localT); }, [typed.length, saved.length, restored.length]);
+  useFollow(scroller, typed.length, chatId);
   const ref = useRef({ setTyped, flowMsgs, ask: (_t: string, _how?: "typed" | "chip" | "retry") => {} });
   useEffect(() => {
     const f = (e: Event) => { const m = ref.current.flowMsgs((e as CustomEvent<string>).detail); if (m.length) ref.current.setTyped((p) => [...p, ...m]); };

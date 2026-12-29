@@ -100,7 +100,29 @@ impl Connector for MetaAds {
     fn run<'a>(&'a self, w: &'a Wh, c: RunCtx) -> BoxFuture<'a, SR<RunResult>> {
         Box::pin(async move {
             let co = &c.company;
-            let acct = match cur_str(&c.cursor, "account") {
+            // The ad account picked on Connections; until one is, the first active one on the sign-in. Another account
+            // starts over: two accounts' days never add up.
+            let picked: Option<(String, Option<String>, Option<String>)> = sqlx::query_as(
+                "select ad_account_id, ad_account_name, currency from meta_access where company_id::text = $1 and ad_account_id is not null",
+            )
+            .bind(co)
+            .fetch_optional(&w.db)
+            .await?;
+            let picked = picked.map(|(id, n, cur)| {
+                let id = if id.starts_with("act_") {
+                    id
+                } else {
+                    format!("act_{id}")
+                };
+                (id, n.unwrap_or_default(), cur.unwrap_or_default())
+            });
+            let was = cur_str(&c.cursor, "account");
+            let other = matches!((&picked, was), (Some(p), Some(w)) if p.0 != w);
+            if other {
+                super::super::store::start_over(&w.db, co, "meta_ads").await?;
+            }
+            let acct = match was {
+                _ if picked.is_some() => picked,
                 Some(a) => Some((
                     a.to_owned(),
                     s(c.cursor.get("account_name").unwrap_or(&Value::Null)),
@@ -114,7 +136,7 @@ impl Connector for MetaAds {
             let end = yesterday(c.now);
             let (from, to, more) = window(
                 end,
-                cur_str(&c.cursor, "done_until"),
+                cur_str(&c.cursor, "done_until").filter(|_| !other),
                 &c.history_from,
                 REVISE_DAYS,
                 CHUNK_DAYS,

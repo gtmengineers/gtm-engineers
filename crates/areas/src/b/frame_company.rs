@@ -41,6 +41,12 @@ pub fn with_real_status(mut row: Value, real: &[(String, String)]) -> Value {
     row
 }
 
+/// Not in Connections on the Mac app: the AI has its own page, and our Slack alerts need a public address (Slack can
+/// still be signed in to from All tools, for the agents to use).
+pub fn hidden(id: &str) -> bool {
+    std::env::var("GTM_DESKTOP").as_deref() == Ok("1") && ["claude", "slack"].contains(&id)
+}
+
 /// The tools a company can connect (the product's list), each off until the company connects it.
 pub static TOOL_CATALOG: LazyLock<Vec<Value>> = LazyLock::new(|| {
     let all: Vec<Value> =
@@ -319,11 +325,6 @@ pub async fn view(
                     .into_iter()
                     .map(|r| with_real_status(r, &real))
                     .collect();
-                let hide: &[&str] = if std::env::var("GTM_DESKTOP").as_deref() == Ok("1") {
-                    &["claude", "slack"]
-                } else {
-                    &[]
-                };
                 let rows: Vec<Value> = saved
                     .iter()
                     .cloned()
@@ -333,7 +334,7 @@ pub async fn view(
                             .filter(|t| !saved.iter().any(|s| s["id"] == t["id"]))
                             .cloned(),
                     )
-                    .filter(|r| !r["id"].as_str().is_some_and(|i| hide.contains(&i)))
+                    .filter(|r| !r["id"].as_str().is_some_and(hidden))
                     .collect();
                 let n = |st: &str| rows.iter().filter(|r| r["state"] == json!(st)).count();
                 Ok(page(

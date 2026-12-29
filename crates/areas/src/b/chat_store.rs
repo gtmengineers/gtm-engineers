@@ -213,7 +213,7 @@ pub async fn append_in(
     .bind(chat)
     .bind(at)
     .bind(role)
-    .bind(text)
+    .bind(without_files(text))
     .fetch_optional(&mut *c)
     .await?;
     let Some(seq) = seq else {
@@ -1083,5 +1083,31 @@ mod tests {
         );
         let s = snippet(&long, "zephyr");
         assert!(s.contains("Zephyr costs $4,200") && s.starts_with('…') && s.ends_with('…'));
+    }
+}
+
+/// What the person typed, without the lines naming the files that went with it ("Attached: photo.jpg · att-…", there for
+/// the agent): a chat's title and Activity never show them.
+pub fn without_files(text: &str) -> String {
+    text.lines()
+        .filter(|l| {
+            !l.rsplit_once(" · att-").is_some_and(|(_, id)| {
+                let id = id.trim_end();
+                id.len() == 12 && id.bytes().all(|b| b.is_ascii_hexdigit())
+            })
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
+        .trim()
+        .to_owned()
+}
+
+#[cfg(test)]
+mod files_tests {
+    #[test]
+    fn a_title_never_names_the_file_lines() {
+        let q = "Plan this out\n\nAttached: IMG_1.jpg · att-aabfcc7a9c32\nAttached: b.csv · att-000000000001";
+        assert_eq!(super::without_files(q), "Plan this out");
+        assert_eq!(super::without_files("a · att-b\nc"), "a · att-b\nc");
     }
 }

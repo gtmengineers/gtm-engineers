@@ -28,7 +28,6 @@ function NoSender() {
       <span className="flex flex-wrap items-center gap-2">
         <span className="min-w-0 flex-1">{t("No sending tool connected · nothing can go out yet.")}</span>
         <Primary label={t("Connect Instantly")} variant="secondary" compact onClick={() => openArtifact("sending")} />
-        <Primary label={t("Open Connections")} variant="ghost" onClick={() => openArtifact("connections")} />
       </span>
     </Warn>
   );
@@ -271,9 +270,6 @@ export function LiveSending() {
             </span>
           </Row>
         )}
-      </Group>
-      <Group title="Smartlead">
-        <Row label={t("Connects with its own sign-in")}><Primary label={t("Open Connections")} variant="ghost" onClick={() => openArtifact("connections")} /></Row>
       </Group>
       <div className="flex flex-wrap gap-2"><Primary label={t("Review drafts")} variant="secondary" onClick={() => openArtifact("drafts")} /><Primary label={t("Meetings")} variant="ghost" onClick={() => openArtifact("meetings")} /></div>
     </div>

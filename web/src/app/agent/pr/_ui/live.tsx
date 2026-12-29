@@ -65,7 +65,7 @@ type Angle = { id: string; query: string; match: string; title: string; url: str
 type Angles = { angles: Angle[]; lastScan: string | null; scan?: { state: "running" | "done" | "failed"; message: string; at: string } | null; reach?: { all: number; daily: number; units: number } };
 
 export function LivePrIdeas() {
-  const { openArtifact } = useFrame();
+  const { openArtifact, openSettings } = useFrame();
   const { data, err, load } = useLoad<Angles>("/api/pr/angles");
   const ov = useLoad<Ov>("/api/pr/overview"); const lists = useLoad<{ lists: ListRow[] }>("/api/pr/lists");
   const b = useBusy(); const price = usePrice("pr.angle_scan"); const priceAll = usePrice("pr.angle_scan", data?.reach?.units); const [listId, setListId] = useState(""); const [gone, setGone] = useState<{ id: string; title: string } | null>(null);
@@ -94,7 +94,7 @@ export function LivePrIdeas() {
             action={<Primary label={t("Dismiss")} variant="ghost" onClick={() => b.run("dismiss", async () => { await api(`/api/pr/angles/${a.id}`, {}); setGone({ id: a.id, title: a.title }); load(); })} />}>
             <Row label={<Ext href={a.url}>{a.title}</Ext>} sub={a.by || undefined} />
             {a.draftState === "writing" ? <Row label={t("Your AI is writing angles")} />
-              : a.draftState === "waiting_ai" ? <Row label={t("Waiting for your AI")} value={<Primary label={t("Connect your AI")} variant="secondary" onClick={() => openArtifact("connections")} />} />
+              : a.draftState === "waiting_ai" ? <Row label={t("Waiting for your AI")} value={<Primary label={t("Connect your AI")} variant="secondary" onClick={() => openSettings("ai")} />} />
               : Object.keys(KIND_LABEL).filter((k) => a.lines[k]).map((k) => (
                 <Row key={k} label={a.lines[k]} sub={KIND_LABEL[k]}
                   value={pick ? <Primary label={t("Draft pitch")} variant="secondary" disabled={!!b.busy} onClick={() => void draft(a, k)} /> : <Primary label={t("Pick journalists")} variant="secondary" onClick={() => openArtifact("journalists")} />} />

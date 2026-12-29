@@ -46,6 +46,7 @@ export function PlanGoalBox({ id, g, live }: { id: string; g: PlanGoal; live: bo
         <Primary key={c.name} compact variant="secondary" label={tx(c.name)} busy={busy === c.name} disabled={!!busy || connecting}
           onClick={() => void (c.open ? router.push(c.open) : c.connect ? connect(c.connect) : set(c.name, c.kind ? { kind: c.kind } : { source: c.source }))} />
       ))}
+      {(g.choices ?? []).some((c) => c.connect === "calendly" || c.connect === "cal-com") && <span className="basis-full text-body-2-regular text-text-tertiary">{t("A calendar: I read your bookings every hour and count each one once. Cancelled ones don't count.")}</span>}
       {connectSay && <span role="status" className="basis-full text-body-2-regular text-text-secondary">{connectSay}</span>}
     </div>
   );

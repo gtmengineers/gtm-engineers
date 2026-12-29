@@ -9,7 +9,7 @@ import { t, msg, tx } from "@/lib/i18n";
 // routing: typed words, chips, decision buttons and flow cards walk to the next state, so every flow is clickable.
 import { useAgentInbox, useArrivalSlots } from "@/components/agent-frame/inbox";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { AgentMsg, afterYou, chatLog, DayChip, EmptyChat, greetingLine, PromptBar, UserMsg, useFrame, type AgentDef, type AttachItem, type Attached, type BlobState, useDraft, useKeptScroll, allIntents, routeAsk } from "@/components/agent-ui/kit";
+import { AgentMsg, afterYou, chatLog, DayChip, EmptyChat, greetingLine, PromptBar, UserMsg, useFrame, type AgentDef, type AttachItem, type Attached, type BlobState, useDraft, useKeptScroll, useFollow, allIntents, routeAsk } from "@/components/agent-ui/kit";
 import { emptyFor } from "@/components/agent-frame/registry";
 import { AbmCard, AbmChatContext, type ACard } from "./cards";
 import { ABM_FLOWS } from "./model";
@@ -46,7 +46,7 @@ export function greetingFor(g: AScene["greeting"] | "home", who: { first?: strin
   switch (g) {
     case "home": case "daily": return [{ say: greetingLine(ME.first, WORK_NEEDS), face: "needs" }, { card: { k: "needs" } }];
     // A new chat opens with one line, no suggestion chips.
-    case "new": return [{ say: greetingLine(ME.first, WORK_NEEDS) }];
+    case "new": return [{ say: `${greetingLine(ME.first)} ${t("What should we work on?")}` }];
     case "fresh": return [{ say: t("{value} Which accounts should we go after?", { value: greetingLine(ME.first) }) }, { card: { k: "decide", title: t("Set up ABM"), line: t("5 short steps. Nothing costs money until you approve the plan."), primary: t("Set up ABM"), secondary: t("See a sample first"), open: "sample", go: "setup-2", result: t("Setting up") } }];
     default: return [];
   }
@@ -55,7 +55,7 @@ export function greetingFor(g: AScene["greeting"] | "home", who: { first?: strin
 /** A signed-in company's opening: its own ABM (set up or not, what needs you), from the store the panels read. */
 export function liveGreetingFor(first?: string, fresh = false): AMsg[] {
   // A new chat: one line, no suggestion chips.
-  if (fresh) return [{ say: greetingLine(first ?? "") }];
+  if (fresh) return [{ say: `${greetingLine(first ?? "")} ${t("What should we work on?")}` }];
   return [{ say: t("{value} What should we work on?", { value: greetingLine(first ?? "") }) }, { card: { k: "live" } }];
 }
 /** A signed-in company never walks the demo's scenes: an ask opens the company's own panel for that job. */
@@ -111,7 +111,7 @@ export function AbmChat({ scene, greeting, role, empty, fresh = false }: { scene
   // The opening is for a new chat only, never added into a conversation.
   // A chat started here keeps its opening on top as its messages come back from the server.
   const msgs = [...openingThenSaved(saved.length && asks.reopened ? [] : greeting, saved), ...(scene?.msgs ?? []), ...shown];
-  useEffect(() => { const el = scroller.current; if (!el) return; el.scrollTo({ top: el.scrollHeight }); const textValue = setTimeout(() => el.scrollTo({ top: el.scrollHeight }), 300); /* ui-timer: scroll after the card lays out */ return () => clearTimeout(textValue); }, [typed.length, saved.length]);
+  useFollow(scroller, typed.length, asks.chatId);
 
   const go = (id: string, you?: string) => {
     if (id.startsWith("intent:")) { const i = allIntents().find((x) => x.id === id.slice(7)); if (i) { if (you) setTyped((p) => [...p, { you }]); i.go(); } return; }

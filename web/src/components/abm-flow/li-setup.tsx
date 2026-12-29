@@ -1,4 +1,5 @@
 "use client";
+import { fitPicture } from "@/lib/fit-picture";
 import { t, tn, tx, msg } from "@/lib/i18n";
 // A campaign's LinkedIn details: everything Campaign Manager asks for, from lib/li-spec — objective,
 // ad format (all of LinkedIn's, thought leader included), the format's fields with LinkedIn's limits, lead form, audience,
@@ -100,8 +101,10 @@ const Count = ({ v, max }: { v: string; max?: number }) => max ? <span className
 /** Pictures are kept as a small preview; videos and PDFs by name until they go to LinkedIn at launch. */
 /** LinkedIn's file limits by kind: images 5 MB (1.91:1 or 1:1, at least 1200 px wide for 1.91:1), video 200 MB MP4, PDF 100 MB. */
 const LIMIT_MB = (accept = "") => (accept.includes("video") ? 200 : accept.includes("pdf") ? 100 : 5);
-async function pickFile(file: File, accept?: string): Promise<{ v?: LiFile; err?: string; warn?: string }> {
+async function pickFile(picked: File, accept?: string): Promise<{ v?: LiFile; err?: string; warn?: string }> {
   const max = LIMIT_MB(accept);
+  let file = picked;
+  try { if (max === 5) file = await fitPicture(picked, 4_800_000); } catch (e) { return { err: (e as Error).message }; }
   if (file.size > max * 1e6) return { err: t("Too big: {value1} MB (LinkedIn allows {max} MB)", { value1: (file.size / 1e6).toFixed(1), max }) };
   if (accept && !accept.split(",").some((itemText) => file.type === itemText.trim() || (itemText.trim().endsWith("/*") && file.type.startsWith(itemText.trim().slice(0, -1))))) return { err: t("That file type isn’t allowed here") };
   if (!file.type.startsWith("image/")) return { v: { name: file.name, size: file.size } };

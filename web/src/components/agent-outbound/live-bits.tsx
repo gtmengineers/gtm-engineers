@@ -1,4 +1,5 @@
 "use client";
+import { noAnswer } from "@/lib/no-answer";
 import { t, tx } from "@/lib/i18n";
 // Shared pieces of Outbound's live panels: reading and writing the old Outbound routes
 // (app/api/outbound/*) for a signed-in company, plus the small states every panel shows (loading, a problem, a note).
@@ -16,7 +17,7 @@ export const showSender = (x: string | null | undefined) => String(x ?? "").repl
 export async function getJson<T>(url: string): Promise<{ ok: true; j: T } | { ok: false; error: string }> {
   const r = await fetch(url, { cache: "no-store" }).catch(() => null);
   const j = await r?.json().catch(() => null);
-  return r?.ok ? { ok: true, j: j as T } : { ok: false, error: (j?.error as string) ?? (r ? t("Couldn't load · try again") : t("You're offline")) };
+  return r?.ok ? { ok: true, j: j as T } : { ok: false, error: (j?.error as string) ?? (r ? t("Couldn't load · try again") : noAnswer()) };
 }
 /** POST (or another method) with a JSON body; the route's own error text on failure. */
 export async function send(url: string, body: Record<string, unknown>, method = "POST"): Promise<{ ok: true; j: any } | { ok: false; error: string }> {

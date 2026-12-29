@@ -320,7 +320,7 @@ registerDemo({
       const items = needs.slice(0, 4).map((w) => ({ agent: w.agent, line: w.title }));
       return page({ day: "2026-12-08", quiet: needs.length === 0, source: "template" as const, items,
         // The demo's line is the kit's greeting (the screens looked like this before the briefing had data).
-        text: greetingLine(ME.first, needs.length) });
+        text: greetingLine(ME.first) });
     },
     "frame.competitors": () => page({ total: competitors.length }, competitors),
     "frame.recipe": () => page({ name: "Legal ops Q1 · campaign" }, STEPS),

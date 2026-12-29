@@ -1,6 +1,7 @@
 // Every state in phase-a/frame/flows.md (F0–F26 + the shared states, §0.2) as one entry with its own address, so each
 // can be opened, clicked through and screenshotted. `/agent?state=<id>` (Chief of staff), or the page named in `page`.
 // Texts are the exact words from flows.md / dashboards.md.
+import type { Work } from "./steps-card";
 import type { AgentDef, BlobState } from "@/components/agent-ui/kit";
 import { greetingLine } from "@/components/agent-ui/kit/greeting";
 import type { CardSpec, Step } from "./cards";
@@ -8,7 +9,7 @@ import type { AgentKey } from "./registry";
 import { walletOn } from "@/lib/mode";
 
 /** `ask`: an ask sent to the AI (chief.ask id); its words come from chief.asks when it's answered. */
-export type Msg = { you: string } | { from?: AgentKey; say?: string | string[]; card?: CardSpec; face?: BlobState; ask?: string; /** Working on it: the animated Thinking line with this label. */ thinking?: string };
+export type Msg = { you: string } | { from?: AgentKey; say?: string | string[]; card?: CardSpec; face?: BlobState; ask?: string; /** Working on it: the animated Thinking line with this label. */ thinking?: string; /** What it did so far, and Stop, in one block with that line. */ work?: Work };
 export type Scene = {
   id: string; flow: string; title: string;
   page?: "chief" | "signin" | "setup" | "share" | "agent";

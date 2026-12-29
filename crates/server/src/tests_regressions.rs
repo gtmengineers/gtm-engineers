@@ -171,7 +171,6 @@ async fn connections_name_your_ai_first() {
 // Settings and Chief disagreed on what's connected; Chief said "connect Kit in Settings" but Kit isn't there.
 // Every tool Chief can name appears in Settings › Connections.
 #[tokio::test]
-#[ignore = "partly: Chief's connections list (ROUTES) names tools Settings › Connections doesn't list"]
 async fn every_tool_chief_names_is_in_settings_connections() {
     let Some(pg) = gtm_db::testing::TempPg::start().await else {
         eprintln!("skipped: no Postgres");

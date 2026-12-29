@@ -196,6 +196,10 @@ pub fn composio_key(tool: &str) -> Option<&'static str> {
         "calendly" => Some("calendly"),
         "cal-com" => Some("cal-com"),
         "hubspot" => Some("hubspot"),
+        "webflow" => Some("webflow"),
+        "kit" => Some("kit"),
+        "gads" => Some("google-ads"),
+        "meta-ads" => Some("meta-ads"),
         _ => None,
     }
 }
@@ -226,6 +230,28 @@ pub async fn connections_return(
         "{}/agent?open=connections",
         super::public::origin_of(&headers)
     );
+    // A tool from the directory (1,500+): kept with the added tools once its account works.
+    if let Some(slug) = tool_id.strip_prefix(super::actions::added_tools::APP) {
+        let key = gtm_connections::keys::for_company(&api.db, &company)
+            .await
+            .ok()
+            .flatten();
+        let out = match key {
+            Some(k) => {
+                let c = gtm_connections::composio::Client::new(&api.composio_base, &k.value);
+                super::actions::added_tools::app_on(&api.db, &company, &c, slug, false).await
+            }
+            None => Err("no key".into()),
+        };
+        if let Err(e) = &out {
+            eprintln!("[connections return] {tool_id}: {e}");
+        }
+        return if signed_in {
+            (StatusCode::FOUND, [(header::LOCATION, back)]).into_response()
+        } else {
+            done_page(out.is_ok(), out.as_deref().unwrap_or(""))
+        };
+    }
     let tool = gtm_areas::b::frame_company::TOOL_CATALOG
         .iter()
         .find(|c| c["id"].as_str() == Some(tool_id.as_str()))
@@ -268,6 +294,13 @@ pub async fn connections_return(
             };
         }
     }
+    // Meta: the ad account and Page are picked next, on the same row.
+    if on
+        && tool_id == "meta-ads"
+        && let Err(e) = api.meta.connect_signed_in(&company).await
+    {
+        eprintln!("[connections return] meta: {e}");
+    }
     // A booking calendar just signed in: the playbook that asked for it has its number at once.
     if on && matches!(tool_id.as_str(), "calendly" | "cal-com") {
         let (api, co) = (api.clone(), company.clone());
@@ -283,7 +316,7 @@ pub async fn connections_return(
     } else {
         format!("Sign-in didn't finish · {when}")
     });
-    let name = gtm_areas::toolkit::js::string(&tool["name"]);
+    let name = gtm_areas::toolkit::js::string(&tool["tool"]);
     let key = gtm_areas::toolkit::js::string(&tool["id"]);
     let rec = gtm_areas::b::records::Rec {
         key,

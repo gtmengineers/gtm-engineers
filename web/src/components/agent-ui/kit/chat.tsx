@@ -1,5 +1,6 @@
 "use client";
 
+import { SentFiles, splitFiles } from "./sent-files";
 import { Markdown } from "./markdown";
 import "./kit.css";
 
@@ -139,11 +140,10 @@ export function ChatLog({ label, className, children }: { label?: string; classN
 
 /** The user's message: a right-aligned light bubble. */
 export function UserMsg({ text }: { text: string }) {
-  return (
-    <p className="ms-auto w-fit max-w-[min(520px,calc(100%-24px))] rounded-[20px] bg-background-primary-default p-3 text-[14px] leading-5 break-words text-text-primary">
-      {text}
-    </p>
-  );
+  const { words, files } = splitFiles(text);
+  const said = <p data-you="" className="ms-auto w-fit max-w-[min(520px,calc(100%-24px))] rounded-[20px] ring-accent-500 transition-shadow data-found:ring-2 bg-background-primary-default p-3 text-[14px] leading-5 break-words whitespace-pre-line text-text-primary">{words}</p>;
+  if (!files.length) return said;
+  return <div className="flex w-full flex-col gap-2"><SentFiles files={files} />{words.trim() && said}</div>;
 }
 
 /** Thumbs and copy belong to answers: only on a reply that comes after something the person said (never a greeting). */
@@ -165,8 +165,8 @@ export function AgentMsg({ agent, text, children, actions = true, face = "idle",
     <div className="group/msg flex w-full min-w-0 flex-col gap-2">
       {thinking && <div className="flex w-fit rounded-[20px] bg-background-tertiary-default px-3 py-2.5"><AgentThinking variant="wave" label={thinking} shimmer /></div>}
       {paras.length > 0 && (
-        <div className="flex w-fit max-w-[520px] flex-col gap-3 rounded-[20px] bg-background-tertiary-default p-3">
-          {paras.map((p) => <Markdown key={p} text={p} className="text-[14px] leading-5 text-text-primary" />)}
+        <div className="flex w-fit max-w-[520px] min-w-0 flex-col gap-3 rounded-[20px] bg-background-tertiary-default p-3 has-[table]:max-w-full">
+          {paras.map((p, i) => <Markdown key={i} text={p} className="text-[14px] leading-5 text-text-primary" />)}
         </div>
       )}
       {children && <div className="flex w-full max-w-[640px] min-w-0 flex-col gap-3">{children}</div>}

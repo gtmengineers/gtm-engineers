@@ -929,7 +929,7 @@ async fn analytics_and_meta() {
     connect(&db, &h, "analytics").await;
     connect(&db, &h, "meta-ads").await;
     link::sync_warehouse(&db, &h).await.expect("link");
-    // Connecting Google Analytics turns its sync on; Meta Ads stays off until ads are switched on.
+    // Connecting Google Analytics turns its sync on, and Meta Ads its own.
     assert_eq!(count(&db, "select count(*) from wh.sources where company_id::text = $1 and source = 'google_analytics' and enabled", &h).await, 1);
     assert_eq!(
         count(
@@ -938,7 +938,7 @@ async fn analytics_and_meta() {
             &h
         )
         .await,
-        0
+        1
     );
     start_at(&db, &h, "google_analytics", 40).await;
     let runs = run_until_ok(&w, &h, "google_analytics", 4).await;

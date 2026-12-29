@@ -191,9 +191,23 @@ impl Connector for GoogleAnalytics {
     fn meta(&self) -> Meta {
         super::meta("google_analytics")
     }
-    fn run<'a>(&'a self, w: &'a Wh, c: RunCtx) -> BoxFuture<'a, SR<RunResult>> {
+    fn run<'a>(&'a self, w: &'a Wh, mut c: RunCtx) -> BoxFuture<'a, SR<RunResult>> {
         Box::pin(async move {
-            let co = &c.company;
+            let co = &c.company.clone();
+            // Connected again, maybe with another Google account: the property is picked again (the old one was kept
+            // for ever, and couldn't be read).
+            let via = super::super::store::sign_in_of(&w.db, co, "analytics").await;
+            if let Some(was) = cur_str(&c.cursor, "property").map(str::to_owned)
+                && cur_str(&c.cursor, "via").is_some_and(|v| via.as_deref().is_some_and(|n| n != v))
+                && let Some((p, name)) = pick_property(w, co).await?
+            {
+                if p != was {
+                    super::super::store::start_over(&w.db, co, "google_analytics").await?;
+                    c.cursor.clear();
+                }
+                c.cursor.insert("property".into(), json!(p));
+                c.cursor.insert("property_name".into(), json!(name));
+            }
             let prop = match cur_str(&c.cursor, "property") {
                 Some(p) => Some((
                     p.to_owned(),
@@ -264,7 +278,7 @@ impl Connector for GoogleAnalytics {
             let rows = put_metrics(&w.db, co, "google_analytics", &out).await?;
             Ok(RunResult {
                 rows,
-                cursor: json!({ "property": pid, "property_name": pname, "done_until": t, "events": true }),
+                cursor: json!({ "property": pid, "property_name": pname, "done_until": t, "events": true, "via": via }),
                 more,
             })
         })

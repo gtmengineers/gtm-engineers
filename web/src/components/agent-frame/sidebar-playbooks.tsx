@@ -1,7 +1,7 @@
 "use client";
 // The sidebar's Playbooks: an approved plan with several steps becomes one, next to the written ones. Drag a row, or use
 // its up and down buttons, to put what matters most first; the order is the company's and the Chief is told it.
-import { RiArrowDownSLine, RiArrowUpSLine, RiBarChartBoxLine, RiBookOpenLine } from "@remixicon/react";
+import { RiAddLine, RiArrowDownSLine, RiArrowUpSLine, RiBookOpenLine } from "@remixicon/react";
 import Link from "next/link";
 import { useState } from "react";
 import { useView } from "@/components/agent-ui/kit";
@@ -74,11 +74,12 @@ export function SidebarPlaybooks({ path }: { path: string }) {
           </div>
         );
       })}
-      {list.length === 0 && <p className="px-2 pb-1 text-body-2-regular text-text-tertiary">{t("A plan you approve shows here.")}</p>}
+      {list.length === 0 && (
+        <Link href="/agent/playbooks/new" className={cx(row, "h-9 text-[14px] leading-5 font-medium text-text-secondary hover:bg-background-tertiary-default")} title={t("Work your agents repeat. A plan you approve in a chat becomes one too.")}>
+          <RiAddLine className="size-5 shrink-0 text-foreground-icon-secondary" aria-hidden />{t("New playbook")}
+        </Link>
+      )}
       {list.length > SHOW && <button type="button" aria-expanded={every} onClick={() => setEvery(!every)} className="w-fit cursor-pointer rounded px-2 py-1 text-body-2-regular text-text-secondary hover:text-text-primary">{every ? t("Show fewer") : t("Show all {count}", { count: String(list.length) })}</button>}
-      <Link href="/agent/posts" aria-current={path === "/agent/posts" ? "page" : undefined} className={cx(row, "h-9 text-[14px] leading-5 font-medium text-text-secondary", path === "/agent/posts" ? "bg-background-tertiary-default text-text-primary" : "hover:bg-background-tertiary-default")}>
-        <RiBarChartBoxLine className="size-5 shrink-0 text-foreground-icon-secondary" aria-hidden />{t("How your posts did")}
-      </Link>
     </section>
   );
 }

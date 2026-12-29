@@ -16,11 +16,13 @@ import { PanelTitle } from "@/app/agent/linkedin/_shared/panels";
 import { flowById } from "./registry";
 import { runFlowAnywhere } from "./flows-library";
 import { ConnectButton } from "./live-jobs";
-import { AdApps } from "./live-onboard";
+import { AdApps, MetaRow } from "./live-onboard";
+import { BingRow } from "./bing-row";
 import { VisitorTools } from "./visitor-tools";
 import { AddedTools } from "./added-tools";
 import { MemoryPanel } from "./memory";
 import { MissingToolRow } from "./always-on";
+import { AllTools } from "./all-tools";
 import { knownTopics, useCompanyProfile, type CompanyProfile } from "./suggest";
 import { LANG_CODES, LANGS, t, type Lang, tn, tx, msg } from "@/lib/i18n";
 
@@ -334,7 +336,8 @@ export function LiveConnections() {
   const keys = useView("frame.keys").data?.rows ?? [];
   const [busy, setBusy] = useState<string | null>(null);
   const [manage, setManage] = useState<string | null>(null);
-  const [addKey, setAddKey] = useState(false); const [addTool, setAddTool] = useState(false);
+  const [changed, setChanged] = useState(0);
+  const [addTool, setAddTool] = useState(false);
   if (!d) return q.error ? <LoadFailed what={t("connections")} onRetry={q.refetch} /> : <Skeleton rows={4} />;
   const off = async (id: string) => { setBusy(id); await runAction("frame.removeConnection", { id }).catch((e: Error) => toast(t("Couldn't disconnect: {value1}", { value1: e.message || "try again" }))); setBusy(null); setManage(null); };
   const status = (c: (typeof d.rows)[number]) => {
@@ -346,15 +349,15 @@ export function LiveConnections() {
     <div className="flex flex-col gap-4">
       <PanelTitle title={t("Connections")} sub={t("{value1} of {value2} on", { value1: d.summary.on, value2: d.summary.total })}
         right={<span className="flex flex-wrap gap-1">
-          <Primary compact label={t("Add a key")} variant="ghost" onClick={() => setAddKey(!addKey)} />
           <Primary compact label={t("Add a tool")} variant="ghost" onClick={() => setAddTool(!addTool)} />
         </span>} />
       {!signIns && <ComposioKey />}
+      <AllTools onChange={() => { setChanged((n) => n + 1); q.refetch(); }} />
       <Group>
         {d.rows.map((c) => (c.id === "gads" || c.id === "lads") ? (
           // Google Ads and LinkedIn Ads: the company's own app (how-to, sign-in address, scopes), never a broken consent page.
           <div key={c.id} className="border-b border-separator-border last:border-b-0"><AdApps only={c.id === "gads" ? "google-ads" : "linkedin"} /></div>
-        ) : (
+        ) : c.id === "meta-ads" ? <MetaRow key={c.id} /> : (
           <div key={c.id} className="flex flex-col border-b border-separator-border last:border-b-0">
             <Row className="border-b-0" label={<span className="flex items-center gap-2"><ToolLogo name={c.tool} size={24} />{c.tool}</span>} sub={status(c)}>
               {AI_ROW.test(c.tool) ? <Primary label={t("Open Your AI")} variant="ghost" onClick={() => openSettings("ai")} />
@@ -368,48 +371,29 @@ export function LiveConnections() {
             )}
           </div>
         ))}
+        <BingRow />
         {!d.rows.length && <Row label={t("No tools to connect yet")} />}
         {/* Everywhere, desktop and server: a tool we don't list, we connect on a call. */}
-        <MissingToolRow />
+        {!signIns && <MissingToolRow />}
       </Group>
       {signIns && <ComposioKey />}
-      <LiveKeys inConnections open={addKey} onOpen={setAddKey} />
-      <AddedTools adding={addTool} onAdding={setAddTool} />
+      <LiveKeys inConnections />
+      <AddedTools key={changed} adding={addTool} onAdding={setAddTool} />
     </div>
   );
 }
 
-/** Keys for tools billed to the company directly. In Connections it shows only once a key exists or Add a key is pressed. */
-export function LiveKeys({ inConnections = false, open: openProp, onOpen }: { inConnections?: boolean; open?: boolean; onOpen?: (v: boolean) => void } = {}) {
+/** Keys already saved (sign-ins, data). They're added where they're used: Where data comes from, and tool sign-ins. */
+export function LiveKeys({ inConnections = false }: { inConnections?: boolean } = {}) {
   const rows = useView("frame.keys").data?.rows;
-  const [openSelf, setOpenSelf] = useState(false);
-  const open = openProp ?? openSelf; const setOpen = onOpen ?? setOpenSelf;
-  const [tool, setTool] = useState(""); const [key, setKey] = useState("");
-  const [busy, setBusy] = useState(false); const [err, setErr] = useState(""); const [saved, setSaved] = useState("");
-  const add = async () => {
-    setBusy(true); setErr("");
-    try { const r = await runAction("frame.saveKey", { tool: tool.trim(), key: key.trim() }); setSaved(t("{value1} key saved · {value2}", { value1: tool.trim(), value2: r.masked })); setTool(""); setKey(""); setOpen(false); }
-    catch (e) { setErr(e instanceof Error ? e.message : t("Couldn't save · try again")); }
-    setBusy(false);
-  };
   const masked = (k: string) => (k.startsWith("•") ? k : `••••${k.replace(/[^A-Za-z0-9]/g, "").slice(-4)}`);
   const any = !!rows?.length;
-  if (inConnections && !any && !open && !saved) return null;
+  if (inConnections && !any) return null;
   return (
-    <Group title={t("Keys")} action={open ? <Primary compact label={t("Cancel")} variant="ghost" onClick={() => { setOpen(false); setErr(""); }} /> : !inConnections ? <Primary compact label={t("Add a key")} variant="ghost" onClick={() => { setOpen(true); setSaved(""); }} /> : undefined}>
+    <Group title={t("Keys")}>
       {any && <p className="py-2 pe-3 text-body-2-regular text-text-tertiary">{t("Billed to you directly · only the last 4 show")}</p>}
-      {(rows ?? []).map((k) => <Row key={k.tool} label={k.tool} sub={`${masked(k.key)}${k.by ? t(" · added by {name}", { name: k.by }) : ""}`}><ConfirmButton label={t("Remove key")} question={t("Remove the {value1} key?", { value1: k.tool })} onConfirm={() => void runAction("frame.removeKey", { tool: k.tool })} /></Row>)}
-      {rows && !any && !open && <Row label={t("No keys yet.")} />} {/* not-a-count: empty or not */}
-      {saved && !open && <div className="py-2 pe-3"><Done>{saved}</Done></div>}
-      {open && (
-        <div className="flex flex-col gap-3 py-3 pe-3">
-          <Field f={{ k: "tool", label: t("Tool"), ph: t("e.g. Slack") }} value={tool} onChange={(v) => setTool(String(v))} />
-          <label className="flex flex-col gap-1.5"><span className="text-body-2-medium text-text-secondary">{t("API key")}</span><input type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)} className={inputCls} placeholder={t("Paste the key")} /></label>
-          {err && <Warn>{tx(err)}</Warn>}
-          {!any && <span className="text-body-2-regular text-text-tertiary">{t("Billed to you directly · only the last 4 show")}</span>}
-          <div><Primary label={t("Save key")} busy={busy} disabled={busy || !tool.trim() || !key.trim()} onClick={() => void add()} /></div>
-        </div>
-      )}
+      {(rows ?? []).map((k) => <Row key={k.tool} label={k.tool} sub={`${masked(k.key)}${k.by ? t(" · added by {name}", { name: k.by }) : ""}`}><ConfirmButton label={t("Remove key")} question={t("Remove the {value1} key?", { value1: k.tool })} onConfirm={() => void runAction("frame.removeKey", { tool: k.tool }).catch((e: Error) => toast(t("Couldn't remove it"), { description: e.message ? tx(e.message) : undefined, status: "error" }))} /></Row>)}
+      {rows && !any && <Row label={t("No keys yet.")} />} {/* not-a-count: empty or not */}
     </Group>
   );
 }

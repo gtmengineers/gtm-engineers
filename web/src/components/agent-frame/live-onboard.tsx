@@ -14,6 +14,7 @@ import { Chip } from "@/components/agent-ui/base/badges/chip";
 import { Logo } from "@/components/agent-ui/kit/logo";
 import { MacAis } from "./mac-ais";
 import { ConnectionsInline } from "./flows-modal";
+import { ConnectButton } from "./live-jobs";
 import { ConfirmButton } from "@/components/agent-ui/kit/a11y";
 import { BookCall } from "./always-on";
 import { Bar, CopyButton, Group, Line, Primary, Row, Status, ToolLogo } from "./ui";
@@ -252,9 +253,12 @@ export function AdApps({ only }: { only?: "google-ads" | "linkedin" } = {}) {
     setBusy(false);
   };
   const connect = async (tool: string) => {
+    setSay("");
     try {
       const r = await runAction("frame.connectTool", { id: tool }) as { state: string; url?: string; say?: string };
       if (r.state !== "link" || !r.url) { setSay(r.say ?? t("Not ready yet")); return; }
+      // One click: the sign-in page itself, in the browser; this row reads again when you come back.
+      if (/^https:/.test(r.url)) { window.open(r.url, "_blank", "noopener"); setSay(t("Finish in your browser, then come back here.")); return; }
       // The desktop app: Google's and LinkedIn's pages open in the browser; the sign-in finishes there.
       if ((window as { gtmDesktop?: unknown }).gtmDesktop) {
         const j = await (await fetch(`${r.url}?json=1`, { cache: "no-store" })).json().catch(() => ({})) as { url?: string; error?: string };
@@ -277,7 +281,7 @@ export function AdApps({ only }: { only?: "google-ads" | "linkedin" } = {}) {
         const noAccounts = !!sa && st[a.id]?.state === "pick_account" && !st[a.id]?.accounts?.length; return (
         <div key={a.id} className="flex flex-col border-b border-separator-border last:border-b-0">
           <Row label={<span className="flex items-center gap-2"><ToolLogo name={a.logo} size={24} />{a.name}</span>}
-            sub={!saved ? a.sub : noAccounts ? <span className="flex flex-wrap items-center gap-1">{t("Add {sa} as a user in Google Ads › Admin › Access and security ", { sa })}<CopyButton text={sa!} /></span> : st[a.id]?.state === "ready" ? t("Connected · {value1}", { value1: st[a.id]!.name || "account picked" }) : st[a.id]?.state === "pick_account" ? t("Signed in · pick the ad account") : st[a.id]?.state === "reconnect" ? (st[a.id]!.error || t("Signed out · connect again")) : t("Your app is saved · connect to sign in")}>
+            sub={!saved ? (a.id === "google-ads" && only ? t("One click once tool sign-ins are on, or your own Google app") : a.sub) : noAccounts ? <span className="flex flex-wrap items-center gap-1">{t("Add {sa} as a user in Google Ads › Admin › Access and security ", { sa })}<CopyButton text={sa!} /></span> : st[a.id]?.state === "ready" ? t("Connected · {value1}", { value1: st[a.id]!.name || "account picked" }) : st[a.id]?.state === "pick_account" ? t("Signed in · pick the ad account") : st[a.id]?.state === "reconnect" ? (st[a.id]!.error || t("Signed out · connect again")) : builtIn ? t("Your campaigns, spend and results") : t("Your app is saved · connect to sign in")}>
             <span className="flex items-center gap-1">
               {noAccounts && <Primary label={t("Check")} variant="secondary" onClick={() => void read(a.id)} />}
               {saved && a.connect && st[a.id]?.state === "pick_account" && !noAccounts && (
@@ -339,7 +343,9 @@ export function MetaRow() {
     if (j.options?.error) { setSay(j.options.error); return; }
     if (!account) setAccounts(j.options?.accounts ?? []); else setPages(j.options?.pages ?? []);
   };
-  useEffect(() => { void load().then((j) => { if (j?.connected && !j.adAccount) void opts(); }); }, []);
+  const look = () => void load().then((j) => { if (j?.connected && !j.adAccount) void opts(); });
+  // Again on coming back from Meta's sign-in page in the browser.
+  useEffect(() => { look(); window.addEventListener("focus", look); return () => window.removeEventListener("focus", look); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const act = async (body: object) => {
     setBusy(true); setSay("");
     const r = await fetch("/api/meta", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
@@ -348,14 +354,14 @@ export function MetaRow() {
     return true;
   };
   const picking = !!v?.connected && !v.adAccount;
-  const sub = !v?.connected ? t("Your Meta access key · ads go up paused") : v.status === "expired" || v.lastError ? (v.lastError ?? t("Meta signed us out · paste a new key"))
+  const sub = !v?.connected ? t("Reads your results and uploads ads, paused") : v.status === "expired" || v.lastError ? (v.lastError ?? t("Meta signed us out · paste a new key"))
     : v.adAccount ? t("Connected · {value1}{value2}", { value1: v.adAccount.name ?? v.adAccount.id, value2: v.page?.name ? ` · ${v.page.name}` : "" }) : t("Key saved · pick the ad account and Page");
   return (
     <div className="flex flex-col border-b border-separator-border last:border-b-0">
       <Row label={<span className="flex items-center gap-2"><ToolLogo name="Meta Ads" size={24} />{t("Meta Ads")}</span>} sub={tx(sub)}>
         {v?.connected && v.adAccount
           ? <ConfirmButton label={t("Disconnect")} question={t("Disconnect Meta Ads?")} onConfirm={() => void act({ action: "disconnect" }).then((ok) => { if (ok) void load(); })} />
-          : !picking && <Primary label={open ? t("Close") : t("Add your key")} variant="secondary" onClick={() => { setOpen(!open); setSay(""); setToken(""); }} />}
+          : !picking && <span className="flex items-start gap-1">{!open && <ConnectButton id="meta-ads" />}<Primary label={open ? t("Close") : t("Use your own key")} variant="ghost" onClick={() => { setOpen(!open); setSay(""); setToken(""); }} /></span>}
       </Row>
       {open && !v?.connected && (
         <div className="flex flex-col gap-2.5 pb-4 ps-3 pe-3">

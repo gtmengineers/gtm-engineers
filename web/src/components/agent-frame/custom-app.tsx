@@ -1,4 +1,5 @@
 "use client";
+import { useOpenWork } from "@/components/agent-ui/kit/work-link";
 import { attachForAi, noPictures, withFiles } from "./attach";
 import type { Attached } from "@/components/agent-ui/kit";
 import { t, tx, msg } from "@/lib/i18n";
@@ -63,6 +64,7 @@ export function CustomAgentApp({ id }: { id: string }) {
   useThemeParam();
   const agentsView = useView("frame.customAgents");
   const a = (agentsView.data?.rows ?? []).find((x) => x.id === id);
+  const openWork = useOpenWork();
   const [state, setState] = useFrameUrl();
   const [settings, setSettings] = useState<string | null>(null);
   const agents = useMemo(() => frameAgents(), []);
@@ -74,7 +76,7 @@ export function CustomAgentApp({ id }: { id: string }) {
   if (!a) return <div className="flex h-dvh items-center justify-center bg-background-full text-body-regular text-text-secondary">{t("No agent called that.")}</div>;
   const me = customDef(a);
   const links: FrameLink[] = [
-    { icon: RiListCheck3, label: workText, onClick: () => setState({ open: ["work"], active: "work", expanded: false, profile: false }, "push") },
+    { icon: RiListCheck3, label: workText, id: "work", onClick: openWork },
     { icon: RiSettings4Line, label: msg("Settings"), onClick: () => setSettings("account") },
   ];
   return (

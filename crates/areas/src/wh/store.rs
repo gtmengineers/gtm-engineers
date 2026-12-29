@@ -25,6 +25,45 @@ impl Metric {
     }
 }
 
+/// Another account is signed in for this source now (another site, property or CRM): what was read from the last one
+/// goes, and its history loads again. Only our copy: the account itself is never touched.
+pub async fn start_over(db: &PgPool, company: &str, source: &str) -> Result<(), sqlx::Error> {
+    let mut tx = db.begin().await?;
+    for table in ["metrics_daily", "events", "deals", "identity", "raw"] {
+        sqlx::query(&format!(
+            "delete from wh.{table} where company_id = $1::uuid and source = $2"
+        ))
+        .bind(company)
+        .bind(source)
+        .execute(&mut *tx)
+        .await?;
+    }
+    sqlx::query(
+        "update wh.sources set cursor = '{}'::jsonb where company_id = $1::uuid and source = $2",
+    )
+    .bind(company)
+    .bind(source)
+    .execute(&mut *tx)
+    .await?;
+    tx.commit().await?;
+    println!("[warehouse] {source} {company}: another account, starting its history again");
+    Ok(())
+}
+
+/// Which sign-in a tool is on now: it changes when someone connects it again, with the same account or another.
+pub async fn sign_in_of(db: &PgPool, company: &str, tool: &str) -> Option<String> {
+    sqlx::query_scalar(
+        "select account_id from connections where company_id::text = $1 and tool_key = $2",
+    )
+    .bind(company)
+    .bind(tool)
+    .fetch_optional(db)
+    .await
+    .ok()
+    .flatten()
+    .flatten()
+}
+
 /// Dimensions from pairs.
 pub fn dims(pairs: &[(&str, &str)]) -> Map<String, Value> {
     pairs

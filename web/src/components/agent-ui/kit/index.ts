@@ -13,7 +13,7 @@ export { CardActions, type CardAction } from "./actions";
 export { dayPart, Greeting, greetingLine, NeedsList, NeedsList as NeedsCard, PanelHeader, StepLine, type NeedsRow } from "./calm";
 export { DEFAULT_ATTACH, PromptBar, type Attached, type AttachItem } from "./prompt-bar";
 export { Blob, BLOB_AGENTS, BLOB_PX, BLOB_SIZES, BLOB_STATES, STATE_WORDS, type BlobAgent, type BlobSize, type BlobState } from "./blob";
-export { useDraft, useKeptScroll } from "./keep";
+export { useDraft, useFollow, useKeptScroll } from "./keep";
 export { Markdown, markdownHtml } from "./markdown";
 export { FrameExtrasContext, GroupFace, type FrameExtras, type SidebarChat } from "./frame";
 export { addHints, Hint, HintLayer, hintFor, priceHint, priceLine, term } from "./hint";

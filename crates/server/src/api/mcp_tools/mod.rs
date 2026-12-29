@@ -6,7 +6,7 @@
 //! `contracts/gen-tools.mts`); this is only how each one runs.
 
 mod abm_pr;
-mod company;
+pub(crate) mod company;
 pub(crate) mod gtm;
 mod review;
 mod search;

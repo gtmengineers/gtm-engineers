@@ -37,7 +37,7 @@ const PARTS: [Part, string, string][] = [
 const JUDGE_CENTS = 0.05;
 
 export function LiveCampaign({ id }: { id: string }) {
-  const { openArtifact } = useFrame();
+  const { openArtifact, openSettings } = useFrame();
   const [poll, setPoll] = useState(0);
   const { d, err, load } = useGet<Res>(`/api/outbound/review?play=${id}`, poll);
   const writing = d?.plan?.status === "writing";
@@ -55,7 +55,7 @@ export function LiveCampaign({ id }: { id: string }) {
     return <div className="flex flex-col gap-4"><PanelTitle title={t("Campaign plan")} sub={d.play.name} right={<span className="flex flex-wrap gap-2"><Primary label={t("Open play")} variant="ghost" onClick={() => openArtifact(`play:${id}`)} />{action}</span>} /><Problem text={problem} /><EmptyState icon={RiFileTextLine} title={t("No campaign plan yet")} hint={tx(hint)} /></div>;
   }
   if (p.status === "writing") return <div className="flex flex-col gap-4">{title}<Group><Row label={t("Your AI is writing the plan and 5 sample emails")} value={<Status size="sm" tone="blue">{t("Writing")}</Status>} /></Group></div>;
-  if (p.status === "on_hold") return <div className="flex flex-col gap-4">{title}<Warn>{p.error ? tx(p.error) : t("Waiting for your AI.")}</Warn><div><Primary label={t("Open Connections")} variant="secondary" onClick={() => openArtifact("connections")} /></div></div>;
+  if (p.status === "on_hold") return <div className="flex flex-col gap-4">{title}<Warn>{p.error ? tx(p.error) : t("Waiting for your AI.")}</Warn><div><Primary label={t("Open Your AI")} variant="secondary" onClick={() => openSettings("ai")} /></div></div>;
   if (p.status === "failed") return <div className="flex flex-col gap-4">{title}<Problem text={(p.error ?? t("The plan didn't finish.")).slice(0, 200)} /><div><Primary busy={busy === "make"} label={busy === "make" ? t("Starting…") : t("Plan campaign again")} variant="secondary" disabled={!!busy || !d.table_id} onClick={() => void make()} /></div></div>;
   return <div className="flex flex-col gap-4"><PlanEditor key={p.id + p.status} plan={p} reload={load} openDrafts={() => openArtifact("drafts")} head={(main) => <PanelTitle title={t("Campaign plan")} sub={d.play.name} right={<span className="flex flex-wrap gap-2"><Primary label={t("Open play")} variant="ghost" onClick={() => openArtifact(`play:${id}`)} />{main}</span>} />} /></div>;
 }

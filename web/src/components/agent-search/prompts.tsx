@@ -1,4 +1,5 @@
 "use client";
+import { noAnswer } from "@/lib/no-answer";
 import { t, tx, tn } from "@/lib/i18n";
 
 // AI answers starts from suggested buyer questions (research report): ~10 built from what you sell, your
@@ -29,7 +30,7 @@ export function PromptsPicker({ onKept, panel }: { onKept?: (n: number) => void;
   const [tries, setTries] = useState(0);
   useEffect(() => {
     if (!isLive()) return; let on = true; setErr("");
-    callLive("search.live.promptSuggest", {}).then((r) => { const j = r.body ?? {}; if (!on) return; if (r.ok) setLive(j.prompts ?? []); else setErr(j.error ?? t("Couldn't suggest questions")); }).catch(() => on && setErr(t("You're offline")));
+    callLive("search.live.promptSuggest", {}).then((r) => { const j = r.body ?? {}; if (!on) return; if (r.ok) setLive(j.prompts ?? []); else setErr(j.error ?? t("Couldn't suggest questions")); }).catch(() => on && setErr(noAnswer()));
     return () => { on = false; };
   }, [tries]);
   const demo = useMemo(() => (isLive() ? null : suggestPrompts(demoSuggestInput(s))), [s]);

@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { RiAddLine, RiArrowUpLine } from "@remixicon/react";
 import { AgentAvatar, runAction } from "@/components/agent-ui/kit";
-import { BriefBlock, checkedLine, goInApp, quickBridge, SuggestionsList, useMinute, useSuggestions } from "@/components/agent-frame/suggestions-panel";
+import { BriefBlock, briefQuiet, StartSomething, checkedLine, goInApp, quickBridge, SuggestionsList, useMinute, useSuggestions } from "@/components/agent-frame/suggestions-panel";
 import type { SuggestionOpen } from "@/contracts/frame";
 import { AGENTS } from "@/components/agent-frame/registry";
 import { useThemeParam } from "@/components/agent-frame/url";
@@ -55,6 +55,8 @@ export default function QuickPanel() {
     };
     window.addEventListener("gtm:poll", f);
     window.addEventListener("focus", f);
+    // Opened: ready to type (the first button took the focus and its ring).
+    input.current?.focus();
     return () => { window.removeEventListener("gtm:poll", f); window.removeEventListener("focus", f); };
   }, [refetch]);
 
@@ -120,7 +122,7 @@ export default function QuickPanel() {
             : <div className="flex flex-col gap-2">
               <BriefBlock brief={brief} />
               {items.length ? <SuggestionsList items={items} open={(o) => go(o)} label={t("For today")} focus={focus} />
-                : <p className="p-2 text-body-2-regular text-text-tertiary">{t("Nothing new")}{when ? ` · ${when}` : ""}</p>}
+                : (!brief || briefQuiet(brief)) && <StartSomething onPick={(ask) => go({ agent: "chief", ask })} />}
             </div>}
         </div>
 

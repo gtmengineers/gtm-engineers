@@ -175,7 +175,8 @@ impl Service<'_> {
              on conflict (company_id, tool_key) do update set provider = 'composio', account_id = excluded.account_id,
                status = case when {held} then 'expired' else excluded.status end,
                connected_at = case when excluded.status = 'active' then coalesce(connections.connected_at, now()) else connections.connected_at end,
-               last_checked_at = now(), last_error = case when {held} then connections.last_error else excluded.last_error end"
+               last_checked_at = now(), last_error = case when {held} then connections.last_error else excluded.last_error end
+             where not (connections.provider = 'native' and connections.status = 'active')"
         ))
         .bind(company)
         .bind(&keys_)

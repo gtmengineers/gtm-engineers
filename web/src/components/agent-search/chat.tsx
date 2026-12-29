@@ -265,9 +265,12 @@ export function SearchChat({ thread, firstName, empty }: { thread: Thread; first
   // Follow new messages.
   // Cards lay out after the message lands (and a returning chat loads from storage), so follow to the real bottom a
   // few times, and keep to the bottom while content grows if you were already there (QA2: stopped ~90 px short).
-  const first = useRef(true);
+  const first = useRef(true), atEnd = useRef(true);
   useEffect(() => {
     const el = scroller.current; if (!el) return;
+    // Reading further up: only their own new message brings them back down.
+    if (!first.current && !atEnd.current && thread.msgs.at(-1)?.role !== "you" && thread.msgs.at(-2)?.role !== "you") return;
+    atEnd.current = true;
     const go = (b: ScrollBehavior) => el.scrollTo({ top: el.scrollHeight, behavior: b });
     const how: ScrollBehavior = first.current ? "auto" : "smooth"; if (thread.msgs.length) first.current = false;
     go(how); const t = [setTimeout(() => go(how), 120), setTimeout(() => go(how), 450), setTimeout(() => go("auto"), 1200)]; // ui-timer: keep the thread scrolled to the end while cards grow
@@ -275,9 +278,9 @@ export function SearchChat({ thread, firstName, empty }: { thread: Thread; first
   }, [thread.msgs.at(-1)?.id]); // a new message at the end (earlier pages loading on top leave the scroll alone)
   useEffect(() => {
     const el = scroller.current; const inner = el?.firstElementChild; if (!el || !inner) return;
-    let atBottom = true; const onScroll = () => { atBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 140; };
+    const onScroll = () => { atEnd.current = el.scrollHeight - el.scrollTop - el.clientHeight < 140; };
     el.addEventListener("scroll", onScroll, { passive: true });
-    const ro = new ResizeObserver(() => { if (atBottom) el.scrollTop = el.scrollHeight; }); ro.observe(inner);
+    const ro = new ResizeObserver(() => { if (atEnd.current) el.scrollTop = el.scrollHeight; }); ro.observe(inner);
     return () => { el.removeEventListener("scroll", onScroll); ro.disconnect(); };
   }, []);
 
@@ -363,9 +366,9 @@ export function SearchChat({ thread, firstName, empty }: { thread: Thread; first
       <div data-thread className="relative min-h-0 flex-1">
         <div ref={scroller} onScroll={fade.onScroll} className="h-full overflow-x-hidden overflow-y-auto">
           {empty && !thread.msgs.length ? (
-            <div className="flex min-h-full w-full flex-col"><EmptyChat agent={SEARCH_AGENT} {...emptyFor("search")} /></div>
+            <div className="flex min-h-full w-full flex-col items-center justify-center gap-5 px-3 py-6"><div className="flex"><EmptyChat agent={SEARCH_AGENT} {...emptyFor("search")} /></div><FirstSearch s={s} onAsk={send} /></div>
           ) : <div {...chatLog(t("Search chat"))} className="mx-auto flex min-h-full w-full max-w-[800px] flex-col justify-end gap-7 px-3 pt-4 pb-6">
-            {thread.more && <div className="flex justify-center"><FramePrimary label={t("Load earlier")} variant="ghost" busy={thread.earlierBusy} disabled={thread.earlierBusy} onClick={thread.earlier} /></div>}
+            {thread.more && <div data-earlier="" className="flex justify-center"><FramePrimary label={t("Load earlier")} variant="ghost" busy={thread.earlierBusy} disabled={thread.earlierBusy} onClick={thread.earlier} /></div>}
             <DayChip />
             {/* The opening is for a new chat only. */}
             {(!thread.msgs.length || !liveCompany()) && <Greeting s={s} firstName={firstName} onAsk={send} onFlow={runFlow} fresh={!thread.msgs.length} />}
@@ -385,8 +388,25 @@ export function SearchChat({ thread, firstName, empty }: { thread: Thread; first
 
 /* ================================================================ greeting */
 
+/** Nothing planned yet: what a keyword plan gives and costs, with talking it through first. */
+function FirstSearch({ s, onAsk }: { s: State; onAsk: (t: string) => void }) {
+  const price = usePrice("search.plan");
+  const me = useMyEmail();
+  const plan = searchWork(s, me, act, isLive(), price).find((w) => w.id === "plan-first")?.primary;
+  if (!plan) return null;
+  return (
+    <div data-first-search="" className="flex max-w-[520px] flex-col gap-3 rounded-[20px] bg-background-primary-default p-4 text-start">
+      <p className="text-[14px] leading-5 text-text-primary">{t("Nothing is planned for search yet. I can look at your site and your competitors with you and say where I'd start.")}</p>
+      <p className="text-[14px] leading-5 text-text-secondary">{t("When you want the numbers, a keyword plan shows what your buyers type into Google, how hard each one is to win, and which pages to write first.")}</p>
+      <div className="flex flex-wrap items-center gap-2">
+        <Primary label={t("Talk it through")} onClick={() => onAsk(t("Where should we start with search? Look at my site and tell me what you'd do first."))} />
+        <Primary label={plan.label} price={plan.price} variant="secondary" onClick={plan.run} />
+      </div>
+    </div>
+  );
+}
+
 function Greeting({ s, firstName, onAsk, onFlow, fresh }: { s: State; firstName: string; onAsk: (t: string) => void; onFlow: (id: FlowId) => void; fresh: boolean }) {
-  void onAsk;
   const me = useMyEmail();
   const n = useSearchNumbers(s);
   const vis = useVis(s);
@@ -399,7 +419,8 @@ function Greeting({ s, firstName, onAsk, onFlow, fresh }: { s: State; firstName:
   useEffect(() => {
     if (frozen || !n.ready) return;
     if (isLiveData("frame.session") && !session?.summary) return;   // a real company: wait for who's signed in, so it greets them by name
-    const needs = work.filter((w) => w.group === "needs"); const running = work.filter((w) => w.group === "running");
+    // Nothing planned yet isn't a job waiting on them: the opening offers it in words (below).
+    const needs = work.filter((w) => w.group === "needs" && w.id !== "plan-first"); const running = work.filter((w) => w.group === "running");
     const lines: string[] = [];
     // Calm pass: one short sentence; the numbers live in Rankings and on the dashboard.
     // The kit's greeting (Chief/ABM/LinkedIn): time-of-day word and name, then the count, said once.
@@ -413,11 +434,13 @@ function Greeting({ s, firstName, onAsk, onFlow, fresh }: { s: State; firstName:
   }, [n.ready, frozen, work, session]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!frozen) return null;
   const needs = work.filter((w) => w.group === "needs" && frozen.ids.includes(w.id));
+  const first = work.find((w) => w.id === "plan-first");
   return (
     <AgentMsg agent={SEARCH_AGENT} text={frozen.lines} actions={false}>
       {/* Setup steps that are asked when a job needs them don't need a card here (the bar: few cards); only a missing site does. */}
-      {frozen.setup > 0 && !s.context?.site && <SetupCard compact />}
+      {frozen.setup > 0 && !s.context?.site && !first && <SetupCard compact />}
       {needs.length > 0 && <NeedsBlock items={needs.slice(0, 3)} more={needs.length - 3} />}
+      {first && <FirstSearch s={s} onAsk={onAsk} />}
       {/* Big jobs stay one click away: the suggestions above the chat box. */}
       {(
         <div className="flex flex-wrap gap-2">
@@ -426,7 +449,7 @@ function Greeting({ s, firstName, onAsk, onFlow, fresh }: { s: State; firstName:
         </div>
       )}
       {/* A fresh chat: at most 3 quiet text suggestions (calm pass: no pictures, no chip row). */}
-      {fresh && !needs.length && (
+      {fresh && !needs.length && !first && (
         <div className="flex flex-col items-start gap-1 ps-1">
           {(["keywords", "refresh", "ai"] as FlowId[]).map((id) => (
             <button key={id} type="button" onClick={() => onFlow(id)} className="-ms-2 min-h-10 cursor-pointer rounded-lg px-2 text-start text-body-regular text-text-secondary hover:bg-background-secondary-hover hover:text-text-primary">{flowOf(id).ask}</button>

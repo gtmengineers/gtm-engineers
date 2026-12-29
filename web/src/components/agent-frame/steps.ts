@@ -40,6 +40,7 @@ const STEPS: Record<string, string> = {
   outbound_find_people: msg("Setting up a people search…"),
   outbound_send: msg("Getting emails ready to send…"),
   outbound_check_replies: msg("Checking replies…"),
+  edit_competitors: msg("Updating your competitors…"),
   search_track: msg("Adding keywords to track…"),
   search_untrack: msg("Removing tracked keywords…"),
   search_write: msg("Starting a brief…"),

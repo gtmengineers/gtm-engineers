@@ -219,7 +219,7 @@ function Review({ row, d, onChange, onNew }: { row: PlanRow; d: Data; onChange: 
 
 type Pick = "review" | "plan" | "discarded";
 function Ideas({ row, plan, busy, post, next }: { row: PlanRow; plan: Plan; busy: string; post: Post; next: () => void }) {
-  const { openArtifact } = useFrame();
+  const { openArtifact, openSettings } = useFrame();
   const placed = useMemo(() => new Set(plan.campaigns.flatMap((c) => c.adGroups.flatMap((g) => g.keywords.map((t) => t.toLowerCase())))), [plan]);
   const where = (x: Kw): Pick => { const dd = plan.decided[x.k]; return dd === "keep" || placed.has(x.text.toLowerCase()) ? "plan" : dd === "drop" || (!dd && x.pile === "drop") ? "discarded" : "review"; };
   const n = { review: 0, plan: 0, discarded: 0 }; plan.keywords.forEach((x) => n[where(x)]++);
@@ -273,7 +273,7 @@ function Ideas({ row, plan, busy, post, next }: { row: PlanRow; plan: Plan; busy
           value={plan.campaigns.length ? <Primary label={t("Next: organize keywords")} variant="secondary" onClick={next} />
             : <Primary busy={busy === "job:group" || busy === "group"} label={busy === "job:group" || busy === "group" ? t("Organizing…") : inPlan.length ? t("Organize {value1} keywords into ad groups", { value1: n0(inPlan.length) }) : t("Organize into ad groups")} variant="secondary" disabled={!!busy || !inPlan.length} onClick={() => void post({ regroup: true }, "group")} />} />
       </Group>
-      {plan.groupError && plan.grouped !== "done" && <Warn>{plan.groupError}{plan.grouped === "no_ai" && <> · <button type="button" className="cursor-pointer underline" onClick={() => openArtifact("connections")}>{t("Connect your AI")}</button></>}</Warn>}
+      {plan.groupError && plan.grouped !== "done" && <Warn>{plan.groupError}{plan.grouped === "no_ai" && <> · <button type="button" className="cursor-pointer underline" onClick={() => openSettings("ai")}>{t("Connect your AI")}</button></>}</Warn>}
     </div>
   );
 }

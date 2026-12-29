@@ -230,6 +230,22 @@ function StopAsking({ kind, onSay }: { kind: string; onSay: (s: string) => void 
   );
 }
 
+/** A brief with nothing in it isn't shown: three ways of saying "nothing" help nobody. */
+export const briefQuiet = (b: MorningBrief) => !b.open && !b.today.length && b.happened.length <= 1 && (b.quiet ?? !b.happened.length);
+
+/** Nothing waiting: what to start instead, each one a click. */
+export function StartSomething({ onPick }: { onPick: (ask: string) => void }) {
+  const asks = [t("Book more demos this month"), t("Write this week's LinkedIn posts"), t("Find keywords worth ranking for")];
+  return (
+    <div className="flex flex-col gap-2 p-2">
+      <p className="text-body-medium text-text-primary">{t("Nothing is waiting for you. What should we work on?")}</p>
+      <ul className="flex flex-col gap-1.5">
+        {asks.map((a) => <li key={a}><button type="button" onClick={() => onPick(a)} className="w-full cursor-pointer rounded-xl border border-separator-border bg-background-primary-default px-3 py-2 text-start text-body-regular text-text-primary outline-none hover:bg-background-secondary-hover focus-visible:ring-2 focus-visible:ring-border-focus-ring">{a}</button></li>)}
+      </ul>
+    </div>
+  );
+}
+
 /** Chief of staff's morning brief, at the top of For today and the menu bar panel: what happened since the last one,
  *  what needs you, what runs today. Fold it away (it stays folded until the next one). */
 export function BriefBlock({ brief }: { brief: MorningBrief | null | undefined }) {
@@ -237,7 +253,7 @@ export function BriefBlock({ brief }: { brief: MorningBrief | null | undefined }
   const key = brief ? `gtm-brief-folded:${brief.id}` : "";
   const [folded, setFolded] = useState(false);
   useEffect(() => { try { setFolded(!!key && localStorage.getItem(key) === "1"); } catch { /* storage off */ } }, [key]);
-  if (!brief) return null;
+  if (!brief || briefQuiet(brief)) return null;
   const fold = (v: boolean) => { setFolded(v); try { if (v) localStorage.setItem(key, "1"); else localStorage.removeItem(key); } catch { /* storage off */ } };
   const made = Date.parse(brief.made_at);
   const at = Number.isNaN(made) ? "" : new Date(made).toLocaleTimeString(localeTag(), { hour: "numeric", minute: "2-digit" });
@@ -246,15 +262,13 @@ export function BriefBlock({ brief }: { brief: MorningBrief | null | undefined }
       <div className="flex min-w-0 items-center gap-2">
         <AgentAvatar tint="sand" agent="chief" size="xs" badge={false} />
         <h3 id={headId} className="min-w-0 flex-1 truncate text-body-2-medium text-text-primary">{tx(brief.title)}{at && <span className="text-body-2-regular text-text-tertiary"> · {at}</span>}</h3>
-        <button type="button" className={QUIET} aria-expanded={!folded} onClick={() => fold(!folded)}>{folded ? t("Show") : t("Fold")}</button>
+        <button type="button" className={QUIET} aria-expanded={!folded} onClick={() => fold(!folded)}>{folded ? t("Show") : t("Hide")}</button>
       </div>
       {!folded && <>
         <ul className="flex flex-col gap-1 text-[14px] leading-5 text-text-primary">
           {brief.happened.map((l, i) => <li key={i}>{tx(l)}</li>)}
         </ul>
-        <p className="text-body-2-regular text-text-secondary">
-          {brief.open ? tn(brief.open, "{count} card needs you, below.", "{count} cards need you, below.") : t("Nothing needs you right now.")}
-        </p>
+        {brief.open > 0 && <p className="text-body-2-regular text-text-secondary">{tn(brief.open, "{count} card needs you, below.", "{count} cards need you, below.")}</p>}
         {brief.today.length > 0 && <div className="flex flex-col gap-1">
           <p className="text-body-2-medium text-text-secondary">{t("Today")}</p>
           <ul className="flex flex-col gap-0.5 text-body-2-regular text-text-secondary">

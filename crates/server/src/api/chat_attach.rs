@@ -16,7 +16,7 @@ use sqlx::PgPool;
 /// The records attachments are kept in, in their own area so no screen loads them.
 pub const KIND: &str = "frame.ATTACHMENT";
 /// The largest file a chat takes.
-pub const MAX_BYTES: usize = 10 * 1024 * 1024;
+pub const MAX_BYTES: usize = 50 * 1024 * 1024;
 /// How much one `attachment` call gives back, as the JSON it travels in: under what a tool's result may hold, so a part is
 /// never cut on its way (`chat_tools::CAP` for an API-key chat, `chat_tools::WHOLE_CAP` for the person's own Claude Code).
 const PART: usize = 7_000;
@@ -40,10 +40,10 @@ pub async fn attach(State(api): State<Api>, headers: HeaderMap, body: Body) -> R
         .filter(|v| !v.is_empty())
         .unwrap_or_else(|| "file.txt".into());
     let Ok(bytes) = axum::body::to_bytes(body, MAX_BYTES + 1).await else {
-        return error(StatusCode::PAYLOAD_TOO_LARGE, "Keep the file under 10 MB");
+        return error(StatusCode::PAYLOAD_TOO_LARGE, "Keep the file under 50 MB");
     };
     if bytes.len() > MAX_BYTES {
-        return error(StatusCode::PAYLOAD_TOO_LARGE, "Keep the file under 10 MB");
+        return error(StatusCode::PAYLOAD_TOO_LARGE, "Keep the file under 50 MB");
     }
     if bytes.is_empty() {
         return error(StatusCode::BAD_REQUEST, "That file is empty");
@@ -53,6 +53,44 @@ pub async fn attach(State(api): State<Api>, headers: HeaderMap, body: Body) -> R
         Ok(v) => Json(v).into_response(),
         Err(e) => error(StatusCode::UNPROCESSABLE_ENTITY, &e),
     }
+}
+
+/// GET /api/chat/attach/{id}: an attached picture, for the message it was sent with.
+pub async fn show(
+    State(api): State<Api>,
+    axum::extract::Path(id): axum::extract::Path<String>,
+    headers: HeaderMap,
+) -> Response {
+    let m = match api.member(&headers).await {
+        Ok(m) => m,
+        Err(r) => return r,
+    };
+    let row: Option<(Option<String>, Option<String>)> = sqlx::query_as(
+        "select doc->'value'->>'mime', doc->'value'->>'picture' from wh.records where company_id::text = $1 and kind = $2 and key = $3",
+    )
+    .bind(&m.company_id)
+    .bind(KIND)
+    .bind(&id)
+    .fetch_optional(&api.db)
+    .await
+    .ok()
+    .flatten();
+    use base64::Engine;
+    let Some((Some(mime), Some(b))) = row else {
+        return error(StatusCode::NOT_FOUND, "No attached picture with that id");
+    };
+    let Ok(bytes) = base64::engine::general_purpose::STANDARD.decode(b) else {
+        return error(StatusCode::NOT_FOUND, "No attached picture with that id");
+    };
+    (
+        [
+            ("content-type", mime.as_str()),
+            ("x-content-type-options", "nosniff"),
+            ("cache-control", "private, max-age=31536000, immutable"),
+        ],
+        bytes,
+    )
+        .into_response()
 }
 
 fn percent_decode(s: &str) -> String {

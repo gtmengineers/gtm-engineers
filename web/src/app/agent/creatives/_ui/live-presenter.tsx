@@ -1,4 +1,5 @@
 "use client";
+import { fitPicture } from "@/lib/fit-picture";
 import { t, tx } from "@/lib/i18n";
 
 // Presenter video on a real company's own presenters, in the new look. Who presents comes from /api/ads/presenter: made
@@ -112,7 +113,7 @@ function AddPresenter({ pay, onClose, onAdded }: { pay: VideoPay; onClose: () =>
     setBusy(true); setErr("");
     let r: Response | null;
     if (mode === "made") r = await fetch("/api/ads/presenter", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "presenter", persona, setting, name }) }).catch(() => null);
-    else { const f = new FormData(); f.set("photo", file!); f.set("name", name); f.set("consent", consent); r = await fetch("/api/ads/presenter", { method: "POST", body: f }).catch(() => null); }
+    else { const f = new FormData(); f.set("photo", await fitPicture(file!, 8_000_000, 3_000)); f.set("name", name); f.set("consent", consent); r = await fetch("/api/ads/presenter", { method: "POST", body: f }).catch(() => null); }
     const j = (r ? await r.json().catch(() => ({})) : {}) as { id?: string; error?: string };
     if (!r?.ok || !j.id) { setErr(tx(j.error ?? t("That didn't work · try again"))); setBusy(false); return; }
     onAdded(j.id);

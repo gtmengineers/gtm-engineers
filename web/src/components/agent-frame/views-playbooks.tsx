@@ -71,7 +71,7 @@ function PlanPage({ id }: { id: string }) {
       <PlanCard p={p} />
       <div className="flex flex-wrap items-center gap-2">
         {p.chatId && <Primary compact variant="secondary" label={t("Change it in its chat")} onClick={() => { keepChat("chief", p.chatId!); router.push("/agent"); }} />}
-        <Primary compact variant="ghost" label={t("How your posts did")} onClick={() => router.push("/agent/posts")} />
+        <Primary compact variant="ghost" label={t("Post results")} onClick={() => router.push("/agent/posts")} />
       </div>
     </Main>
   );

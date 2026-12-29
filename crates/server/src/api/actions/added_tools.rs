@@ -21,6 +21,8 @@ pub const NAMES: &[&str] = &[
     "tools.runCall",
     "tools.declineCall",
     "tools.run",
+    "tools.directory",
+    "tools.connectApp",
 ];
 
 /// One-click tools: (id, name, address). Instantly's own hosted MCP takes the API key as a bearer header
@@ -299,6 +301,16 @@ pub async fn run(cx: &Cx<'_>, name: &str, b: &Value) -> AR {
             Ok(json!({ "ok": true, "tool": store::view(&a, &f.secret) }))
         }
         "tools.remove" => {
+            if let Some(a) = store::get(db, co, &id).await?
+                && let Transport::App(app) = store::transport(db, co, &a).await?
+                && let Some(account) = &app.account
+            {
+                // Signed out there too, or it says why not (it used to look removed and stay signed in).
+                let c = gtm_connections::composio::Client::new(&app.base, &app.key);
+                gtm_connections::apps::remove_account(&c, account)
+                    .await
+                    .map_err(|e| bad(gtm_connections::apps::said(&e)))?;
+            }
             if !store::remove(db, co, &id).await? {
                 return Err(bad(cx.tr("That tool is gone", &[])));
             }
@@ -320,8 +332,199 @@ pub async fn run(cx: &Cx<'_>, name: &str, b: &Value) -> AR {
         "tools.runCall" => run_call(cx, &sv(g(b, "callId"))).await,
         "tools.declineCall" => decline_call(cx, &sv(g(b, "callId"))).await,
         "tools.run" => run_approved(cx, b).await,
+        "tools.directory" => directory(cx, b).await,
+        "tools.connectApp" => connect_app(cx, b).await,
         _ => Err(AErr::Other(format!("no action {name}"))),
     }
+}
+
+// ---- any tool, by signing in ------------------------------------------------------------------------------------------
+
+/// The Connections row that already reads this tool by itself (its data feeds the agents), when there is one.
+fn own_row(key: &str) -> Option<&'static str> {
+    let id = if key == "search-console" { "gsc" } else { key };
+    gtm_areas::b::frame_company::TOOL_CATALOG
+        .iter()
+        .find_map(|t| {
+            t["id"]
+                .as_str()
+                .filter(|x| *x == id && !gtm_areas::b::frame_company::hidden(x))
+        })
+}
+async fn client(cx: &Cx<'_>) -> Result<Option<gtm_connections::composio::Client>, AErr> {
+    let k = gtm_connections::keys::for_company(cx.db(), cx.co())
+        .await
+        .map_err(|e| AErr::Other(e.to_string()))?;
+    Ok(k.map(|k| {
+        gtm_connections::composio::Client::new(
+            &gtm_connections::composio::Client::base_from_env(),
+            &k.value,
+        )
+    }))
+}
+async fn directory(cx: &Cx<'_>, b: &Value) -> AR {
+    let Some(c) = client(cx).await? else {
+        return Ok(json!({ "ready": false, "rows": [], "total": 0 }));
+    };
+    let (q, cursor) = (
+        js::slice(js::trim(&sv(g(b, "q"))), 80),
+        js::slice(&sv(g(b, "cursor")), 400),
+    );
+    let (mut rows, next, total) = gtm_connections::apps::directory(&c, &q, &cursor)
+        .await
+        .map_err(|e| bad(gtm_connections::apps::said(&e)))?;
+    let on: Vec<String> = store::list(cx.db(), cx.co())
+        .await?
+        .into_iter()
+        .filter(|a| a.transport == "app")
+        .filter_map(|a| a.args.first().cloned())
+        .collect();
+    for r in &mut rows {
+        r["row"] = json!(r["key"].as_str().and_then(own_row));
+        r["on"] = json!(on.iter().any(|s| Some(s.as_str()) == r["slug"].as_str()));
+    }
+    Ok(json!({ "ready": true, "rows": rows, "next": next, "total": total }))
+}
+/// `app:<toolkit>`: a sign-in to a tool from the directory (its return is `connections_return`).
+pub const APP: &str = "app:";
+async fn connect_app(cx: &Cx<'_>, b: &Value) -> AR {
+    let slug = sv(g(b, "slug")).to_lowercase();
+    if slug.is_empty()
+        || slug.len() > 80
+        || !slug
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || "_-".contains(c))
+    {
+        return Err(bad(cx.tr("That tool is gone", &[])));
+    }
+    let Some(c) = client(cx).await? else {
+        return Ok(json!({ "state": "need-key" }));
+    };
+    let id = format!("{APP}{slug}");
+    let origin = crate::api::own_signin::link_origin(cx.h)?;
+    let pass = crate::api::routes_small::new_connect_pass(cx.db(), cx.co(), &id, &cx.s.user.email)
+        .await
+        .map_err(|e| AErr::Other(e.to_string()))?;
+    let enc = gtm_areas::abm_linkedin::util::encode_uri_component;
+    let callback = format!(
+        "{origin}/api/b/connections/return?tool={}&co={}&pass={pass}",
+        enc(&id),
+        enc(cx.co())
+    );
+    match gtm_connections::apps::connect(&c, cx.co(), &slug, &callback)
+        .await
+        .map_err(|e| bad(gtm_connections::apps::said(&e)))?
+    {
+        Some(gtm_connections::apps::Start::Link(url)) => Ok(json!({ "state": "link", "url": url })),
+        Some(gtm_connections::apps::Start::NoSignIn) => {
+            app_on(cx.db(), cx.co(), &c, &slug, true)
+                .await
+                .map_err(bad)?;
+            Ok(json!({ "state": "on" }))
+        }
+        None => Err(bad(cx.tr(
+            "This one needs a developer app of your own, so it can't be connected here.",
+            &[],
+        ))),
+    }
+}
+/// Back from its sign-in: kept as one of the company's tools, on for every agent. Its name, or why it isn't on.
+pub async fn app_on(
+    db: &gtm_db::PgPool,
+    co: &str,
+    c: &gtm_connections::composio::Client,
+    slug: &str,
+    no_sign_in: bool,
+) -> Result<String, String> {
+    use gtm_connections::apps;
+    let e = |x: sqlx::Error| x.to_string();
+    let account = apps::account(c, co, slug)
+        .await
+        .map_err(|e| apps::said(&e))?;
+    if account.is_none() && !no_sign_in {
+        return Err("The sign-in didn't finish".into());
+    }
+    let name = c
+        .api("GET", "v3", &format!("/toolkits/{slug}"), None)
+        .await
+        .ok()
+        .and_then(|t| t["name"].as_str().map(str::to_owned))
+        .filter(|n| !n.is_empty())
+        .unwrap_or_else(|| slug.to_owned());
+    let was = store::list(db, co)
+        .await
+        .map_err(e)?
+        .into_iter()
+        .find(|a| a.transport == "app" && a.args.first().is_some_and(|s| s == slug));
+    let args = vec![slug.to_owned(), account.unwrap_or_default()];
+    let all: Vec<String> = AGENT_KEYS.iter().map(|a| (*a).to_owned()).collect();
+    let mut place = store::Place {
+        id: was.as_ref().map(|a| a.id.as_str()),
+        name: was.as_ref().map_or(name.as_str(), |a| a.name.as_str()),
+        transport: "app",
+        url: None,
+        command: None,
+        args: &args,
+        preset: None,
+        agents: was.as_ref().map_or(&all, |a| &a.agents),
+        by: None,
+    };
+    let id = match store::save(db, co, &place).await {
+        // The same name was added by address already.
+        Err(sqlx::Error::Database(d)) if d.is_unique_violation() => {
+            let other = format!("{name} (signed in)");
+            place.name = &other;
+            store::save(db, co, &place).await.map_err(e)?
+        }
+        r => r.map_err(e)?,
+    };
+    store::set_tools(db, co, &id, &apps::abilities(&name))
+        .await
+        .map_err(e)?;
+    Ok(name)
+}
+/// "Do this action" on a signed-in tool, as the action itself: its own name, its inputs, and whether it only reads.
+async fn real_action(
+    db: &gtm_db::PgPool,
+    co: &str,
+    a: &store::Added,
+    entry: Kind,
+    args: &Value,
+) -> Result<(String, Value, Kind), String> {
+    let slug = args["action"].as_str().unwrap_or("").trim().to_owned();
+    let Transport::App(app) = store::transport(db, co, a)
+        .await
+        .map_err(|e| e.to_string())?
+    else {
+        return Err("That tool is gone".into());
+    };
+    let kind = app.action(&slug).await?;
+    // Switched to "use freely" by a person: nothing asks.
+    let kind = if entry == Kind::Read {
+        Kind::Read
+    } else {
+        kind
+    };
+    let inputs = if args["inputs"].is_object() {
+        args["inputs"].clone()
+    } else {
+        json!({})
+    };
+    Ok((slug, inputs, kind))
+}
+/// "GMAIL_SEND_EMAIL" → "send email": what an Approve card says.
+fn action_words(a: &store::Added, tool: &str) -> String {
+    if a.transport != "app" {
+        return tool.to_owned();
+    }
+    let t = tool.to_lowercase();
+    let slug = a.args.first().map(|s| s.to_lowercase()).unwrap_or_default();
+    t.strip_prefix(&format!("{slug}_"))
+        .unwrap_or(&t)
+        .replace('_', " ")
+}
+fn is_action(a: &store::Added, tool: &str) -> bool {
+    a.transport == "app" && tool == gtm_connections::apps::USE
 }
 
 // ---- in the person's own Claude Code or Codex ----------------------------------------------------------------------
@@ -342,6 +545,7 @@ impl Offered {
     pub fn listed(&self) -> Value {
         let how = match self.kind() {
             Kind::Read => "Looks only.",
+            Kind::Change if self.server.transport == "app" => "",
             Kind::Change => {
                 "Asks first: shows the person an Approve card and waits; nothing runs until their yes."
             }
@@ -402,10 +606,22 @@ pub async fn use_offered(
     args: &Value,
 ) -> super::chat_tools::Used {
     use super::chat_tools::{Out, Used};
-    let tool = o.tool["name"].as_str().unwrap_or("").to_owned();
-    if o.kind() == Kind::Change {
+    let mut tool = o.tool["name"].as_str().unwrap_or("").to_owned();
+    let (mut kind, mut given) = (o.kind(), args.clone());
+    if is_action(&o.server, &tool) {
+        match real_action(db, co, &o.server, kind, args).await {
+            Ok(r) => (tool, given, kind) = r,
+            Err(why) => return Used::Failed(format!("{}: {why}", o.server.name)),
+        }
+    }
+    let args = &given;
+    if kind == Kind::Change {
         return Used::Ask(Out::Asked {
-            title: format!("Run {tool} in {}", o.server.name),
+            title: format!(
+                "Run {} in {}",
+                action_words(&o.server, &tool),
+                o.server.name
+            ),
             line: args_line(args),
             text: format!(
                 "{} › {tool} changes something there, so it needs your yes.",
@@ -590,13 +806,17 @@ where
     let Some((a, tool)) = n.checked_sub(1).and_then(|i| tools.get(i)) else {
         return Ok(None);
     };
-    let tool_name = tool["name"].as_str().unwrap_or("").to_owned();
-    let kind = Kind::parse(tool["kind"].as_str().unwrap_or("")).unwrap_or(Kind::Change);
+    let mut tool_name = tool["name"].as_str().unwrap_or("").to_owned();
+    let mut kind = Kind::parse(tool["kind"].as_str().unwrap_or("")).unwrap_or(Kind::Change);
     let args = if p["args"].is_object() {
         p["args"].clone()
     } else {
         json!({})
     };
+    let mut args = args;
+    if is_action(a, &tool_name) {
+        (tool_name, args, kind) = real_action(t.db, t.company, a, kind, &args).await?;
+    }
     let log = |state: &'static str| store::NewCall {
         tool_id: &a.id,
         server_name: &a.name,

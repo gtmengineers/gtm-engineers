@@ -1,4 +1,5 @@
 "use client";
+import { useOpenWork } from "@/components/agent-ui/kit/work-link";
 import { t, msg } from "@/lib/i18n";
 
 // The Search & AI answers agent in the chat-first frame: agents left, the chat in the middle, artifacts on
@@ -101,6 +102,7 @@ export function SearchAgentApp({ home = false }: { home?: boolean }) {
   const name = useMyName();
   useLiveConnectionFlags(!!s.connections?.searchConsole);
   usePrWatchAll();
+  const openWork = useOpenWork();
   const [state, setState] = useFrameUrl();
   const workLabel = useView("frame.work").data?.summary.label ?? msg("Work");
   useBackFromConnect();
@@ -157,7 +159,7 @@ export function SearchAgentApp({ home = false }: { home?: boolean }) {
       resolve={(id) => resolveArtifact(id)}
       profile={scene?.profile && scene.profile !== "1" ? <ProfileVariant variant={scene.profile} /> : <SearchProfile agent={search} />}
       onNew={newChat}
-      links={[{ icon: RiListCheck3, label: workLabel, onClick: () => setState({ open: state.open.includes("work") ? state.open : [...state.open, "work"], active: "work", expanded: state.expanded, profile: false }, state.open.length ? "replace" : "push") }, ...DEFAULT_LINKS]}
+      links={[{ icon: RiListCheck3, label: workLabel, id: "work", onClick: openWork }, ...DEFAULT_LINKS]}
       overlay={scene?.dialog ? <SceneDialog id={scene.dialog} /> : undefined}
       team={teamPill}
       header={<FrameHeader onNew={newChat} menu={[{ label: t("New chat"), onSelect: newChat }, { label: t("Past chats"), onSelect: () => setState({ open: state.open.includes("chats") ? state.open : [...state.open, "chats"], active: "chats", expanded: state.expanded, profile: false }, state.open.length ? "replace" : "push") }]} agent={search} needs={search.needs} onWork={() => setState(workOn ? { ...state, open: state.open.filter((x) => x !== "work"), active: undefined } : { open: state.open.includes("work") ? state.open : [...state.open, "work"], active: "work", expanded: state.expanded, profile: false }, state.open.length ? "replace" : "push")} workOn={workOn} />}

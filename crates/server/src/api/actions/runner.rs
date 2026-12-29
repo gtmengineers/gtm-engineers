@@ -1304,9 +1304,10 @@ async fn ask(ctx: &JobCtx<'_>) -> Result<Done, E> {
             }
             None => {
                 let system = format!(
-                    "You are the {} agent of a B2B marketing team. Use what you already know about the company and what was said earlier in the conversation; never ask again for something already given.\n{}\n\n{}\n\n{write_in}\n{background}",
+                    "You are the {} agent of a B2B marketing team. Use what you already know about the company and what was said earlier in the conversation; never ask again for something already given.\n{}\n{}\n\n{}\n\n{write_in}\n{background}",
                     name_of(&agent),
                     super::chat_tools::STYLE,
+                    super::chat_tools::TALK,
                     super::chat_tools::about_app(),
                 );
                 let prompt = if said.is_empty() {

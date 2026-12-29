@@ -2,6 +2,7 @@
 // The shared frame on demo data (Phase A): Chief of staff at /agent (the app's Home, frame Q2) and every agent that
 // doesn't have its own chat yet at /agent/<agent>. Agents list from the registry, artifacts from one resolver, Settings
 // as the BoardUI modal, every state from ?state=<scene>.
+import { useOpenWork } from "@/components/agent-ui/kit/work-link";
 import { AdPages } from "./ad-pages";
 import dynamic from "next/dynamic";
 import { ViewSkeleton } from "@/components/agent-ui/kit";
@@ -111,7 +112,7 @@ function chiefGreeting(scene?: Scene, brief?: string, welcome?: { on: boolean; w
   // how many. A demo scene keeps Needs you.
   void brief;
   if (scene) return [{ from: "chief", say: greet(first, workCounts()?.needs ?? 0), card: { k: "needs" } }];
-  return [{ from: "chief", say: greet(first, workCounts()?.needs ?? 0) }];
+  return [{ from: "chief", say: `${greet(first)} ${t("What should we work on?")}` }];
 }
 
 export function FrameApp({ agent = "chief", home = false, page }: { agent?: AgentKey; home?: boolean; /** Main area shows this instead of the chat (Playbooks). */ page?: ReactNode }) {
@@ -120,6 +121,7 @@ export function FrameApp({ agent = "chief", home = false, page }: { agent?: Agen
   useThemeParam();
   // Demo screens (?state=) are for the demo company only: made-up words never show in a real one.
   const scene = liveCompany() ? undefined : sceneById(sp?.get("state"));
+  const openWork = useOpenWork();
   const [state, setState] = useFrameUrl();
   const [settings, setSettings] = useState<string | null>(scene?.settings ?? null);
   // A link to a Settings section (a suggestion card, the menu bar panel, a page opened with ?settings=): open it once the
@@ -183,7 +185,7 @@ export function FrameApp({ agent = "chief", home = false, page }: { agent?: Agen
 
   const links: FrameLink[] = [
     // One count, on Work only: no dots on the faces.
-    { icon: RiListCheck3, id: "work", label: allNeeds ? t("Work · {count}", { count: allNeeds }) : t("Work"), onClick: () => (page ? router.push("/agent?open=work") : open("work")) },
+    { icon: RiListCheck3, id: "work", label: allNeeds ? t("Work · {count}", { count: allNeeds }) : t("Work"), onClick: openWork },
     { icon: RiSettings4Line, label: msg("Settings"), onClick: () => setSettings("account") },
   ];
   const open = (id: string) => setState({ open: state.open.includes(id) ? state.open : [...state.open, id].slice(-4), active: id, expanded: false, profile: false }, state.open.length ? "replace" : "push");
@@ -218,7 +220,7 @@ export function FrameApp({ agent = "chief", home = false, page }: { agent?: Agen
           menu={[{ label: msg("New chat"), onSelect: newChat }, ...(page ? [] : [{ label: msg("Past chats"), onSelect: pastChats }])]}
         />
       }
-      overlay={<><SettingsModal key={settings ?? "closed"} open={!!settings} initial={settings ?? "account"} onClose={() => setSettings(null)} /></>}
+      overlay={<><SettingsModal key={settings ?? "closed"} open={!!settings} initial={settings ?? "account"} onClose={() => { setSettings(null); if (urlSettings) { const u = new URL(window.location.href); u.searchParams.delete("settings"); window.history.replaceState(window.history.state, "", u.pathname + u.search + u.hash); } }} /></>}
       center={
         <>
           {scene?.role && <div className="mx-auto w-full max-w-[860px] px-3 pt-1 lg:px-6"><ViewBanner text={scene.role === "viewer" ? t("Signed in as Priya (view only)") : t("Signed in as Marcus (sales rep · edits LinkedIn and Outbound · Jordan approves)")} /></div>}

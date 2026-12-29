@@ -12,7 +12,7 @@ const HERE = dirname(new URL(import.meta.url).pathname);
 /** Errors a page showed: uncaught errors, console errors, and failed API calls (5xx). */
 export function watch(page: Page) {
   const errors: string[] = [];
-  page.on("pageerror", (e) => { const line = `uncaught: ${e.message.slice(0, 300)}`; errors.push(line); if (/Importing a module script failed/.test(e.message)) left.push({ line, at: Date.now() }); });
+  page.on("pageerror", (e) => { if (/expectHitTarget/.test(e.stack ?? "")) return; /* the test tool's own press check, not the app */ const line = `uncaught: ${e.message.slice(0, 300)}`; errors.push(line); if (/Importing a module script failed/.test(e.message)) left.push({ line, at: Date.now() }); });
   // WebKit reports the files a page was still loading when the walk leaves it as failed imports: no person sees that
   // page any more. Only one followed at once by a new document is dropped; on a page that stays it is still an error.
   const left: { line: string; at: number }[] = [];

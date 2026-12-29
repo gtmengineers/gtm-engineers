@@ -10,7 +10,7 @@ import {
   RiPushpinLine,
   RiHammerLine,
   RiFileTextLine,
-  RiBookShelfLine,
+  RiBarChartBoxLine, RiBookShelfLine,
   RiCalendarScheduleLine,
   RiArrowLeftSLine,
   RiChat3Line,
@@ -113,7 +113,7 @@ export const FrameExtrasContext = createContext<FrameExtras>({ chats: [], agents
 export const FrameResolveContext = createContext<(id: string) => FrameArtifact | null>(() => null);
 
 /**
- * The chat-first frame (the owner's two fixes applied):
+ * The chat-first frame:
  * - ONE frame always: agents left, chat middle, artifacts right. Work and Flows are artifacts too; they open in the
  *   right panel beside the chat (same header, the chat stays), and expand to full width. Nothing swaps the page.
  * - The right panel shows one focused thing per artifact (at most ~3 sections); the rest sits behind "Open full view".
@@ -784,12 +784,13 @@ function TabStrip({ activeId, children }: { activeId?: string; children: ReactNo
   );
 }
 
-/** The sidebar's Library link, right under Work (pattern 1), on every page that has a Work link. */
+/** The sidebar's Post results and Library links, right under Work (pattern 1), on every page that has a Work link. */
 function withLibrary(links: FrameLink[], open: () => void): FrameLink[] {
   if (links.some((l) => l.label === "Library")) return links;
   const at = links.findIndex((l) => l.id === "work" || /^Work\b/.test(l.label));
   const lib: FrameLink = { icon: RiBookShelfLine, label: msg("Library"), onClick: open };
-  return at < 0 ? [lib, ...links] : [...links.slice(0, at + 1), lib, ...links.slice(at + 1)];
+  const posts: FrameLink = { icon: RiBarChartBoxLine, label: msg("Post results"), href: "/agent/posts" };
+  return at < 0 ? [posts, lib, ...links] : [...links.slice(0, at + 1), posts, lib, ...links.slice(at + 1)];
 }
 
 /** The agent's own screens as a row of quiet text tabs under the chat header (was a menu behind the name

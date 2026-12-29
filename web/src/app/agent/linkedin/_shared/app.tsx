@@ -1,4 +1,5 @@
 "use client";
+import { useOpenWork } from "@/components/agent-ui/kit/work-link";
 import { t, tx } from "@/lib/i18n";
 // One media agent's page in the shared frame (Phase A, demo data): agents list from the registry (with the five media
 // agents' own rows), its chat, its artifacts (falling back to the shared frame's panels), its profile, Settings as the
@@ -39,6 +40,7 @@ export function MediaApp({ spec }: { spec: MediaSpec }) {
   useThemeParam();
   const scene = spec.scenes.find((s) => s.id === sp?.get("state"));
   const teamPill = useTeamPill(scene?.role === "editor" ? "marcus@fernway.io" : scene?.role === "viewer" ? "priya@fernway.io" : undefined);
+  const openWork = useOpenWork();
   const [state, setState] = useFrameUrl();
   const [settings, setSettings] = useState<string | null>(sp?.get("settings") ?? null);
   const [chatKey, setChatKey] = useState(0);
@@ -61,7 +63,7 @@ export function MediaApp({ spec }: { spec: MediaSpec }) {
   const me = agents.find((a) => a.id === key)!;
 
   const links: FrameLink[] = [
-    { icon: RiListCheck3, label: workLabel, onClick: () => setState({ open: ["work"], active: "work", expanded: false, profile: false }, "push") },
+    { icon: RiListCheck3, label: workLabel, id: "work", onClick: openWork },
     { icon: RiSettings4Line, label: t("Settings"), onClick: () => setSettings("account") },
   ];
   const workOn = state.open.includes("work") && (state.active ?? state.open.at(-1)) === "work";

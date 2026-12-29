@@ -60,6 +60,9 @@ pub type Result<T> = std::result::Result<T, MetaError>;
 /// One change in Meta: its `ad_writes` id is the target.
 pub const WRITE_KIND: &str = "meta.write";
 
+/// In place of a sealed key: the company signed in to Meta with one click (its `meta-ads` connection).
+const SIGNED_IN: &str = "signed-in";
+
 /// What a company's Meta token seal is tied to (its `meta_access` row).
 pub fn ctx(company: &str) -> String {
     format!("meta_access|{}", company.to_ascii_lowercase())
@@ -104,6 +107,9 @@ impl Meta {
             })
     }
     fn unseal(&self, company: &str, s: &str) -> Result<String> {
+        if s == SIGNED_IN {
+            return Ok(format!("{SIGNED_IN}:{company}"));
+        }
         self.key
             .open_text(&ctx(company), s)
             .ok_or_else(|| MetaError::say("Meta stopped accepting this key · paste a new one"))
@@ -118,6 +124,12 @@ impl Meta {
         params: &[(&str, Value)],
     ) -> Result<Value> {
         let url = format!("{}/{}/{}", self.graph, self.version, path);
+        if let Some(company) = token
+            .strip_prefix(SIGNED_IN)
+            .and_then(|t| t.strip_prefix(':'))
+        {
+            return self.through_sign_in(company, method, url, params).await;
+        }
         let mut pairs: Vec<(String, String)> = params
             .iter()
             .filter(|(_, v)| !v.is_null())
@@ -144,6 +156,51 @@ impl Meta {
         })?;
         let status = r.status().as_u16();
         let j: Value = r.json().await.unwrap_or_else(|_| json!({}));
+        Self::answer(method, status, j)
+    }
+
+    /// The same call through the one-click sign-in, which adds the key on the way. A change is sent once.
+    async fn through_sign_in(
+        &self,
+        company: &str,
+        method: &str,
+        endpoint: String,
+        params: &[(&str, Value)],
+    ) -> Result<Value> {
+        let given = params.iter().filter(|(_, v)| !v.is_null());
+        let mut r = gtm_connections::proxy::Req {
+            endpoint,
+            method: Some(method.to_owned()),
+            ..Default::default()
+        };
+        if method == "GET" {
+            r.query = given
+                .map(|(k, v)| {
+                    (
+                        (*k).to_owned(),
+                        v.as_str().map_or_else(|| v.to_string(), str::to_owned),
+                    )
+                })
+                .collect();
+        } else {
+            r.body = Some(Value::Object(
+                given.map(|(k, v)| ((*k).to_owned(), v.clone())).collect(),
+            ));
+        }
+        let base = gtm_connections::composio::Client::base_from_env();
+        let raw = gtm_connections::proxy::proxy_raw(&self.db, &base, company, "meta-ads", &r)
+            .await
+            .map_err(|e| match e.status {
+                404 | 409 => MetaError::say("Meta signed us out · connect it again"),
+                s => MetaError {
+                    unsure: method != "GET" && s != 424,
+                    ..MetaError::say("Meta couldn't be reached · try again")
+                },
+            })?;
+        Self::answer(method, raw.status, raw.data)
+    }
+
+    fn answer(method: &str, status: u16, j: Value) -> Result<Value> {
         if !(200..300).contains(&status) || j.get("error").is_some_and(|e| !e.is_null()) {
             let e = &j["error"];
             let msg = e["error_user_msg"]
@@ -157,6 +214,16 @@ impl Meta {
                 code,
                 waitable: code.is_some_and(|c| RATE.contains(&c)) || status == 429,
                 unsure: method != "GET" && (status >= 500 || status == 408),
+            });
+        }
+        // Meta confirms every change with an id or "success": an answer without either isn't a yes.
+        let read = j
+            .as_object()
+            .is_some_and(|o| method == "GET" || !o.is_empty());
+        if !read {
+            return Err(MetaError {
+                unsure: method != "GET",
+                ..MetaError::say("Meta's answer couldn't be read")
             });
         }
         Ok(j)
@@ -206,7 +273,7 @@ impl Meta {
         };
         let some = |k: &str, v: Value| if r[k].is_null() { Value::Null } else { v };
         Ok(json!({
-            "connected": true, "status": r["status"], "last4": r["last4"], "metaUser": r["meta_user"], "expiresAt": r["expires_at"], "scopes": r["scopes"],
+            "connected": true, "signedIn": r["sealed"] == SIGNED_IN, "status": r["status"], "last4": r["last4"], "metaUser": r["meta_user"], "expiresAt": r["expires_at"], "scopes": r["scopes"],
             "adAccount": some("ad_account_id", json!({ "id": r["ad_account_id"], "name": r["ad_account_name"], "currency": r["currency"] })),
             "page": some("page_id", json!({ "id": r["page_id"], "name": r["page_name"] })),
             "pixel": some("pixel_id", json!({ "id": r["pixel_id"], "name": r["pixel_name"] })),
@@ -235,6 +302,30 @@ impl Meta {
                 |a| json!({ "id": id_str(&a["id"]), "name": a["name"], "currency": a["currency"] }),
             )
             .collect())
+    }
+
+    /// Signed in with one click: the ad account and Page are picked next. Signing in again keeps what was picked.
+    pub async fn connect_signed_in(&self, company: &str) -> Result<()> {
+        let token = format!("{SIGNED_IN}:{company}");
+        let me = self
+            .graph(&token, "GET", "me", &[("fields", json!("id,name"))])
+            .await?;
+        sqlx::query(
+            "insert into meta_access (company_id, sealed, last4, meta_user, scopes, status, checked_at, connected_at)
+             values ($1::uuid, $2, '', $3, '{}', 'choose', now(), now())
+             on conflict (company_id) do update set sealed = excluded.sealed, last4 = '', meta_user = excluded.meta_user, scopes = '{}', expires_at = null,
+               status = case when meta_access.ad_account_id is not null and meta_access.page_id is not null and meta_access.meta_user is not distinct from excluded.meta_user then 'ok' else 'choose' end,
+               ad_account_id = case when meta_access.meta_user is not distinct from excluded.meta_user then meta_access.ad_account_id end,
+               page_id = case when meta_access.meta_user is not distinct from excluded.meta_user then meta_access.page_id end,
+               pixel_id = case when meta_access.meta_user is not distinct from excluded.meta_user then meta_access.pixel_id end,
+               checked_at = now(), connected_at = now(), last_error = null",
+        )
+        .bind(company)
+        .bind(SIGNED_IN)
+        .bind(me["name"].as_str())
+        .execute(&self.db)
+        .await?;
+        Ok(())
     }
 
     /// Check a pasted key with Meta, then keep it sealed. Returns the ad accounts it can manage, to pick from.
@@ -1218,4 +1309,24 @@ fn image_key_ok(k: &str) -> bool {
             .bytes()
             .all(|b| b.is_ascii_alphanumeric() || b"_.-".contains(&b))
         && ["jpg", "jpeg", "png"].contains(&ext)
+}
+
+#[cfg(test)]
+mod answers {
+    use super::*;
+
+    #[test]
+    fn a_change_is_done_only_when_meta_says_so() {
+        for j in [Value::Null, json!({}), json!("ok")] {
+            let e = Meta::answer("POST", 200, j).expect_err("no confirmation");
+            assert!(e.unsure);
+        }
+        assert!(Meta::answer("POST", 200, json!({ "success": true })).is_ok());
+        assert!(
+            !Meta::answer("GET", 200, Value::Null)
+                .expect_err("nothing")
+                .unsure
+        );
+        assert!(Meta::answer("GET", 200, json!({})).is_ok());
+    }
 }

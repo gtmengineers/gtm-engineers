@@ -167,6 +167,16 @@ pub async fn post(State(api): State<Api>, headers: HeaderMap, body: Bytes) -> Re
         "disconnect" => {
             async {
                 admin()?;
+                // One click in, one click out: the sign-in itself ends too.
+                if meta.view(co).await?["signedIn"] == true {
+                    super::connections::service(&api)
+                        .disconnect(co, "meta-ads")
+                        .await
+                        .map_err(|e| {
+                            eprintln!("/api/meta: {e}");
+                            MetaError::say("Couldn't sign out of Meta. Try again in a minute.")
+                        })?;
+                }
                 meta.disconnect(co).await
             }
             .await
