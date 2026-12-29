@@ -512,6 +512,8 @@ test.describe("after first run", () => {
   test("the end of first run: their goal is said in the chat and their own AI answers it, no script, no cards", async ({ page }) => {
     await firstRun(page, fresh);
     const log = page.getByRole("log", { name: "Conversation" });
+    // The whole answer, not one still being typed out.
+    await expect(page.getByRole("button", { name: "Good answer" }).first()).toBeVisible({ timeout: 30_000 });
     const text = await page.locator("main").innerText();
     expect(text).not.toMatch(/A few quick questions|Start something|where I'd start|connect these first|data comes from/i);
     expect(await log.getByRole("button", { name: /^(Start|Run)\b/ }).count(), "first-job cards").toBe(0);
