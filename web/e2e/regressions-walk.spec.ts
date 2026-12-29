@@ -557,7 +557,7 @@ test("an answer's words keep coming when more arrive just as it catches up", asy
     const frames = []; window.requestAnimationFrame = (f) => frames.push(f); window.cancelAnimationFrame = (n) => { frames[n - 1] = null; };
     let at = performance.now(), i = 0, say;
     // One frame; "with" is what arrives in it.
-    window.frame = (extra) => { at += 50; const end = frames.length; for (i < end; i++) frames[i]?.(at); if (extra) say((x) => x + extra); };
+    window.frame = (extra) => { at += 50; const end = frames.length; while (i < end) frames[i++]?.(at); if (extra) say((x) => x + extra); };
     function A() { const [w, set] = useState("one two three"); say = set; const r = useReveal("a", w, false); return <p data-n={w.length}>{r.text}</p>; }
     createRoot(document.body.appendChild(document.createElement("div"))).render(<A />);` },
     bundle: true, write: false, format: "iife", jsx: "automatic", define: { "process.env.NODE_ENV": '"production"' } });
