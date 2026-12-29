@@ -153,7 +153,9 @@ export function Switch({ className, children, size = "md", shape = "pill", ref, 
       {...props}
       className={(state) =>
         cx(
-          "group inline-flex items-center gap-2 select-none",
+          // relative: the hidden input is absolute. Without it the input sat at the end of the page, and flipping the
+          // switch scrolled the whole app out of sight (Safari and the Mac app).
+          "group relative inline-flex items-center gap-2 select-none",
           state.isDisabled ? "cursor-not-allowed" : "cursor-pointer",
           typeof className === "function" ? className(state) : className,
         )

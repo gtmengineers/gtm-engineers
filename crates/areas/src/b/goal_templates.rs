@@ -42,7 +42,10 @@ pub const TEMPLATES: &[Template] = &[
                 "Which channels?",
                 &["Blog and search", "LinkedIn", "Newsletter", "All three"],
             ),
-            ("How often?", &["Weekly", "Every two weeks", "Monthly"]),
+            (
+                "How often?",
+                &["Every weekday", "Weekly", "Every two weeks", "Monthly"],
+            ),
         ],
         steps: &[
             (
@@ -91,7 +94,10 @@ pub const TEMPLATES: &[Template] = &[
                     "Talking head from your recording",
                 ],
             ),
-            ("How often?", &["Weekly", "Every two weeks", "Monthly"]),
+            (
+                "How often?",
+                &["Every weekday", "Weekly", "Every two weeks", "Monthly"],
+            ),
         ],
         steps: &[
             (

@@ -50,7 +50,7 @@ export function PlanGoalBox({ id, g, live }: { id: string; g: PlanGoal; live: bo
     </div>
   );
   return (
-    <section aria-label={t("Goal")} data-plan-goal className="flex flex-col gap-2 rounded-xl border border-separator-border px-3 py-2">
+    <section aria-label={t("Goal")} data-plan-goal className="flex flex-col gap-3 rounded-xl border border-separator-border px-4 py-3">
       {g.name && (
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-body-2-regular">
           <span className="text-text-tertiary">{t("Goal")}</span>

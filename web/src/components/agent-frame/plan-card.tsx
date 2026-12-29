@@ -21,6 +21,9 @@ const plainNote = plainText;
 
 const usd = (x: number) => (x > 0 && x < 0.01 ? `$${x.toFixed(3)}` : `$${x.toFixed(2)}`);
 
+/** An amount someone set: "$5", "$2.50". */
+const whole = (x: number) => (Number.isInteger(x) ? `$${x}` : usd(x));
+
 /** A step's cost, with its writing when that is billed on the person's AI key. */
 const stepCost = (s: GoalPlanStep) => !s.writingUsd ? tx(s.cost)
   : s.costUsd > 0 ? `${tx(s.cost)} + ${t("about {cost} writing on your AI key", { cost: usd(s.writingUsd) })}`
@@ -57,13 +60,24 @@ function StepAsk({ a }: { a: NonNullable<GoalPlanStep["approve"]> }) {
   );
 }
 
+/** One line of the plan's settings (when, cost, limit, asking): the words on the left, its value or control on the right. */
+const LINE = "flex min-h-12 flex-wrap items-center gap-x-4 gap-y-2 border-b border-separator-border py-3 last:border-b-0";
+
+/** What someone did on a card (an amount typed, a step opened), by plan. The chat draws the card anew when its answer is
+ *  saved, which put a just-typed amount back and closed the step. */
+const kept = new Map<string, unknown>();
+function useKept<T>(key: string, first: T): [T, (v: T) => void] {
+  const [v, setV] = useState<T>(() => (kept.has(key) ? (kept.get(key) as T) : first));
+  return [v, (next) => { kept.set(key, next); setV(next); }];
+}
+
 /** Past this many steps the rest fold; steps that are working, waiting or stopped always show. */
 const SHOW_STEPS = 12;
 
 /** One step on one line: what it makes first, then who does it and its price. The full instructions open under it. */
-function StepRow({ s, live, once }: { s: GoalPlanStep; live: boolean; once: boolean }) {
+function StepRow({ plan, s, live, once }: { plan: string; s: GoalPlanStep; live: boolean; once: boolean }) {
   const router = useRouter();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useKept(`${plan}:step:${s.n}`, false);
   const title = stepTitle(s);
   const more = tx(s.what).trim().replace(/[.。]$/, "") !== title;
   const price = s.costUsd + (s.writingUsd ?? 0);
@@ -85,8 +99,8 @@ function StepRow({ s, live, once }: { s: GoalPlanStep; live: boolean; once: bool
   return (
     <li className="flex flex-col border-b border-separator-border last:border-b-0">
       {more
-        ? <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex min-h-10 w-full cursor-pointer items-center gap-3 py-2 text-start">{line}</button>
-        : <div className="flex min-h-10 items-center gap-3 py-2">{line}</div>}
+        ? <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex min-h-12 w-full cursor-pointer items-center gap-3 py-2.5 text-start">{line}</button>
+        : <div className="flex min-h-12 items-center gap-3 py-2.5">{line}</div>}
       <div className="flex flex-col gap-0.5 ps-8 pe-7 [&:not(:empty)]:pb-2">
         {open && <span className="text-body-2-regular whitespace-pre-line text-text-secondary [overflow-wrap:anywhere]">{tx(s.what)}</span>}
         {open && <span className="text-body-2-regular text-text-tertiary">{stepCost(s)}</span>}
@@ -104,40 +118,54 @@ function StepRow({ s, live, once }: { s: GoalPlanStep; live: boolean; once: bool
   );
 }
 
-/** "Spend up to $X a month without asking": per plan, off by default, $X starts as the monthly limit. Paid
- *  data, pictures, videos and research inside the plan then run without a card while they fit; sends, posts and
- *  publishing still ask every time. */
-export function AutoSpend({ p }: { p: GoalPlan }) {
+/** "Spend without asking": per plan, off by default. Paid data, pictures, videos and research inside the plan
+ *  then run without a card up to the plan's own limit; sends, posts and publishing still ask every time. One amount on
+ *  the card, the limit: a second one read as a second limit, and an amount over the limit was quietly cut to it. */
+export function AutoSpend({ p, limit }: { p: GoalPlan; /** The limit as typed on a plan not approved yet. */ limit: number }) {
   const [on, setOn] = useState(!!p.autoSpend);
-  const [amount, setAmount] = useState(String(p.autoUsd ?? p.limitUsd));
   const [busy, setBusy] = useState(false);
-  const [said, setSaid] = useState("");
   const save = async (next: boolean, usd?: number) => {
     setBusy(true);
-    try {
-      const r = await runAction("chief.planAutoSpend", { id: p.id, on: next, ...(usd != null ? { usd } : {}) });
-      setOn(r.on); setAmount(String(r.autoUsd)); setSaid(r.say);
-    } catch (e) { toast(t("Didn't save"), { description: e instanceof Error ? e.message : String(e), status: "error" }); }
+    try { setOn((await runAction("chief.planAutoSpend", { id: p.id, on: next, ...(usd != null ? { usd } : {}) })).on); }
+    catch (e) { toast(t("Didn't save"), { description: e instanceof Error ? e.message : String(e), status: "error" }); }
     setBusy(false);
   };
-  const typed = Number(amount);
-  const valid = amount.trim() !== "" && Number.isFinite(typed) && typed >= 0;
-  const changed = valid && Math.abs(typed - (p.autoUsd ?? p.limitUsd)) > 1e-9;
+  // Approving sets it to the limit on the card; a limit raised later leaves it where it was until they say so.
+  const upTo = p.state === "draft" ? limit : Math.min(p.autoUsd ?? limit, limit);
   return (
-    <div className="flex flex-col gap-1" data-auto-spend>
-      <label className="flex flex-wrap items-center gap-2 text-body-2-regular text-text-primary">
-        <Toggle label={t("Spend without asking")} on={on} disabled={busy} onChange={(v) => void save(v, valid ? typed : undefined)} />
-        <span>{t("Spend up to")}</span>
-        <input type="number" min={0} step="1" inputMode="decimal" value={amount} aria-label={t("Dollars a month")} disabled={busy}
-          onChange={(e) => setAmount(e.target.value)}
-          className="w-20 rounded-lg border border-separator-border bg-background-primary-default px-2 py-0.5 tabular-nums text-text-primary" />
-        <span>{t("a month without asking")}</span>
-        {on && changed && <Primary compact variant="secondary" label={t("Save amount")} busy={busy} disabled={busy} onClick={() => void save(true, typed)} />}
-      </label>
-      <span className="text-body-2-regular text-text-tertiary" title={t("Sending, posting and publishing still ask every time. Past the amount, it asks again.")}>
-        {on ? t("Paid data, pictures, videos and research run without asking; each one shows in Activity.") : t("Off: every paid step asks first.")}
+    <div data-auto-spend className={LINE}>
+      <span className="flex min-w-[12rem] flex-1 flex-col gap-0.5">
+        <span className="text-body-regular text-text-primary">{t("Spend without asking")}</span>
+        <span role="status" className="text-body-2-regular text-text-tertiary">
+          {on ? t("Paid steps run on their own, up to {usd} a month. Sending and posting always ask.", { usd: whole(upTo) }) : t("Off: every paid step asks first.")}
+        </span>
       </span>
-      <span role="status" className="text-body-2-regular text-text-secondary">{said ? tx(said) : ""}</span>
+      {on && upTo < limit && <Primary compact variant="secondary" label={t("Use the whole {usd}", { usd: whole(limit) })} busy={busy} disabled={busy} onClick={() => void save(true, limit)} />}
+      <Toggle label={t("Spend without asking")} on={on} disabled={busy} onChange={(v) => void save(v, v ? limit : undefined)} />
+    </div>
+  );
+}
+
+/** How often a plan in the making runs, and another rhythm in one tap. It goes to the Chief as words, so the steps are
+ *  fitted to it too (three posts on Monday is one post a day). */
+function Runs({ p, open: can }: { p: GoalPlan; open: boolean }) {
+  const [open, setOpen] = useState(false);
+  const say = (text: string) => { setOpen(false); window.dispatchEvent(new CustomEvent("agent-frame:answer", { detail: text })); };
+  return (
+    <div className={LINE}>
+      <span className="min-w-[6rem] flex-1 text-body-regular text-text-secondary">{t("Runs")}</span>
+      <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-body-regular text-text-primary">
+        <span>{p.when ? whenShown(p.when) : t("Once")}{p.when && !can ? ` · ${t("Work › Schedules")}` : ""}</span>
+        {can && <button type="button" aria-expanded={open} aria-label={t("Change how often it runs")} onClick={() => setOpen(!open)} className="cursor-pointer rounded text-accent-600 hover:underline">{open ? t("Close") : t("Change")}</button>}
+      </span>
+      {open && (
+        <span role="group" aria-label={t("How often it runs")} className="flex basis-full flex-wrap items-center gap-2">
+          <Primary compact variant="secondary" label={t("Every day")} onClick={() => say(t("Run this plan every day instead, and fit the steps to that."))} />
+          <Primary compact variant="secondary" label={t("Every weekday")} onClick={() => say(t("Run this plan every weekday instead, and fit the steps to that."))} />
+          <Primary compact variant="secondary" label={t("Once a week")} onClick={() => say(t("Run this plan once a week instead, and fit the steps to that."))} />
+          <span className="text-body-2-regular text-text-tertiary">{t("Or tell me the days and times.")}</span>
+        </span>
+      )}
     </div>
   );
 }
@@ -157,7 +185,7 @@ function RaiseLimit({ p, to }: { p: GoalPlan; to: number }) {
   return (
     <div className="flex flex-wrap items-center gap-2 text-body-2-regular text-text-primary" data-raise-limit>
       <span>{t("Raise the limit from {from} to", { from: usd(p.limitUsd) })}</span>
-      <span className="flex items-center gap-1">$<LimitInput value={amount} onChange={setAmount} disabled={busy} /></span>
+      <LimitInput value={amount} onChange={setAmount} disabled={busy} />
       <span>{t("a month")}</span>
       <Primary compact label={p.state === "running" && p.steps.some((s) => s.approve?.state === "asked") ? t("Raise the limit") : t("Raise and carry on")} busy={busy} disabled={busy || !valid} onClick={() => void raise()} />
     </div>
@@ -166,9 +194,12 @@ function RaiseLimit({ p, to }: { p: GoalPlan; to: number }) {
 
 function LimitInput({ value, onChange, disabled }: { value: string; onChange: (v: string) => void; disabled?: boolean }) {
   return (
-    <input type="number" min={0} step="1" inputMode="decimal" value={value} aria-label={t("Dollars a month")} disabled={disabled}
-      onChange={(e) => onChange(e.target.value)}
-      className="w-20 rounded-lg border border-separator-border bg-background-primary-default px-2 py-0.5 tabular-nums text-text-primary" />
+    <span className="relative inline-flex items-center">
+      <span aria-hidden className="pointer-events-none absolute start-2.5 text-text-tertiary">$</span>
+      <input type="number" min={0} step="1" inputMode="decimal" value={value} aria-label={t("Dollars a month")} disabled={disabled}
+        onChange={(e) => onChange(e.target.value)}
+        className="h-9 w-24 rounded-lg border border-separator-border bg-background-primary-default ps-6 pe-2 tabular-nums text-text-primary" />
+    </span>
   );
 }
 
@@ -176,9 +207,9 @@ function LimitInput({ value, onChange, disabled }: { value: string; onChange: (v
 export function PlanCard({ p }: { p: GoalPlan }) {
   const [busy, setBusy] = useState(false);
   const [said, setSaid] = useState("");
-  const [every, setEvery] = useState(false);
+  const [every, setEvery] = useKept(`${p.id}:every`, false);
   // The limit as typed, for the version it was typed on (a changed plan shows its own again).
-  const [typed, setTyped] = useState<{ version: number; value: string } | null>(null);
+  const [typed, setTyped] = useKept<{ version: number; value: string } | null>(`${p.id}:limit`, null);
   const limit = typed?.version === p.version ? typed.value : String(p.limitUsd);
   const setLimit = (value: string) => setTyped({ version: p.version, value });
   const limitOk = limit.trim() !== "" && Number.isFinite(Number(limit)) && Number(limit) >= 0;
@@ -203,30 +234,40 @@ export function PlanCard({ p }: { p: GoalPlan }) {
   const fold = p.steps.length > SHOW_STEPS + 2 && !every;
   const shown = fold ? p.steps.filter((s, i) => i < SHOW_STEPS || ["running", "waiting", "failed"].includes(s.state)) : p.steps;
   const parts = planParts(p);
-  const list = (steps: GoalPlanStep[]) => <ol className="flex flex-col rounded-xl bg-background-secondary-default px-3">{steps.map((s) => <StepRow key={s.n} s={s} live={live} once={!parts && !!p.when && !s.repeats} />)}</ol>;
-  const part = (head: string, steps: GoalPlanStep[]) => steps.length > 0 && <div className="flex flex-col gap-1"><h4 className="ps-1 text-body-2-medium text-text-secondary">{head}</h4>{list(steps)}</div>;
+  const list = (steps: GoalPlanStep[]) => <ol className="flex flex-col rounded-xl bg-background-secondary-default px-4">{steps.map((s) => <StepRow key={s.n} plan={p.id} s={s} live={live} once={!parts && !!p.when && !s.repeats} />)}</ol>;
+  const part = (head: string, steps: GoalPlanStep[]) => steps.length > 0 && <div className="flex flex-col gap-2"><h4 className="ps-1 text-body-2-medium text-text-secondary">{head}</h4>{list(steps)}</div>;
   return (
     <Card title={tx(p.title)} meta={planState(p)} from="chief" label={t("Plan: {title}", { title: p.title })}>
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-5 pt-1 pb-1">
         {p.measure && <PlanGoalBox id={p.id} g={p.measure} live={live} />}
         {parts ? <>{part(t("First, once"), shown.filter((s) => !s.repeats))}{part(t("Then each time: {when}", { when: whenShown(p.when!) }), shown.filter((s) => s.repeats))}</> : list(shown)}
         {(fold || every) && p.steps.length > SHOW_STEPS + 2 && <button type="button" aria-expanded={every} onClick={() => setEvery(!every)} className="w-fit cursor-pointer ps-1 text-body-2-regular text-accent-600 hover:underline">{every ? t("Show fewer steps") : t("Show all {n} steps", { n: String(p.steps.length) })}</button>}
-        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-body-2-regular">
-          <dt className="text-text-tertiary">{t("Runs")}</dt><dd className="text-text-primary">{p.when ? whenShown(p.when) : t("Once")}{p.when && live ? ` · ${t("Work › Schedules")}` : ""}</dd>
-          <dt className="text-text-tertiary">{t("Cost")}</dt>
-          <dd className="text-text-primary tabular-nums">{p.firstUsd > 0 ? (p.when ? t("{first} the first run, then {again} a run · about {month} a month", { first: usd(p.firstUsd), again: usd(p.againUsd), month: usd(p.monthUsd) }) : usd(p.firstUsd)) : t("Free: your own AI writes it")}</dd>
-          {p.state === "draft" && !said
-            ? <><dt className="text-text-tertiary">{t("Limit")}</dt><dd className="flex flex-wrap items-center gap-2 text-text-primary"><span>$</span><LimitInput value={limit} onChange={setLimit} disabled={busy} /><span>{t("a month")}</span></dd></>
-            : (p.limitUsd > 0 || p.spentUsd > 0) && <><dt className="text-text-tertiary">{t("Limit")}</dt><dd className="text-text-primary tabular-nums">{t("{limit} a month", { limit: usd(p.limitUsd) })}{live ? ` · ${t("{spent} spent", { spent: usd(p.spentUsd) })}` : ""}</dd></>}
-        </dl>
-        {p.state !== "done" && p.state !== "cancelled" && <AutoSpend key={`${p.id}:${p.autoSpend}:${p.autoUsd}`} p={p} />}
+        <div className="flex flex-col rounded-xl bg-background-secondary-default px-4">
+          <Runs p={p} open={p.state === "draft" && !said} />
+          <div className={LINE}>
+            <span className="min-w-[6rem] flex-1 text-body-regular text-text-secondary">{t("Cost")}</span>
+            <span className="text-body-regular text-text-primary tabular-nums">{p.firstUsd <= 0 ? t("Free: your own AI writes it")
+              : !p.when ? usd(p.firstUsd)
+              : usd(p.firstUsd) === usd(p.againUsd) ? t("{again} a run · about {month} a month", { again: usd(p.againUsd), month: usd(p.monthUsd) })
+              : t("{first} the first run, then {again} a run · about {month} a month", { first: usd(p.firstUsd), again: usd(p.againUsd), month: usd(p.monthUsd) })}</span>
+          </div>
+          {(p.state === "draft" && !said || p.limitUsd > 0 || p.spentUsd > 0) && (
+            <div className={LINE}>
+              <span className="min-w-[6rem] flex-1 text-body-regular text-text-secondary">{t("Most it can spend")}</span>
+              {p.state === "draft" && !said
+                ? <span className="flex items-center gap-2 text-body-regular text-text-primary"><LimitInput value={limit} onChange={setLimit} disabled={busy} />{t("a month")}</span>
+                : <span className="text-body-regular text-text-primary tabular-nums">{t("{limit} a month", { limit: usd(p.limitUsd) })}{live ? ` · ${t("{spent} spent", { spent: usd(p.spentUsd) })}` : ""}</span>}
+            </div>
+          )}
+          {p.state !== "done" && p.state !== "cancelled" && <AutoSpend key={`${p.id}:${p.autoSpend}`} p={p} limit={p.state === "draft" && limitOk ? Number(limit) : p.limitUsd} />}
+        </div>
         {p.pausedWhy && <Warn>{tx(p.pausedWhy)}</Warn>}
         {p.raiseTo != null && <RaiseLimit key={`${p.id}:${p.raiseTo}`} p={p} to={p.raiseTo} />}
         {p.skip && <SkipCard s={p.skip} />}
         {p.state === "draft" && !said ? (
           <div className="flex flex-wrap items-center gap-2">
             <Primary compact label={t("Approve the plan")} busy={busy} disabled={busy || !limitOk} onClick={() => void approve()} />
-            <span className="text-body-2-regular text-text-tertiary">{t("Or tell me what to change. Paid or sending steps still ask first.")}</span>
+            <span className="text-body-2-regular text-text-tertiary">{t("Or tell me what to change.")}</span>
           </div>
         ) : p.state === "done" && !said ? (
           <div className="flex flex-wrap items-center gap-2">

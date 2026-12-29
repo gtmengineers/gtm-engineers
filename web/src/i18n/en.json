@@ -1730,6 +1730,11 @@
       "web/src/components/agent-search/patterns.tsx:277"
     ]
   },
+  "{again} a run · about {month} a month": {
+    "refs": [
+      "web/src/components/agent-frame/plan-card.tsx:251"
+    ]
+  },
   "{agent} is locked for your workspace.": {
     "refs": [
       "web/src/components/agent-frame/app.tsx:239"
@@ -1737,7 +1742,7 @@
   },
   "{agent} screens": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:827"
+      "web/src/components/agent-ui/kit/frame.tsx:828"
     ]
   },
   "{agent} suggests when": {
@@ -3455,7 +3460,7 @@
   },
   "{first} the first run, then {again} a run · about {month} a month": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:217"
+      "web/src/components/agent-frame/plan-card.tsx:252"
     ]
   },
   "{fixes} to fix": {
@@ -3802,7 +3807,7 @@
   },
   "{limit} a month": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:220"
+      "web/src/components/agent-frame/plan-card.tsx:259"
     ]
   },
   "{LIMIT} is the most · pause one to add another": {
@@ -3937,7 +3942,7 @@
   },
   "{n} of {of}": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:249"
+      "web/src/components/agent-frame/plan-card.tsx:290"
     ]
   },
   "{n} words · about {secs} s": {
@@ -4688,7 +4693,7 @@
   },
   "{spent} spent": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:220"
+      "web/src/components/agent-frame/plan-card.tsx:259"
     ]
   },
   "{stage} · {tier} · {owner}": {
@@ -10091,13 +10096,8 @@
   "a month": {
     "refs": [
       "web/src/components/abm-flow/phase2.tsx:214",
-      "web/src/components/agent-frame/plan-card.tsx:161",
-      "web/src/components/agent-frame/plan-card.tsx:219"
-    ]
-  },
-  "a month without asking": {
-    "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:134"
+      "web/src/components/agent-frame/plan-card.tsx:189",
+      "web/src/components/agent-frame/plan-card.tsx:258"
     ]
   },
   "A name for these accounts": {
@@ -10725,7 +10725,7 @@
   },
   "about {cost} writing on your AI key": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:26"
+      "web/src/components/agent-frame/plan-card.tsx:29"
     ]
   },
   "About {count} company": {
@@ -13997,7 +13997,7 @@
   },
   "Agent profile": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:672"
+      "web/src/components/agent-ui/kit/frame.tsx:673"
     ]
   },
   "Agents": {
@@ -14505,7 +14505,7 @@
       "web/src/components/agent-frame/chief-views.tsx:37",
       "web/src/components/agent-frame/views-work.tsx:43",
       "web/src/components/agent-frame/watch.tsx:61",
-      "web/src/components/agent-ui/kit/frame.tsx:729"
+      "web/src/components/agent-ui/kit/frame.tsx:730"
     ]
   },
   "all answered": {
@@ -15975,7 +15975,7 @@
   "Approve and run": {
     "refs": [
       "web/src/components/agent-frame/added-tools.tsx:249",
-      "web/src/components/agent-frame/plan-card.tsx:54"
+      "web/src/components/agent-frame/plan-card.tsx:57"
     ]
   },
   "Approve and save a draft in WordPress": {
@@ -16205,7 +16205,7 @@
       "web/src/app/agent/newsletter/_ui/spec.tsx:124",
       "web/src/app/agent/newsletter/_ui/views.tsx:30",
       "web/src/app/agent/newsletter/_ui/views.tsx:155",
-      "web/src/components/agent-frame/plan-card.tsx:228",
+      "web/src/components/agent-frame/plan-card.tsx:269",
       "web/src/components/agent-frame/views-playbooks.tsx:604",
       "web/src/components/agent-outbound/views-find.tsx:155",
       "web/src/components/agent-outbound/views-write.tsx:23"
@@ -17849,7 +17849,7 @@
   },
   "Back to chat": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:728"
+      "web/src/components/agent-ui/kit/frame.tsx:729"
     ]
   },
   "Back to draft": {
@@ -19954,6 +19954,7 @@
       "web/src/components/agent-frame/first-run/read-back.tsx:179",
       "web/src/components/agent-frame/live-onboard.tsx:82",
       "web/src/components/agent-frame/live-onboard.tsx:86",
+      "web/src/components/agent-frame/plan-card.tsx:159",
       "web/src/components/agent-frame/plan-goal.tsx:59",
       "web/src/components/agent-frame/settings.tsx:271",
       "web/src/components/agent-frame/suggest.tsx:73",
@@ -20053,6 +20054,11 @@
     "refs": [
       "web/src/components/agent-outbound/live-lists.tsx:359",
       "web/src/components/agent-outbound/live-lists.tsx:360"
+    ]
+  },
+  "Change how often it runs": {
+    "refs": [
+      "web/src/components/agent-frame/plan-card.tsx:159"
     ]
   },
   "Change ICPs": {
@@ -20411,8 +20417,8 @@
   "Chat": {
     "refs": [
       "web/src/components/agent-ui/kit/frame.tsx:145",
-      "web/src/components/agent-ui/kit/frame.tsx:664",
-      "web/src/components/agent-ui/kit/frame.tsx:812"
+      "web/src/components/agent-ui/kit/frame.tsx:665",
+      "web/src/components/agent-ui/kit/frame.tsx:813"
     ]
   },
   "Chat and asks": {
@@ -21943,6 +21949,7 @@
       "web/src/components/agent-frame/live-onboard.tsx:358",
       "web/src/components/agent-frame/live-onboard.tsx:430",
       "web/src/components/agent-frame/live-setup.tsx:361",
+      "web/src/components/agent-frame/plan-card.tsx:159",
       "web/src/components/agent-frame/plan-goal.tsx:59",
       "web/src/components/agent-frame/team-chat-modal.tsx:34",
       "web/src/components/agent-frame/views-playbooks.tsx:639",
@@ -24435,7 +24442,7 @@
       "web/src/app/agent/ads/_ui/views.tsx:88",
       "web/src/app/agent/ads/_ui/views.tsx:93",
       "web/src/app/agent/ads/_ui/views.tsx:98",
-      "web/src/components/agent-frame/plan-card.tsx:216",
+      "web/src/components/agent-frame/plan-card.tsx:248",
       "web/src/components/agent-frame/views-work.tsx:403",
       "web/src/components/agent-outbound/things.tsx:99",
       "web/src/components/agent-ui/kit/table/panels.tsx:128"
@@ -26604,8 +26611,8 @@
       "web/src/components/agent-frame/added-tools.tsx:140",
       "web/src/components/agent-frame/added-tools.tsx:229",
       "web/src/components/agent-frame/cards.tsx:251",
-      "web/src/components/agent-frame/plan-card.tsx:46",
-      "web/src/components/agent-frame/plan-card.tsx:275",
+      "web/src/components/agent-frame/plan-card.tsx:49",
+      "web/src/components/agent-frame/plan-card.tsx:316",
       "web/src/components/agent-frame/views-work.tsx:63",
       "web/src/components/agent-frame/views-work.tsx:104"
     ]
@@ -26643,8 +26650,8 @@
   "Didn't save": {
     "refs": [
       "web/src/components/agent-abm/live-settings.tsx:403",
-      "web/src/components/agent-frame/plan-card.tsx:120",
-      "web/src/components/agent-frame/plan-card.tsx:154",
+      "web/src/components/agent-frame/plan-card.tsx:130",
+      "web/src/components/agent-frame/plan-card.tsx:182",
       "web/src/components/agent-frame/plan-goal.tsx:35",
       "web/src/components/agent-frame/plan-goal.tsx:100",
       "web/src/components/agent-frame/posts-view.tsx:28",
@@ -26674,8 +26681,8 @@
   },
   "Didn't start": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:192",
-      "web/src/components/agent-frame/plan-card.tsx:199",
+      "web/src/components/agent-frame/plan-card.tsx:223",
+      "web/src/components/agent-frame/plan-card.tsx:230",
       "web/src/components/agent-frame/views-work.tsx:114",
       "web/src/components/agent-frame/views-work.tsx:371",
       "web/src/components/agent-ui/kit/frame.tsx:87"
@@ -26998,7 +27005,7 @@
   },
   "Docs": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:692"
+      "web/src/components/agent-ui/kit/frame.tsx:693"
     ]
   },
   "Documents": {
@@ -27048,8 +27055,7 @@
   },
   "Dollars a month": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:131",
-      "web/src/components/agent-frame/plan-card.tsx:169"
+      "web/src/components/agent-frame/plan-card.tsx:199"
     ]
   },
   "Domain": {
@@ -27183,7 +27189,7 @@
       "web/src/components/agent-frame/cards.tsx:117",
       "web/src/components/agent-frame/inbox.tsx:219",
       "web/src/components/agent-frame/live-ai.tsx:40",
-      "web/src/components/agent-frame/plan-card.tsx:274",
+      "web/src/components/agent-frame/plan-card.tsx:315",
       "web/src/components/agent-frame/plan-words.ts:11",
       "web/src/components/agent-frame/sidebar-playbooks.tsx:26",
       "web/src/components/agent-frame/suggestions-panel.tsx:104",
@@ -29620,6 +29626,7 @@
   },
   "Every day": {
     "refs": [
+      "web/src/components/agent-frame/plan-card.tsx:163",
       "web/src/components/agent-search/page-model.ts:10"
     ]
   },
@@ -29865,7 +29872,7 @@
   },
   "Every step, once more. Paid or sending steps still ask first.": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:234"
+      "web/src/components/agent-frame/plan-card.tsx:275"
     ]
   },
   "Every topic covered": {
@@ -29875,6 +29882,7 @@
   },
   "Every weekday": {
     "refs": [
+      "web/src/components/agent-frame/plan-card.tsx:164",
       "web/src/components/agent-search/page-model.ts:10"
     ]
   },
@@ -31286,7 +31294,7 @@
   },
   "Finish the last run first": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:285"
+      "web/src/components/agent-frame/plan-card.tsx:326"
     ]
   },
   "Finish the list first": {
@@ -31490,7 +31498,7 @@
   },
   "First, once": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:212"
+      "web/src/components/agent-frame/plan-card.tsx:243"
     ]
   },
   "Fiscal year starts in": {
@@ -32410,7 +32418,7 @@
   },
   "Free: your own AI writes it": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:217"
+      "web/src/components/agent-frame/plan-card.tsx:249"
     ]
   },
   "French": {
@@ -35190,6 +35198,11 @@
       "web/src/components/agent-ui/kit/patterns/schedule.tsx:174"
     ]
   },
+  "How often it runs": {
+    "refs": [
+      "web/src/components/agent-frame/plan-card.tsx:162"
+    ]
+  },
   "How ready the account looks, 0–100, from fit and signals.": {
     "refs": [
       "web/src/components/agent-abm/hints.ts:17"
@@ -37550,12 +37563,12 @@
   },
   "Just go": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:253"
+      "web/src/components/agent-frame/plan-card.tsx:294"
     ]
   },
   "Just go: use your best guess for the rest.": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:253"
+      "web/src/components/agent-frame/plan-card.tsx:294"
     ]
   },
   "just now": {
@@ -39137,7 +39150,7 @@
       "web/src/components/agent-frame/chief-views.tsx:96",
       "web/src/components/agent-frame/live-gate.tsx:121",
       "web/src/components/agent-ui/kit/frame.tsx:475",
-      "web/src/components/agent-ui/kit/frame.tsx:792"
+      "web/src/components/agent-ui/kit/frame.tsx:793"
     ]
   },
   "Library ·": {
@@ -39280,9 +39293,7 @@
   "Limit": {
     "refs": [
       "web/src/components/abm-flow/engine-ui.tsx:332",
-      "web/src/components/agent-abm/live-settings.tsx:176",
-      "web/src/components/agent-frame/plan-card.tsx:219",
-      "web/src/components/agent-frame/plan-card.tsx:220"
+      "web/src/components/agent-abm/live-settings.tsx:176"
     ]
   },
   "Limits": {
@@ -42701,9 +42712,9 @@
       "web/src/components/agent-outbound/ui.tsx:141",
       "web/src/components/agent-search/scenes/views-results.tsx:38",
       "web/src/components/agent-search/ui.tsx:177",
-      "web/src/components/agent-ui/kit/frame.tsx:752",
-      "web/src/components/agent-ui/kit/frame.tsx:755",
-      "web/src/components/agent-ui/kit/frame.tsx:835",
+      "web/src/components/agent-ui/kit/frame.tsx:753",
+      "web/src/components/agent-ui/kit/frame.tsx:756",
+      "web/src/components/agent-ui/kit/frame.tsx:836",
       "web/src/components/agent-ui/kit/patterns/library.tsx:81",
       "web/src/components/agent-ui/kit/patterns/library.tsx:82",
       "web/src/components/agent-ui/kit/table/table.tsx:279"
@@ -42758,7 +42769,7 @@
   },
   "More of {agent}": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:837"
+      "web/src/components/agent-ui/kit/frame.tsx:838"
     ]
   },
   "More opportunities than accounts ({accounts}): lower it or add accounts": {
@@ -42845,6 +42856,11 @@
   "Morning.": {
     "refs": [
       "web/src/components/agent-ui/kit/greeting.ts:14"
+    ]
+  },
+  "Most it can spend": {
+    "refs": [
+      "web/src/components/agent-frame/plan-card.tsx:256"
     ]
   },
   "Most journalists don't want a second": {
@@ -43986,7 +44002,7 @@
       "web/src/components/agent-ui/kit/frame.tsx:235",
       "web/src/components/agent-ui/kit/frame.tsx:259",
       "web/src/components/agent-ui/kit/frame.tsx:265",
-      "web/src/components/agent-ui/kit/frame.tsx:761",
+      "web/src/components/agent-ui/kit/frame.tsx:762",
       "desktop/src-tauri/src/menu.rs:17"
     ]
   },
@@ -46890,7 +46906,7 @@
       "web/src/components/agent-frame/added-tools.tsx:250",
       "web/src/components/agent-frame/cards.tsx:118",
       "web/src/components/agent-frame/inbox.tsx:233",
-      "web/src/components/agent-frame/plan-card.tsx:55",
+      "web/src/components/agent-frame/plan-card.tsx:58",
       "web/src/components/agent-frame/suggestions-panel.tsx:203",
       "web/src/components/agent-frame/views-more.tsx:97",
       "web/src/components/agent-frame/views-playbooks.tsx:184",
@@ -47927,7 +47943,7 @@
   },
   "Nothing runs now. The next run stays on its schedule.": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:287"
+      "web/src/components/agent-frame/plan-card.tsx:328"
     ]
   },
   "Nothing runs or spends until you start it": {
@@ -48516,7 +48532,7 @@
   },
   "Off: every paid step asks first.": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:138"
+      "web/src/components/agent-frame/plan-card.tsx:140"
     ]
   },
   "Off: every pause is a card first": {
@@ -49066,16 +49082,17 @@
   },
   "once": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:77"
+      "web/src/components/agent-frame/plan-card.tsx:91"
     ]
   },
   "Once": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:215"
+      "web/src/components/agent-frame/plan-card.tsx:158"
     ]
   },
   "Once a week": {
     "refs": [
+      "web/src/components/agent-frame/plan-card.tsx:165",
       "web/src/components/agent-search/page-model.ts:10"
     ]
   },
@@ -49608,7 +49625,7 @@
   },
   "Only the first time": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:77"
+      "web/src/components/agent-frame/plan-card.tsx:91"
     ]
   },
   "Only the long pauses cut": {
@@ -50566,7 +50583,7 @@
   },
   "Open the {agent} chat": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:97"
+      "web/src/components/agent-frame/plan-card.tsx:111"
     ]
   },
   "Open the 2 draft pages": {
@@ -50900,8 +50917,8 @@
   },
   "Open work": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:672",
-      "web/src/components/agent-ui/kit/frame.tsx:781"
+      "web/src/components/agent-ui/kit/frame.tsx:673",
+      "web/src/components/agent-ui/kit/frame.tsx:782"
     ]
   },
   "Open Your AI": {
@@ -51352,9 +51369,14 @@
       "web/src/app/agent/creatives/_ui/video.tsx:164"
     ]
   },
-  "Or tell me what to change. Paid or sending steps still ask first.": {
+  "Or tell me the days and times.": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:229"
+      "web/src/components/agent-frame/plan-card.tsx:166"
+    ]
+  },
+  "Or tell me what to change.": {
+    "refs": [
+      "web/src/components/agent-frame/plan-card.tsx:270"
     ]
   },
   "Or when it moves to Won": {
@@ -52289,11 +52311,6 @@
       "web/src/components/agent-ui/base/pagination/pagination.tsx:105"
     ]
   },
-  "Paid data, pictures, videos and research run without asking; each one shows in Activity.": {
-    "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:138"
-    ]
-  },
   "Paid from": {
     "refs": [
       "web/src/components/agent-abm/views-plan.tsx:265"
@@ -52332,6 +52349,11 @@
   "Paid steps ask first again": {
     "refs": [
       "crates/server/src/api/actions/auto_spend.rs:421"
+    ]
+  },
+  "Paid steps run on their own, up to {usd} a month. Sending and posting always ask.": {
+    "refs": [
+      "web/src/components/agent-frame/plan-card.tsx:140"
     ]
   },
   "Paid steps up to {usd} a month run without asking": {
@@ -54702,13 +54724,13 @@
   },
   "Pin to the menu": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:874"
+      "web/src/components/agent-ui/kit/frame.tsx:875"
     ]
   },
   "Pinned": {
     "refs": [
       "web/src/components/agent-frame/views-company.tsx:144",
-      "web/src/components/agent-ui/kit/frame.tsx:845"
+      "web/src/components/agent-ui/kit/frame.tsx:846"
     ]
   },
   "Pinned · in every chat": {
@@ -54723,7 +54745,7 @@
   },
   "Pinned to the menu": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:874"
+      "web/src/components/agent-ui/kit/frame.tsx:875"
     ]
   },
   "Pipeline": {
@@ -55053,7 +55075,7 @@
   },
   "Plan changed: the newest version is below.": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:187"
+      "web/src/components/agent-frame/plan-card.tsx:218"
     ]
   },
   "Plan Google Ads keywords": {
@@ -55204,7 +55226,7 @@
   },
   "Plan: {title}": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:209"
+      "web/src/components/agent-frame/plan-card.tsx:240"
     ]
   },
   "Planned": {
@@ -57286,7 +57308,7 @@
   },
   "Raise and carry on": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:162"
+      "web/src/components/agent-frame/plan-card.tsx:190"
     ]
   },
   "Raise budget": {
@@ -57312,12 +57334,12 @@
   "Raise the limit": {
     "refs": [
       "web/src/components/agent-frame/live-wallet.tsx:64",
-      "web/src/components/agent-frame/plan-card.tsx:162"
+      "web/src/components/agent-frame/plan-card.tsx:190"
     ]
   },
   "Raise the limit from {from} to": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:159"
+      "web/src/components/agent-frame/plan-card.tsx:187"
     ]
   },
   "Raise to $45/day": {
@@ -61148,7 +61170,7 @@
   },
   "Run {round} isn't finished ({why}), so the next run didn't start.": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:278"
+      "web/src/components/agent-frame/plan-card.tsx:319"
     ]
   },
   "Run {value1}": {
@@ -61217,7 +61239,7 @@
   },
   "Run it again": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:233",
+      "web/src/components/agent-frame/plan-card.tsx:274",
       "web/src/components/agent-search/chat.tsx:615",
       "web/src/components/agent-search/scenes/views-plan.tsx:148"
     ]
@@ -61342,7 +61364,7 @@
   },
   "Run the new one now anyway": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:286"
+      "web/src/components/agent-frame/plan-card.tsx:327"
     ]
   },
   "Run the play once: the plan is written for its people.": {
@@ -61358,6 +61380,21 @@
   "Run the weekly review": {
     "refs": [
       "web/src/components/abm-flow/next-step.tsx:36"
+    ]
+  },
+  "Run this plan every day instead, and fit the steps to that.": {
+    "refs": [
+      "web/src/components/agent-frame/plan-card.tsx:163"
+    ]
+  },
+  "Run this plan every weekday instead, and fit the steps to that.": {
+    "refs": [
+      "web/src/components/agent-frame/plan-card.tsx:164"
+    ]
+  },
+  "Run this plan once a week instead, and fit the steps to that.": {
+    "refs": [
+      "web/src/components/agent-frame/plan-card.tsx:165"
     ]
   },
   "Run this row": {
@@ -61571,7 +61608,7 @@
     "refs": [
       "web/src/components/abm-flow/li-setup.tsx:222",
       "web/src/components/abm-flow/play.tsx:106",
-      "web/src/components/agent-frame/plan-card.tsx:215",
+      "web/src/components/agent-frame/plan-card.tsx:156",
       "web/src/components/agent-frame/views-work.tsx:434",
       "web/src/components/agent-outbound/live-records.tsx:249",
       "web/src/components/agent-outbound/things.tsx:99",
@@ -62182,11 +62219,6 @@
   "Save all 38,400": {
     "refs": [
       "web/src/components/agent-outbound/views-find.tsx:66"
-    ]
-  },
-  "Save amount": {
-    "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:135"
     ]
   },
   "Save an AI column from a list to use it on any list.": {
@@ -64841,11 +64873,6 @@
       "web/src/components/agent-outbound/live-columns.tsx:40"
     ]
   },
-  "Sending, posting and publishing still ask every time. Past the amount, it asks again.": {
-    "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:137"
-    ]
-  },
   "Sending, posting, publishing": {
     "refs": [
       "web/src/components/agent-frame/views-more.tsx:189"
@@ -66081,7 +66108,7 @@
   },
   "Show all {n} steps": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:213"
+      "web/src/components/agent-frame/plan-card.tsx:244"
     ]
   },
   "Show all {value1}": {
@@ -66186,7 +66213,7 @@
   },
   "Show fewer steps": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:213"
+      "web/src/components/agent-frame/plan-card.tsx:244"
     ]
   },
   "show issues": {
@@ -67220,7 +67247,7 @@
   },
   "Skip this one": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:287"
+      "web/src/components/agent-frame/plan-card.tsx:328"
     ]
   },
   "Skip this site": {
@@ -67303,7 +67330,7 @@
   },
   "Skipped run: {title}": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:280"
+      "web/src/components/agent-frame/plan-card.tsx:321"
     ]
   },
   "Skipped today": {
@@ -67880,11 +67907,6 @@
       "web/src/components/agent-abm/views-track.tsx:33"
     ]
   },
-  "Spend up to": {
-    "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:130"
-    ]
-  },
   "Spend up to $20 a week without asking": {
     "refs": [
       "web/src/components/agent-outbound/views-more.tsx:124"
@@ -67902,7 +67924,8 @@
   },
   "Spend without asking": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:129",
+      "web/src/components/agent-frame/plan-card.tsx:138",
+      "web/src/components/agent-frame/plan-card.tsx:144",
       "web/src/components/agent-outbound/views-more.tsx:124"
     ]
   },
@@ -68371,7 +68394,7 @@
   },
   "Start the new run now. The last run's open steps stop.": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:286"
+      "web/src/components/agent-frame/plan-card.tsx:327"
     ]
   },
   "Start the playbook": {
@@ -68446,8 +68469,8 @@
       "web/src/components/abm-flow/play.tsx:149",
       "web/src/components/agent-abm/cards.tsx:179",
       "web/src/components/agent-frame/added-tools.tsx:258",
-      "web/src/components/agent-frame/plan-card.tsx:191",
-      "web/src/components/agent-frame/plan-card.tsx:198",
+      "web/src/components/agent-frame/plan-card.tsx:222",
+      "web/src/components/agent-frame/plan-card.tsx:229",
       "web/src/components/agent-frame/views-work.tsx:388",
       "web/src/components/agent-ui/kit/patterns/schedule.tsx:224"
     ]
@@ -71527,7 +71550,7 @@
   },
   "The plan has moved on: nothing to choose.": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:289"
+      "web/src/components/agent-frame/plan-card.tsx:330"
     ]
   },
   "The plan is built on your offer and proof.": {
@@ -72129,7 +72152,7 @@
   },
   "Then each time: {when}": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:212"
+      "web/src/components/agent-frame/plan-card.tsx:243"
     ]
   },
   "Then I'll read your site.": {
@@ -73714,7 +73737,7 @@
   },
   "Tools…": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:863"
+      "web/src/components/agent-ui/kit/frame.tsx:864"
     ]
   },
   "Top (headline, button)": {
@@ -74273,7 +74296,7 @@
   },
   "Try the stopped step again, or approve the one waiting. The next run stays on its schedule.": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:285"
+      "web/src/components/agent-frame/plan-card.tsx:326"
     ]
   },
   "try.fernway.io/{id} · views by company": {
@@ -74964,12 +74987,12 @@
   "Unpin": {
     "refs": [
       "web/src/components/agent-frame/memory.tsx:45",
-      "web/src/components/agent-ui/kit/frame.tsx:850"
+      "web/src/components/agent-ui/kit/frame.tsx:851"
     ]
   },
   "Unpin {name}": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:858"
+      "web/src/components/agent-ui/kit/frame.tsx:859"
     ]
   },
   "Unproven": {
@@ -75812,6 +75835,11 @@
     "refs": [
       "web/src/app/agent/creatives/_ui/live-more.tsx:253",
       "web/src/app/agent/creatives/_ui/live.tsx:173"
+    ]
+  },
+  "Use the whole {usd}": {
+    "refs": [
+      "web/src/components/agent-frame/plan-card.tsx:143"
     ]
   },
   "Use their name": {
@@ -78051,7 +78079,7 @@
   "What I watch": {
     "refs": [
       "web/src/components/agent-frame/settings.tsx:38",
-      "web/src/components/agent-ui/kit/frame.tsx:720"
+      "web/src/components/agent-ui/kit/frame.tsx:721"
     ]
   },
   "What it does": {
@@ -80044,7 +80072,7 @@
       "web/src/components/agent-search/scenes/resolve.tsx:49",
       "web/src/components/agent-search/ui.tsx:120",
       "web/src/components/agent-ui/kit/frame.tsx:145",
-      "web/src/components/agent-ui/kit/frame.tsx:756"
+      "web/src/components/agent-ui/kit/frame.tsx:757"
     ]
   },
   "Work · {count}": {
@@ -80054,7 +80082,7 @@
   },
   "Work · {count} need you": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:756"
+      "web/src/components/agent-ui/kit/frame.tsx:757"
     ]
   },
   "Work · Outbound": {
@@ -80069,7 +80097,7 @@
   },
   "Work › Schedules": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:215"
+      "web/src/components/agent-frame/plan-card.tsx:158"
     ]
   },
   "Work email": {
@@ -80829,7 +80857,7 @@
   },
   "Writing on your AI key, about {cost}": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:27"
+      "web/src/components/agent-frame/plan-card.tsx:30"
     ]
   },
   "Writing stopped before it finished": {
@@ -81261,17 +81289,17 @@
   },
   "You chose: finish the last run first": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:261"
+      "web/src/components/agent-frame/plan-card.tsx:302"
     ]
   },
   "You chose: run the new one now": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:261"
+      "web/src/components/agent-frame/plan-card.tsx:302"
     ]
   },
   "You chose: skip this one": {
     "refs": [
-      "web/src/components/agent-frame/plan-card.tsx:261"
+      "web/src/components/agent-frame/plan-card.tsx:302"
     ]
   },
   "You comment": {

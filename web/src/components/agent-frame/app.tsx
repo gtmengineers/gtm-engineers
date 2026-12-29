@@ -256,7 +256,7 @@ function FullFrame({ title, line, action }: { title: string; line: string; actio
 function LoadingFrame() {
   const agents = frameAgents({}, false);
   return (
-    <div className="gtm-agent flex h-dvh w-full overflow-hidden bg-background-full lg:gap-4 lg:p-3">
+    <div className="gtm-agent flex h-dvh w-full overflow-clip bg-background-full lg:gap-4 lg:p-3">
       <aside className="hidden h-full w-[260px] shrink-0 flex-col gap-3 rounded-3xl border border-border-button-white bg-background-secondary-default p-3 shadow-sidebar lg:flex">
         <div className="flex gap-2">{[0, 1, 2].map((i) => <span key={i} className="h-11 flex-1 rounded-full bg-background-tertiary-default" />)}</div>
         {agents.map((a) => <div key={a.id} className="flex min-h-14 items-center gap-3 px-2"><AgentAvatar tint={a.tint} size="sm" /><span className="text-body-medium text-text-primary">{tx(a.name)}</span></div>)}

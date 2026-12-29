@@ -613,7 +613,7 @@ export function AgentFrame({
           <BehindProvider>
             <div className="gtm-agent flex h-dvh w-full flex-col bg-background-full">
             <NotSending />
-            <div className="gtm-agent relative flex min-h-0 w-full flex-1 overflow-hidden bg-background-full lg:gap-4 lg:p-3">
+            <div className="gtm-agent relative flex min-h-0 w-full flex-1 overflow-clip bg-background-full lg:gap-4 lg:p-3">
               {banner && <div className="fixed inset-x-2 top-[max(0.5rem,env(safe-area-inset-top))] z-[60] lg:hidden">{banner}</div>}
               <aside
                 className={cx(
@@ -638,7 +638,8 @@ export function AgentFrame({
 
               <main
                 className={cx(
-                  "relative min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-background-secondary-default lg:rounded-3xl",
+                  // clip, not hidden: a hidden box still scrolls when something out of view gets the focus, with no way back.
+                  "relative min-h-0 min-w-0 flex-1 flex-col overflow-clip bg-background-secondary-default lg:rounded-3xl",
                   home ? "hidden lg:flex" : "flex",
                   covered && "lg:hidden",
                 )}

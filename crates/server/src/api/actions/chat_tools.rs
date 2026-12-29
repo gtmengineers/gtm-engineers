@@ -535,7 +535,7 @@ pub fn input_schema(t: &Tool) -> Value {
                 "count": { "type": "integer", "description": "How many (pictures, people) when the play is priced each." },
                 "repeats": { "type": "boolean", "description": "Runs again on each repeat (false: only the first time, like setting up)." } },
                 "required": ["agent", "what"] });
-            let repeat = json!({ "type": "object", "description": "How often the plan runs again, exactly as the person said it; leave out to run once.",
+            let repeat = json!({ "type": "object", "description": "How often the plan runs again, exactly as the person said it. When they didn't say, pick what the work needs and tell them in a few words why: posting, replying, outreach and finding people to write to are daily or weekday work, a report or a review is weekly. Never weekly just to be safe. Leave out to run once.",
                 "properties": repeat_fields() });
             let result = json!({ "type": "object", "description": "What this playbook should bring: one number, its own.", "properties": {
                 "kind": { "type": "string", "enum": gtm_areas::b::measure::KINDS.iter().map(|k| k.key).chain(["other"]).collect::<Vec<_>>(), "description": "demos: calls and meetings booked (booked is what counts). visits: website visits. other: say its name." },

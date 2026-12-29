@@ -42,6 +42,9 @@ test.beforeAll(async () => {
     // a plan, and its step's paid card (the step's hand-off says "Do this step now …" or names SW73).
     { match: "Book more demos GOALWALK", tools: [{ name: "plan_goal", args: { goal: "Book more demos", title: "Demo push GOALWALK", result: { kind: "demos" },
       steps: [{ agent: "chief", title: "Write the offer", what: "Write the offer" }, { agent: "chief", title: "Write two follow-ups", what: "Write two follow-ups" }] } }], text: "GOALWALK: the plan is below." },
+    { match: "CARDROOM weekly plan", tools: [{ name: "plan_goal", args: { goal: "Book more demos from LinkedIn", title: "Book demos CARDROOM", limit_usd: 1, result: { kind: "demos" }, repeat: { frequency: "weekly", weekday: "Monday", time: "09:00" },
+      steps: [{ agent: "chief", title: "Write the offer", what: "Write the offer", once: true }, { agent: "search", title: "Find topics buyers search for", what: "Research keywords", play: "search.keywords" },
+        ...["Write three posts", "Make a picture for each", "Reply to comments", "Review what worked"].map((x) => ({ agent: "linkedin", title: x, what: `${x} for this week.` }))] } }], text: "CARDROOM: here is the plan." },
     { match: "spend switch plan N073", tools: [{ name: "plan_goal", args: { goal: "Research SW73", title: "SW73 research", limit_usd: 1, steps: [{ agent: "search", what: "Research keywords for SW73" }] } }], text: "N073-PLAN: the plan is below." },
     { match: "SW73|Do this step now", tools: [{ name: "search_keyword_research", args: { seed: "contract software sw73" } }], text: "N073-STEP: researching keywords." },
   ], default: "Fake answer {n}." }) });
@@ -1383,24 +1386,59 @@ test("N073 a plan's spend-without-asking switch: off by default, on from the car
   await expect(card, "the plan card").toBeVisible({ timeout: 60_000 });
   const sw = card.getByRole("switch", { name: "Spend without asking" });
   await expect(sw, "off by default").not.toBeChecked();
-  await expect(card.locator("label", { hasText: "Spend up to" }).getByLabel("Dollars a month"), "$X starts as the monthly limit").toHaveValue("1");
+  await expect(card.getByLabel("Dollars a month"), "one amount on the card: the limit").toHaveCount(1);
   await expect(card.getByText("Off: every paid step asks first.")).toBeVisible();
   // The switch people see: its input is hidden, and a forced click on that lands beside it.
   const flip = (c: typeof card) => c.getByRole("switch", { name: "Spend without asking" }).locator("xpath=ancestor::label[1]").click();
   await flip(card);
-  await expect(card.getByText(/run without asking; each one shows in Activity/)).toBeVisible({ timeout: 20_000 });
+  await expect(card.getByText(/^Paid steps run on their own, up to \$1 a month/)).toBeVisible({ timeout: 20_000 });
   await expect(card.getByRole("switch", { name: "Spend without asking" })).toBeChecked();
-  const plans = async () => ((await (await page.request.get(`${app.base}/api/v/chief.plans`)).json()) as { rows: { title: string; autoSpend?: boolean; autoUsd?: number }[] }).rows;
+  const plans = async () => ((await (await page.request.get(`${app.base}/api/v/chief.plans`)).json()) as { rows: { title: string; autoSpend?: boolean; autoUsd?: number; limitUsd?: number }[] }).rows;
   await expect.poll(async () => (await plans()).find((p) => p.title === "SW73 research")?.autoSpend, { timeout: 20_000 }).toBe(true);
+  // $5 typed as the amount was cut back to the $1 limit without a word. The one amount is what counts.
+  await card.getByLabel("Dollars a month").fill("5");
+  await expect(card.getByText(/^Paid steps run on their own, up to \$5 a month/)).toBeVisible();
   // Approve the plan: step 1's paid card (keyword research) is approved automatically and says so on the plan card.
   await card.getByRole("button", { name: "Approve the plan" }).click();
-  await expect(card.getByText("Approved automatically (within your $1/month)"), "the card text").toBeVisible({ timeout: 120_000 });
+  await expect.poll(async () => { const p = (await plans()).find((p) => p.title === "SW73 research"); return [p?.limitUsd, p?.autoUsd]; }, { timeout: 20_000 }).toEqual([5, 5]);
+  await expect(card.getByText("Approved automatically (within your $5/month)"), "the card text").toBeVisible({ timeout: 120_000 });
   await expect(card.getByRole("button", { name: "Approve and run" }), "no Approve button for it").toHaveCount(0);
   // Turned off from the card: saved on the server at once.
   await flip(card);
   await expect(card.getByText("Off: every paid step asks first."), "the card says off").toBeVisible();
   await expect.poll(async () => (await plans()).find((p) => p.title === "SW73 research")?.autoSpend, { timeout: 20_000 }).toBe(false);
   expect(errors, "browser errors").toEqual([]);
+});
+
+// In the Mac app the switch's hidden input sat at the end of the page, so flipping it
+// scrolled the app's frame out of sight, which nothing can scroll back. And the card's lower half was squeezed.
+test("Flipping the switch on a plan card never moves the app, and the card has room", async ({ page }) => {
+  test.setTimeout(4 * 60_000);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await openApp(page, app);
+  await page.goto(app.base + "/agent");
+  const box = page.locator("#agent-composer-input");
+  await box.waitFor({ timeout: 30_000 });
+  await send(page, "CARDROOM weekly plan");
+  const card = page.getByRole("group", { name: "Plan: Book demos CARDROOM" }).last();
+  await expect(card).toBeVisible({ timeout: 60_000 });
+  const approve = card.getByRole("button", { name: "Approve the plan" });
+  await expect.poll(async () => (await approve.boundingBox())!.y + (await approve.boundingBox())!.height < (await box.boundingBox())!.y, { message: "Approve shows above the message box" }).toBe(true);
+  const at = (await box.boundingBox())!.y;
+  const sw = card.getByRole("switch", { name: "Spend without asking" });
+  for (const on of [true, false]) {
+    await sw.locator("xpath=ancestor::label[1]").click();
+    await expect(sw).toBeChecked({ checked: on });
+    await page.waitForTimeout(300);
+    expect((await box.boundingBox())!.y, "the message box stays where it was").toBe(at);
+  }
+  await sw.focus();
+  expect((await box.boundingBox())!.y, "from the keyboard too").toBe(at);
+  if (process.env.PLAN_SHOT) await page.screenshot({ path: process.env.PLAN_SHOT });
+  // Another rhythm in one tap: said to the Chief as words.
+  await card.getByRole("button", { name: "Change how often it runs" }).click();
+  await card.getByRole("button", { name: "Every weekday" }).click();
+  await expect(page.getByText("Run this plan every weekday instead, and fit the steps to that.")).toBeVisible();
 });
 
 // Coming back days later. The Chief's question closed as soon as anything followed it, the app's own lines
@@ -1540,6 +1578,8 @@ test("A long plan reads as a short list: what each step makes, one-time steps ap
   await send(page, "PLANREAD daily system");
   const card = page.getByRole("group", { name: "Plan: Daily content PLANREAD" }).last();
   await expect(card).toBeVisible({ timeout: 60_000 });
+  // Typed at once, while the answer is still being saved: the card is drawn anew then, and must keep it.
+  await card.getByLabel("Dollars a month").fill("7");
   await expect(card.getByRole("heading", { name: "First, once" })).toBeVisible();
   await expect(card.getByRole("heading", { name: /^Then each time: .*9:00 AM/ })).toBeVisible();
   await expect(card.getByRole("list")).toHaveCount(2);
@@ -1555,6 +1595,8 @@ test("A long plan reads as a short list: what each step makes, one-time steps ap
   await expect(card.getByText("pillars first")).toBeVisible();
   await step.click();
   await expect(card.getByText("pillars first")).toHaveCount(0);
+  await page.waitForTimeout(1500);
+  await expect(card.getByLabel("Dollars a month"), "the typed amount stays").toHaveValue("7");
   expect(errors, "browser errors").toEqual([]);
 });
 

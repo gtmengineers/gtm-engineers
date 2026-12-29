@@ -1225,7 +1225,8 @@ async fn start(cx: &Cx<'_>, b: &Value) -> AR {
             .filter(|l| l.is_finite() && *l >= 0.0)
     {
         p.limit = (l * 100.0).round() / 100.0;
-        sqlx::query("update goal_plans set limit_usd = $2 where id::text = $1")
+        // The card shows one amount, so what runs without asking follows the limit they approved.
+        sqlx::query("update goal_plans set limit_usd = $2, auto_usd = case when auto_spend then $2 else auto_usd end where id::text = $1")
             .bind(&p.id)
             .bind(p.limit)
             .execute(&mut *tx)
