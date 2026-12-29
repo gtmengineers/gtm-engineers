@@ -118,6 +118,14 @@ fn open_in_browser(url: &str) {
     }
 }
 
+/// The pages a signed-out window lands on.
+fn sign_in_page(path: &str) -> bool {
+    matches!(
+        path.trim_end_matches('/'),
+        "/auth/local" | "/signin" | "/agent/sign-in"
+    )
+}
+
 /// The main window's navigation rule. The app's own pages: yes. A frame's own kinds (about:srcdoc, blob:, data:): yes.
 /// Another http(s) site: on Windows the web view asks only for the window itself, so no, and it opens in the browser; the
 /// Mac's web view also asks for frames inside a page (a live look at a site), so yes here and the window itself is sent
@@ -869,6 +877,10 @@ fn main() {
         ("DESKTOP_LOCAL".into(), "1".into()),
         ("GTM_DESKTOP".into(), "1".into()),
     ];
+    if own_data_folder() {
+        // A second copy on its own data folder: its own sign-in cookie, or it would sign the person's real app out.
+        env.push(("GTM_SID_COOKIE".into(), format!("gtm_sid_{port}")));
+    }
     logs::register_secret(&pair);
     if let Some((l, b)) = bridge.as_ref() {
         logs::register_secret(b.token());
@@ -1073,7 +1085,23 @@ fn main() {
                     let open_once = Arc::new(Mutex::new(std::env::var("GTM_DESKTOP_OPEN").ok().filter(|p| p.starts_with('/'))));
                     // The last app page shown, to go back to when a link tried to take the window to another site.
                     let last_good: Arc<Mutex<Option<tauri::Url>>> = Arc::new(Mutex::new(None));
+                    // When the window was last signed back in by itself.
+                    let paired: Arc<Mutex<Option<std::time::Instant>>> = Arc::new(Mutex::new(None));
                     move |w, p| {
+                        // The app on this Mac has one person and no email: a lost session is signed in again with this
+                        // launch's code, never a sign-in form. Once in 10 seconds, so it can't go round in circles.
+                        if own_page(p.url(), port) && p.url().scheme() == "http" && sign_in_page(p.url().path()) {
+                            if p.event() == PageLoadEvent::Finished
+                                && let Ok(mut last) = paired.lock()
+                                && last.is_none_or(|t| t.elapsed().as_secs() >= 10)
+                                && let Ok(u) = format!("{base}/auth/pair#code={}", std::env::var("PAIR_CODE").unwrap_or_default()).parse()
+                            {
+                                *last = Some(std::time::Instant::now());
+                                eprintln!("gtm desktop: the window's sign-in was gone; signed in again");
+                                let _ = w.navigate(u);
+                            }
+                            return;
+                        }
                         if own_page(p.url(), port) {
                             if p.event() == PageLoadEvent::Finished && p.url().scheme() == "http" && let Ok(mut g) = last_good.lock() {
                                 *g = Some(p.url().clone());

@@ -143,7 +143,8 @@ pub async fn email(State(api): State<Api>, h: HeaderMap, b: Bytes) -> Response {
     Json(if here {
         json!({ "ok": true, "link": link })
     } else {
-        json!({ "ok": true })
+        // False when this server can't send email: the page says so instead of "check your email".
+        json!({ "ok": true, "mailed": crate::mail::mode().live })
     })
     .into_response()
 }

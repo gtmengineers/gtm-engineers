@@ -625,7 +625,7 @@ export function LiveAccount() {
           </div>
         )}
       </Group>
-      <Group><Row label={t("Sign out of this device")}><Primary label={t("Sign out")} variant="ghost" href="/auth/signout" /></Row></Group>
+      {!("gtmDesktop" in window) && <Group><Row label={t("Sign out of this device")}><Primary label={t("Sign out")} variant="ghost" href="/auth/signout" /></Row></Group>}
     </>
   );
 }

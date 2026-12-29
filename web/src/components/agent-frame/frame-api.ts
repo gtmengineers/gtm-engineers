@@ -57,7 +57,8 @@ export function useTeamPill(as?: string): FrameTeam {
       ...(others.length > 1 ? others.map((c) => ({ label: c.name, on: c.current, onSelect: c.current ? undefined : () => pick(c.id), ...(live || c.current ? {} : { settings: "workspaces:switching" }) })) : []),
       ...(live ? [{ label: t("Add a company"), onSelect: add }] : []),
       { label: t("Settings"), settings: "account" },
-      { label: t("Sign out"), href: live ? "/auth/signout" : "/agent/sign-in?state=signin" },
+      // The app on this computer has one person and no password: nothing to sign out of.
+      ...(live && typeof window !== "undefined" && "gtmDesktop" in window ? [] : [{ label: t("Sign out"), href: live ? "/auth/signout" : "/agent/sign-in?state=signin" }]),
     ],
   };
 }

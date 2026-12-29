@@ -18,6 +18,7 @@ function LocalSignIn() {
   // ?state=sent&email=… opens the check-your-email card directly (a link back to it, and check:screens).
   const [sent, setSent] = useState(state === "sent"); const [err, setErr] = useState("");
   const [here, setHere] = useState("");   // mail off on this computer: the link itself
+  const [unmailed, setUnmailed] = useState(false);   // this server sends no email: the link is in its log
   const [desktop, setDesktop] = useState(false);
   useEffect(() => { setDesktop(typeof window !== "undefined" && "gtmDesktop" in window); }, []);
   // Google only when this server has it set up.
@@ -30,6 +31,7 @@ function LocalSignIn() {
     const j = await r.json().catch(() => ({})); setBusy(false);
     if (!r.ok) { setErr(j.error ?? "Something went wrong · try again"); return; }
     setHere(typeof j.link === "string" ? j.link : "");
+    setUnmailed(j.mailed === false);
     setSent(true);
   };
   // After Google, someone in more than one company chooses which to open (the same page the email link uses).
@@ -46,6 +48,12 @@ function LocalSignIn() {
     <AuthShell title="Sign in" line={<>Email isn&apos;t set up on this computer, so here is the link for <span className="text-body-medium text-text-primary">{email}</span>.</>} footnote={<TermsLine />}>
       <a href={here} className="flex min-h-10 items-center justify-center rounded-lg bg-accent-500 px-4 text-body-medium text-white hover:bg-accent-600">Open the sign-in link</a>
       <QuietLink onClick={() => { setSent(false); setHere(""); }}>Use another email</QuietLink>
+    </AuthShell>
+  );
+  if (sent && unmailed) return (
+    <AuthShell title="Email isn't set up here" line="This server can't send email, so no link was sent. Whoever runs it can find the link in its log, or open the app with its pairing code." footnote={<TermsLine />}>
+      <QuietLink href="/auth/pair">Use the pairing code</QuietLink>
+      <QuietLink onClick={() => { setSent(false); setUnmailed(false); }}>Use another email</QuietLink>
     </AuthShell>
   );
   if (sent) {

@@ -314,7 +314,7 @@ async fn site_routes() {
     // The hold is settled at once and carries the real cost when the read finishes.
     let mut cost = 0f64;
     for _ in 0..100 {
-        cost = sqlx::query_scalar("select coalesce(usd_cost, 0)::float8 from ledger where action_key = 'workspace.site_read' and status = 'settled'").fetch_one(&db).await.expect("q");
+        cost = sqlx::query_scalar("select coalesce(usd_cost, 0)::float8 from ledger where action_key = 'workspace.site_read' and status = 'settled'").fetch_optional(&db).await.expect("q").unwrap_or(0.);
         if cost > 0. {
             break;
         }

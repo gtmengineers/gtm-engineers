@@ -35400,7 +35400,7 @@
   },
   "HubSpot, LinkedIn, Search Console… each one asked for by name": {
     "refs": [
-      "web/src/components/agent-frame/frame-api.ts:86"
+      "web/src/components/agent-frame/frame-api.ts:87"
     ]
   },
   "HubSpot, Zoho or Salesforce": {
@@ -49603,7 +49603,7 @@
   },
   "Only the files on its own computer and ones you share": {
     "refs": [
-      "web/src/components/agent-frame/frame-api.ts:85"
+      "web/src/components/agent-frame/frame-api.ts:86"
     ]
   },
   "Only the first time": {
@@ -51063,7 +51063,7 @@
   },
   "Opens sites on its own computer, signed in to nothing": {
     "refs": [
-      "web/src/components/agent-frame/frame-api.ts:84"
+      "web/src/components/agent-frame/frame-api.ts:85"
     ]
   },
   "Opens with a question": {
@@ -57736,7 +57736,7 @@
   },
   "Read and write files": {
     "refs": [
-      "web/src/components/agent-frame/frame-api.ts:85"
+      "web/src/components/agent-frame/frame-api.ts:86"
     ]
   },
   "Read brief": {
@@ -58612,7 +58612,7 @@
   },
   "Reads public pages and search results": {
     "refs": [
-      "web/src/components/agent-frame/frame-api.ts:83"
+      "web/src/components/agent-frame/frame-api.ts:84"
     ]
   },
   "Reads run monthly · $1.96 a run for 7 sites · Work › Scheduled": {
@@ -63579,7 +63579,7 @@
   },
   "Search the web": {
     "refs": [
-      "web/src/components/agent-frame/frame-api.ts:83"
+      "web/src/components/agent-frame/frame-api.ts:84"
     ]
   },
   "Search this week: 188 clicks, 2 up, 1 down · 2 things need you": {
@@ -66607,7 +66607,7 @@
   "Sign out": {
     "refs": [
       "web/src/components/agent-frame/ai-host.tsx:59",
-      "web/src/components/agent-frame/frame-api.ts:60",
+      "web/src/components/agent-frame/frame-api.ts:61",
       "web/src/components/agent-frame/live-onboard.tsx:629"
     ]
   },
@@ -75256,7 +75256,7 @@
   },
   "Update ready: version {value1}": {
     "refs": [
-      "web/src/components/agent-frame/frame-api.ts:95"
+      "web/src/components/agent-frame/frame-api.ts:96"
     ]
   },
   "Update that page": {
@@ -75638,7 +75638,7 @@
   },
   "Use a browser": {
     "refs": [
-      "web/src/components/agent-frame/frame-api.ts:84"
+      "web/src/components/agent-frame/frame-api.ts:85"
     ]
   },
   "Use a different address": {
@@ -80033,8 +80033,8 @@
       "web/src/components/agent-frame/app.tsx:187",
       "web/src/components/agent-frame/chief-views.tsx:86",
       "web/src/components/agent-frame/chief-views.tsx:94",
-      "web/src/components/agent-frame/frame-api.ts:72",
       "web/src/components/agent-frame/frame-api.ts:73",
+      "web/src/components/agent-frame/frame-api.ts:74",
       "web/src/components/agent-frame/views-work.tsx:198",
       "web/src/components/agent-frame/views-work.tsx:202",
       "web/src/components/agent-outbound/app.tsx:40",
@@ -82702,7 +82702,7 @@
   },
   "Your connections": {
     "refs": [
-      "web/src/components/agent-frame/frame-api.ts:86"
+      "web/src/components/agent-frame/frame-api.ts:87"
     ]
   },
   "Your content": {

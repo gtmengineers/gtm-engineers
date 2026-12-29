@@ -9,7 +9,19 @@ use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use sqlx::Row;
 
-pub const SID_COOKIE: &str = "gtm_sid";
+const SID_COOKIE: &str = "gtm_sid";
+
+/// The session cookie's name. Browsers share cookies between ports of one address, so a second copy of the desktop app
+/// (its own data folder) names its own (GTM_SID_COOKIE), or opening it would sign the first one out.
+fn sid_cookie() -> &'static str {
+    static NAME: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    NAME.get_or_init(|| {
+        std::env::var("GTM_SID_COOKIE")
+            .ok()
+            .filter(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_'))
+            .unwrap_or_else(|| SID_COOKIE.to_owned())
+    })
+}
 const SESSION_DAYS: i32 = 30;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -101,7 +113,8 @@ pub fn session_cookie(value: &str, max_age: i64) -> String {
     let secure = std::env::var("NODE_ENV").as_deref() == Ok("production")
         && std::env::var("APP_URL").is_ok_and(|u| u.starts_with("https"));
     format!(
-        "{SID_COOKIE}={value}; Path=/; HttpOnly; SameSite=Lax; Max-Age={max_age}{}",
+        "{}={value}; Path=/; HttpOnly; SameSite=Lax; Max-Age={max_age}{}",
+        sid_cookie(),
         if secure { "; Secure" } else { "" }
     )
 }
@@ -128,7 +141,7 @@ pub fn sid_of(cookie_header: &str, authorization: &str) -> Option<String> {
                 && t.bytes()
                     .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
         });
-    let sid = bearer.or_else(|| cookie_of(cookie_header, SID_COOKIE))?;
+    let sid = bearer.or_else(|| cookie_of(cookie_header, sid_cookie()))?;
     (sid.len() >= 20).then(|| sid.to_owned())
 }
 
@@ -248,7 +261,7 @@ pub async fn start_session(db: &PgPool, user_id: &str) -> Result<String, sqlx::E
     Ok(sid)
 }
 pub async fn end_session(db: &PgPool, cookie_header: &str) -> Result<(), sqlx::Error> {
-    if let Some(sid) = cookie_of(cookie_header, SID_COOKIE) {
+    if let Some(sid) = cookie_of(cookie_header, sid_cookie()) {
         sqlx::query("delete from sessions where id_hash = $1")
             .bind(sha(sid))
             .execute(db)
