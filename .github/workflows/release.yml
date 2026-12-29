@@ -29,6 +29,7 @@ on:
         default: true
 permissions:
   contents: write
+  actions: read        # to see that every check passed before publishing
   id-token: write      # GitHub's signed build record (attestation)
   attestations: write
 env:
@@ -248,6 +249,20 @@ jobs:
         run: |
           gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber out/SHA256SUMS "out/gtm-engineers-$TAG.spdx.json" out/GTM-Engineers-Mac.dmg
           if [ -f out/GTM-Engineers-Windows-setup.exe ]; then gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber out/GTM-Engineers-Windows-setup.exe; fi
+      # The checks (ci.yml) run beside this build. Nobody is offered a version before they all passed on the same commit;
+      # if they didn't, the release stays a draft.
+      - name: Every check passed on this commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          SHA=$(git rev-parse HEAD)
+          for _ in $(seq 1 120); do
+            RUNS=$(gh run list -R "$GITHUB_REPOSITORY" --workflow ci.yml --commit "$SHA" --json status,conclusion -q '.[] | .status + ":" + .conclusion' || true)
+            if grep -q '^completed:success$' <<< "$RUNS"; then echo "All checks passed on $SHA"; exit 0; fi
+            if [ -n "$RUNS" ] && ! grep -qv '^completed:' <<< "$RUNS"; then echo "::error::The checks didn't pass on $SHA: the release stays a draft"; exit 1; fi
+            sleep 60
+          done
+          echo "::error::No finished checks for $SHA after 2 hours: the release stays a draft"; exit 1
       - name: Publish the release (installed apps see it from now)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

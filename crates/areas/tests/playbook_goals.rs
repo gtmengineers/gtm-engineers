@@ -193,8 +193,8 @@ async fn demos_are_counted_where_they_are_booked() {
     let g = state(&db, &demos, Some(start)).await;
     assert_eq!(g["ask"]["why"], "which", "{g}");
     let picked = M::norm(&json!({ "source": "calendly" }), Some(&demos))
-        .unwrap()
-        .unwrap();
+        .expect("a goal")
+        .expect("said");
     assert_eq!(state(&db, &picked, Some(start)).await["now"], 4.0);
     // Signed out: said, never a zero.
     sqlx::query("update connections set status = 'expired' where tool_key = 'calendly'")

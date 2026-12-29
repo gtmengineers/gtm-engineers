@@ -391,7 +391,13 @@ mod tests {
     fn reads_the_real_files() {
         let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../migrations");
         let f = files(&dir).expect("files");
-        assert_eq!(f.len(), 112);
+        // Every .sql file is read, none skipped for its name.
+        let sql = std::fs::read_dir(&dir)
+            .expect("migrations")
+            .flatten()
+            .filter(|e| e.path().extension().is_some_and(|x| x == "sql"))
+            .count();
+        assert_eq!(f.len(), sql);
         assert_eq!(f[0].id, 1);
         assert!(f.iter().all(|x| x.checksum.len() == 64));
     }

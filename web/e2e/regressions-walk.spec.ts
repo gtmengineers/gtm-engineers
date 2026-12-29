@@ -1680,6 +1680,12 @@ test("A playbook's goal is asked once and then counted", async ({ page }) => {
   await goal.getByRole("button", { name: "Save", exact: true }).click();
   await expect(goal.locator("[data-goal-now]")).toContainText("6");
   await expect(page.getByRole("region", { name: "Playbooks" }).getByText("Demos booked: 6")).toBeVisible({ timeout: 30_000 });
+  // Once every step is done nothing else refreshes the card: the number alone has to (0.1.2 kept showing the old one).
+  await expect(page.getByRole("button", { name: "Run it again" }).first()).toBeVisible({ timeout: 60_000 });
+  await page.waitForTimeout(1_500);
+  await goal.getByLabel("Total so far").fill("7");
+  await goal.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(goal.locator("[data-goal-now]")).toContainText("7");
   await page.getByRole("region", { name: "Playbooks" }).getByRole("link", { name: "Demo push GOALWALK" }).click();
   await goal.getByRole("button", { name: "Change" }).click();
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/goal-change.png` });

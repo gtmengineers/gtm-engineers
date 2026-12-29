@@ -5410,8 +5410,7 @@ async fn a_playbook_keeps_its_goal_and_number() {
         .chat_lines("c-goal")
         .await
         .into_iter()
-        .filter(|l| l.starts_with("Checking in"))
-        .next_back()
+        .rfind(|l| l.starts_with("Checking in"))
         .expect("line");
     assert!(
         last.contains("**. Demos booked since it started: 4."),

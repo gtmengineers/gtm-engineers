@@ -584,7 +584,7 @@ pub async fn state(
                 .await?;
         // Theirs to give once a week.
         out["due"] = json!(started.is_some_and(|s| {
-            let since = last.map_or(s.date_naive(), |l| l);
+            let since = last.unwrap_or(s.date_naive());
             (now.date_naive() - since).num_days() >= 7
         }));
     }
@@ -902,28 +902,28 @@ mod tests {
     #[test]
     fn a_goal_is_kept_and_changed() {
         let m = norm(&json!({ "kind": "demos", "target": "10" }), None)
-            .unwrap()
-            .unwrap();
+            .expect("a goal")
+            .expect("said");
         assert_eq!(
             m,
             json!({ "kind": "demos", "name": "Demos booked", "target": 10.0 })
         );
         // Only the place: the goal stays. A new goal drops the old place and target.
         let m = norm(&json!({ "source": "ga|demo_booked" }), Some(&m))
-            .unwrap()
-            .unwrap();
+            .expect("a goal")
+            .expect("said");
         assert_eq!(
             (&m["kind"], &m["source"], &m["target"]),
             (&json!("demos"), &json!("ga|demo_booked"), &json!(10.0))
         );
         let v = norm(&json!({ "kind": "views" }), Some(&m))
-            .unwrap()
-            .unwrap();
+            .expect("a goal")
+            .expect("said");
         assert_eq!(v, json!({ "kind": "views", "name": "Post views" }));
         assert_eq!(
             norm(&json!({ "name": "Partners signed" }), None)
-                .unwrap()
-                .unwrap()["kind"],
+                .expect("a goal")
+                .expect("said")["kind"],
             "other"
         );
         assert!(norm(&json!({ "kind": "demos", "source": "a spreadsheet" }), None).is_err());
