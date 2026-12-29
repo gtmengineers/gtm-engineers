@@ -540,36 +540,21 @@ pub fn read_playbook(
                 .rev()
                 .find(|x| step_id(x).is_some_and(|id| !id.is_empty() && !id.starts_with("src.")))
         });
-    let short = |id: &str| -> String {
-        match id {
-            "src.engagers" => url.as_deref().map_or_else(
-                || "LinkedIn engagers".to_owned(),
-                |u| format!("{} engagers", name_from_link(u)),
-            ),
-            "src.visitors" => "Website visitors".to_owned(),
-            "src.jobChange" => "Champion job changes".to_owned(),
-            "src.hiring" => "Hiring accounts".to_owned(),
-            "todo.connect" | "todo.email" => "sales".to_owned(),
-            "abm.add" => "ABM".to_owned(),
-            "ads.air" => "ads".to_owned(),
-            "tell.team" => "the team".to_owned(),
-            "judge.icp" => "ICP fits".to_owned(),
-            "find.email" => "emails".to_owned(),
-            "find.company" => "companies".to_owned(),
-            "split.internal" => "external people".to_owned(),
-            _ => "undefined".to_owned(),
-        }
-    };
-    let name = match src {
-        Some(sx) => format!(
-            "{}{}",
-            short(step_id(sx).unwrap_or("")),
-            last.map_or(String::new(), |l| format!(
-                " → {}",
-                short(step_id(l).unwrap_or(""))
-            ))
+    // Named by what it does for them, short enough for the sidebar: "Reach Acme Legal's audience".
+    let outreach = last
+        .and_then(step_id)
+        .is_some_and(|id| ["todo.", "abm.", "ads."].iter().any(|p| id.starts_with(p)));
+    let reach = if outreach { "Reach" } else { "Track" };
+    let name = match src.and_then(step_id) {
+        Some("src.engagers") => url.as_deref().map_or_else(
+            || format!("{reach} people engaging on LinkedIn"),
+            |u| format!("{reach} {}'s audience", name_from_link(u)),
         ),
-        None => "New playbook".to_owned(),
+        Some("src.visitors") if outreach => "Follow up with website visitors".to_owned(),
+        Some("src.visitors") => "Track website visitors".to_owned(),
+        Some("src.jobChange") => format!("{reach} champions who changed jobs"),
+        Some("src.hiring") => format!("{reach} companies that are hiring"),
+        _ => "New playbook".to_owned(),
     };
     obj(vec![
         ("steps", Some(json!(steps))),
@@ -671,9 +656,9 @@ pub fn counts(p: &Value) -> Value {
 /// Ways to start a people playbook (`EXAMPLES`): `[{ name, text }]`.
 pub static EXAMPLES: LazyLock<Value> = LazyLock::new(|| {
     json!([
-        { "name": "Competitor engagers → sales", "text": "1. Track this competitor's LinkedIn page daily to see who engages: https://www.linkedin.com/company/acme-legal/\n2. Scrape the likers and commenters.\n3. Identify which company they belong to.\n4. Split them into internal (the competitor's own staff) and external.\n5. Judge how much of an ICP fit the external folks are.\n6. Push the ICP fits to sales: send a connect request, identify the account and its buying committee, and run ads." },
-        { "name": "Website visitors → sales", "text": "1. Companies visiting our website.\n2. Judge their ICP fit.\n3. Add the good fits to ABM with their buying committee and run air cover ads.\n4. Reps send a connect request and an email." },
-        { "name": "Champions who moved", "text": "1. Past champions who changed jobs.\n2. Judge if the new company is an ICP fit.\n3. Find their work email and have the rep send an email." },
+        { "name": "Reach a competitor's audience", "text": "1. Track this competitor's LinkedIn page daily to see who engages: https://www.linkedin.com/company/acme-legal/\n2. Scrape the likers and commenters.\n3. Identify which company they belong to.\n4. Split them into internal (the competitor's own staff) and external.\n5. Judge how much of an ICP fit the external folks are.\n6. Push the ICP fits to sales: send a connect request, identify the account and its buying committee, and run ads." },
+        { "name": "Follow up with website visitors", "text": "1. Companies visiting our website.\n2. Judge their ICP fit.\n3. Add the good fits to ABM with their buying committee and run air cover ads.\n4. Reps send a connect request and an email." },
+        { "name": "Reach champions who changed jobs", "text": "1. Past champions who changed jobs.\n2. Judge if the new company is an ICP fit.\n3. Find their work email and have the rep send an email." },
     ])
 });
 

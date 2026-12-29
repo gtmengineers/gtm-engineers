@@ -18,7 +18,12 @@ use gtm_areas::toolkit::js;
 use serde_json::{Value, json};
 use sqlx::Row;
 
-pub const NAMES: &[&str] = &["chief.startPlan", RAISE_LIMIT];
+pub const NAMES: &[&str] = &[
+    "chief.startPlan",
+    RAISE_LIMIT,
+    "chief.planGoalSet",
+    "chief.goalNumber",
+];
 /// The yes to a higher monthly limit for a plan that already started (its card: [`ask_raise`]).
 pub const RAISE_LIMIT: &str = "chief.raisePlanLimit";
 
@@ -141,6 +146,7 @@ struct Plan {
     round: i32,
     chat: Option<String>,
     by: Option<String>,
+    measure: Option<Value>,
 }
 
 fn plan_of(r: &sqlx::postgres::PgRow) -> Plan {
@@ -157,11 +163,12 @@ fn plan_of(r: &sqlx::postgres::PgRow) -> Plan {
         round: r.get("round"),
         chat: r.get("chat_id"),
         by: r.get("by"),
+        measure: r.get("measure"),
     }
 }
 
 const PLAN_COLS: &str = "id::text as id, title, goal, state, steps, repeat, limit_usd::float8 as limit_usd, version, round, chat_id,
-    coalesce(approved_by, created_by)::text as by";
+    coalesce(approved_by, created_by)::text as by, measure";
 
 async fn load(db: &gtm_db::PgPool, co: &str, id: &str) -> Option<Plan> {
     sqlx::query(&format!(
@@ -299,6 +306,7 @@ pub async fn tool(at: &At<'_>, cx: &Cx<'_>, name: &str, a: &Value) -> Value {
         "ask_choices" => ask_choices(at, cx, a).await,
         "plan_goal" => plan_goal(at, cx, a).await,
         "update_plan" => update_plan(at, cx, a).await,
+        "goal_number" => tell_number(at, cx, a).await,
         "hand_to_agent" => hand_to_agent(at, cx, a).await,
         "create_schedule" => create_schedule(at, cx, a).await,
         "edit_schedule" => edit_schedule(cx, a).await,
@@ -387,6 +395,10 @@ async fn plan_goal(at: &At<'_>, cx: &Cx<'_>, a: &Value) -> TR {
     if goal.is_empty() {
         return Err("say the goal in the person's words".into());
     }
+    // What it should bring: as the Chief understood it, else from the goal's own words, else asked on the card.
+    let measure = gtm_areas::b::measure::norm(&a["result"], None)?.or_else(|| {
+        gtm_areas::b::measure::guess(&goal).map(|k| json!({ "kind": k.key, "name": k.name }))
+    });
     let mut steps = gp::norm_steps(&a["steps"])?;
     if let Some(m) = super::chat_tools::ask_about_lines(at, cx.db(), &words_of(&steps)).await {
         return Err(m);
@@ -419,11 +431,11 @@ async fn plan_goal(at: &At<'_>, cx: &Cx<'_>, a: &Value) -> TR {
     // One plan per answer: a second plan_goal in the same answer changes the first instead of making another.
     let (id, version): (String, i32) = sqlx::query_as(
         "with had as (
-           update goal_plans set goal = $5, title = $6, steps = $7::jsonb, repeat = $8::jsonb, limit_usd = $9, version = version + 1, updated_at = now()
+           update goal_plans set goal = $5, title = $6, steps = $7::jsonb, repeat = $8::jsonb, limit_usd = $9, measure = $10::jsonb, version = version + 1, updated_at = now()
             where company_id = $1::uuid and ask_job = $3::uuid and state = 'draft' returning id::text, version)
          , made as (
-           insert into goal_plans (company_id, chat_id, ask_job, created_by, goal, title, steps, repeat, limit_usd)
-           select $1::uuid, $2, $3::uuid, $4::uuid, $5, $6, $7::jsonb, $8::jsonb, $9 where not exists (select 1 from had) returning id::text, version)
+           insert into goal_plans (company_id, chat_id, ask_job, created_by, goal, title, steps, repeat, limit_usd, measure)
+           select $1::uuid, $2, $3::uuid, $4::uuid, $5, $6, $7::jsonb, $8::jsonb, $9, $10::jsonb where not exists (select 1 from had) returning id::text, version)
          select * from had union all select * from made",
     )
     .bind(co)
@@ -435,6 +447,7 @@ async fn plan_goal(at: &At<'_>, cx: &Cx<'_>, a: &Value) -> TR {
     .bind(Value::Array(steps.clone()).to_string())
     .bind(repeat.as_ref().map(Value::to_string))
     .bind(limit)
+    .bind(measure.as_ref().map(Value::to_string))
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -448,10 +461,47 @@ async fn plan_goal(at: &At<'_>, cx: &Cx<'_>, a: &Value) -> TR {
         "ok": true, "plan": id, "version": version, "title": title, "card": summary(&steps, repeat.as_ref(), limit),
         "shown": "The person sees the plan card under your answer: the steps, who does each, the repeat, each cost and the total, the limit, and Approve the plan. Nothing has started. Say in one or two lines what the plan does and ask what to change; don't repeat the steps in words.",
     });
+    out["goal"] = goal_now(cx, &id, measure.as_ref(), None).await;
     if let Some(n) = gtm_areas::b::goal_templates::one_agent_note(&goal, &steps) {
         out["note"] = json!(n);
     }
     Ok(out)
+}
+
+async fn started_at(
+    tx: &mut sqlx::PgConnection,
+    id: &str,
+) -> Option<chrono::DateTime<chrono::Utc>> {
+    sqlx::query_scalar("select approved_at from goal_plans where id::text = $1")
+        .bind(id)
+        .fetch_optional(&mut *tx)
+        .await
+        .ok()
+        .flatten()
+        .flatten()
+}
+/// The goal for the Chief to speak about: where it is counted, or what to ask (the card has the same choices).
+async fn goal_now(
+    cx: &Cx<'_>,
+    id: &str,
+    m: Option<&Value>,
+    started: Option<chrono::DateTime<chrono::Utc>>,
+) -> Value {
+    super::posts::calendars(cx.api, cx.co(), chrono::Duration::minutes(10)).await;
+    let now = chrono::Utc::now();
+    let mut g = gtm_areas::b::measure::state(cx.db(), cx.co(), id, m, started, now)
+        .await
+        .unwrap_or(Value::Null);
+    if g["ask"].is_object() {
+        g["do"] = json!(
+            "The card asks this with buttons. Say it in one sentence of your own; when they answer in words, update_plan with result (kind, or source from the choices)."
+        );
+    } else if g["source"].is_string() {
+        g["do"] = json!(
+            "Already known: don't ask where it's counted. Name the goal and where you'll count it in a few words, so they can correct you."
+        );
+    }
+    g
 }
 
 /// The answer that showed a plan: its job carries the plan card (`progress.plan`).
@@ -518,8 +568,35 @@ async fn update_plan(at: &At<'_>, cx: &Cx<'_>, a: &Value) -> TR {
     .map_err(db_err)?
     .ok_or("That plan is gone")?;
     let mut p = plan_of(&r);
-    if p.state == "cancelled" || p.state == "done" {
+    // What it should bring, or where that is counted: theirs to change at any time, a finished plan's too.
+    let measure = gtm_areas::b::measure::norm(&a["result"], p.measure.as_ref())?;
+    let only_goal = measure.is_some()
+        && new_steps.is_none()
+        && change.is_none()
+        && limit_raised.is_none()
+        && t.is_empty()
+        && !stop;
+    if p.state == "cancelled" || p.state == "done" && !only_goal {
         return Err(format!("“{}” is {}: make a new plan", p.title, p.state));
+    }
+    if let Some(m) = &measure {
+        sqlx::query(
+            "update goal_plans set measure = $2::jsonb, updated_at = now() where id::text = $1",
+        )
+        .bind(&p.id)
+        .bind(m.to_string())
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+        p.measure = Some(m.clone());
+    }
+    if only_goal {
+        let started = started_at(&mut tx, &p.id).await;
+        tx.commit().await.map_err(db_err)?;
+        return Ok(
+            json!({ "ok": true, "plan": p.id, "goal": goal_now(cx, &p.id, p.measure.as_ref(), started).await,
+            "said": "The goal is changed. The plan itself is as it was." }),
+        );
     }
     // More money for a plan that already started is the person's yes, on a card (`ask_raise`); never from here.
     if matches!(p.state.as_str(), "running" | "paused")
@@ -1034,8 +1111,82 @@ pub async fn run(cx: &Cx<'_>, name: &str, b: &Value) -> AR {
     match name {
         "chief.startPlan" => start(cx, b).await,
         RAISE_LIMIT => raise_limit(cx, b).await,
+        "chief.planGoalSet" => set_goal(cx, b).await,
+        "chief.goalNumber" => goal_number(cx, b).await,
         _ => Err(AErr::Other(format!("no action {name}"))),
     }
+}
+
+/// chief.planGoalSet `{ id, kind?, name?, target?, source? }`: what the plan should bring and where that is counted.
+async fn set_goal(cx: &Cx<'_>, b: &Value) -> AR {
+    let id = sv(g(b, "id"));
+    let mut tx = cx.db().begin().await?;
+    let had: Option<Value> = sqlx::query_scalar(
+        "select measure from goal_plans where company_id = $1::uuid and id::text = $2 for update",
+    )
+    .bind(cx.co())
+    .bind(&id)
+    .fetch_optional(&mut *tx)
+    .await?
+    .ok_or_else(|| bad("That plan is gone"))?;
+    let m = gtm_areas::b::measure::norm(b, had.as_ref())
+        .map_err(bad)?
+        .ok_or_else(|| bad("Say what it should bring"))?;
+    sqlx::query(
+        "update goal_plans set measure = $2::jsonb, updated_at = now() where id::text = $1",
+    )
+    .bind(&id)
+    .bind(m.to_string())
+    .execute(&mut *tx)
+    .await?;
+    let started = started_at(&mut tx, &id).await;
+    tx.commit().await?;
+    Ok(json!({ "ok": true, "measure": goal_now(cx, &id, Some(&m), started).await }))
+}
+/// chief.goalNumber `{ id, value, day? }` or `{ id, total }`: the count they give when nothing connected counts it.
+async fn goal_number(cx: &Cx<'_>, b: &Value) -> AR {
+    let p = load(cx.db(), cx.co(), &sv(g(b, "id")))
+        .await
+        .ok_or_else(|| bad("That plan is gone"))?;
+    let whole = !g(b, "total").is_null();
+    let v = g(b, if whole { "total" } else { "value" });
+    let n = v
+        .as_f64()
+        .or_else(|| {
+            v.as_str()
+                .and_then(|s| s.trim().replace(',', "").parse().ok())
+        })
+        .ok_or_else(|| bad("Give it as a number"))?;
+    if whole {
+        gtm_areas::b::measure::tell_total(cx.db(), cx.co(), &p.id, n, cx.user_id()).await?;
+    } else {
+        gtm_areas::b::measure::tell(cx.db(), cx.co(), &p.id, n, b["day"].as_str(), cx.user_id())
+            .await?;
+    }
+    // Giving the number is the answer to where it's counted.
+    if let Some(mut m) = p.measure.filter(|m| m["source"].is_null()) {
+        m["source"] = json!("told");
+        sqlx::query(
+            "update goal_plans set measure = $2::jsonb, updated_at = now() where id::text = $1",
+        )
+        .bind(&p.id)
+        .bind(m.to_string())
+        .execute(cx.db())
+        .await?;
+    }
+    Ok(json!({ "ok": true, "kept": n }))
+}
+/// The chat's way to it: "we booked 4 this week".
+async fn tell_number(at: &At<'_>, cx: &Cx<'_>, a: &Value) -> TR {
+    editor(cx)?;
+    let p = find(at, cx, a).await.ok_or("No plan to count for yet")?;
+    let r = goal_number(
+        cx,
+        &json!({ "id": p.id, "value": a["value"], "day": a["day"] }),
+    )
+    .await
+    .map_err(err_words)?;
+    Ok(json!({ "ok": true, "plan": p.title, "kept": r["kept"] }))
 }
 
 /// chief.startPlan `{ id, version }`: the plan starts (once: a second click, a second window, the card and an Approve
@@ -1059,7 +1210,7 @@ async fn start(cx: &Cx<'_>, b: &Value) -> AR {
         "running" => {
             return Ok(json!({ "ok": true, "already": true, "say": "It's already running" }));
         }
-        "cancelled" | "done" => return Err(bad(format!("That plan is {}", p.state))),
+        "cancelled" => return Err(bad(format!("That plan is {}", p.state))),
         _ => {}
     }
     if seen.is_some_and(|v| v != i64::from(p.version)) {
@@ -1081,25 +1232,35 @@ async fn start(cx: &Cx<'_>, b: &Value) -> AR {
             .await?;
     }
     let resuming = p.state == "paused";
+    // A finished one-time plan runs once more, every step of it (it is a playbook now).
+    let again = p.state == "done";
     let round: i32 = sqlx::query_scalar(
         "update goal_plans set state = 'running', paused_why = null, approved_by = coalesce(approved_by, $3::uuid), approved_at = coalesce(approved_at, now()),
-                round = greatest(round, 1), check_at = coalesce(check_at, now() + make_interval(days => $4)), updated_at = now()
+                round = greatest(round, 1) + $5, updated_at = now(),
+                check_at = case when $5 = 1 then now() + make_interval(days => $4) else coalesce(check_at, now() + make_interval(days => $4)) end
           where company_id = $1::uuid and id::text = $2 returning round",
     )
     .bind(co)
     .bind(&id)
     .bind(cx.user_id())
     .bind(CHECK_DAYS as i32)
+    .bind(i32::from(again))
     .fetch_one(&mut *tx)
     .await?;
     p.round = round;
+    if again {
+        for s in &mut p.steps {
+            s["repeats"] = json!(true);
+        }
+    }
     // The round's own steps: the ones approved (a resumed round keeps the ones it began with).
     sqlx::query(
-        "insert into goal_plan_rounds (plan_id, round, occurrence, steps) values ($1::uuid, $2, 'start', $3::jsonb) on conflict do nothing",
+        "insert into goal_plan_rounds (plan_id, round, occurrence, steps) values ($1::uuid, $2, $4, $3::jsonb) on conflict do nothing",
     )
     .bind(&p.id)
     .bind(round)
     .bind(Value::Array(p.steps.clone()).to_string())
+    .bind(if again { format!("again:{round}") } else { "start".into() })
     .execute(&mut *tx)
     .await?;
     sync_schedule(&mut tx, co, &p, true, cx.user_id()).await?;
@@ -2890,9 +3051,22 @@ async fn check_back(db: &gtm_db::PgPool, co: &str, id: &str) {
     .fetch_one(db)
     .await
     .unwrap_or(0);
+    // What it was for comes first: the number, or the question that is still open.
+    // An open question is asked at the first check-in only: after that the card has it (a sign-out is always said).
+    let first = c["approvedAt"]
+        .as_str()
+        .and_then(|t| chrono::DateTime::parse_from_rfc3339(t).ok())
+        .is_some_and(|t| (chrono::Utc::now() - t.with_timezone(&chrono::Utc)).num_days() < 10);
+    let asked = c["measure"]["ask"].is_object() && c["measure"]["ask"]["why"] != "out";
+    let goal = if asked && !first {
+        String::new()
+    } else {
+        gtm_areas::b::measure::check_line(&c["measure"])
+    };
     let mut line = format!(
-        "Checking in on **{}**: {done} of {} steps done{}; {} spent of the {} limit this month.",
+        "Checking in on **{}**{}{goal} {done} of {} steps done{}; {} spent of the {} limit this month.",
         sv(&c["title"]),
+        if goal.is_empty() { ":" } else { "." },
         steps.len(),
         if c["round"].as_i64().unwrap_or(1) > 1 {
             format!(" in run {}", c["round"])
@@ -2910,6 +3084,18 @@ async fn check_back(db: &gtm_db::PgPool, co: &str, id: &str) {
     }
     if let Some(why) = c["pausedWhy"].as_str() {
         line.push_str(&format!(" Paused: {why}."));
+    }
+    // How what it published did: since the plan began.
+    let since = c["approvedAt"]
+        .as_str()
+        .and_then(js::parse_date)
+        .and_then(|t| chrono::DateTime::from_timestamp_millis(t as i64));
+    if let Some(since) = since {
+        line.push_str(
+            &gtm_areas::b::posts::check_line(db, co, since)
+                .await
+                .unwrap_or_default(),
+        );
     }
     line.push_str(" Tell me what to change.");
     let day = chrono::Utc::now().format("%Y-%m-%d");

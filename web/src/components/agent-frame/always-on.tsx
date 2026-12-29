@@ -1,10 +1,9 @@
 "use client";
 import { t } from "@/lib/i18n";
-// The desktop app's "Make your agents work 24/7" places: whatever only a server gives (running while the
-// laptop sleeps, teammates, tools that reach the app from the internet, tools we don't list) points to a call where we
-// set it up. Servers come only through that call. GET /api/desktop/asleep says `{ desktop: true }` (plus the last sleep,
-// `from`/`to`) on the desktop and `{}` on a server, so on a server all of these disappear.
-import { RiArrowRightSLine, RiCloseLine, RiFlashlightLine, RiMoonLine } from "@remixicon/react";
+// What only a server gives (running while the laptop sleeps, teammates, tools that reach the app from the internet)
+// is set up with our team: a row on that setting, never in the sidebar. GET /api/desktop/asleep says `{ desktop: true }`
+// (plus the last sleep, `from`/`to`) on the desktop and `{}` on a server, so on a server these disappear.
+import { RiCloseLine, RiMoonLine } from "@remixicon/react";
 import { useEffect, useState } from "react";
 import { Dialog } from "@/components/agent-ui/kit";
 import { liveCompany } from "./frame-api";
@@ -34,17 +33,6 @@ function calUrl(topic: string, embed: boolean) {
 export function BookCall({ topic, label, variant = "secondary" }: { topic: string; label?: string; variant?: "primary" | "secondary" | "ghost" }) {
   const [open, setOpen] = useState(false);
   return <>{<Primary label={label ?? t("Book a call")} variant={variant} onClick={() => setOpen(true)} />}{open && <BookDialog topic={topic} onClose={() => setOpen(false)} />}</>;
-}
-
-/** Opens the booking calendar in the app, from anywhere (Help, Make your agents work 24/7, the after-sleep line):
- *  one click, no page or button in between. `topic` goes into the booking's notes. */
-export const openBooking = (topic: string) => window.dispatchEvent(new CustomEvent("agent-frame:book", { detail: topic }));
-
-/** Mounted once on every agent page (app/agent/layout.tsx): the calendar that openBooking opens. */
-export function BookHost() {
-  const [topic, setTopic] = useState<string | null>(null);
-  useEffect(() => { const f = (e: Event) => setTopic(String((e as CustomEvent<string>).detail || "Help")); window.addEventListener("agent-frame:book", f); return () => window.removeEventListener("agent-frame:book", f); }, []);
-  return topic ? <BookDialog topic={topic} onClose={() => setTopic(null)} /> : null;
 }
 
 function BookDialog({ topic, onClose }: { topic: string; onClose: () => void }) {
@@ -97,7 +85,7 @@ export function Needs247({ title }: { title?: string }) {
 
 /** Settings › Connections, everywhere: a tool that isn't listed is connected for them. */
 export function MissingToolRow() {
-  return <Row label={t("Don't see your tool?")} sub={t("We'll connect it for you")}><BookCall topic="Connect a tool that isn't listed" /></Row>;
+  return <Row label={t("Don't see your tool?")} sub={t("Tell us which one: hello@gtmengineers.si")}><Primary label={t("Email us")} variant="secondary" href="mailto:hello@gtmengineers.si?subject=Connect%20a%20tool" /></Row>;
 }
 
 /** Settings › Team on the desktop: a join link to this laptop can't be opened by a teammate. */
@@ -105,24 +93,10 @@ export function TeamOnServer() {
   return <Group><Row label={t("Work with your team")} sub={t("We set up a shared space for your team and move your data there")}><BookCall topic="Work with my team (shared space)" /></Row></Group>;
 }
 
-/** The agent sidebar's last line, desktop only: opens the booking calendar. */
-export function SidebarAlwaysOn() {
-  const { desktop } = useDesktop();
-  if (!desktop) return null;
-  // One click opens the calendar.
-  return (
-    <button type="button" onClick={() => openBooking("Agents running 24/7")} className="flex min-h-11 w-full cursor-pointer items-center gap-1.5 rounded-[10px] px-2 py-1.5 text-start text-body-2-regular text-text-tertiary outline-none hover:bg-background-tertiary-default hover:text-text-secondary focus-visible:ring-2 focus-visible:ring-border-focus-ring lg:min-h-8">
-      <RiFlashlightLine className="size-4 shrink-0 text-foreground-icon-tertiary" aria-hidden />
-      <span className="min-w-0 flex-1 truncate">{t("Make your agents work 24/7")}</span>
-      <RiArrowRightSLine className="size-4 shrink-0 text-foreground-icon-tertiary" aria-hidden />
-    </button>
-  );
-}
-
 const clock = (iso: string) => new Date(iso).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
 const KEY = "gtm-asleep-seen";
 
-/** Work's top line after the laptop slept: when, the way to keep them running, and a dismiss kept per sleep. */
+/** Work's top line after the laptop slept: when, and a dismiss kept per sleep. */
 export function SleptLine() {
   const { asleep } = useDesktop();
   const [seen, setSeen] = useState<string | null>(null);
@@ -133,8 +107,7 @@ export function SleptLine() {
     <div role="status" className="flex items-center gap-2 rounded-xl bg-background-secondary-default py-2 ps-3 pe-1.5 text-body-2-regular text-text-secondary">
       <RiMoonLine className="size-4 shrink-0 text-foreground-icon-secondary" aria-hidden />
       <span className="min-w-0 flex-1">
-        {t("Your agents paused while your laptop slept ({from} to {to})", { from: clock(asleep.from), to: clock(asleep.to) })}{" "}
-        <button type="button" onClick={() => openBooking("Agents paused while the laptop slept")} className="cursor-pointer whitespace-nowrap text-text-primary underline-offset-2 hover:underline">{t("Keep them running 24/7")}</button>
+        {t("Your agents paused while your laptop slept ({from} to {to})", { from: clock(asleep.from), to: clock(asleep.to) })}
       </span>
       <button type="button" aria-label={t("Dismiss")} onClick={hide} className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-foreground-icon-tertiary hover:bg-background-tertiary-default"><RiCloseLine className="size-4" aria-hidden /></button>
     </div>

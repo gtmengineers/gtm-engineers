@@ -3,7 +3,7 @@
 // every cost and the total, the monthly limit, Approve the plan), live as the steps run (each step's state and what it
 // made); and the tap-to-answer question that comes before it (choices + Just go).
 import { plainText } from "@/lib/plain-text";
-import { RiCheckLine, RiCloseCircleLine, RiLoader4Line, RiTimeLine } from "@remixicon/react";
+import { RiArrowRightSLine, RiCheckLine, RiCloseCircleLine, RiLoader4Line, RiTimeLine } from "@remixicon/react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { GoalPlan, GoalPlanStep, PlanQuestion, PlanSkip } from "@/contracts/frame";
@@ -12,7 +12,8 @@ import { toast } from "@/components/agent-ui/base/toast/toast";
 import { msg, t, tx } from "@/lib/i18n";
 import { keepChat } from "./past-chats";
 import { autoLine, decideCard } from "./added-tools";
-import { planState, whenShown } from "./plan-words";
+import { planParts, planState, stepTitle, whenShown } from "./plan-words";
+import { PlanGoalBox } from "./plan-goal";
 import { AgentTag, Card, Primary, Toggle, Warn } from "./ui";
 
 /** A step's note as plain words: its links are already shown as links, so no raw markdown on the card. */
@@ -56,27 +57,39 @@ function StepAsk({ a }: { a: NonNullable<GoalPlanStep["approve"]> }) {
   );
 }
 
-/** Past this many characters a step's words fold to a few lines, with the rest one click away. */
-const LONG_STEP = 260;
 /** Past this many steps the rest fold; steps that are working, waiting or stopped always show. */
 const SHOW_STEPS = 12;
 
-function StepRow({ s, live }: { s: GoalPlanStep; live: boolean }) {
+/** One step on one line: what it makes first, then who does it and its price. The full instructions open under it. */
+function StepRow({ s, live, once }: { s: GoalPlanStep; live: boolean; once: boolean }) {
   const router = useRouter();
-  const [all, setAll] = useState(false);
-  const long = s.what.length > LONG_STEP;
+  const [open, setOpen] = useState(false);
+  const title = stepTitle(s);
+  const more = tx(s.what).trim().replace(/[.。]$/, "") !== title;
+  const price = s.costUsd + (s.writingUsd ?? 0);
   const openChat = () => { if (!s.chat) return; keepChat(s.agent, s.chat); router.push(s.agent === "chief" ? "/agent" : `/agent/${s.agent}`); };
-  return (
-    <li className="flex gap-3 border-b border-separator-border py-2 last:border-b-0">
-      <span className="w-5 shrink-0 pt-0.5 text-end text-body-2-medium text-text-tertiary tabular-nums">{s.n}</span>
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+  const line = (
+    <>
+      <span className="w-5 shrink-0 text-end text-body-2-regular text-text-tertiary tabular-nums">{s.n}</span>
+      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-0.5">
+        <span className="min-w-[60%] flex-1 text-body-medium text-text-primary [overflow-wrap:anywhere]">{title}</span>
+        <span className="flex shrink-0 items-center gap-2 text-body-2-regular text-text-tertiary">
+          {once && <span title={t("Only the first time")}>{t("once")}</span>}
+          {price > 0 && <span className="tabular-nums" title={stepCost(s)}>{usd(price)}</span>}
           <AgentTag agent={s.agent} />
-          {!s.repeats && <span className="text-body-2-regular text-text-tertiary" title={t("Only the first time")}>{t("once")}</span>}
-          <span className="ms-auto text-body-2-regular text-text-tertiary tabular-nums" title={t("What this step costs")}>{stepCost(s)}</span>
         </span>
-        <span className={`text-body-regular whitespace-pre-line text-text-primary [overflow-wrap:anywhere] ${long && !all ? "line-clamp-4" : ""}`}>{tx(s.what)}</span>
-        {long && <button type="button" aria-expanded={all} onClick={() => setAll(!all)} className="w-fit cursor-pointer text-body-2-regular text-accent-600 hover:underline">{all ? t("Show less") : t("Show the whole step")}</button>}
+      </span>
+      <RiArrowRightSLine className={`size-4 shrink-0 text-text-tertiary transition-transform motion-reduce:transition-none ${open ? "rotate-90" : ""} ${more ? "" : "invisible"}`} aria-hidden />
+    </>
+  );
+  return (
+    <li className="flex flex-col border-b border-separator-border last:border-b-0">
+      {more
+        ? <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex min-h-10 w-full cursor-pointer items-center gap-3 py-2 text-start">{line}</button>
+        : <div className="flex min-h-10 items-center gap-3 py-2">{line}</div>}
+      <div className="flex flex-col gap-0.5 ps-8 pe-7 [&:not(:empty)]:pb-2">
+        {open && <span className="text-body-2-regular whitespace-pre-line text-text-secondary [overflow-wrap:anywhere]">{tx(s.what)}</span>}
+        {open && <span className="text-body-2-regular text-text-tertiary">{stepCost(s)}</span>}
         {live && s.state !== "todo" && (
           <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-body-2-regular text-text-secondary">
             <StepIcon s={s.state} />{tx(STEP_STATE[s.state])}
@@ -179,13 +192,24 @@ export function PlanCard({ p }: { p: GoalPlan }) {
     catch (e) { toast(t("Didn't start"), { description: e instanceof Error ? e.message : String(e), status: "error" }); }
     setBusy(false);
   };
+  // A finished one-time plan is a playbook: every step runs once more.
+  const again = async () => {
+    setBusy(true);
+    try { const r = await runAction("chief.startPlan", { id: p.id, version: p.version }); toast(tx(r.say ?? "") || t("Started"), { status: "success" }); }
+    catch (e) { toast(t("Didn't start"), { description: e instanceof Error ? e.message : String(e), status: "error" }); }
+    setBusy(false);
+  };
   const done = p.steps.filter((s) => s.state === "done").length;
   const fold = p.steps.length > SHOW_STEPS + 2 && !every;
   const shown = fold ? p.steps.filter((s, i) => i < SHOW_STEPS || ["running", "waiting", "failed"].includes(s.state)) : p.steps;
+  const parts = planParts(p);
+  const list = (steps: GoalPlanStep[]) => <ol className="flex flex-col rounded-xl bg-background-secondary-default px-3">{steps.map((s) => <StepRow key={s.n} s={s} live={live} once={!parts && !!p.when && !s.repeats} />)}</ol>;
+  const part = (head: string, steps: GoalPlanStep[]) => steps.length > 0 && <div className="flex flex-col gap-1"><h4 className="ps-1 text-body-2-medium text-text-secondary">{head}</h4>{list(steps)}</div>;
   return (
     <Card title={tx(p.title)} meta={planState(p)} from="chief" label={t("Plan: {title}", { title: p.title })}>
       <div className="flex flex-col gap-2">
-        <ol className="flex flex-col rounded-xl bg-background-secondary-default px-3">{shown.map((s) => <StepRow key={s.n} s={s} live={live} />)}</ol>
+        {p.measure && <PlanGoalBox id={p.id} g={p.measure} live={live} />}
+        {parts ? <>{part(t("First, once"), shown.filter((s) => !s.repeats))}{part(t("Then each time: {when}", { when: whenShown(p.when!) }), shown.filter((s) => s.repeats))}</> : list(shown)}
         {(fold || every) && p.steps.length > SHOW_STEPS + 2 && <button type="button" aria-expanded={every} onClick={() => setEvery(!every)} className="w-fit cursor-pointer ps-1 text-body-2-regular text-accent-600 hover:underline">{every ? t("Show fewer steps") : t("Show all {n} steps", { n: String(p.steps.length) })}</button>}
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-body-2-regular">
           <dt className="text-text-tertiary">{t("Runs")}</dt><dd className="text-text-primary">{p.when ? whenShown(p.when) : t("Once")}{p.when && live ? ` · ${t("Work › Schedules")}` : ""}</dd>
@@ -203,6 +227,11 @@ export function PlanCard({ p }: { p: GoalPlan }) {
           <div className="flex flex-wrap items-center gap-2">
             <Primary compact label={t("Approve the plan")} busy={busy} disabled={busy || !limitOk} onClick={() => void approve()} />
             <span className="text-body-2-regular text-text-tertiary">{t("Or tell me what to change. Paid or sending steps still ask first.")}</span>
+          </div>
+        ) : p.state === "done" && !said ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <Primary compact variant="secondary" label={t("Run it again")} busy={busy} disabled={busy} onClick={() => void again()} />
+            <span className="text-body-2-regular text-text-tertiary">{t("Every step, once more. Paid or sending steps still ask first.")}</span>
           </div>
         ) : said && done === 0 && p.state !== "paused" ? <p role="status" className="flex items-center gap-1.5 text-body-2-regular text-text-secondary"><RiCheckLine className="size-4" aria-hidden />{tx(said)}</p> : null}
       </div>

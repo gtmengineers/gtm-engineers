@@ -169,6 +169,20 @@ pub const TOOLS: &[Tool] = &[
         args: "{}",
     },
     Tool {
+        name: "post_results",
+        agents: &["linkedin", "newsletter", "creatives", "search"],
+        kind: Kind::Read,
+        about: "How the company's own published posts did (LinkedIn, X, Threads, Instagram, Substack, the newsletter): each post with its numbers, the lessons kept, the last review. Read it before you plan or write posts, and for \"what works for us\"",
+        args: "{\"platform\": \"linkedin\" or \"x\" or \"threads\" or \"instagram\" or \"substack\" or \"newsletter\", or leave it out for all}",
+    },
+    Tool {
+        name: "save_post_results",
+        agents: &["linkedin", "newsletter", "creatives", "search"],
+        kind: Kind::Do,
+        about: "Save the numbers of posts the person published, from what they typed, pasted or attached (a dashboard's table, a file, a screenshot): one row per post, only numbers they gave you, never a guess. The weekly review learns from them",
+        args: "{\"platform\": \"substack\", \"posts\": [{\"url\": \"https://…\", \"text\": \"its title or first line\", \"posted\": \"YYYY-MM-DD\", \"views\": 0, \"likes\": 0, \"comments\": 0, \"reposts\": 0, \"sent\": 0, \"opens\": 0, \"clicks\": 0, \"subscribers\": 0}]}",
+    },
+    Tool {
         name: "pr_data",
         agents: &["pr"],
         kind: Kind::Read,
@@ -419,15 +433,22 @@ pub const TOOLS: &[Tool] = &[
         name: "plan_goal",
         agents: &["chief"],
         kind: Kind::Do,
-        about: "Show the person ONE plan card for a goal (a system, a series, a launch, anything with steps): the steps in order, which agent does each (creatives makes pictures and videos, linkedin writes and schedules posts, newsletter, search writes pages, pr, outbound, abm, ads), a repeat if it should run again, exactly as the person said it (any days, times or interval: Mon, Wed and Fri at 8; twice a day; every 3 days; every 6 weeks; quarterly; the last Friday of the month), and each step's play from the plays list for its price. The card shows every cost, the total, the monthly limit and Approve the plan. Nothing starts until the person approves",
-        args: "{\"goal\": \"the person's words\", \"title\": \"Weekly LinkedIn ads\", \"steps\": [{\"agent\": \"creatives\", \"what\": \"Make this week's 4 ad pictures\", \"play\": \"creatives.ads\", \"count\": 4, \"repeats\": true}], \"repeat\": {\"frequency\": \"weekly\", \"weekday\": 1, \"time\": \"09:00\"}, \"limit_usd\": 5}",
+        about: "Show the person ONE plan card for a goal (a system, a series, a launch, anything with steps): the steps in order, which agent does each (creatives makes pictures and videos, linkedin writes and schedules posts, newsletter, search writes pages, pr, outbound, abm, ads), a repeat if it should run again, exactly as the person said it (any days, times or interval: Mon, Wed and Fri at 8; twice a day; every 3 days; every 6 weeks; quarterly; the last Friday of the month), and each step's play from the plays list for its price; and result, the one number this playbook is for (demos booked, website visits, post views…: each playbook has its own), from their words or your best reading of the goal, with a target only when they said one. The card shows it and finds where it is counted. The card shows every cost, the total, the monthly limit and Approve the plan. Nothing starts until the person approves. Give every step a title: what it makes, in 3 to 7 everyday words (\"Plan 30 article topics\", \"Write today's article\"), different for each step and without the agent's name; the card lists the titles, and what (the full instructions for the agent) opens under each. In your answer say in a sentence or two what they end up with each time; don't list the steps again",
+        args: "{\"goal\": \"the person's words\", \"title\": \"Weekly LinkedIn ads\", \"steps\": [{\"agent\": \"creatives\", \"title\": \"Make 4 ad pictures\", \"what\": \"Make this week's 4 ad pictures\", \"play\": \"creatives.ads\", \"count\": 4, \"repeats\": true}], \"repeat\": {\"frequency\": \"weekly\", \"weekday\": 1, \"time\": \"09:00\"}, \"limit_usd\": 5, \"result\": {\"kind\": \"demos\"}}",
+    },
+    Tool {
+        name: "goal_number",
+        agents: &["chief"],
+        kind: Kind::Do,
+        about: "Keep the number a plan is judged on when the person tells you it (\"we booked 4 demos this week\"): how many since the last number they gave, never a running total. plan: which one, when it isn't this chat's",
+        args: "{\"plan\": \"\", \"value\": 4, \"day\": \"YYYY-MM-DD, the last day it covers\"}",
     },
     Tool {
         name: "update_plan",
         agents: &["chief"],
         kind: Kind::Do,
-        about: "Change the plan when the person asks (\"make it weekly\", \"drop step 3\", \"raise the limit to $10\", \"stop the plan\"): send the whole new steps list, a new repeat (only what changes; {\"frequency\": \"none\"} for once), a new limit, or stop: true. The card updates; a running plan changes from its next step and its schedule follows. Raising the limit of a plan that already started shows the person an Approve card with the old and new limit and changes only on their yes: do it only when they ask for a higher limit, never by yourself; lowering it changes at once",
-        args: "{\"plan\": \"plan id (optional: this chat's plan)\", \"steps\": [], \"repeat\": {\"weekdays\": [2, 4]}, \"limit_usd\": 10, \"title\": \"…\", \"stop\": false}",
+        about: "Change the plan when the person asks (\"make it weekly\", \"drop step 3\", \"raise the limit to $10\", \"stop the plan\"): send the whole new steps list (each with its title, as in plan_goal), a new repeat (only what changes; {\"frequency\": \"none\"} for once), a new limit, result (what the playbook is for, its target, or where it is counted once they say), or stop: true. The card updates; a running plan changes from its next step and its schedule follows. Raising the limit of a plan that already started shows the person an Approve card with the old and new limit and changes only on their yes: do it only when they ask for a higher limit, never by yourself; lowering it changes at once",
+        args: "{\"plan\": \"plan id (optional: this chat's plan)\", \"steps\": [], \"repeat\": {\"weekdays\": [2, 4]}, \"limit_usd\": 10, \"title\": \"…\", \"result\": {\"kind\": \"demos\"}, \"stop\": false}",
     },
     Tool {
         name: "start_plan",
@@ -508,6 +529,7 @@ pub fn input_schema(t: &Tool) -> Value {
         "plan_goal" | "update_plan" => {
             let step = json!({ "type": "object", "properties": {
                 "agent": { "type": "string", "enum": gtm_areas::b::goal_plans::STEP_AGENTS, "description": "Who does it." },
+                "title": { "type": "string", "description": "What it makes, in 3 to 7 everyday words." },
                 "what": { "type": "string", "description": "What the agent does in this step, with the details it needs." },
                 "play": { "type": "string", "description": "The play it runs, from the plays list (e.g. creatives.ads, linkedin.post): its price goes on the card." },
                 "count": { "type": "integer", "description": "How many (pictures, people) when the play is priced each." },
@@ -515,8 +537,14 @@ pub fn input_schema(t: &Tool) -> Value {
                 "required": ["agent", "what"] });
             let repeat = json!({ "type": "object", "description": "How often the plan runs again, exactly as the person said it; leave out to run once.",
                 "properties": repeat_fields() });
+            let result = json!({ "type": "object", "description": "What this playbook should bring: one number, its own.", "properties": {
+                "kind": { "type": "string", "enum": gtm_areas::b::measure::KINDS.iter().map(|k| k.key).chain(["other"]).collect::<Vec<_>>(), "description": "demos: calls and meetings booked (booked is what counts). visits: website visits. other: say its name." },
+                "name": { "type": "string", "description": "Its name when it's another number, or their own words for it." },
+                "target": { "type": "number", "description": "Only a number they said." },
+                "source": { "type": "string", "description": "Where it's counted, only from the choices the tool gave back once they answered; told: they give the number each week." } } });
             let mut props = json!({
-                "title": { "type": "string", "description": "A short name for the plan." },
+                "result": result,
+                "title": { "type": "string", "description": "The playbook's name in the sidebar: what it does for them, 3 to 6 everyday words starting with a verb (\"Book more demos from LinkedIn\", \"Grow the newsletter\"). No arrows, symbols or shorthand." },
                 "steps": { "type": "array", "items": step, "description": "Every step, in order." },
                 "repeat": repeat,
                 "limit_usd": { "type": "number", "description": "The most it may spend in a month (leave out: the first month's estimate)." } });
@@ -537,6 +565,18 @@ pub fn input_schema(t: &Tool) -> Value {
                 props.extend(f);
             }
             json!({ "type": "object", "properties": props, "description": format!("Like {}", t.args) })
+        }
+        "save_post_results" => {
+            let n = |d: &str| json!({ "type": "number", "description": d });
+            json!({ "type": "object", "required": ["platform", "posts"], "properties": {
+                "platform": { "type": "string", "enum": ["linkedin", "x", "threads", "instagram", "substack", "newsletter"], "description": "Where they were published (newsletter: any email tool)." },
+                "posts": { "type": "array", "description": "One per post, with only the numbers they gave.", "items": { "type": "object", "properties": {
+                    "url": { "type": "string", "description": "Its address, when they gave it." },
+                    "text": { "type": "string", "description": "Its title or first line." },
+                    "posted": { "type": "string", "description": "The day it went out, YYYY-MM-DD." },
+                    "views": n("Views or impressions."), "likes": n("Likes or reactions."), "comments": n("Comments or replies."),
+                    "reposts": n("Reposts or shares."), "sent": n("People it was sent to."), "opens": n("People who opened it."),
+                    "clicks": n("Clicks."), "subscribers": n("New subscribers it brought.") } } } } })
         }
         "make_video" => {
             let mut props = typed_fields(t.args);
@@ -798,7 +838,9 @@ const GOALS: &str = "Bigger goals: you can run work across the whole team from t
      schedules posts, newsletter, search, pr, outbound, abm, ads. Every two weeks is biweekly, never monthly in its place. \
      Use a plan when there is agreed work with several steps or that repeats, not as the reply to a goal somebody has just \
      mentioned: then give your real thinking, and ask what would change it. A one-step ask is just done. Never promise a \
-     number of results.";
+     number of results. When somebody is plainly stuck or worn out by the setting up, not merely asking how, you can mention \
+     in passing that GTM Engineers also has a done-for-you service that sets it up and runs it with them \
+     (gtmengineers.si/book); help with the thing itself first, and leave it if they don't pick it up.";
 
 /// The Chief's goal words with the plays that have a price (the card's prices come from them, never from the AI).
 fn goals_for(agent: &str) -> String {
@@ -835,11 +877,11 @@ pub fn about_app() -> String {
          window keeps it running in the menu bar until Quit. While the Mac sleeps or is off, nothing runs.\n\
          - Start at login and Keep the Mac awake for scheduled work are in the menu bar icon's menu.\n\
          - To keep the agents running all day without this Mac, our team sets up a server with you: Settings › Always \
-         on, or Help › Book a call with our team.\n\
+         on.\n\
          - The AI that answers and writes is the person's own Claude Code, Codex or other AI on this Mac, on their own \
          plan (Settings › Your AI).\n\
          - Teammates: the Mac app is for the person on this Mac. For a team, our team sets up a shared space and moves \
-         the data there: Settings › Team, or Help › Book a call with our team."
+         the data there: Settings › Team."
     } else {
         "- It runs on a server, so the agents keep working when the person's computer is off.\n\
          - The AI that answers and writes is each person's own Claude or ChatGPT (Settings › Your AI).\n\
@@ -852,7 +894,7 @@ pub fn about_app() -> String {
          and video key), Settings › Where data comes from (data keys), Settings › Notifications, Settings › What \
          I watch, Settings › Spend & budgets, Settings › Backups; Company › Brain, Brand, ICPs and Memory (what the \
          agents remember); Work at the top (jobs, approvals, results); Chief of staff › Library (saved lists and \
-         pages); Help › Ask Chief, Book a call with our team, Email us (hello@gtmengineers.si).\n\
+         pages); questions or a problem with the app: hello@gtmengineers.si.\n\
          - Real mail: an ABM play can post printed postcards or handwritten cards, or send gifts, to the people at \
          chosen companies through the company's own Lob, PostGrid, Thanks.io, Goody or Snappy account, after the \
          person approves. It can't print flyers or brochures; it can make their design."
@@ -1070,6 +1112,7 @@ const OWN_WORDS: &[&str] = &[
     "goal_status",
     "linkedin_data",
     "newsletter_data",
+    "post_results",
 ];
 
 /// Outside text (a page, a tool's result) with lines written to an AI: the answer's job keeps those lines, so a save
@@ -1717,6 +1760,10 @@ pub async fn read(at: &At<'_>, cx: &Cx<'_>, name: &str, a: &Value) -> Value {
             "published": rows(db, "select post_id, status, post_url, error, to_char(at, 'Mon DD') as at from social_publishes where company_id = $1 order by at desc limit 15", co).await,
             "pageStats": rows(db, "select period, metrics from linkedin_snapshots where company_id = $1 and mine order by period desc limit 3", co).await,
         }),
+        "post_results" => gtm_areas::b::posts::for_agent(db, co, a["platform"].as_str())
+            .await
+            .map(|v| cut_to(&v, 12_000))
+            .unwrap_or_else(|e| json!({ "failed": e.to_string() })),
         "newsletter_data" => match crate::api::newsletter_live::connected(cx.api, co).await {
             None => {
                 json!({ "connected": false, "say": "No newsletter tool is connected: connect Mailchimp or Kit in Settings › Connections", "issues": cut_to(&newsletter_issues(cx).await, 4000) })
@@ -2296,8 +2343,9 @@ async fn act(at: &At<'_>, cx: &Cx<'_>, name: &str, a: &Value) -> Value {
             }
         }
         "save_draft" => save_draft(at, cx, a).await,
+        "save_post_results" => run_action(at, cx, "chief.postResults", a).await,
         "newsletter_draft" => run_action(at, cx, "newsletter.plan", &json!({ "about": a["about"], "items": a["items"], "date": a["date"], "time": a["time"], "issue": a["issue"] })).await,
-        "ask_choices" | "plan_goal" | "update_plan" | "hand_to_agent" | "create_schedule"
+        "ask_choices" | "plan_goal" | "update_plan" | "goal_number" | "hand_to_agent" | "create_schedule"
         | "edit_schedule" => super::goal::tool(at, cx, name, a).await,
         _ => json!({ "failed": "no such tool" }),
     }

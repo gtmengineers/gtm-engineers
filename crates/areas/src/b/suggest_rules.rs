@@ -500,6 +500,22 @@ pub const META: &[Meta] = &[
         false,
         "chief",
     ),
+    m(
+        "chief.lesson",
+        "chief",
+        "Your own posts show what works",
+        Lane::Next,
+        false,
+        "posts",
+    ),
+    m(
+        "chief.lessonCheck",
+        "chief",
+        "A lesson you kept isn't helping",
+        Lane::Next,
+        false,
+        "posts",
+    ),
 ];
 
 pub fn meta(kind: &str) -> Option<&'static Meta> {

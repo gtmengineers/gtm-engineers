@@ -12,6 +12,7 @@ use tauri::{AppHandle, Manager};
 
 pub struct Tray {
     status: MenuItem<tauri::Wry>,
+    updates: MenuItem<tauri::Wry>,
     backup: MenuItem<tauri::Wry>,
     ai: MenuItem<tauri::Wry>,
     tunnel: MenuItem<tauri::Wry>,
@@ -88,6 +89,12 @@ impl Tray {
     }
     pub fn set_status(&self, text: &str) {
         let _ = self.status.set_text(text);
+    }
+
+    /// The updates line: what an update is doing now (greyed out meanwhile), or None for "Check for updates…".
+    pub fn set_updates(&self, doing: Option<&str>) {
+        let _ = self.updates.set_text(doing.unwrap_or("Check for updates…"));
+        let _ = self.updates.set_enabled(doing.is_none());
     }
 
     /// Stops idle sleep while on (`caffeinate -i` tied to this process on a Mac; Windows' keep-awake request there).
@@ -238,6 +245,7 @@ pub fn make(app: &AppHandle, config: PathBuf) -> tauri::Result<()> {
     )?;
     let state = Tray {
         status,
+        updates: updates.clone(),
         backup,
         ai,
         tunnel,

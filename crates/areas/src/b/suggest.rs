@@ -70,6 +70,8 @@ pub const KINDS: &[&str] = &[
     "newsletter.accountEngaged",
     "chief.staleWork",
     "chief.weeklyTrends",
+    "chief.lesson",
+    "chief.lessonCheck",
 ];
 
 /// One card a watcher wants on the screen.
@@ -1827,6 +1829,7 @@ pub async fn run_with(
     );
     watch_more!("site", &[], more::site_watch(&w));
     watch_more!("newsletter", &["newsletter"], more::newsletter_watch(&w));
+    watch_more!("posts", &[], super::posts::watch(&w));
     if pass.failed.is_empty() {
         ran.insert("chief.together");
     }

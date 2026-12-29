@@ -52,6 +52,9 @@ jobs:
     # A failed Windows build never holds back the Mac release or its update feed.
     continue-on-error: ${{ startsWith(matrix.os, 'windows') }}
     runs-on: ${{ matrix.os }}
+    env:
+      # For the whole job, not one step: it is compiled in, so a build without it and one with it share nothing.
+      GTM_POSTHOG_KEY: ${{ secrets.GTM_POSTHOG_KEY }}
     defaults:
       run:
         shell: bash
@@ -162,9 +165,11 @@ jobs:
           Set-Content -Path "$env:RUNNER_TEMP\sign.json" -Value $conf
       # The packaged app must start before anything is signed, notarised or uploaded: an unsigned build of the same
       # .app, launched on an empty data folder (tools/smoke/packaged-app.sh). If it fails, the release stops here.
+      # Same settings as the signed build below (GTM_POSTHOG_KEY, --config), so that one reuses what this compiled
+      # instead of compiling the whole app again: keep the two alike.
       - name: Unsigned build for the packaged-app smoke
         if: steps.want.outputs.skip != '1' && (runner.os == 'macOS')
-        run: cd desktop/src-tauri && npx --yes @tauri-apps/cli@2 build --target ${{ matrix.target }} --bundles app --no-sign
+        run: cd desktop/src-tauri && npx --yes @tauri-apps/cli@2 build --target ${{ matrix.target }} --bundles app --no-sign --config "$RUNNER_TEMP/release.json"
       - name: Packaged-app smoke (launch, ready, window loads, clean quit, no crash report)
         if: steps.want.outputs.skip != '1' && (runner.os == 'macOS')
         timeout-minutes: 5
@@ -174,7 +179,6 @@ jobs:
         uses: tauri-apps/tauri-action@84b9d35b5fc46c1e45415bdb6144030364f7ebc5 # v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GTM_POSTHOG_KEY: ${{ secrets.GTM_POSTHOG_KEY }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}

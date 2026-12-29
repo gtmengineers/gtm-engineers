@@ -16,7 +16,6 @@ import {
   RiChat3Line,
   RiCloseLine,
   RiCollapseDiagonalLine,
-  RiCustomerServiceLine,
   RiExpandDiagonalLine,
 
   RiSearchLine,
@@ -44,7 +43,6 @@ const FrameSettings = dynamic(() => import("@/components/agent-frame/settings").
 // Marketplace modal. Its address is ?open=flows (or flows:all, flows:scheduled, flows:connections, flows:flow:<id>).
 const FlowsModal = dynamic(() => import("@/components/agent-frame/flows-modal").then((m) => m.FlowsModal), { ssr: false });
 // The desktop app's "Make your agents work 24/7" line at the bottom of the sidebar; nothing on a server.
-const SidebarAlwaysOn = dynamic(() => import("@/components/agent-frame/always-on").then((m) => m.SidebarAlwaysOn), { ssr: false });
 // Add an agent (from a skill or described), on every page: ?open=add-agent | add-agent:<step>.
 // "Chat with your team" (BoardUI's "Chat with your agents" modal + people): ?open=team-chat.
 const TeamChatModal = dynamic(() => import("@/components/agent-frame/team-chat-modal").then((m) => m.TeamChatModal), { ssr: false });
@@ -102,6 +100,8 @@ export type SidebarChat = { id: string; name: string; href: string; line?: strin
 /** What the workspace adds to every agent page's frame (the agent layout provides it): team chats and agents added
  *  from skills. Pages don't pass these; the frame reads them here. */
 export type FrameExtras = { chats: SidebarChat[]; agents: AgentDef[]; activeChat?: string;
+  /** Under the agents and team chats, in the same scrolling list: the person's playbooks. */
+  below?: ReactNode;
   /** The workspace's own artifacts (a competitor's page, Work, Company…) for ids a page's resolver doesn't know, so
    *  anything opened from the Library or the Help chat works on every agent page. */
   resolve?: (id: string) => FrameArtifact | null;
@@ -304,6 +304,7 @@ function AgentList({
           </>
         )}
         {shown.length === 0 && <p className="px-2 py-3 text-body-2-regular text-text-tertiary">{t("No agent called that")}</p>}
+        {extras.below}
       </nav>
       <div className="flex flex-col gap-1">
         {links.map(({ icon: Icon, label, href, menu, onClick, settings, on }) => onClick || settings ? (
@@ -330,7 +331,6 @@ function AgentList({
           </a>
         ))}
       </div>
-      <SidebarAlwaysOn />
       {team && (team.menu ? (
         <Dropdown>
           <DropdownTrigger className="flex h-14 w-full cursor-pointer items-center gap-2 rounded-xl bg-background-tertiary-default py-1.5 ps-2 pe-3.5 text-start outline-none hover:bg-background-tertiary-hover focus-visible:ring-2 focus-visible:ring-border-focus-ring">
@@ -402,17 +402,7 @@ function AgentLine({ a }: { a: AgentDef }) {
   return line ? <span className="truncate text-[14px] leading-5 text-text-tertiary">{line}</span> : null;
 }
 
-/** The sidebar's Help, the same on every agent: one AI, the Chief, answers how-to questions; a call
- *  with our team is one click away. `go` opens an address in the app (a router push; a full load by default); on the
- *  Chief's own chat (`onChief`) the question is asked there at once, elsewhere it opens the Chief's chat with it. */
-export function helpLink(go?: (href: string) => void, onChief = false): FrameLink {
-  void go; void onChief;
-  // One click opens the booking calendar; the email is one line on it. Opened by always-on.tsx's BookHost.
-  return { icon: RiCustomerServiceLine, label: msg("Help"), onClick: () => window.dispatchEvent(new CustomEvent("agent-frame:book", { detail: "Help" })) };
-}
-
 export const DEFAULT_LINKS: FrameLink[] = [ // data-ok: sidebar links
-  helpLink(),
   { icon: RiSettings4Line, label: msg("Settings"), settings: "account" },
 ];
 

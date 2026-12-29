@@ -6,7 +6,7 @@ import { t, tx } from "@/lib/i18n";
 import { RiFlowChart, RiListCheck3, RiSettings4Line } from "@remixicon/react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { AgentFrame, FrameHeader, greetingLine, ProfileCard, useView, type AgentDef, type FrameArtifact, type FrameLink, helpLink } from "@/components/agent-ui/kit";
+import { AgentFrame, FrameHeader, greetingLine, ProfileCard, useView, type AgentDef, type FrameArtifact, type FrameLink } from "@/components/agent-ui/kit";
 import { resolveFrameArtifact } from "@/components/agent-frame/app";
 import { frameAgents, type AgentKey } from "@/components/agent-frame/registry";
 import { liveCompany, useTeamPill } from "@/components/agent-frame/frame-api";
@@ -62,7 +62,6 @@ export function MediaApp({ spec }: { spec: MediaSpec }) {
 
   const links: FrameLink[] = [
     { icon: RiListCheck3, label: workLabel, onClick: () => setState({ open: ["work"], active: "work", expanded: false, profile: false }, "push") },
-    helpLink((h) => router.push(h)),
     { icon: RiSettings4Line, label: t("Settings"), onClick: () => setSettings("account") },
   ];
   const workOn = state.open.includes("work") && (state.active ?? state.open.at(-1)) === "work";

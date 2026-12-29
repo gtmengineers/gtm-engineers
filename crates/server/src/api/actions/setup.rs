@@ -437,7 +437,8 @@ async fn remove_connection(cx: &Cx<'_>, b: &Value) -> AR {
     }
     let composio_tool = match id.as_str() {
         "gsc" => Some("search-console"),
-        "linkedin" | "github" | "slack" | "mailchimp" | "hubspot" => Some(id.as_str()),
+        "linkedin" | "github" | "slack" | "mailchimp" | "hubspot" | "instagram-business"
+        | "analytics" | "calendly" | "cal-com" => Some(id.as_str()),
         _ => None,
     };
     // Revoke the account itself, on the company's own key or the shared one it was connected with: removing only the

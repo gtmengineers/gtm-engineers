@@ -53,7 +53,8 @@ pub fn init(app: &AppHandle) {
     };
     let l = Login(a);
     #[cfg(target_os = "macos")]
-    if l.on() && !names_the_app(app) {
+    // Never from a check on its own data folder: it would point the person's Start at login at the test copy.
+    if !crate::own_data_folder() && l.on() && !names_the_app(app) {
         let _ = l.set(true);
     }
     app.manage(l);

@@ -5,6 +5,7 @@
 // Shared by the server (pipeline/b/playbook-jobs.ts, pipeline/actions/playbooks.ts) and the demo.
 // A playbook that names a goal (followers, an ads budget, influencer prices) becomes a goal playbook (lib/goals.ts).
 import { EXTRA_STEPS, GOAL_STEPS, goalName, goalStepOf, readGoal, type Goal, type GoalStepId } from "./goals";
+import { msg } from "@/lib/i18n";
 import { pickPlays, playOf, PLAYS, playStep, type Picked, type PlayAgent } from "./any-goal";
 
 export type StepId =
@@ -151,9 +152,11 @@ export function readPlaybook(text: string, ai?: { line: number; steps: string[] 
   }
   const src = steps.find((s) => s.step?.startsWith("src."));
   const last = steps.find((s) => s.step?.startsWith("todo.")) ?? [...steps].reverse().find((s) => s.step && !s.step.startsWith("src."));
-  const short: Record<string, string> = { "src.engagers": url ? `${nameFromLink(url)} engagers` : "LinkedIn engagers", "src.visitors": "Website visitors", "src.jobChange": "Champion job changes", "src.hiring": "Hiring accounts",
-    "todo.connect": "sales", "todo.email": "sales", "abm.add": "ABM", "ads.air": "ads", "tell.team": "the team", "judge.icp": "ICP fits", "find.email": "emails", "find.company": "companies", "split.internal": "external people" };
-  const name = src ? `${short[src.step!]}${last ? ` → ${short[last.step!]}` : ""}` : "New playbook";
+  // Named by what it does for them, short enough for the sidebar: "Reach Acme Legal's audience".
+  const reach = /^(todo\.|abm\.|ads\.)/.test(last?.step ?? "") ? "Reach" : "Track";
+  const names: Record<string, string> = { "src.engagers": url ? `${reach} ${nameFromLink(url)}'s audience` : `${reach} people engaging on LinkedIn`, "src.visitors": reach === "Reach" ? "Follow up with website visitors" : "Track website visitors",
+    "src.jobChange": `${reach} champions who changed jobs`, "src.hiring": `${reach} companies that are hiring` };
+  const name = names[src?.step ?? ""] ?? "New playbook";
   return { steps, url, name };
 }
 /** Any goal's steps: the plays picked for it, the parts nothing covers (can't do yet, with why), then the weekly check. */
@@ -173,9 +176,9 @@ export const counts = (p: Pick<Playbook, "steps">) => ({ yes: p.steps.filter((s)
 
 /** The owner's example, one of the ways to start. */
 export const EXAMPLES: { name: string; text: string }[] = [
-  { name: "Competitor engagers → sales", text: "1. Track this competitor's LinkedIn page daily to see who engages: https://www.linkedin.com/company/acme-legal/\n2. Scrape the likers and commenters.\n3. Identify which company they belong to.\n4. Split them into internal (the competitor's own staff) and external.\n5. Judge how much of an ICP fit the external folks are.\n6. Push the ICP fits to sales: send a connect request, identify the account and its buying committee, and run ads." },
-  { name: "Website visitors → sales", text: "1. Companies visiting our website.\n2. Judge their ICP fit.\n3. Add the good fits to ABM with their buying committee and run air cover ads.\n4. Reps send a connect request and an email." },
-  { name: "Champions who moved", text: "1. Past champions who changed jobs.\n2. Judge if the new company is an ICP fit.\n3. Find their work email and have the rep send an email." },
+  { name: msg("Reach a competitor's audience"), text: "1. Track this competitor's LinkedIn page daily to see who engages: https://www.linkedin.com/company/acme-legal/\n2. Scrape the likers and commenters.\n3. Identify which company they belong to.\n4. Split them into internal (the competitor's own staff) and external.\n5. Judge how much of an ICP fit the external folks are.\n6. Push the ICP fits to sales: send a connect request, identify the account and its buying committee, and run ads." },
+  { name: msg("Follow up with website visitors"), text: "1. Companies visiting our website.\n2. Judge their ICP fit.\n3. Add the good fits to ABM with their buying committee and run air cover ads.\n4. Reps send a connect request and an email." },
+  { name: msg("Reach champions who changed jobs"), text: "1. Past champions who changed jobs.\n2. Judge if the new company is an ICP fit.\n3. Find their work email and have the rep send an email." },
 ];
 
 /** Every step a playbook can use, people steps and goal steps (the "Add a step" list). Nothing is fixed: any step can be

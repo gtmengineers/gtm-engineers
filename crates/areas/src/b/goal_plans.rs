@@ -138,6 +138,11 @@ pub fn norm_steps(v: &Value) -> Result<Vec<Value>, String> {
             "n": i + 1, "agent": agent, "what": what, "cost": cost, "costUsd": usd,
             "repeats": s["repeats"].as_bool().unwrap_or(!s["once"].as_bool().unwrap_or(false)),
         });
+        // The step in a few words, for the card's list; the details open under it.
+        let title = js::trim(s["title"].as_str().unwrap_or("")).trim_end_matches('.');
+        if !title.is_empty() {
+            step["title"] = json!(title);
+        }
         if let Some(p) = play {
             step["play"] = p["id"].clone();
         }
@@ -342,7 +347,7 @@ pub async fn card(
     shown: Option<i64>,
 ) -> Result<Option<Value>, sqlx::Error> {
     let row = sqlx::query(
-        "select id::text, title, goal, state, steps, repeat, limit_usd::float8 as limit_usd, version, round, paused_why, chat_id,
+        "select id::text, title, goal, state, steps, repeat, limit_usd::float8 as limit_usd, version, round, paused_why, chat_id, measure, approved_at as started,
                 auto_spend, least(coalesce(auto_usd, limit_usd), limit_usd)::float8 as auto_usd,
                 coalesce(approved_by, created_by)::text as by,
                 to_char(check_at at time zone 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') as check_at,
@@ -507,6 +512,18 @@ pub async fn card(
     if let Some(s) = shown {
         out["shownVersion"] = json!(s);
     }
+    // What it is for, and its number.
+    if out["state"] != "cancelled" {
+        out["measure"] = super::measure::state(
+            db,
+            co,
+            id,
+            r.get::<Option<Value>, _>("measure").as_ref(),
+            r.get("started"),
+            chrono::Utc::now(),
+        )
+        .await?;
+    }
     // A run skipped because the last one isn't finished: the person chooses what happens.
     if let Some(sk) = open_skip(db, co, id).await? {
         out["skip"] = sk;
@@ -641,10 +658,12 @@ pub async fn card_of_progress(db: &PgPool, co: &str, progress: &Value) -> Option
 /// GET chief.plans: the company's goals as projects, newest first (Work groups everything under them).
 pub async fn plans_view(db: &PgPool, co: &str, q: &ViewQuery) -> R<Value> {
     let ids: Vec<String> = sqlx::query_scalar(
-        "select id::text from goal_plans where company_id = $1::uuid and state <> 'cancelled'
+        "select id::text from goal_plans where company_id = $1::uuid and state <> 'cancelled' and ($2 = '' or id::text = $2)
           order by (state in ('running', 'paused')) desc, updated_at desc limit 30",
     )
     .bind(co)
+    // One plan's own page (a playbook in the sidebar).
+    .bind(q.param("id").unwrap_or(""))
     .fetch_all(db)
     .await?;
     let mut rows = vec![];
@@ -663,6 +682,17 @@ pub async fn plans_view(db: &PgPool, co: &str, q: &ViewQuery) -> R<Value> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_step_keeps_its_short_title() {
+        let s = norm_steps(&json!([
+            { "agent": "search", "title": " Plan 30 article topics. ", "what": "Plan the keywords and topic clusters" },
+            { "agent": "pr", "what": "Find the news" },
+        ]))
+        .expect("steps");
+        assert_eq!(s[0]["title"], "Plan 30 article topics");
+        assert!(s[1].get("title").is_none(), "none made up: {}", s[1]);
+    }
 
     #[test]
     fn prices_come_from_the_catalogue_not_the_ai() {

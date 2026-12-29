@@ -1987,6 +1987,36 @@ fn reader(tool: &str) -> Option<Reader> {
                 ..View::default()
             })
         },
+        // Threads and Instagram: the account's own posts (an Instagram list can hold posts it is only tagged in, so who
+        // posted it is kept).
+        "threads-user-posts" => |b, _| {
+            each(b, "rows", |x| View {
+                title: js::slice(&s(&dot(x, "text")), 140),
+                by: Some(s(&dot(x, "username"))),
+                text: Some(s(&dot(x, "text"))),
+                url: link(&dot(x, "url")),
+                date: date(&dot(x, "posted")),
+                stats: stats(&[
+                    ("Likes", dot(x, "likes")),
+                    ("Replies", dot(x, "replies")),
+                    ("Reposts", dot(x, "reposts")),
+                ]),
+                ..View::default()
+            })
+        },
+        "instagram-user-posts" => |b, _| {
+            each(b, "rows", |x| View {
+                title: js::slice(&either(s(&dot(x, "caption")), || "Post".into()), 140),
+                by: Some(s(&dot(x, "owner"))),
+                text: Some(s(&dot(x, "caption"))),
+                url: link(&dot(x, "url")),
+                image: some(s(&dot(x, "image"))),
+                date: date(&dot(x, "taken_at")),
+                stats: stats(&[("Likes", dot(x, "likes")), ("Comments", dot(x, "comments"))]),
+                facts: facts(&[("Kind", dot(x, "kind"))]),
+                ..View::default()
+            })
+        },
         // PR & Media
         "web-search-news" => |b, _| {
             each(b, "results", |x| View {

@@ -4,13 +4,15 @@
 //! can't be served as an "update" to force a downgrade.
 //!
 //! Off until the owner's key is made (`tauri signer generate`, kept in two places) and its public half and the
-//! `latest.json` address (R2) go in tauri.conf.json `plugins.updater`. Checked 10 minutes after start, then daily,
-//! and from the menu (Check for updates…). For checks, in debug builds or ones built with `--features update-overrides`
+//! `latest.json` address (R2) go in tauri.conf.json `plugins.updater`. Checked 30 seconds after start, then daily,
+//! and from the menu (Check for updates…), one at a time; the menu line and the Dock icon show how far it is. For checks, in debug builds or ones built with `--features update-overrides`
 //! only (never a release: an environment setting must not be able to point updates at another server or key):
 //! GTM_UPDATE_PUBKEY and GTM_UPDATE_URL stand in for the config, GTM_UPDATE_AUTO=1 installs without asking.
 //! GTM_UPDATE_FIRST_SECS changes the first wait.
 
-use std::time::Duration;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::{Duration, SystemTime};
+use tauri::window::{ProgressBarState, ProgressBarStatus};
 use tauri::{AppHandle, Manager};
 use tauri_plugin_dialog::{DialogExt, MessageDialogButtons, MessageDialogKind};
 use tauri_plugin_updater::UpdaterExt;
@@ -50,14 +52,66 @@ fn say(app: &AppHandle, text: &str, error: bool) {
         .blocking_show();
 }
 
+/// One update at a time: each click on Check for updates… used to open its own window and start its own download.
+static BUSY: AtomicBool = AtomicBool::new(false);
+struct Turn;
+impl Turn {
+    fn take() -> Option<Turn> {
+        (!BUSY.swap(true, Ordering::SeqCst)).then_some(Turn)
+    }
+}
+impl Drop for Turn {
+    fn drop(&mut self) {
+        BUSY.store(false, Ordering::SeqCst);
+    }
+}
+
+/// Shows what the update is doing in the menu, and how far the download is on the Dock icon. None: nothing.
+fn show(app: &AppHandle, doing: Option<&str>, percent: Option<u64>) {
+    if let Some(t) = app.try_state::<crate::tray::Tray>() {
+        t.set_updates(doing);
+    }
+    if let Some(w) = app.get_webview_window("main") {
+        let _ = w.set_progress_bar(ProgressBarState {
+            status: Some(if percent.is_some() {
+                ProgressBarStatus::Normal
+            } else {
+                ProgressBarStatus::None
+            }),
+            progress: percent,
+        });
+    }
+}
+
+/// How long one connection may take. It is shared between the addresses a name has: downloads come from four, and one
+/// that doesn't answer held an update for a minute and a half (the system's own limit).
+const CONNECT: Duration = Duration::from_secs(12);
+/// A download that sends nothing for this long is given up, and said so.
+const SILENCE: Duration = Duration::from_secs(45);
+
 async fn check(app: &AppHandle, told: bool) -> Result<(), String> {
+    let Some(_turn) = Turn::take() else {
+        return Ok(()); // one is on its way, and the menu shows it
+    };
+    if told {
+        show(app, Some("Checking for updates…"), None);
+    }
+    let r = check_once(app, told).await;
+    show(app, None, None);
+    r
+}
+
+async fn check_once(app: &AppHandle, told: bool) -> Result<(), String> {
     let Some(key) = pubkey(app) else {
         if told {
             say(app, "Updates aren't set up in this build.", false);
         }
         return Ok(());
     };
-    let mut b = app.updater_builder().pubkey(key);
+    let mut b = app
+        .updater_builder()
+        .pubkey(key)
+        .configure_client(|b| b.connect_timeout(CONNECT).read_timeout(SILENCE));
     if let Some(u) = test_env("GTM_UPDATE_URL") {
         b = b
             .endpoints(vec![u.parse().map_err(|e| format!("GTM_UPDATE_URL: {e}"))?])
@@ -86,7 +140,7 @@ async fn check(app: &AppHandle, told: bool) -> Result<(), String> {
     let yes = auto
         || app
             .dialog()
-            .message(format!("Version {} is ready (you have {}).\n\nInstall it now? The app restarts; scheduled work carries on after.", up.version, app.package_info().version))
+            .message(format!("Version {} is ready (you have {}).\n\nInstall it now? It downloads first (about 100 MB), then the app restarts. Scheduled work carries on after.", up.version, app.package_info().version))
             .title("GTM Engineers")
             .buttons(MessageDialogButtons::OkCancelCustom("Install and restart".into(), "Later".into()))
             .blocking_show();
@@ -98,9 +152,39 @@ async fn check(app: &AppHandle, told: bool) -> Result<(), String> {
         return Ok(());
     }
     let t = std::time::Instant::now();
-    up.download_and_install(|_, _| {}, || {})
-        .await
-        .map_err(|e| e.to_string())?;
+    let v = up.version.clone();
+    show(app, Some(&format!("Downloading {v}…")), Some(0));
+    let (mut got, mut last) = (0u64, 0u64);
+    let done = up
+        .download_and_install(
+            |n, all| {
+                got += n as u64;
+                let p = all
+                    .filter(|a| *a > 0)
+                    .map_or(0, |a| (got * 100 / a).min(100));
+                if p != last {
+                    last = p;
+                    show(app, Some(&format!("Downloading {v} · {p}%")), Some(p));
+                }
+            },
+            || show(app, Some(&format!("Installing {v}…")), None),
+        )
+        .await;
+    if let Err(e) = done {
+        // They said yes, so they hear that it didn't work, whoever started the check.
+        eprintln!("gtm desktop: update {v} failed: {e}");
+        show(app, None, None);
+        if !auto {
+            say(
+                app,
+                &format!(
+                    "Version {v} couldn't be installed ({e}).\n\nCheck your internet and try again: Check for updates… in the menu bar."
+                ),
+                true,
+            );
+        }
+        return Ok(());
+    }
     eprintln!(
         "gtm desktop: update {} installed in {} ms, restarting",
         up.version,
@@ -184,20 +268,33 @@ pub fn schedule(app: &AppHandle) {
     let first = std::env::var("GTM_UPDATE_FIRST_SECS")
         .ok()
         .and_then(|s| s.parse().ok())
-        .unwrap_or(600);
+        .unwrap_or(30);
     std::thread::spawn(move || {
         std::thread::sleep(Duration::from_secs(first));
         loop {
             if let Err(e) = tauri::async_runtime::block_on(check(&app, false)) {
                 eprintln!("gtm desktop: update check: {e}");
             }
-            std::thread::sleep(Duration::from_secs(24 * 3600));
+            // A day by the clock: a sleep doesn't count the hours the Mac itself sleeps.
+            let at = SystemTime::now();
+            while at.elapsed().unwrap_or(Duration::MAX) < Duration::from_secs(24 * 3600) {
+                std::thread::sleep(Duration::from_secs(600));
+            }
         }
     });
 }
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_second_click_starts_nothing_while_one_runs() {
+        let one = super::Turn::take();
+        assert!(one.is_some());
+        assert!(super::Turn::take().is_none(), "two updates at once");
+        drop(one);
+        assert!(super::Turn::take().is_some(), "free again after");
+    }
+
     #[test]
     fn release_builds_ignore_the_environment() {
         // SAFETY: this test alone touches these names.

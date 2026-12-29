@@ -235,7 +235,10 @@ function ModelPicker() {
                   <DropdownItem key={m.id} selected={choice === id} onSelect={() => setChoice(id)}>
                     <span className="flex w-full min-w-0 items-center gap-2">
                       <Logo name={tool.name} size={16} />
-                      <span className="flex-1 truncate text-start">{m.name}</span>
+                      <span className="flex min-w-0 flex-1 flex-col text-start">
+                        <span className="truncate">{m.name}</span>
+                        {id === "claude:fable" && <span className="text-[12px] leading-4 text-text-tertiary">{t("The strongest. Some plans bill it as extra usage.")}</span>}
+                      </span>
                       <span className="shrink-0 rounded-full bg-background-tertiary-default px-2 text-[12px] leading-5 text-text-secondary">{tx(TIER_NAME[m.tier])}</span>
                       {radio(choice === id)}
                     </span>

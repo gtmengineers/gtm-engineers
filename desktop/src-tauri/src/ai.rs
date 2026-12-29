@@ -519,12 +519,33 @@ async fn status_claude(bin: &Path) -> Row {
         "On your Claude plan",
     );
     r.account = account_of(&out);
-    r.models = vec![
+    r.models = claude_models(&r.version);
+    r
+}
+
+/// Claude Code's model names. Opus comes before Fable, so Auto never lands on Fable by itself: no plan has it as its
+/// default, and on some plans it is billed as extra usage. The person picks it. Older Claude Codes don't know it.
+fn claude_models(version: &str) -> Vec<Model> {
+    let mut v = vec![
         model("opus", "Claude Opus", "deep"),
         model("sonnet", "Claude Sonnet", "everyday"),
         model("haiku", "Claude Haiku", "quick"),
     ];
-    r
+    let mut n = version
+        .split('.')
+        .map(|x| x.parse::<u32>().unwrap_or_default());
+    let mut part = || n.next().unwrap_or_default();
+    if (part(), part(), part()) >= (2, 1, 257) {
+        v.insert(1, model("fable", "Claude Fable", "deep"));
+    }
+    v
+}
+
+/// Claude Code's words when the account can't use the model that was picked.
+fn model_refused(message: &str) -> bool {
+    message
+        .to_lowercase()
+        .contains("issue with the selected model")
 }
 
 /// Codex's own model list (`codex debug models`): hidden and review models left out, by its priority, tiers from each
@@ -973,6 +994,10 @@ pub fn plan(rows: &[Row], choice: &str, kind: &str) -> Vec<Try> {
     let Some((eid, mid)) = choice.split_once(':').filter(|_| choice != "auto") else {
         return auto;
     };
+    // Fable is for the thinking and the writing; the app's own small lookups stay on the small model.
+    if kind == "quick" && (eid, mid) == ("claude", "fable") {
+        return auto;
+    }
     let Some(r) = ready.iter().find(|r| r.engine.id() == eid) else {
         return auto;
     };
@@ -3480,11 +3505,17 @@ impl Bridge {
                 } => {
                     eprintln!("ai: {message}");
                     last_fail = json!({ "error": { "message": message, "kind": kind, "resets_at": resets_at } });
-                    // Only a CLI that couldn't answer at all hands over to the next.
-                    if !matches!(kind, "account" | "limit") || stop.asked() {
+                    // Only a CLI that couldn't answer at all hands over to the next; so does a picked model this
+                    // account can't use.
+                    let refused = model_refused(&message);
+                    if !(refused || matches!(kind, "account" | "limit")) || stop.asked() {
                         return last_fail;
                     }
-                    misses.push(message);
+                    misses.push(if refused {
+                        format!("Your Claude plan doesn't have {}", t.model_name)
+                    } else {
+                        message
+                    });
                 }
             }
         }
@@ -4430,6 +4461,38 @@ mod tests {
     }
 
     /// A chat is answered by what their own Claude Code answers with.
+    #[test]
+    fn fable_is_there_to_pick_and_never_picked_by_auto() {
+        let ids = |v: &str| {
+            claude_models(v)
+                .into_iter()
+                .map(|m| m.id)
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(ids("2.1.358"), ["opus", "fable", "sonnet", "haiku"]);
+        assert_eq!(ids("2.1.257").len(), 4);
+        for old in ["2.1.256", "2.0.999", "1.9.300", ""] {
+            assert_eq!(ids(old), ["opus", "sonnet", "haiku"], "{old}");
+        }
+        let r = vec![row(Engine::Claude, true, claude_models("2.1.358"))];
+        assert_eq!(plan(&r, "auto", "deep")[0].model, "opus");
+        assert_eq!(chat_plan(&r, "auto")[0].model, "");
+        // Picked: the chat and the writing use it, with their own default next; small lookups don't.
+        let p = chat_plan(&r, "claude:fable");
+        assert_eq!(
+            (p[0].model.as_str(), p[0].by().as_str()),
+            ("fable", "Claude Code · Claude Fable")
+        );
+        assert_eq!(p[1].model, "", "their own default when it can't be used");
+        assert_eq!(plan(&r, "claude:fable", "deep")[0].model, "fable");
+        assert_eq!(plan(&r, "claude:fable", "everyday")[0].model, "fable");
+        assert_eq!(plan(&r, "claude:fable", "quick")[0].model, "haiku");
+        assert!(model_refused(
+            "There's an issue with the selected model (x). It may not exist or you may not have access to it."
+        ));
+        assert!(!model_refused("The model is busy"));
+    }
+
     #[test]
     fn a_chat_never_gets_a_smaller_model_than_their_claude_code() {
         let r = mine();

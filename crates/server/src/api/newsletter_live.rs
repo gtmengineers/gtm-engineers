@@ -1012,6 +1012,143 @@ async fn report(api: &Api, co: &str, tool: &str, campaign: &str) -> R<Value> {
     )
 }
 
+/// The numbers of the issues sent from here in the last 30 days, kept once a day per company: with the
+/// person's other posts, for the weekly look at what works, and in `wh.metrics_daily`, which the "opens dropped" and
+/// "unsubscribes spiked" watchers read. How many companies were read.
+pub async fn keep_reports(api: &Api, only: Option<&str>) -> usize {
+    let go = async {
+        sqlx::query(
+            "insert into post_accounts (company_id, platform, handle, via)
+             select company_id, 'newsletter', case tool_key when 'kit' then 'Kit' else 'Mailchimp' end, 'connected' from connections
+              where tool_key in ('mailchimp', 'kit') and status = 'active' on conflict do nothing",
+        )
+        .execute(&api.db)
+        .await?;
+        sqlx::query_as::<_, (String, String)>(
+            "update post_accounts a set next_at = now() + interval '1 day', last_at = now()
+              where a.id in (select id from post_accounts where platform = 'newsletter' and enabled and next_at <= now()
+                               and ($1::text is null or company_id::text = $1) order by next_at limit 20 for update skip locked)
+              returning a.id::text, a.company_id::text",
+        )
+        .bind(only)
+        .fetch_all(&api.db)
+        .await
+    };
+    let due: Vec<(String, String)> = match go.await {
+        Ok(d) => d,
+        Err(e) => {
+            eprintln!("[newsletter] reports {e}");
+            return 0;
+        }
+    };
+    let n = due.len();
+    for (id, co) in due {
+        let error = keep_company(api, &co, &id).await.err();
+        let _ = sqlx::query("update post_accounts set last_error = $2 where id::text = $1")
+            .bind(&id)
+            .bind(error)
+            .execute(&api.db)
+            .await;
+    }
+    n
+}
+async fn keep_company(api: &Api, co: &str, account: &str) -> Result<(), String> {
+    use gtm_areas::b::posts::{Post, numbers, save};
+    use gtm_areas::wh::store::{Metric, dims, put_metrics};
+    let Some(tool) = connected(api, co).await else {
+        return Err("Your newsletter tool is signed out: connect it again".into());
+    };
+    let said = |e: sqlx::Error| {
+        eprintln!("[newsletter] reports {co}: {e}");
+        "Couldn't save the numbers. Tried again tomorrow".to_owned()
+    };
+    // Each campaign once, by its newest word: what it says and when it was to go out.
+    let rows: Vec<(String, Value, Option<Value>, chrono::DateTime<chrono::Utc>)> = sqlx::query_as(
+        "select distinct on (result_id) result_id, coalesce(input, '{}'), result, coalesce(done_at, claimed_at) from external_actions
+          where company_id = $1::uuid and kind in ($2, $3) and state = 'done' and result_id is not null and input->>'tool' = $4
+            and claimed_at > now() - interval '60 days' order by result_id, claimed_at desc",
+    )
+    .bind(co)
+    .bind(CAMPAIGN)
+    .bind(PUSH)
+    .bind(tool)
+    .fetch_all(&api.db)
+    .await
+    .map_err(said)?;
+    let now = chrono::Utc::now();
+    let mut failed = None;
+    for (campaign, input, result, done) in rows {
+        let at = result
+            .as_ref()
+            .and_then(|r| r["sendAt"].as_str())
+            .and_then(gtm_areas::toolkit::js::parse_date)
+            .and_then(|t| chrono::DateTime::from_timestamp_millis(t as i64))
+            .unwrap_or(done);
+        // Not out yet, or its numbers have long settled.
+        if at > now || now - at > chrono::Duration::days(30) {
+            continue;
+        }
+        let r = match report(api, co, tool, &campaign).await {
+            Ok(Value::Null) => continue,
+            Ok(r) => r,
+            Err(e) => {
+                failed = Some(e.message);
+                continue;
+            }
+        };
+        let post = Post {
+            key: Some(format!("{tool}:{campaign}")),
+            url: String::new(),
+            body: format!("{}\n{}", st(&input["subject"]), st(&input["title"])),
+            at: Some(at),
+            numbers: numbers([
+                ("sent", &r["sent"]),
+                ("opens", &r["opens"]),
+                ("clicks", &r["clicks"]),
+                ("unsubs", &r["unsubs"]),
+            ]),
+        };
+        save(
+            &api.db,
+            co,
+            "newsletter",
+            Some(account),
+            "connected",
+            &[post],
+            now,
+        )
+        .await
+        .map_err(said)?;
+        let day = at.format("%Y-%m-%d").to_string();
+        let subject = st(&input["subject"]);
+        let issue = if subject.is_empty() {
+            campaign.clone()
+        } else {
+            subject
+        };
+        let metrics: Vec<Metric> = [
+            ("sends", "sent"),
+            ("opens", "opens"),
+            ("clicks", "clicks"),
+            ("unsubscribes", "unsubs"),
+        ]
+        .iter()
+        .map(|(m, k)| {
+            Metric::new(
+                &day,
+                m,
+                &dims(&[("issue", &issue)]),
+                num(&r[*k]).unwrap_or(0.0),
+            )
+        })
+        .collect();
+        put_metrics(&api.db, co, "newsletter", &metrics)
+            .await
+            .map_err(said)?;
+    }
+    failed.map_or(Ok(()), Err)
+}
+
 /// GET /api/newsletter
 pub async fn get(
     State(api): State<Api>,

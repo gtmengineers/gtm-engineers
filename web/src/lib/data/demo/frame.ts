@@ -68,7 +68,7 @@ const reviewed = (pb: Playbook, goal: Goal, daysAgo = 0): Playbook => {
 const example = (start: string) => GOAL_EXAMPLES.find((e) => e.name.startsWith(start))!.text;
 const demoGoal = demoPlaybook("pb-goal", `${example("Grow")}\nStarting point: 9000`, "draft");
 // The influencer finder on the demo: 20 launches picked, everyone who boosted them read, 3 days of 50 asks, replies in.
-const demoLaunch = demoPlaybook("pb-launch", `${example("Launch")}\nTarget date: in 1 month`, "draft");
+const demoLaunch = demoPlaybook("pb-launch", `${example("Find influencers")}\nTarget date: in 1 month`, "draft");
 const finders = new Map<string, { launches: Launch[]; people: Booster[]; o: Outreach }>();
 {
   // Three days in: 62 emailed on day 1 from 5 Instantly inboxes, DMs on the ramp (8, 12, 18), replies coming in.
@@ -309,6 +309,8 @@ registerDemo({
     "chief.chats": (q) => page({ total: 0, agent: (q?.agent ?? "chief") as never }, []),
     "chief.drafts": () => page({ total: 0 }, []),
     "chief.plans": () => page({ total: 0 }, []),
+    "chief.playbookList": () => page({ total: playbooks.length }, playbooks.map((p) => ({ id: `pb:${p.id}`, name: p.name, state: p.state, href: `/agent/playbooks/${p.id}`, steps: p.steps.length, done: 0, waits: false }))),
+    "chief.posts": () => page({ accounts: [], lessons: [], review: null, platforms: [], enough: 6, igConnected: false, newsletter: false }, []),
     "chief.suggestions": () => suggestionsPage(),
     "chief.suggestionPrefs": () => suggestionPrefsPage(),
     // The demo's review is its sample page (ReviewDoc); this view answers only a real company.

@@ -1,6 +1,6 @@
 // The short lines the plan card, Work and the Claude plan-limit card share, so two places never say it differently
 // (checked by scripts/checks/plan-words.check.ts).
-import type { ChiefAsk, GoalPlan } from "@/contracts/frame";
+import type { ChiefAsk, GoalPlan, GoalPlanStep } from "@/contracts/frame";
 import { fmtClock } from "@/lib/dates";
 import { t, tx } from "@/lib/i18n";
 
@@ -15,6 +15,21 @@ export function planState(p: Pick<GoalPlan, "state" | "steps">): string {
   const stopped = going ? undefined : p.steps.find((s) => s.state === "failed");
   if (stopped) return t("Stopped at step {n} · {done} of {all} steps done", { n: String(stopped.n), ...n });
   return t("Running · {done} of {all} steps done", n);
+}
+
+/** A step in a few words: its title, or (older plans) its first sentence. */
+export function stepTitle(s: Pick<GoalPlanStep, "title" | "what">): string {
+  if (s.title) return tx(s.title);
+  const what = tx(s.what).trim();
+  return (/^[^\n]+?[.!?。](?=\s|$)/.exec(what)?.[0] ?? what.split("\n")[0]!).replace(/[.。]$/, "");
+}
+
+/** The plan in two parts, when its one-time steps all come before the repeating ones; else null (one list, in order). */
+export function planParts<S extends Pick<GoalPlanStep, "repeats">>(p: { steps: S[]; when?: string }): { once: S[]; again: S[] } | null {
+  if (!p.when) return null;
+  const at = p.steps.findIndex((s) => s.repeats);
+  if (at <= 0 || p.steps.slice(at).some((s) => !s.repeats)) return null;
+  return { once: p.steps.slice(0, at), again: p.steps.slice(at) };
 }
 
 /** A repeat's saved words with its times as Work › Schedules shows them: "Thursdays 10:00" → "Thursdays 10:00 AM". */

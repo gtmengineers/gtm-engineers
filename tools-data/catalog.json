@@ -4716,6 +4716,90 @@
   "free": false
  },
  {
+  "id": "threads-user-posts",
+  "agent": "social",
+  "name": "An account's Threads posts",
+  "about": "List the latest posts on a Threads profile, with likes, replies and reposts",
+  "endpoint": "crawl4ai.threads.user.posts",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "username",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Account",
+    "placeholder": "zuck",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.00165,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
+  "id": "instagram-user-posts",
+  "agent": "social",
+  "name": "An account's Instagram posts",
+  "about": "List the latest posts of a public Instagram account, with likes and comments",
+  "endpoint": "crawl4ai.instagram.user.posts",
+  "method": "POST",
+  "fields": [
+   {
+    "key": "username",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "label": "Account",
+    "placeholder": "nasa",
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   },
+   {
+    "key": "limit",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "label": "How many",
+    "placeholder": null,
+    "options": null,
+    "min": null,
+    "max": null,
+    "default": null
+   }
+  ],
+  "consts": {},
+  "anyOf": null,
+  "estUsd": 0.0009,
+  "maxUsd": 0.02,
+  "perRow": false,
+  "rowsKey": null,
+  "routed": false,
+  "free": false
+ },
+ {
   "id": "youtube-trending-videos",
   "agent": "social",
   "name": "Trending on YouTube",

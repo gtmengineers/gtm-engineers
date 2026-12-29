@@ -19,7 +19,7 @@ import { liveNewsletterArtifact } from "@/app/agent/newsletter/_ui/live-resolve"
 const READY: Record<string, string[]> = {
   // "thing": a competitor's page, from any agent, on the company's own competitor data (agent-search/live-competitors.tsx).
   // "chats": Past chats, the person's own chats on the server, searched by title and every word said.
-  all: ["library", "schedules", "schedule", "work", "activity", "board", "add-agent", "setup-form", "run", "thing", "landing", "proof", "ebook", "ad-pages", "chats", "draft", "drafts",
+  all: ["posts", "library", "schedules", "schedule", "work", "activity", "board", "add-agent", "setup-form", "run", "thing", "landing", "proof", "ebook", "ad-pages", "chats", "draft", "drafts",
     // A team chat's own panels, on the company's own chats: a real company got "No thread for … yet" on every thread.
     "thread", "members", "notifications"],
   // : each kind below was opened as a new company and showed no demo text. Taken off after that

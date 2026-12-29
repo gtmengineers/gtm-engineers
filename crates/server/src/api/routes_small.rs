@@ -191,6 +191,10 @@ pub fn composio_key(tool: &str) -> Option<&'static str> {
         "github" => Some("github"),
         "slack" => Some("slack"),
         "mailchimp" => Some("mailchimp"),
+        "instagram-business" => Some("instagram-business"),
+        "analytics" => Some("analytics"),
+        "calendly" => Some("calendly"),
+        "cal-com" => Some("cal-com"),
         "hubspot" => Some("hubspot"),
         _ => None,
     }
@@ -263,6 +267,13 @@ pub async fn connections_return(
                 None => tool_id == "hubspot",
             };
         }
+    }
+    // A booking calendar just signed in: the playbook that asked for it has its number at once.
+    if on && matches!(tool_id.as_str(), "calendly" | "cal-com") {
+        let (api, co) = (api.clone(), company.clone());
+        tokio::spawn(async move {
+            super::actions::posts::calendars(&api, &co, chrono::Duration::zero()).await;
+        });
     }
     let when = ny_day();
     tool["state"] = json!(if on { "on" } else { "failing" });

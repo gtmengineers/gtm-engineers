@@ -51,6 +51,9 @@ export const TOOLS: Tool[] = [
   { key: "mailchimp", name: "Mailchimp", logo: "Mailchimp", group: "Publishing", agents: ["newsletter", "home"], why: "Your list, issues and their results" },
   { key: "kit", name: "Kit", logo: "Kit", group: "Publishing", agents: ["newsletter", "home"], why: "Your list, issues and their results" },
   // The same newsletter tools as Newsletter setup (lib/gtm-kit.ts NL_TOOLS).
+  { key: "calendly", name: "Calendly", logo: "Calendly", group: "Sales", agents: ["home"], why: "Demos and calls booked" },
+  { key: "cal-com", name: "Cal.com", logo: "Cal.com", group: "Sales", agents: ["home"], why: "Demos and calls booked" },
+  { key: "instagram-business", name: "Instagram", logo: "Instagram", group: "Publishing", agents: ["social"], why: "Your posts and how they did (Business or Creator accounts)" },
   { key: "beehiiv", name: "beehiiv", logo: "beehiiv", group: "Publishing", agents: ["newsletter", "home"], why: "Your list, issues and their results" },
   { key: "brevo", name: "Brevo", logo: "Brevo", group: "Publishing", agents: ["newsletter", "home"], why: "Your list, issues and their results" },
   { key: "campaign-monitor", name: "Campaign Monitor", logo: "Campaign Monitor", group: "Publishing", agents: ["newsletter", "home"], why: "Your list, issues and their results" },
@@ -89,7 +92,7 @@ const fmt = (d?: string) => (d ? new Date(d).toLocaleDateString("en-US", { day: 
 
 /** Tools that connect through Composio in live mode (pipeline/connections/tools.ts ROUTES with via "composio"). */
 export const COMPOSIO_KEYS = new Set(["search-console", "analytics", "meta-ads", "linkedin", "webflow", "github",
-  "mailchimp", "kit", "hubspot", "salesforce", "smartlead", "instantly", "slack", "gdrive", "onedrive"]);
+  "mailchimp", "kit", "instagram-business", "calendly", "cal-com", "hubspot", "salesforce", "smartlead", "instantly", "slack", "gdrive", "onedrive"]);
 type Live = Record<string, { status: string; by: string; at: string | null; checked: string | null; error?: string | null; account?: { label?: string; hover?: string | null }; people?: { person: string; name: string; status: string }[] }>;
 /** CRMs read through Nango: Connections key → warehouse source. */
 export const CRM_SOURCES: Record<string, string> = { "zoho-crm": "zoho_crm" };

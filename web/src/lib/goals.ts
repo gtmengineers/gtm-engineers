@@ -6,6 +6,7 @@
 // Shared by the server (pipeline/b/goal-jobs.ts) and the demo, so both show the same plan and the same reasons.
 // Research and numbers come from recorded answers while data reads are off on a server, and say so ("Test numbers").
 
+import { msg } from "@/lib/i18n";
 import { AGENT_NAMES, type PlayAgent } from "./any-goal";
 export type GoalKind = "followers" | "ads" | "influencers" | "revenue" | "meetings" | "custom";
 export type Goal = {
@@ -203,12 +204,12 @@ function anyGoal(text: string, by: string | undefined, budget: number | undefine
 }
 
 export function goalName(g: Goal): string {
-  if (g.kind === "followers") return `${g.target >= 1000 ? `${+(g.target / 1000).toFixed(1)}k` : g.target} followers${g.by ? ` by ${shortDate(g.by)}` : ""}`;
-  if (g.kind === "ads") return `${money(g.budget ?? 0)} on ${g.channels.join(" + ")} ads`;
-  if (g.kind === "revenue") return `${short$(g.target)} in ${g.unit}${g.by ? ` by ${shortDate(g.by)}` : ""}`;
-  if (g.kind === "meetings") return `${fmt(g.target)} meetings${g.by ? ` by ${shortDate(g.by)}` : ""}`;
+  if (g.kind === "followers") return `Grow to ${g.target >= 1000 ? `${+(g.target / 1000).toFixed(1)}k` : g.target} followers${g.by ? ` by ${shortDate(g.by)}` : ""}`;
+  if (g.kind === "ads") return `Get more from ${money(g.budget ?? 0)} in ${g.channels.join(" + ")} ads`;
+  if (g.kind === "revenue") return `Reach ${short$(g.target)} in ${g.unit}${g.by ? ` by ${shortDate(g.by)}` : ""}`;
+  if (g.kind === "meetings") return `Book ${fmt(g.target)} meetings${g.by ? ` by ${shortDate(g.by)}` : ""}`;
   if (g.kind === "custom") { const w = (g.what ?? "Your goal").replace(/^(?:(?:our|my|the) goal(?: is)?(?: to)?:?|goal:|(?:we|i) (?:want|need|would like|'d like) to|help (?:us|me) to?|let's)\s*/i, ""); const n = w.charAt(0).toUpperCase() + w.slice(1); return n.length > 60 ? `${n.slice(0, 58).replace(/\s+\S*$/, "")}…` : n; }
-  return `Launch influencers and their prices`;
+  return `Find influencers for a launch`;
 }
 /** A goal's number as people say it: money for revenue, a count otherwise. */
 export const goalNum = (g: Pick<Goal, "kind">, n: number) => (g.kind === "revenue" ? money(n) : fmt(n));
@@ -507,11 +508,11 @@ export function reviewGoal(g: Goal, pbId: string, today: string, seen?: ReviewSe
 
 /** Starting points for goals (the New playbook page lists them under the people ones). */
 export const GOAL_EXAMPLES: { name: string; text: string }[] = [
-  { name: "$10M in revenue", text: "Get to $10M in revenue." },
-  { name: "Grow to 50k followers", text: "Reach 50k followers across X, LinkedIn and Instagram by June 30. Find the right topics, make the right videos, comment and engage where our buyers are. $2,000 for ads if it helps." },
-  { name: "$1,000 on Google and Meta ads", text: "Spend $1,000 on ads in 30 days: the right Google keywords, the right Meta creatives and a remarketing video. Check every day what's working and move the budget." },
-  { name: "Get on 20 podcasts", text: "Get on 20 podcasts by June." },
-  { name: "Launch influencers + prices", text: "Find influencers who quoted and reposted launches like ours on X, ask 1,000 of them for their price, and pick who to pay within $5,000." },
+  { name: msg("Reach $10M in revenue"), text: "Get to $10M in revenue." },
+  { name: msg("Grow to 50k followers"), text: "Reach 50k followers across X, LinkedIn and Instagram by June 30. Find the right topics, make the right videos, comment and engage where our buyers are. $2,000 for ads if it helps." },
+  { name: msg("Get more from $1,000 in ads"), text: "Spend $1,000 on ads in 30 days: the right Google keywords, the right Meta creatives and a remarketing video. Check every day what's working and move the budget." },
+  { name: msg("Get booked on 20 podcasts"), text: "Get on 20 podcasts by June." },
+  { name: msg("Find influencers for a launch"), text: "Find influencers who quoted and reposted launches like ours on X, ask 1,000 of them for their price, and pick who to pay within $5,000." },
 ];
 
 // ── Is it possible ─────────────────────────────────────────────────────────────────────────────────

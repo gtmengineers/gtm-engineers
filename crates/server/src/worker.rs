@@ -667,6 +667,16 @@ fn chief_tasks(t: &mut Tasks, db: &gtm_db::PgPool) {
             Ok(())
         }
     });
+    // Their own posts: accounts due are read (once a day each), sent issues' numbers kept, and the weekly
+    // look at what works, by their own AI.
+    let api = api_for_search.clone();
+    t.add("posts_tick", Duration::from_secs(1500), move |_: Job| {
+        let api = api.clone();
+        async move {
+            crate::api::actions::posts::tick(&api).await;
+            Ok(())
+        }
+    });
     let d = db.clone();
     t.add("suggest_run", Duration::from_secs(120), move |j: Job| {
         let d = d.clone();

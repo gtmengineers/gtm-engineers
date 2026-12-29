@@ -59,204 +59,205 @@ const Page51 = preloadable(() => import("./app/agent/page"));
 const Page52 = preloadable(() => import("./app/agent/playbooks/[id]/page"));
 const Page53 = preloadable(() => import("./app/agent/playbooks/new/page"));
 const Page54 = preloadable(() => import("./app/agent/playbooks/page"));
-const Page55 = preloadable(() => import("./app/agent/pr/page"));
-const Page56 = preloadable(() => import("./app/agent/pr/states/page"));
-const Page57 = preloadable(() => import("./app/agent/quick/page"));
-const Page58 = preloadable(() => import("./app/agent/r/[token]/page"));
-const Page59 = preloadable(() => import("./app/agent/search/email/page"));
-const Page60 = preloadable(() => import("./app/agent/search/first-run/page"));
-const Page61 = preloadable(() => import("./app/agent/search/page"));
-const Page62 = preloadable(() => import("./app/agent/search/seed/page"));
-const Page63 = preloadable(() => import("./app/agent/search/share/[id]/page"));
-const Page64 = preloadable(() => import("./app/agent/search/states/page"));
-const Page65 = preloadable(() => import("./app/agent/setup/page"));
-const Page66 = preloadable(() => import("./app/agent/sign-in/page"));
-const Page67 = preloadable(() => import("./app/agent/start/page"));
-const Page68 = preloadable(() => import("./app/agent/states/page"));
-const Page69 = preloadable(() => import("./app/agent/triggers/[id]/page"));
-const Page70 = preloadable(() => import("./app/agents/[agent]/page"), "app");
-const Page71 = preloadable(() => import("./app/ai/[tab]/page"), "app");
-const Page72 = preloadable(() => import("./app/ai/page"), "app");
-const Page73 = preloadable(() => import("./app/all/page"), "app");
-const Page74 = preloadable(() => import("./app/audit/page"), "app");
-const Page75 = preloadable(() => import("./app/auth/confirm/page"), "alone");
+const Page55 = preloadable(() => import("./app/agent/posts/page"));
+const Page56 = preloadable(() => import("./app/agent/pr/page"));
+const Page57 = preloadable(() => import("./app/agent/pr/states/page"));
+const Page58 = preloadable(() => import("./app/agent/quick/page"));
+const Page59 = preloadable(() => import("./app/agent/r/[token]/page"));
+const Page60 = preloadable(() => import("./app/agent/search/email/page"));
+const Page61 = preloadable(() => import("./app/agent/search/first-run/page"));
+const Page62 = preloadable(() => import("./app/agent/search/page"));
+const Page63 = preloadable(() => import("./app/agent/search/seed/page"));
+const Page64 = preloadable(() => import("./app/agent/search/share/[id]/page"));
+const Page65 = preloadable(() => import("./app/agent/search/states/page"));
+const Page66 = preloadable(() => import("./app/agent/setup/page"));
+const Page67 = preloadable(() => import("./app/agent/sign-in/page"));
+const Page68 = preloadable(() => import("./app/agent/start/page"));
+const Page69 = preloadable(() => import("./app/agent/states/page"));
+const Page70 = preloadable(() => import("./app/agent/triggers/[id]/page"));
+const Page71 = preloadable(() => import("./app/agents/[agent]/page"), "app");
+const Page72 = preloadable(() => import("./app/ai/[tab]/page"), "app");
+const Page73 = preloadable(() => import("./app/ai/page"), "app");
+const Page74 = preloadable(() => import("./app/all/page"), "app");
+const Page75 = preloadable(() => import("./app/audit/page"), "app");
+const Page76 = preloadable(() => import("./app/auth/confirm/page"), "alone");
 const Layout2 = preloadable(() => import("./app/auth/layout"), "alone");
-const Page76 = preloadable(() => import("./app/auth/local/company/page"), "alone");
-const Page77 = preloadable(() => import("./app/auth/local/link/page"), "alone");
-const Page78 = preloadable(() => import("./app/auth/local/page"), "alone");
-const Page79 = preloadable(() => import("./app/auth/pair/page"), "alone");
-const Page80 = preloadable(() => import("./app/auth/request-access/page"), "alone");
-const Page81 = preloadable(() => import("./app/auth/signout/page"), "alone");
-const Page82 = preloadable(() => import("./app/board/page"), "app");
-const Page83 = preloadable(() => import("./app/cmo/page"), "app");
-const Page84 = preloadable(() => import("./app/company/brain/page"), "app");
-const Page85 = preloadable(() => import("./app/company/brand/page"), "app");
-const Page86 = preloadable(() => import("./app/company/icp/page"), "app");
-const Page87 = preloadable(() => import("./app/company/page"), "app");
-const Page88 = preloadable(() => import("./app/company/products/page"), "app");
-const Page89 = preloadable(() => import("./app/company/proof/page"), "app");
-const Page90 = preloadable(() => import("./app/competitors/[domain]/page"), "app");
-const Page91 = preloadable(() => import("./app/competitors/compare/page"), "app");
-const Page92 = preloadable(() => import("./app/competitors/page"), "app");
-const Page93 = preloadable(() => import("./app/competitors/research/page"), "app");
-const Page94 = preloadable(() => import("./app/connect/linkedin/[token]/page"), "app");
-const Page95 = preloadable(() => import("./app/connections/page"), "app");
-const Page96 = preloadable(() => import("./app/connections/website/page"), "app");
-const Page97 = preloadable(() => import("./app/content/[id]/page"), "app");
-const Page98 = preloadable(() => import("./app/content/page"), "app");
-const Page99 = preloadable(() => import("./app/creatives/ad-library/page"), "app");
-const Page100 = preloadable(() => import("./app/creatives/ads/page"), "app");
-const Page101 = preloadable(() => import("./app/creatives/ads/recreate/[id]/page"), "app");
-const Page102 = preloadable(() => import("./app/creatives/ads/research/[id]/page"), "app");
-const Page103 = preloadable(() => import("./app/creatives/brand/page"), "app");
-const Page104 = preloadable(() => import("./app/creatives/c/[id]/page"), "app");
-const Page105 = preloadable(() => import("./app/creatives/connections/page"), "app");
-const Page106 = preloadable(() => import("./app/creatives/library/[id]/page"), "app");
-const Page107 = preloadable(() => import("./app/creatives/library/page"), "app");
-const Page108 = preloadable(() => import("./app/creatives/make/page"), "app");
-const Page109 = preloadable(() => import("./app/creatives/page"), "app");
-const Page110 = preloadable(() => import("./app/creatives/photoshoot/page"), "app");
-const Page111 = preloadable(() => import("./app/creatives/presenter/page"), "app");
-const Page112 = preloadable(() => import("./app/creatives/products/page"), "app");
-const Page113 = preloadable(() => import("./app/creatives/sets/page"), "app");
-const Page114 = preloadable(() => import("./app/creatives/settings/page"), "app");
-const Page115 = preloadable(() => import("./app/creatives/tools/page"), "app");
-const Page116 = preloadable(() => import("./app/creatives/tools/run/[id]/page"), "app");
-const Page117 = preloadable(() => import("./app/creatives/video/[id]/page"), "app");
-const Page118 = preloadable(() => import("./app/creatives/video/page"), "app");
-const Page119 = preloadable(() => import("./app/creatives/webinars/[id]/page"), "app");
-const Page120 = preloadable(() => import("./app/creatives/webinars/page"), "app");
-const Page121 = preloadable(() => import("./app/guides/[slug]/page"), "app");
-const Page122 = preloadable(() => import("./app/home/page"), "app");
-const Page123 = preloadable(() => import("./app/join/page"), "app");
-const Page124 = preloadable(() => import("./app/keywords/page"), "app");
-const Page125 = preloadable(() => import("./app/newsletter/audience/page"), "app");
-const Page126 = preloadable(() => import("./app/newsletter/connections/page"), "app");
-const Page127 = preloadable(() => import("./app/newsletter/i/[id]/page"), "app");
-const Page128 = preloadable(() => import("./app/newsletter/issues/page"), "app");
-const Page129 = preloadable(() => import("./app/newsletter/new/page"), "app");
-const Page130 = preloadable(() => import("./app/newsletter/page"), "app");
-const Page131 = preloadable(() => import("./app/newsletter/reports/page"), "app");
-const Page132 = preloadable(() => import("./app/newsletter/settings/page"), "app");
-const Page133 = preloadable(() => import("./app/oauth/authorize/page"), "app");
-const Page134 = preloadable(() => import("./app/outbound/abm/page"), "app");
-const Page135 = preloadable(() => import("./app/outbound/accounts/[id]/page"), "app");
-const Page136 = preloadable(() => import("./app/outbound/accounts/page"), "app");
-const Page137 = preloadable(() => import("./app/outbound/ads/[id]/page"), "app");
-const Page138 = preloadable(() => import("./app/outbound/ads/page"), "app");
-const Page139 = preloadable(() => import("./app/outbound/agents/[id]/page"), "app");
-const Page140 = preloadable(() => import("./app/outbound/agents/page"), "app");
-const Page141 = preloadable(() => import("./app/outbound/chat/page"), "app");
-const Page142 = preloadable(() => import("./app/outbound/connections/page"), "app");
-const Page143 = preloadable(() => import("./app/outbound/find/companies/page"), "app");
-const Page144 = preloadable(() => import("./app/outbound/find/page"), "app");
-const Page145 = preloadable(() => import("./app/outbound/find/people/page"), "app");
-const Page146 = preloadable(() => import("./app/outbound/icps/page"), "app");
-const Page147 = preloadable(() => import("./app/outbound/inbox/page"), "app");
-const Page148 = preloadable(() => import("./app/outbound/new/page"), "app");
-const Page149 = preloadable(() => import("./app/outbound/operator/page"), "app");
-const Page150 = preloadable(() => import("./app/outbound/page"), "app");
-const Page151 = preloadable(() => import("./app/outbound/pages/page"), "app");
-const Page152 = preloadable(() => import("./app/outbound/people/[id]/page"), "app");
-const Page153 = preloadable(() => import("./app/outbound/people/page"), "app");
-const Page154 = preloadable(() => import("./app/outbound/plan/[id]/page"), "app");
-const Page155 = preloadable(() => import("./app/outbound/plan/page"), "app");
-const Page156 = preloadable(() => import("./app/outbound/plays/[id]/page"), "app");
-const Page157 = preloadable(() => import("./app/outbound/plays/page"), "app");
-const Page158 = preloadable(() => import("./app/outbound/recipes/[id]/page"), "app");
-const Page159 = preloadable(() => import("./app/outbound/recipes/page"), "app");
-const Page160 = preloadable(() => import("./app/outbound/replies/page"), "app");
-const Page161 = preloadable(() => import("./app/outbound/results/page"), "app");
-const Page162 = preloadable(() => import("./app/outbound/review/page"), "app");
-const Page163 = preloadable(() => import("./app/outbound/saved/page"), "app");
-const Page164 = preloadable(() => import("./app/outbound/search/page"), "app");
-const Page165 = preloadable(() => import("./app/outbound/sending/page"), "app");
-const Page166 = preloadable(() => import("./app/outbound/settings/page"), "app");
-const Page167 = preloadable(() => import("./app/outbound/setup/page"), "app");
-const Page168 = preloadable(() => import("./app/outbound/t/[id]/page"), "app");
-const Page169 = preloadable(() => import("./app/outbound/tables/page"), "app");
-const Page170 = preloadable(() => import("./app/outbound/tools/page"), "app");
-const Page171 = preloadable(() => import("./app/outbound/tools/run/[id]/page"), "app");
-const Page172 = preloadable(() => import("./app/outbound/trash/page"), "app");
-const Page173 = preloadable(() => import("./app/page"), "app");
-const Page174 = preloadable(() => import("./app/pages/[id]/ads/page"), "app");
-const Page175 = preloadable(() => import("./app/pages/[id]/companies/page"), "app");
-const Page176 = preloadable(() => import("./app/pages/[id]/compare/page"), "app");
-const Page177 = preloadable(() => import("./app/pages/[id]/page"), "app");
-const Page178 = preloadable(() => import("./app/pages/[id]/preview/page"), "app");
-const Page179 = preloadable(() => import("./app/pages/[id]/results/page"), "app");
-const Page180 = preloadable(() => import("./app/pages/ebooks/[id]/page"), "app");
-const Page181 = preloadable(() => import("./app/pages/new/page"), "app");
-const Page182 = preloadable(() => import("./app/pages/page"), "app");
-const Page183 = preloadable(() => import("./app/pr/angles/page"), "app");
-const Page184 = preloadable(() => import("./app/pr/connections/page"), "app");
-const Page185 = preloadable(() => import("./app/pr/coverage/page"), "app");
-const Page186 = preloadable(() => import("./app/pr/guest-posts/page"), "app");
-const Page187 = preloadable(() => import("./app/pr/inspiration/page"), "app");
-const Page188 = preloadable(() => import("./app/pr/journalists/[id]/page"), "app");
-const Page189 = preloadable(() => import("./app/pr/journalists/page"), "app");
-const Page190 = preloadable(() => import("./app/pr/listings/page"), "app");
-const Page191 = preloadable(() => import("./app/pr/page"), "app");
-const Page192 = preloadable(() => import("./app/pr/pitches/[id]/page"), "app");
-const Page193 = preloadable(() => import("./app/pr/pitches/page"), "app");
-const Page194 = preloadable(() => import("./app/pr/podcasts/page"), "app");
-const Page195 = preloadable(() => import("./app/pr/requests/page"), "app");
-const Page196 = preloadable(() => import("./app/pr/reviews-lists/page"), "app");
-const Page197 = preloadable(() => import("./app/pr/settings/page"), "app");
-const Page198 = preloadable(() => import("./app/pr/story-ideas/page"), "app");
-const Page199 = preloadable(() => import("./app/pr/tools/page"), "app");
-const Page200 = preloadable(() => import("./app/pr/tools/run/[id]/page"), "app");
-const Page201 = preloadable(() => import("./app/rankings/keywords/page"), "app");
-const Page202 = preloadable(() => import("./app/rankings/page"), "app");
-const Page203 = preloadable(() => import("./app/recommendations/page"), "app");
-const Page204 = preloadable(() => import("./app/repurpose/page"), "app");
-const Page205 = preloadable(() => import("./app/request-access/page"), "app");
-const Page206 = preloadable(() => import("./app/results/page"), "app");
-const Page207 = preloadable(() => import("./app/search/ask/page"), "app");
-const Page208 = preloadable(() => import("./app/search/connections/page"), "app");
-const Page209 = preloadable(() => import("./app/search/page"), "app");
-const Page210 = preloadable(() => import("./app/search/settings/page"), "app");
-const Page211 = preloadable(() => import("./app/set-password/page"), "app");
-const Page212 = preloadable(() => import("./app/settings/[tab]/page"), "app");
+const Page77 = preloadable(() => import("./app/auth/local/company/page"), "alone");
+const Page78 = preloadable(() => import("./app/auth/local/link/page"), "alone");
+const Page79 = preloadable(() => import("./app/auth/local/page"), "alone");
+const Page80 = preloadable(() => import("./app/auth/pair/page"), "alone");
+const Page81 = preloadable(() => import("./app/auth/request-access/page"), "alone");
+const Page82 = preloadable(() => import("./app/auth/signout/page"), "alone");
+const Page83 = preloadable(() => import("./app/board/page"), "app");
+const Page84 = preloadable(() => import("./app/cmo/page"), "app");
+const Page85 = preloadable(() => import("./app/company/brain/page"), "app");
+const Page86 = preloadable(() => import("./app/company/brand/page"), "app");
+const Page87 = preloadable(() => import("./app/company/icp/page"), "app");
+const Page88 = preloadable(() => import("./app/company/page"), "app");
+const Page89 = preloadable(() => import("./app/company/products/page"), "app");
+const Page90 = preloadable(() => import("./app/company/proof/page"), "app");
+const Page91 = preloadable(() => import("./app/competitors/[domain]/page"), "app");
+const Page92 = preloadable(() => import("./app/competitors/compare/page"), "app");
+const Page93 = preloadable(() => import("./app/competitors/page"), "app");
+const Page94 = preloadable(() => import("./app/competitors/research/page"), "app");
+const Page95 = preloadable(() => import("./app/connect/linkedin/[token]/page"), "app");
+const Page96 = preloadable(() => import("./app/connections/page"), "app");
+const Page97 = preloadable(() => import("./app/connections/website/page"), "app");
+const Page98 = preloadable(() => import("./app/content/[id]/page"), "app");
+const Page99 = preloadable(() => import("./app/content/page"), "app");
+const Page100 = preloadable(() => import("./app/creatives/ad-library/page"), "app");
+const Page101 = preloadable(() => import("./app/creatives/ads/page"), "app");
+const Page102 = preloadable(() => import("./app/creatives/ads/recreate/[id]/page"), "app");
+const Page103 = preloadable(() => import("./app/creatives/ads/research/[id]/page"), "app");
+const Page104 = preloadable(() => import("./app/creatives/brand/page"), "app");
+const Page105 = preloadable(() => import("./app/creatives/c/[id]/page"), "app");
+const Page106 = preloadable(() => import("./app/creatives/connections/page"), "app");
+const Page107 = preloadable(() => import("./app/creatives/library/[id]/page"), "app");
+const Page108 = preloadable(() => import("./app/creatives/library/page"), "app");
+const Page109 = preloadable(() => import("./app/creatives/make/page"), "app");
+const Page110 = preloadable(() => import("./app/creatives/page"), "app");
+const Page111 = preloadable(() => import("./app/creatives/photoshoot/page"), "app");
+const Page112 = preloadable(() => import("./app/creatives/presenter/page"), "app");
+const Page113 = preloadable(() => import("./app/creatives/products/page"), "app");
+const Page114 = preloadable(() => import("./app/creatives/sets/page"), "app");
+const Page115 = preloadable(() => import("./app/creatives/settings/page"), "app");
+const Page116 = preloadable(() => import("./app/creatives/tools/page"), "app");
+const Page117 = preloadable(() => import("./app/creatives/tools/run/[id]/page"), "app");
+const Page118 = preloadable(() => import("./app/creatives/video/[id]/page"), "app");
+const Page119 = preloadable(() => import("./app/creatives/video/page"), "app");
+const Page120 = preloadable(() => import("./app/creatives/webinars/[id]/page"), "app");
+const Page121 = preloadable(() => import("./app/creatives/webinars/page"), "app");
+const Page122 = preloadable(() => import("./app/guides/[slug]/page"), "app");
+const Page123 = preloadable(() => import("./app/home/page"), "app");
+const Page124 = preloadable(() => import("./app/join/page"), "app");
+const Page125 = preloadable(() => import("./app/keywords/page"), "app");
+const Page126 = preloadable(() => import("./app/newsletter/audience/page"), "app");
+const Page127 = preloadable(() => import("./app/newsletter/connections/page"), "app");
+const Page128 = preloadable(() => import("./app/newsletter/i/[id]/page"), "app");
+const Page129 = preloadable(() => import("./app/newsletter/issues/page"), "app");
+const Page130 = preloadable(() => import("./app/newsletter/new/page"), "app");
+const Page131 = preloadable(() => import("./app/newsletter/page"), "app");
+const Page132 = preloadable(() => import("./app/newsletter/reports/page"), "app");
+const Page133 = preloadable(() => import("./app/newsletter/settings/page"), "app");
+const Page134 = preloadable(() => import("./app/oauth/authorize/page"), "app");
+const Page135 = preloadable(() => import("./app/outbound/abm/page"), "app");
+const Page136 = preloadable(() => import("./app/outbound/accounts/[id]/page"), "app");
+const Page137 = preloadable(() => import("./app/outbound/accounts/page"), "app");
+const Page138 = preloadable(() => import("./app/outbound/ads/[id]/page"), "app");
+const Page139 = preloadable(() => import("./app/outbound/ads/page"), "app");
+const Page140 = preloadable(() => import("./app/outbound/agents/[id]/page"), "app");
+const Page141 = preloadable(() => import("./app/outbound/agents/page"), "app");
+const Page142 = preloadable(() => import("./app/outbound/chat/page"), "app");
+const Page143 = preloadable(() => import("./app/outbound/connections/page"), "app");
+const Page144 = preloadable(() => import("./app/outbound/find/companies/page"), "app");
+const Page145 = preloadable(() => import("./app/outbound/find/page"), "app");
+const Page146 = preloadable(() => import("./app/outbound/find/people/page"), "app");
+const Page147 = preloadable(() => import("./app/outbound/icps/page"), "app");
+const Page148 = preloadable(() => import("./app/outbound/inbox/page"), "app");
+const Page149 = preloadable(() => import("./app/outbound/new/page"), "app");
+const Page150 = preloadable(() => import("./app/outbound/operator/page"), "app");
+const Page151 = preloadable(() => import("./app/outbound/page"), "app");
+const Page152 = preloadable(() => import("./app/outbound/pages/page"), "app");
+const Page153 = preloadable(() => import("./app/outbound/people/[id]/page"), "app");
+const Page154 = preloadable(() => import("./app/outbound/people/page"), "app");
+const Page155 = preloadable(() => import("./app/outbound/plan/[id]/page"), "app");
+const Page156 = preloadable(() => import("./app/outbound/plan/page"), "app");
+const Page157 = preloadable(() => import("./app/outbound/plays/[id]/page"), "app");
+const Page158 = preloadable(() => import("./app/outbound/plays/page"), "app");
+const Page159 = preloadable(() => import("./app/outbound/recipes/[id]/page"), "app");
+const Page160 = preloadable(() => import("./app/outbound/recipes/page"), "app");
+const Page161 = preloadable(() => import("./app/outbound/replies/page"), "app");
+const Page162 = preloadable(() => import("./app/outbound/results/page"), "app");
+const Page163 = preloadable(() => import("./app/outbound/review/page"), "app");
+const Page164 = preloadable(() => import("./app/outbound/saved/page"), "app");
+const Page165 = preloadable(() => import("./app/outbound/search/page"), "app");
+const Page166 = preloadable(() => import("./app/outbound/sending/page"), "app");
+const Page167 = preloadable(() => import("./app/outbound/settings/page"), "app");
+const Page168 = preloadable(() => import("./app/outbound/setup/page"), "app");
+const Page169 = preloadable(() => import("./app/outbound/t/[id]/page"), "app");
+const Page170 = preloadable(() => import("./app/outbound/tables/page"), "app");
+const Page171 = preloadable(() => import("./app/outbound/tools/page"), "app");
+const Page172 = preloadable(() => import("./app/outbound/tools/run/[id]/page"), "app");
+const Page173 = preloadable(() => import("./app/outbound/trash/page"), "app");
+const Page174 = preloadable(() => import("./app/page"), "app");
+const Page175 = preloadable(() => import("./app/pages/[id]/ads/page"), "app");
+const Page176 = preloadable(() => import("./app/pages/[id]/companies/page"), "app");
+const Page177 = preloadable(() => import("./app/pages/[id]/compare/page"), "app");
+const Page178 = preloadable(() => import("./app/pages/[id]/page"), "app");
+const Page179 = preloadable(() => import("./app/pages/[id]/preview/page"), "app");
+const Page180 = preloadable(() => import("./app/pages/[id]/results/page"), "app");
+const Page181 = preloadable(() => import("./app/pages/ebooks/[id]/page"), "app");
+const Page182 = preloadable(() => import("./app/pages/new/page"), "app");
+const Page183 = preloadable(() => import("./app/pages/page"), "app");
+const Page184 = preloadable(() => import("./app/pr/angles/page"), "app");
+const Page185 = preloadable(() => import("./app/pr/connections/page"), "app");
+const Page186 = preloadable(() => import("./app/pr/coverage/page"), "app");
+const Page187 = preloadable(() => import("./app/pr/guest-posts/page"), "app");
+const Page188 = preloadable(() => import("./app/pr/inspiration/page"), "app");
+const Page189 = preloadable(() => import("./app/pr/journalists/[id]/page"), "app");
+const Page190 = preloadable(() => import("./app/pr/journalists/page"), "app");
+const Page191 = preloadable(() => import("./app/pr/listings/page"), "app");
+const Page192 = preloadable(() => import("./app/pr/page"), "app");
+const Page193 = preloadable(() => import("./app/pr/pitches/[id]/page"), "app");
+const Page194 = preloadable(() => import("./app/pr/pitches/page"), "app");
+const Page195 = preloadable(() => import("./app/pr/podcasts/page"), "app");
+const Page196 = preloadable(() => import("./app/pr/requests/page"), "app");
+const Page197 = preloadable(() => import("./app/pr/reviews-lists/page"), "app");
+const Page198 = preloadable(() => import("./app/pr/settings/page"), "app");
+const Page199 = preloadable(() => import("./app/pr/story-ideas/page"), "app");
+const Page200 = preloadable(() => import("./app/pr/tools/page"), "app");
+const Page201 = preloadable(() => import("./app/pr/tools/run/[id]/page"), "app");
+const Page202 = preloadable(() => import("./app/rankings/keywords/page"), "app");
+const Page203 = preloadable(() => import("./app/rankings/page"), "app");
+const Page204 = preloadable(() => import("./app/recommendations/page"), "app");
+const Page205 = preloadable(() => import("./app/repurpose/page"), "app");
+const Page206 = preloadable(() => import("./app/request-access/page"), "app");
+const Page207 = preloadable(() => import("./app/results/page"), "app");
+const Page208 = preloadable(() => import("./app/search/ask/page"), "app");
+const Page209 = preloadable(() => import("./app/search/connections/page"), "app");
+const Page210 = preloadable(() => import("./app/search/page"), "app");
+const Page211 = preloadable(() => import("./app/search/settings/page"), "app");
+const Page212 = preloadable(() => import("./app/set-password/page"), "app");
+const Page213 = preloadable(() => import("./app/settings/[tab]/page"), "app");
 const Layout3 = preloadable(() => import("./app/settings/layout"), "app");
-const Page213 = preloadable(() => import("./app/settings/page"), "app");
-const Page214 = preloadable(() => import("./app/share/[id]/page"), "alone");
+const Page214 = preloadable(() => import("./app/settings/page"), "app");
+const Page215 = preloadable(() => import("./app/share/[id]/page"), "alone");
 const NotFound0 = preloadable(() => import("./app/share/not-found"), "alone");
 const Layout4 = preloadable(() => import("./app/share/layout"), "alone");
-const Page215 = preloadable(() => import("./app/share/t/[token]/page"), "alone");
-const Page216 = preloadable(() => import("./app/signin/page"), "app");
-const Page217 = preloadable(() => import("./app/skills/page"), "app");
-const Page218 = preloadable(() => import("./app/social/analytics/page"), "app");
-const Page219 = preloadable(() => import("./app/social/ask/page"), "app");
-const Page220 = preloadable(() => import("./app/social/connections/page"), "app");
-const Page221 = preloadable(() => import("./app/social/drafts/page"), "app");
-const Page222 = preloadable(() => import("./app/social/engage/page"), "app");
-const Page223 = preloadable(() => import("./app/social/infographics/page"), "app");
-const Page224 = preloadable(() => import("./app/social/page"), "app");
-const Page225 = preloadable(() => import("./app/social/people/page"), "app");
-const Page226 = preloadable(() => import("./app/social/posts/page"), "app");
-const Page227 = preloadable(() => import("./app/social/schedule/page"), "app");
-const Page228 = preloadable(() => import("./app/social/settings/page"), "app");
-const Page229 = preloadable(() => import("./app/social/tools/page"), "app");
-const Page230 = preloadable(() => import("./app/social/tools/run/[id]/page"), "app");
-const Page231 = preloadable(() => import("./app/social/viral/page"), "app");
-const Page232 = preloadable(() => import("./app/social/write/from/page"), "app");
-const Page233 = preloadable(() => import("./app/social/write/page"), "app");
-const Page234 = preloadable(() => import("./app/start/page"), "app");
-const Page235 = preloadable(() => import("./app/swipe/page"), "app");
-const Page236 = preloadable(() => import("./app/swipe/save/page"), "app");
-const Page237 = preloadable(() => import("./app/tools/ai-readiness/page"), "app");
-const Page238 = preloadable(() => import("./app/tools/audit/page"), "app");
-const Page239 = preloadable(() => import("./app/tools/keywords/page"), "app");
-const Page240 = preloadable(() => import("./app/tools/more/page"), "app");
-const Page241 = preloadable(() => import("./app/tools/more/run/[id]/page"), "app");
-const Page242 = preloadable(() => import("./app/tools/rank-tracker/page"), "app");
-const Page243 = preloadable(() => import("./app/tools/serp/page"), "app");
-const Page244 = preloadable(() => import("./app/topical-map/page"), "app");
-const Page245 = preloadable(() => import("./app/watch/[domain]/page"), "app");
-const Page246 = preloadable(() => import("./app/watch/page"), "app");
+const Page216 = preloadable(() => import("./app/share/t/[token]/page"), "alone");
+const Page217 = preloadable(() => import("./app/signin/page"), "app");
+const Page218 = preloadable(() => import("./app/skills/page"), "app");
+const Page219 = preloadable(() => import("./app/social/analytics/page"), "app");
+const Page220 = preloadable(() => import("./app/social/ask/page"), "app");
+const Page221 = preloadable(() => import("./app/social/connections/page"), "app");
+const Page222 = preloadable(() => import("./app/social/drafts/page"), "app");
+const Page223 = preloadable(() => import("./app/social/engage/page"), "app");
+const Page224 = preloadable(() => import("./app/social/infographics/page"), "app");
+const Page225 = preloadable(() => import("./app/social/page"), "app");
+const Page226 = preloadable(() => import("./app/social/people/page"), "app");
+const Page227 = preloadable(() => import("./app/social/posts/page"), "app");
+const Page228 = preloadable(() => import("./app/social/schedule/page"), "app");
+const Page229 = preloadable(() => import("./app/social/settings/page"), "app");
+const Page230 = preloadable(() => import("./app/social/tools/page"), "app");
+const Page231 = preloadable(() => import("./app/social/tools/run/[id]/page"), "app");
+const Page232 = preloadable(() => import("./app/social/viral/page"), "app");
+const Page233 = preloadable(() => import("./app/social/write/from/page"), "app");
+const Page234 = preloadable(() => import("./app/social/write/page"), "app");
+const Page235 = preloadable(() => import("./app/start/page"), "app");
+const Page236 = preloadable(() => import("./app/swipe/page"), "app");
+const Page237 = preloadable(() => import("./app/swipe/save/page"), "app");
+const Page238 = preloadable(() => import("./app/tools/ai-readiness/page"), "app");
+const Page239 = preloadable(() => import("./app/tools/audit/page"), "app");
+const Page240 = preloadable(() => import("./app/tools/keywords/page"), "app");
+const Page241 = preloadable(() => import("./app/tools/more/page"), "app");
+const Page242 = preloadable(() => import("./app/tools/more/run/[id]/page"), "app");
+const Page243 = preloadable(() => import("./app/tools/rank-tracker/page"), "app");
+const Page244 = preloadable(() => import("./app/tools/serp/page"), "app");
+const Page245 = preloadable(() => import("./app/topical-map/page"), "app");
+const Page246 = preloadable(() => import("./app/watch/[domain]/page"), "app");
+const Page247 = preloadable(() => import("./app/watch/page"), "app");
 
-export const routes: RouteObject[] = [{element:<LayoutRoute component={Layout0} />,children:[{index:true,element:<PageRoute component={Page173} />},
+export const routes: RouteObject[] = [{element:<LayoutRoute component={Layout0} />,children:[{index:true,element:<PageRoute component={Page174} />},
 {path:"abm",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page12} />},
 {path:"accounts",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page1} />},
 {path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page0} />}]},
@@ -312,194 +313,195 @@ export const routes: RouteObject[] = [{element:<LayoutRoute component={Layout0} 
 {path:"playbooks",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page54} />},
 {path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page52} />}]},
 {path:"new",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page53} />}]}]},
-{path:"pr",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page55} />},
-{path:"states",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page56} />}]}]},
-{path:"quick",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page57} />}]},
-{path:"r",caseSensitive:true,children:[{path:":token",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page58} />}]}]},
-{path:"search",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page61} />},
-{path:"email",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page59} />}]},
-{path:"first-run",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page60} />}]},
-{path:"seed",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page62} />}]},
-{path:"share",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page63} />}]}]},
-{path:"states",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page64} />}]}]},
-{path:"setup",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page65} />}]},
-{path:"sign-in",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page66} />}]},
-{path:"start",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page67} />}]},
-{path:"states",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page68} />}]},
-{path:"triggers",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page69} />}]}]}]},
-{path:"agents",caseSensitive:true,children:[{path:":agent",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page70} />}]}]},
-{path:"ai",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page72} />},
-{path:":tab",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page71} />}]}]},
-{path:"all",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page73} />}]},
-{path:"audit",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page74} />}]},
-{path:"auth",caseSensitive:true,element:<LayoutRoute component={Layout2} />,children:[{path:"confirm",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page75} />}]},
-{path:"local",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page78} />},
-{path:"company",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page76} />}]},
-{path:"link",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page77} />}]}]},
-{path:"pair",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page79} />}]},
-{path:"request-access",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page80} />}]},
-{path:"signout",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page81} />}]}]},
-{path:"board",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page82} />}]},
-{path:"cmo",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page83} />}]},
-{path:"company",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page87} />},
-{path:"brain",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page84} />}]},
-{path:"brand",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page85} />}]},
-{path:"icp",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page86} />}]},
-{path:"products",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page88} />}]},
-{path:"proof",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page89} />}]}]},
-{path:"competitors",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page92} />},
-{path:":domain",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page90} />}]},
-{path:"compare",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page91} />}]},
-{path:"research",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page93} />}]}]},
-{path:"connect",caseSensitive:true,children:[{path:"linkedin",caseSensitive:true,children:[{path:":token",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page94} />}]}]}]},
-{path:"connections",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page95} />},
-{path:"website",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page96} />}]}]},
-{path:"content",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page98} />},
-{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page97} />}]}]},
-{path:"creatives",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page109} />},
-{path:"ad-library",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page99} />}]},
-{path:"ads",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page100} />},
-{path:"recreate",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page101} />}]}]},
-{path:"research",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page102} />}]}]}]},
-{path:"brand",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page103} />}]},
-{path:"c",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page104} />}]}]},
-{path:"connections",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page105} />}]},
-{path:"library",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page107} />},
-{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page106} />}]}]},
-{path:"make",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page108} />}]},
-{path:"photoshoot",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page110} />}]},
-{path:"presenter",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page111} />}]},
-{path:"products",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page112} />}]},
-{path:"sets",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page113} />}]},
-{path:"settings",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page114} />}]},
-{path:"tools",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page115} />},
-{path:"run",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page116} />}]}]}]},
-{path:"video",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page118} />},
-{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page117} />}]}]},
-{path:"webinars",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page120} />},
-{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page119} />}]}]}]},
-{path:"guides",caseSensitive:true,children:[{path:":slug",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page121} />}]}]},
-{path:"home",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page122} />}]},
-{path:"join",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page123} />}]},
-{path:"keywords",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page124} />}]},
-{path:"newsletter",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page130} />},
-{path:"audience",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page125} />}]},
-{path:"connections",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page126} />}]},
-{path:"i",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page127} />}]}]},
-{path:"issues",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page128} />}]},
-{path:"new",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page129} />}]},
-{path:"reports",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page131} />}]},
-{path:"settings",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page132} />}]}]},
-{path:"oauth",caseSensitive:true,children:[{path:"authorize",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page133} />}]}]},
-{path:"outbound",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page150} />},
-{path:"abm",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page134} />}]},
-{path:"accounts",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page136} />},
-{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page135} />}]}]},
-{path:"ads",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page138} />},
-{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page137} />}]}]},
-{path:"agents",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page140} />},
-{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page139} />}]}]},
-{path:"chat",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page141} />}]},
-{path:"connections",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page142} />}]},
-{path:"find",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page144} />},
-{path:"companies",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page143} />}]},
-{path:"people",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page145} />}]}]},
-{path:"icps",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page146} />}]},
-{path:"inbox",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page147} />}]},
-{path:"new",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page148} />}]},
-{path:"operator",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page149} />}]},
-{path:"pages",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page151} />}]},
-{path:"people",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page153} />},
-{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page152} />}]}]},
-{path:"plan",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page155} />},
-{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page154} />}]}]},
-{path:"plays",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page157} />},
-{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page156} />}]}]},
-{path:"recipes",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page159} />},
-{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page158} />}]}]},
-{path:"replies",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page160} />}]},
-{path:"results",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page161} />}]},
-{path:"review",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page162} />}]},
-{path:"saved",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page163} />}]},
-{path:"search",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page164} />}]},
-{path:"sending",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page165} />}]},
-{path:"settings",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page166} />}]},
-{path:"setup",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page167} />}]},
-{path:"t",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page168} />}]}]},
-{path:"tables",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page169} />}]},
-{path:"tools",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page170} />},
-{path:"run",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page171} />}]}]}]},
-{path:"trash",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page172} />}]}]},
-{path:"pages",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page182} />},
-{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page177} />},
-{path:"ads",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page174} />}]},
-{path:"companies",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page175} />}]},
-{path:"compare",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page176} />}]},
-{path:"preview",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page178} />}]},
-{path:"results",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page179} />}]}]},
-{path:"ebooks",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page180} />}]}]},
-{path:"new",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page181} />}]}]},
-{path:"pr",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page191} />},
-{path:"angles",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page183} />}]},
-{path:"connections",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page184} />}]},
-{path:"coverage",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page185} />}]},
-{path:"guest-posts",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page186} />}]},
-{path:"inspiration",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page187} />}]},
-{path:"journalists",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page189} />},
-{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page188} />}]}]},
-{path:"listings",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page190} />}]},
-{path:"pitches",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page193} />},
-{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page192} />}]}]},
-{path:"podcasts",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page194} />}]},
-{path:"requests",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page195} />}]},
-{path:"reviews-lists",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page196} />}]},
-{path:"settings",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page197} />}]},
-{path:"story-ideas",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page198} />}]},
-{path:"tools",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page199} />},
-{path:"run",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page200} />}]}]}]}]},
-{path:"rankings",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page202} />},
-{path:"keywords",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page201} />}]}]},
-{path:"recommendations",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page203} />}]},
-{path:"repurpose",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page204} />}]},
-{path:"request-access",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page205} />}]},
-{path:"results",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page206} />}]},
-{path:"search",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page209} />},
-{path:"ask",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page207} />}]},
-{path:"connections",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page208} />}]},
-{path:"settings",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page210} />}]}]},
-{path:"set-password",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page211} />}]},
-{path:"settings",caseSensitive:true,element:<LayoutRoute component={Layout3} />,children:[{index:true,element:<PageRoute component={Page213} />},
-{path:":tab",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page212} />}]}]},
-{path:"share",caseSensitive:true,element:<LayoutRoute component={Layout4} />,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page214} notFound={NotFound0} />}]},
-{path:"t",caseSensitive:true,children:[{path:":token",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page215} notFound={NotFound0} />}]}]}]},
-{path:"signin",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page216} />}]},
-{path:"skills",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page217} />}]},
-{path:"social",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page224} />},
-{path:"analytics",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page218} />}]},
-{path:"ask",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page219} />}]},
-{path:"connections",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page220} />}]},
-{path:"drafts",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page221} />}]},
-{path:"engage",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page222} />}]},
-{path:"infographics",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page223} />}]},
-{path:"people",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page225} />}]},
-{path:"posts",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page226} />}]},
-{path:"schedule",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page227} />}]},
-{path:"settings",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page228} />}]},
-{path:"tools",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page229} />},
-{path:"run",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page230} />}]}]}]},
-{path:"viral",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page231} />}]},
-{path:"write",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page233} />},
-{path:"from",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page232} />}]}]}]},
-{path:"start",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page234} />}]},
-{path:"swipe",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page235} />},
-{path:"save",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page236} />}]}]},
-{path:"tools",caseSensitive:true,children:[{path:"ai-readiness",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page237} />}]},
-{path:"audit",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page238} />}]},
-{path:"keywords",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page239} />}]},
-{path:"more",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page240} />},
-{path:"run",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page241} />}]}]}]},
-{path:"rank-tracker",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page242} />}]},
-{path:"serp",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page243} />}]}]},
-{path:"topical-map",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page244} />}]},
-{path:"watch",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page246} />},
-{path:":domain",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page245} />}]}]}]},{path:"*",element:<NotFoundCard />}];
+{path:"posts",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page55} />}]},
+{path:"pr",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page56} />},
+{path:"states",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page57} />}]}]},
+{path:"quick",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page58} />}]},
+{path:"r",caseSensitive:true,children:[{path:":token",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page59} />}]}]},
+{path:"search",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page62} />},
+{path:"email",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page60} />}]},
+{path:"first-run",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page61} />}]},
+{path:"seed",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page63} />}]},
+{path:"share",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page64} />}]}]},
+{path:"states",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page65} />}]}]},
+{path:"setup",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page66} />}]},
+{path:"sign-in",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page67} />}]},
+{path:"start",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page68} />}]},
+{path:"states",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page69} />}]},
+{path:"triggers",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page70} />}]}]}]},
+{path:"agents",caseSensitive:true,children:[{path:":agent",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page71} />}]}]},
+{path:"ai",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page73} />},
+{path:":tab",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page72} />}]}]},
+{path:"all",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page74} />}]},
+{path:"audit",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page75} />}]},
+{path:"auth",caseSensitive:true,element:<LayoutRoute component={Layout2} />,children:[{path:"confirm",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page76} />}]},
+{path:"local",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page79} />},
+{path:"company",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page77} />}]},
+{path:"link",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page78} />}]}]},
+{path:"pair",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page80} />}]},
+{path:"request-access",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page81} />}]},
+{path:"signout",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page82} />}]}]},
+{path:"board",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page83} />}]},
+{path:"cmo",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page84} />}]},
+{path:"company",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page88} />},
+{path:"brain",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page85} />}]},
+{path:"brand",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page86} />}]},
+{path:"icp",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page87} />}]},
+{path:"products",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page89} />}]},
+{path:"proof",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page90} />}]}]},
+{path:"competitors",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page93} />},
+{path:":domain",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page91} />}]},
+{path:"compare",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page92} />}]},
+{path:"research",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page94} />}]}]},
+{path:"connect",caseSensitive:true,children:[{path:"linkedin",caseSensitive:true,children:[{path:":token",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page95} />}]}]}]},
+{path:"connections",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page96} />},
+{path:"website",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page97} />}]}]},
+{path:"content",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page99} />},
+{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page98} />}]}]},
+{path:"creatives",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page110} />},
+{path:"ad-library",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page100} />}]},
+{path:"ads",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page101} />},
+{path:"recreate",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page102} />}]}]},
+{path:"research",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page103} />}]}]}]},
+{path:"brand",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page104} />}]},
+{path:"c",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page105} />}]}]},
+{path:"connections",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page106} />}]},
+{path:"library",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page108} />},
+{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page107} />}]}]},
+{path:"make",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page109} />}]},
+{path:"photoshoot",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page111} />}]},
+{path:"presenter",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page112} />}]},
+{path:"products",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page113} />}]},
+{path:"sets",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page114} />}]},
+{path:"settings",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page115} />}]},
+{path:"tools",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page116} />},
+{path:"run",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page117} />}]}]}]},
+{path:"video",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page119} />},
+{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page118} />}]}]},
+{path:"webinars",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page121} />},
+{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page120} />}]}]}]},
+{path:"guides",caseSensitive:true,children:[{path:":slug",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page122} />}]}]},
+{path:"home",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page123} />}]},
+{path:"join",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page124} />}]},
+{path:"keywords",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page125} />}]},
+{path:"newsletter",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page131} />},
+{path:"audience",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page126} />}]},
+{path:"connections",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page127} />}]},
+{path:"i",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page128} />}]}]},
+{path:"issues",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page129} />}]},
+{path:"new",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page130} />}]},
+{path:"reports",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page132} />}]},
+{path:"settings",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page133} />}]}]},
+{path:"oauth",caseSensitive:true,children:[{path:"authorize",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page134} />}]}]},
+{path:"outbound",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page151} />},
+{path:"abm",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page135} />}]},
+{path:"accounts",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page137} />},
+{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page136} />}]}]},
+{path:"ads",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page139} />},
+{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page138} />}]}]},
+{path:"agents",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page141} />},
+{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page140} />}]}]},
+{path:"chat",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page142} />}]},
+{path:"connections",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page143} />}]},
+{path:"find",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page145} />},
+{path:"companies",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page144} />}]},
+{path:"people",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page146} />}]}]},
+{path:"icps",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page147} />}]},
+{path:"inbox",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page148} />}]},
+{path:"new",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page149} />}]},
+{path:"operator",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page150} />}]},
+{path:"pages",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page152} />}]},
+{path:"people",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page154} />},
+{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page153} />}]}]},
+{path:"plan",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page156} />},
+{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page155} />}]}]},
+{path:"plays",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page158} />},
+{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page157} />}]}]},
+{path:"recipes",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page160} />},
+{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page159} />}]}]},
+{path:"replies",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page161} />}]},
+{path:"results",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page162} />}]},
+{path:"review",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page163} />}]},
+{path:"saved",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page164} />}]},
+{path:"search",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page165} />}]},
+{path:"sending",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page166} />}]},
+{path:"settings",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page167} />}]},
+{path:"setup",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page168} />}]},
+{path:"t",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page169} />}]}]},
+{path:"tables",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page170} />}]},
+{path:"tools",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page171} />},
+{path:"run",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page172} />}]}]}]},
+{path:"trash",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page173} />}]}]},
+{path:"pages",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page183} />},
+{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page178} />},
+{path:"ads",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page175} />}]},
+{path:"companies",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page176} />}]},
+{path:"compare",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page177} />}]},
+{path:"preview",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page179} />}]},
+{path:"results",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page180} />}]}]},
+{path:"ebooks",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page181} />}]}]},
+{path:"new",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page182} />}]}]},
+{path:"pr",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page192} />},
+{path:"angles",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page184} />}]},
+{path:"connections",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page185} />}]},
+{path:"coverage",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page186} />}]},
+{path:"guest-posts",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page187} />}]},
+{path:"inspiration",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page188} />}]},
+{path:"journalists",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page190} />},
+{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page189} />}]}]},
+{path:"listings",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page191} />}]},
+{path:"pitches",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page194} />},
+{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page193} />}]}]},
+{path:"podcasts",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page195} />}]},
+{path:"requests",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page196} />}]},
+{path:"reviews-lists",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page197} />}]},
+{path:"settings",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page198} />}]},
+{path:"story-ideas",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page199} />}]},
+{path:"tools",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page200} />},
+{path:"run",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page201} />}]}]}]}]},
+{path:"rankings",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page203} />},
+{path:"keywords",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page202} />}]}]},
+{path:"recommendations",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page204} />}]},
+{path:"repurpose",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page205} />}]},
+{path:"request-access",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page206} />}]},
+{path:"results",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page207} />}]},
+{path:"search",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page210} />},
+{path:"ask",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page208} />}]},
+{path:"connections",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page209} />}]},
+{path:"settings",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page211} />}]}]},
+{path:"set-password",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page212} />}]},
+{path:"settings",caseSensitive:true,element:<LayoutRoute component={Layout3} />,children:[{index:true,element:<PageRoute component={Page214} />},
+{path:":tab",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page213} />}]}]},
+{path:"share",caseSensitive:true,element:<LayoutRoute component={Layout4} />,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page215} notFound={NotFound0} />}]},
+{path:"t",caseSensitive:true,children:[{path:":token",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page216} notFound={NotFound0} />}]}]}]},
+{path:"signin",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page217} />}]},
+{path:"skills",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page218} />}]},
+{path:"social",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page225} />},
+{path:"analytics",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page219} />}]},
+{path:"ask",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page220} />}]},
+{path:"connections",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page221} />}]},
+{path:"drafts",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page222} />}]},
+{path:"engage",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page223} />}]},
+{path:"infographics",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page224} />}]},
+{path:"people",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page226} />}]},
+{path:"posts",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page227} />}]},
+{path:"schedule",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page228} />}]},
+{path:"settings",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page229} />}]},
+{path:"tools",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page230} />},
+{path:"run",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page231} />}]}]}]},
+{path:"viral",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page232} />}]},
+{path:"write",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page234} />},
+{path:"from",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page233} />}]}]}]},
+{path:"start",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page235} />}]},
+{path:"swipe",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page236} />},
+{path:"save",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page237} />}]}]},
+{path:"tools",caseSensitive:true,children:[{path:"ai-readiness",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page238} />}]},
+{path:"audit",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page239} />}]},
+{path:"keywords",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page240} />}]},
+{path:"more",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page241} />},
+{path:"run",caseSensitive:true,children:[{path:":id",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page242} />}]}]}]},
+{path:"rank-tracker",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page243} />}]},
+{path:"serp",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page244} />}]}]},
+{path:"topical-map",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page245} />}]},
+{path:"watch",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page247} />},
+{path:":domain",caseSensitive:true,children:[{index:true,element:<PageRoute component={Page246} />}]}]}]},{path:"*",element:<NotFoundCard />}];

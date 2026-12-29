@@ -17,6 +17,9 @@ const GH: &str = "https://api.github.com";
 const WF: &str = "https://api.webflow.com/v2";
 const SLACK: &str = "https://slack.com/api";
 const HS: &str = "https://api.hubapi.com";
+const IG: &str = "https://graph.instagram.com/v24.0";
+const CALENDLY: &str = "https://api.calendly.com";
+const CAL: &str = "https://api.cal.com/v2";
 const KIT: &str = "https://api.kit.com/v4";
 /// Mailchimp's documented root, for an account whose own server isn't known.
 const MC: &str = "https://api.mailchimp.com/3.0";
@@ -248,12 +251,22 @@ impl Conn<'_> {
         body: Option<Value>,
         query: Vec<(String, String)>,
     ) -> Result<Value, String> {
+        self.call_with(method, endpoint, body, query, vec![]).await
+    }
+    async fn call_with(
+        &self,
+        method: &str,
+        endpoint: String,
+        body: Option<Value>,
+        query: Vec<(String, String)>,
+        headers: Vec<(String, String)>,
+    ) -> Result<Value, String> {
         let r = Req {
             endpoint,
             method: Some(method.into()),
             body,
             query,
-            headers: vec![],
+            headers,
         };
         proxy::proxy(self.db, self.base, self.company, self.tool, &r)
             .await
@@ -491,6 +504,49 @@ impl Conn<'_> {
                 self.get(
                     format!("{mc}/reports/{}/click-details", enc(&a["campaign_id"])),
                     q(&[("count", s(&a["count"])), ("offset", s(&a["offset"]))]),
+                )
+                .await
+            }
+            // Calls booked. Calendly lists by when a call starts, so the ones booked since then are among them.
+            "CALENDLY_LIST_SCHEDULED_EVENTS" => {
+                let me = self.get(format!("{CALENDLY}/users/me"), vec![]).await?;
+                self.get(
+                    format!("{CALENDLY}/scheduled_events"),
+                    q(&[
+                        ("user", s(&me["resource"]["uri"])),
+                        ("min_start_time", s(&a["since"])),
+                        ("count", Some("100".into())),
+                        ("page_token", s(&a["page"])),
+                    ]),
+                )
+                .await
+            }
+            "CAL_FETCH_ALL_BOOKINGS" => {
+                self.call_with(
+                    "GET",
+                    format!("{CAL}/bookings"),
+                    None,
+                    q(&[
+                        ("afterCreatedAt", s(&a["since"])),
+                        ("limit", Some("100".into())),
+                        ("cursor", s(&a["page"])),
+                    ]),
+                    vec![("cal-api-version".into(), "2026-05-01".into())],
+                )
+                .await
+            }
+            // Instagram's own API for the signed-in Business or Creator account ("me").
+            "INSTAGRAM_GET_IG_USER_MEDIA" => {
+                self.get(
+                    format!("{IG}/{}/media", enc(&a["ig_user_id"])),
+                    q(&[("fields", s(&a["fields"])), ("limit", s(&a["limit"]))]),
+                )
+                .await
+            }
+            "INSTAGRAM_GET_IG_MEDIA_INSIGHTS" => {
+                self.get(
+                    format!("{IG}/{}/insights", enc(&a["ig_media_id"])),
+                    q(&[("metric", csv(&a["metric"]))]),
                 )
                 .await
             }

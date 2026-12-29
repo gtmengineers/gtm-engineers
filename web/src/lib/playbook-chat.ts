@@ -32,7 +32,7 @@ export function nextTurn(said: Said[], now = new Date(), picked?: Picked): Agent
   if (said.length > 1 && last && !last.act && !last.field && !last.line) {
     const before = readGoal(fullText(said.slice(0, -1)), now), after = readGoal(fullText(said), now);
     if (before && after && (before.target !== after.target || before.by !== after.by || before.budget !== after.budget)) {
-      const what = [before.target !== after.target && `the goal is now ${goalName(after)}`, before.by !== after.by && after.by && `the date is ${shortDate(after.by)}`, before.budget !== after.budget && `the budget is ${after.budget ? `$${after.budget.toLocaleString("en-US")}` : "none"}`].filter(Boolean);
+      const what = [before.target !== after.target && `the goal is now “${goalName(after)}”`, before.by !== after.by && after.by && `the date is ${shortDate(after.by)}`, before.budget !== after.budget && `the budget is ${after.budget ? `$${after.budget.toLocaleString("en-US")}` : "none"}`].filter(Boolean);
       if (what.length) return { ...t, text: [`Done: ${what.join(", ")}.`, ...t.text] };
     }
   }

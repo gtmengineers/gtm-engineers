@@ -236,7 +236,27 @@ impl Connector for GoogleAnalytics {
                 25000,
             )
             .await?;
+            // Each conversion by its own name ("demo_booked"), so a playbook's goal can be counted by one. An account
+            // read before this existed gets its last 90 days once.
+            let named = c.cursor.get("events") == Some(&json!(true));
+            let ev_from = if named {
+                from
+            } else {
+                from.min(end - chrono::Duration::days(90))
+            };
+            let events = report(
+                w,
+                co,
+                &pid,
+                &iso(ev_from),
+                &t,
+                &["date", "eventName"],
+                &["keyEvents"],
+                25000,
+            )
+            .await?;
             let mut out = rows_of(&total, &METRICS, |_| Map::new());
+            out.extend(rows_of(&events, &["keyEvents"], |v| one("event", v)));
             out.extend(rows_of(&chan, &METRICS, |v| one("channel", v)));
             out.extend(rows_of(&pages, &["sessions", "keyEvents"], |v| {
                 one("page", v)
@@ -244,7 +264,7 @@ impl Connector for GoogleAnalytics {
             let rows = put_metrics(&w.db, co, "google_analytics", &out).await?;
             Ok(RunResult {
                 rows,
-                cursor: json!({ "property": pid, "property_name": pname, "done_until": t }),
+                cursor: json!({ "property": pid, "property_name": pname, "done_until": t, "events": true }),
                 more,
             })
         })

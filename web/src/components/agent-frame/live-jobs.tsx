@@ -154,7 +154,7 @@ export function useConnect() {
       const r = await runAction("frame.connectTool", { id });
       if (r.state === "link" && r.url) window.open(r.url, "_blank", "noopener");
       else if (!signIns) { window.dispatchEvent(new Event(OPEN_SIGNINS)); setSay(t("Turn on tool sign-ins first, then Connect.")); }
-      else setSay(r.say ?? t("This one can't be connected in this version yet. Help › Book a call and we'll set it up with you."));
+      else setSay(r.say ?? t("This one can't be connected in this version yet."));
     }
     catch { setSay(t("That didn't work. Please try again.")); }
     setBusy(false);

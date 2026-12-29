@@ -638,7 +638,7 @@ fn by_of(g: &Value) -> Option<&str> {
     str_at(g, "by").filter(|b| !b.is_empty())
 }
 
-/// The goal's name: "50k followers by Jun 30", "$1,000 on Google + Meta ads", "$10M in revenue".
+/// The goal's name: "Grow to 50k followers by Jun 30", "Reach $10M in revenue".
 pub fn goal_name(g: &Value, now: DateTime<Utc>) -> String {
     let target = target_of(g);
     let by = |g: &Value| by_of(g).map_or(String::new(), |b| format!(" by {}", short_date(b, now)));
@@ -652,15 +652,15 @@ pub fn goal_name(g: &Value, now: DateTime<Utc>) -> String {
             } else {
                 js::num_str(target)
             };
-            format!("{t} followers{}", by(g))
+            format!("Grow to {t} followers{}", by(g))
         }
         "ads" => format!(
-            "{} on {} ads",
+            "Get more from {} in {} ads",
             money(num_at(g, "budget").unwrap_or(0.)),
             channels_of(g).join(" + ")
         ),
-        "revenue" => format!("{} in {}{}", short_dollars(target), unit_of(g), by(g)),
-        "meetings" => format!("{} meetings{}", fmt(target), by(g)),
+        "revenue" => format!("Reach {} in {}{}", short_dollars(target), unit_of(g), by(g)),
+        "meetings" => format!("Book {} meetings{}", fmt(target), by(g)),
         "custom" => {
             let what = str_at(g, "what").unwrap_or("Your goal");
             let w = rx!(
@@ -675,7 +675,7 @@ pub fn goal_name(g: &Value, now: DateTime<Utc>) -> String {
                 k
             }
         }
-        _ => "Launch influencers and their prices".to_owned(),
+        _ => "Find influencers for a launch".to_owned(),
     }
 }
 /// A goal's number as people say it: money for revenue, a count otherwise.
@@ -1861,11 +1861,11 @@ pub fn review_goal(g: &Value, pb_id: &str, today: &str, seen: Option<&Value>) ->
 /// Starting points for goals (`GOAL_EXAMPLES`): `[{ name, text }]`.
 pub static GOAL_EXAMPLES: LazyLock<Value> = LazyLock::new(|| {
     json!([
-        { "name": "$10M in revenue", "text": "Get to $10M in revenue." },
+        { "name": "Reach $10M in revenue", "text": "Get to $10M in revenue." },
         { "name": "Grow to 50k followers", "text": "Reach 50k followers across X, LinkedIn and Instagram by June 30. Find the right topics, make the right videos, comment and engage where our buyers are. $2,000 for ads if it helps." },
-        { "name": "$1,000 on Google and Meta ads", "text": "Spend $1,000 on ads in 30 days: the right Google keywords, the right Meta creatives and a remarketing video. Check every day what's working and move the budget." },
-        { "name": "Get on 20 podcasts", "text": "Get on 20 podcasts by June." },
-        { "name": "Launch influencers + prices", "text": "Find influencers who quoted and reposted launches like ours on X, ask 1,000 of them for their price, and pick who to pay within $5,000." },
+        { "name": "Get more from $1,000 in ads", "text": "Spend $1,000 on ads in 30 days: the right Google keywords, the right Meta creatives and a remarketing video. Check every day what's working and move the budget." },
+        { "name": "Get booked on 20 podcasts", "text": "Get on 20 podcasts by June." },
+        { "name": "Find influencers for a launch", "text": "Find influencers who quoted and reposted launches like ours on X, ask 1,000 of them for their price, and pick who to pay within $5,000." },
     ])
 });
 

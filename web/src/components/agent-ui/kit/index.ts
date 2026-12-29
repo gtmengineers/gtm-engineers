@@ -2,7 +2,7 @@
  * The GTM kit: the chat-first frame (agents · chat · artifacts), the chat bubbles, decision and step
  * blocks, and the shared data pieces. Built on BoardUI's components and tokens (MIT); BoardUI's lime is never used.
  */
-export { AgentFrame, FrameHeader, useFrame, DEFAULT_LINKS, helpLink, type FrameArtifact, type FrameLink, type FrameState, type FrameTeam } from "./frame";
+export { AgentFrame, FrameHeader, useFrame, DEFAULT_LINKS, type FrameArtifact, type FrameLink, type FrameState, type FrameTeam } from "./frame";
 export { DecisionBar, DecisionCard, type DecisionProps, type DecisionState } from "./decision";
 export { ChartCard, DataTable, StatCard, StatGrid, type BulkAction, type Column, type Series, type StatProps } from "./data";
 export { ConnectState, EmptyState, EvidenceDrawer, FilterBar, MultiSelect, PickerGrid, StepTabs, type PickItem, type StepDef } from "./parts";

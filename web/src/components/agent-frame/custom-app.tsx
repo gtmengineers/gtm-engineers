@@ -10,7 +10,7 @@ import { RiListCheck3, RiSettings4Line } from "@remixicon/react";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useView } from "@/lib/data/hooks";
-import { AgentFrame, AgentMsg, chatLog, ProfileCard, DayChip, EmptyChat, FrameHeader, PromptBar, UserMsg, useDraft, useFrame, type FrameLink, helpLink } from "@/components/agent-ui/kit";
+import { AgentFrame, AgentMsg, chatLog, ProfileCard, DayChip, EmptyChat, FrameHeader, PromptBar, UserMsg, useDraft, useFrame, type FrameLink } from "@/components/agent-ui/kit";
 import { resolveFrameArtifact } from "./app";
 import { addCustomAgent, customById, customDef, removeCustomAgent, TOOL_WORDS, useProfile, useTeamPill, useWorkLabel } from "./frame-api";
 import { frameAgents } from "./registry";
@@ -75,7 +75,6 @@ export function CustomAgentApp({ id }: { id: string }) {
   const me = customDef(a);
   const links: FrameLink[] = [
     { icon: RiListCheck3, label: workText, onClick: () => setState({ open: ["work"], active: "work", expanded: false, profile: false }, "push") },
-    helpLink((h) => router.push(h)),
     { icon: RiSettings4Line, label: msg("Settings"), onClick: () => setSettings("account") },
   ];
   return (

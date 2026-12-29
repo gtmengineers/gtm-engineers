@@ -44,6 +44,7 @@ pub const CRONTAB: &str = "\
 */15 * * * * abm_programs
 */5 * * * * abm_flow_sync
 */30 * * * * suggest_tick
+10,40 * * * * posts_tick
 ";
 
 const LOCK: i64 = 8_190_190;
@@ -313,9 +314,9 @@ mod tests {
     }
 
     #[test]
-    fn parses_all_29_lines() {
+    fn parses_all_30_lines() {
         let c = crontab().expect("crontab");
-        assert_eq!(c.len(), 29);
+        assert_eq!(c.len(), 30);
         assert_eq!(c.iter().filter(|s| s.fill.is_some()).count(), 11);
     }
 
@@ -372,7 +373,8 @@ mod tests {
         assert_eq!(n("page_watch_tick"), 7 * 24);
         assert_eq!(n("b_health"), 7 * 24 * 6);
         assert_eq!(n("suggest_tick"), 7 * 24 * 2);
-        assert_eq!(fired.len(), 29, "every schedule fired");
+        assert_eq!(n("posts_tick"), 7 * 24 * 2);
+        assert_eq!(fired.len(), 30, "every schedule fired");
     }
 
     #[test]

@@ -10,7 +10,7 @@ import {
 } from "@remixicon/react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { AgentFrame, FrameHeader, peekView, ProfileCard, type AgentDef, type FrameArtifact, type FrameLink, helpLink } from "@/components/agent-ui/kit";
+import { AgentFrame, FrameHeader, peekView, ProfileCard, type AgentDef, type FrameArtifact, type FrameLink } from "@/components/agent-ui/kit";
 import { frameAgents } from "@/components/agent-frame/registry";
 import { useTeamPill, workLabel } from "@/components/agent-frame/frame-api";
 import { SettingsModal } from "@/components/agent-frame/settings";
@@ -116,7 +116,6 @@ export function AbmApp() {
   // Calm pass: Work, Support, Settings (Appearance lives in Settings).
   const links: FrameLink[] = [
     { icon: RiListCheck3, label: workLabel(), onClick: () => setState({ open: [...state.open.filter((x) => !x.startsWith("work")), "work"], active: "work", expanded: false, profile: false }, "push") },
-    helpLink((h) => router.push(h)),
     { icon: RiSettings4Line, label: t("Settings"), onClick: () => setSettings("account") },
   ];
   const workOn = state.open.includes("work") && (state.active ?? state.open.at(-1))?.startsWith("work");

@@ -63,6 +63,13 @@
   "sync": "Connected Nov 20"
  },
  {
+  "id": "instagram-business",
+  "tool": "Instagram",
+  "domain": "instagram.com",
+  "state": "off",
+  "used": "Your posts' results"
+ },
+ {
   "id": "mailchimp",
   "tool": "Mailchimp",
   "domain": "mailchimp.com",

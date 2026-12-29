@@ -1349,6 +1349,14 @@ pub async fn background(db: &PgPool, co: &str, user: &str, agent: &str, chat: &s
         recall(db, co, user, chat, &ask).await,
         work_drafts(db, co).await.unwrap_or_default(),
         scrub(&gone, &lately(db, co, agent).await.unwrap_or_default()),
+        // What works for them, from their own posts' results, and their playbooks in their order.
+        scrub(
+            &gone,
+            &super::posts::chat_block(db, co, agent)
+                .await
+                .unwrap_or_default(),
+        ),
+        super::playbook_list::chat_line(db, co, agent).await,
         super::coworker::chat_cards(db, co, agent, user).await,
         RULES.to_owned(),
     ]
@@ -1377,6 +1385,14 @@ pub async fn team_background(
         notes_block(&core, &related),
         work_drafts(db, co).await.unwrap_or_default(),
         scrub(&gone, &lately(db, co, agent).await.unwrap_or_default()),
+        // What works for them, from their own posts' results, and their playbooks in their order.
+        scrub(
+            &gone,
+            &super::posts::chat_block(db, co, agent)
+                .await
+                .unwrap_or_default(),
+        ),
+        super::playbook_list::chat_line(db, co, agent).await,
         super::coworker::chat_cards(db, co, agent, "").await,
         RULES.to_owned(),
     ]

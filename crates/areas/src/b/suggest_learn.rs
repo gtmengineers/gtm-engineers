@@ -35,6 +35,7 @@ pub fn watcher_name(w: &str) -> &'static str {
         "analytics" => "Analytics",
         "site" => "your published pages",
         "newsletter" => "your newsletter",
+        "posts" => "your posts' results",
         _ => "a source",
     }
 }
@@ -896,6 +897,10 @@ const TOPICS: &[(&[&str], &[&str])] = &[
         ],
     ),
     (&["stale", "open work", "untouched"], &["chief.staleWork"]),
+    (
+        &["lesson", "what works"],
+        &["chief.lesson", "chief.lessonCheck"],
+    ),
 ];
 
 /// One change steering made.

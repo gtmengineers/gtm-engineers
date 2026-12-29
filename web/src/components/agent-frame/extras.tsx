@@ -12,6 +12,7 @@ import { customById, customDef, useCustomAgents } from "./frame-api";
 import { agentOf } from "./registry";
 import { resolveFrameArtifact } from "./app";
 import { gateArtifact } from "./live-gate";
+import { SidebarPlaybooks } from "./sidebar-playbooks";
 import { Toaster } from "@/components/agent-ui/base/toast/toast";
 import { meId, personOf, useSession, useTeamChats } from "./frame-api";
 import type { TMsg } from "@/contracts/frame";
@@ -42,6 +43,7 @@ export function FrameExtrasProvider({ children }: { children: ReactNode }) {
     activeChat: path?.startsWith("/agent/chat/") ? path.split("/")[3] : undefined,
     resolve: (id: string) => resolveFrameArtifact(id, false, "chief"),
     gate: gateArtifact,
+    below: <SidebarPlaybooks path={path ?? ""} />,
   }), [chats, custom, path]);
   return <FrameExtrasContext.Provider value={value}>{children}<Toaster position="top-end" /><HintLayer /></FrameExtrasContext.Provider>;
 }

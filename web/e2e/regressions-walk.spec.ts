@@ -28,8 +28,20 @@ test.beforeAll(async () => {
     { match: "keyword ideas C8R", tools: [{ name: "search_keyword_research", args: { seed: "contract software" } }], text: "C8R-APPROVE: I can research that." },
     { match: "SKIPWALK weekly post", tools: [{ name: "plan_goal", args: { goal: "Weekly post", title: "Weekly post SKIPWALK", steps: [{ agent: "linkedin", what: "Write this week's post" }], repeat: { frequency: "weekly", weekday: 4, time: "10:00" } } }], text: "SKIPWALK: the plan is below." },
     { match: "TOONWALK cartoon series", tools: [{ name: "plan_goal", args: { goal: "A cartoon about a sales rep, Monday, Wednesday and Friday at 8", title: "Pipeline Pals TOONWALK", steps: [{ agent: "creatives", what: "Draw this episode's cartoon", play: "creatives.ads", count: 1 }, { agent: "linkedin", what: "Write its post" }], repeat: { frequency: "weekly", weekdays: [1, 3, 5], times: ["08:00"] } } }], text: "TOONWALK: the plan is below." },
+    { match: "PLANREAD daily system", tools: [{ name: "plan_goal", args: { goal: "A daily content system", title: "Daily content PLANREAD", steps: [
+      { agent: "search", title: "Plan 30 article topics", what: "Plan the keywords and topic clusters that B2B marketing leaders search for, pillars first. Order at least 30 article topics by fit. Check the site's existing pages so no article competes with a page that already covers the topic.", play: "search.keywords", once: true },
+      { agent: "chief", title: "Write the channel guide", what: "Write a one-page channel guide and save it to Drafts: the voice, the format, length and call to action for each channel.", once: true },
+      { agent: "linkedin", title: "Find today's trending posts", what: "Find what is trending today on X and LinkedIn for 3 topics. Skip anything without a link." },
+      { agent: "pr", title: "Find today's news", what: "Find today's news that fits our topics, with the source link and date." },
+      { agent: "search", title: "Write today's article", what: "Write today's blog article from the research brief's lead story, matched to the closest unwritten topic in the keyword plan." },
+      { agent: "linkedin", title: "Write 1 LinkedIn post", what: "Write 1 LinkedIn post from today's article: one useful point in the company's voice." },
+      { agent: "newsletter", what: "Write 1 Substack post from today's article. Save it to Drafts, ready to paste." },
+      { agent: "creatives", title: "Make 2 Instagram pictures", what: "Make 2 square Instagram pictures from today's article, each with one short headline.", play: "creatives.ads", count: 2 },
+    ], repeat: { frequency: "daily", time: "09:00" } } }], text: "PLANREAD: every morning you get an article, a post and 2 pictures, waiting for your review." },
     { match: "keyword ideas C97", tools: [{ name: "search_keyword_research", args: { seed: "contract software" } }], text: "C97-APPROVE: I can research that." },
     // a plan, and its step's paid card (the step's hand-off says "Do this step now …" or names SW73).
+    { match: "Book more demos GOALWALK", tools: [{ name: "plan_goal", args: { goal: "Book more demos", title: "Demo push GOALWALK", result: { kind: "demos" },
+      steps: [{ agent: "chief", title: "Write the offer", what: "Write the offer" }, { agent: "chief", title: "Write two follow-ups", what: "Write two follow-ups" }] } }], text: "GOALWALK: the plan is below." },
     { match: "spend switch plan N073", tools: [{ name: "plan_goal", args: { goal: "Research SW73", title: "SW73 research", limit_usd: 1, steps: [{ agent: "search", what: "Research keywords for SW73" }] } }], text: "N073-PLAN: the plan is below." },
     { match: "SW73|Do this step now", tools: [{ name: "search_keyword_research", args: { seed: "contract software sw73" } }], text: "N073-STEP: researching keywords." },
   ], default: "Fake answer {n}." }) });
@@ -259,39 +271,24 @@ test("Settings › Connections lists every tool the Chief's connections read nam
   expect(missing, "tools the Chief names that Settings › Connections doesn't list").toEqual([]);
 });
 
-// Help, the 24/7 line, the after-sleep line and the Book a call rows open the booking calendar
-// inside the app in one click, on every agent; the support email is one line on it; no browser window, no menu.
-const calendar = (page: Page) => page.getByRole("dialog", { name: "Book a call" }).locator('iframe[src*="cal.com"], iframe[src*="gtmengineers.si/book"]');
-test("one click on Help, Make your agents work 24/7 or Keep them running opens the booking calendar in the app", async ({ page }) => {
-  const made = await app.action("frame.addCustomAgent", { name: "Help Check", face: { shape: "linkedin", tone: "linkedin" }, does: ["Writes LinkedIn posts"], tools: [] });
-  expect(made.status, JSON.stringify(made.body)).toBe(200);
-  const custom = (made.body.id ?? made.body.result?.id) as string;
-  const popups: string[] = [];
-  page.on("popup", (p) => popups.push(p.url()));
-  // The desktop app, after a sleep: the sidebar's 24/7 line and Work's after-sleep line show.
-  const to = new Date().toISOString(); const from = new Date(Date.now() - 3 * 3600_000).toISOString();
-  await page.route("**/api/desktop/asleep", (r) => r.fulfill({ json: { desktop: true, from, to } }));
+// No Help and no call booking in the sidebar of any agent. Where a server really is needed
+// (Settings › Always on) the row still opens the calendar, and that window has the app's own look: a dimmed page
+// behind it and a solid header (it was see-through with plain browser buttons).
+test("no Help or call booking in the sidebar; the booking window from Settings has the app's look", async ({ page }) => {
+  await page.route("**/api/desktop/asleep", (r) => r.fulfill({ json: { desktop: true } }));
   await openApp(page, app);
-  for (const path of ["/agent", "/agent/abm", "/agent/outbound", "/agent/linkedin", "/agent/search", `/agent/${custom}`]) {
+  for (const path of ["/agent", "/agent/abm", "/agent/outbound", "/agent/linkedin", "/agent/search"]) {
     await page.goto(`${app.base}${path}`);
-    const help = page.getByRole("button", { name: "Help", exact: true });
-    await expect(help, `${path}: Help in the sidebar`).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByRole("button", { name: "Support", exact: true }), `${path}: no Support`).toHaveCount(0);
-    await help.click();
-    await expect(calendar(page), `${path}: Help opens the calendar`).toBeVisible({ timeout: 10_000 });
-    await expect(page.getByRole("dialog", { name: "Book a call" }).getByRole("link", { name: "Or email hello@gtmengineers.si" })).toBeVisible();
-    await expect(page.getByText("Ask Chief how to do something")).toHaveCount(0);
-    await page.keyboard.press("Escape");
-    await expect(page.getByRole("dialog", { name: "Book a call" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /^Settings/ }).or(page.getByRole("link", { name: /^Settings/ })).first(), path).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole("button", { name: "Help", exact: true }), `${path}: no Help`).toHaveCount(0);
+    await expect(page.getByText("Make your agents work 24/7"), `${path}: no 24/7 line`).toHaveCount(0);
   }
-  await page.goto(`${app.base}/agent`);
-  await page.getByRole("button", { name: "Make your agents work 24/7" }).click({ timeout: 30_000 });
-  await expect(calendar(page), "24/7 opens the calendar in one click").toBeVisible({ timeout: 10_000 });
-  await page.keyboard.press("Escape");
-  await page.goto(`${app.base}/agent?open=work`);
-  await page.getByRole("button", { name: "Keep them running 24/7" }).click({ timeout: 30_000 });
-  await expect(calendar(page), "the after-sleep line opens the calendar in one click").toBeVisible({ timeout: 10_000 });
-  expect(popups, "no browser window opened").toEqual([]);
+  await page.goto(`${app.base}/agent?settings=team`);
+  await page.getByRole("dialog", { name: "Settings" }).getByRole("button", { name: "Book a call" }).first().click({ timeout: 30_000 });
+  const dlg = page.getByRole("dialog", { name: "Book a call" });
+  await expect(dlg).toBeVisible();
+  const look = await dlg.evaluate((d) => ({ bg: getComputedStyle(d).backgroundColor, close: getComputedStyle(d.querySelector("button")!).borderTopWidth, inRoot: !!d.closest(".agent-root") }));
+  expect(look.inRoot).toBe(true); expect(look.close).toBe("0px"); expect(look.bg).not.toBe("rgba(0, 0, 0, 0)");
 });
 
 // the "Set up email finding" card pointed to ABM › Data providers; it opens Settings › Where data comes from.
@@ -1532,6 +1529,33 @@ test("064 a cartoon series invented in the chat: planned Monday, Wednesday and F
   expect(errors, "browser errors").toEqual([]);
 });
 
+// A ten-step plan was a wall of text, with the agents' names repeated and what each step makes buried in it.
+// Each step is one line that says what it makes; the one-time steps come first on their own; the rest opens on a click.
+test("A long plan reads as a short list: what each step makes, one-time steps apart, the details on a click", async ({ page }) => {
+  test.setTimeout(4 * 60_000);
+  const errors = watch(page);
+  await openApp(page, app);
+  await send(page, "PLANREAD daily system");
+  const card = page.getByRole("group", { name: "Plan: Daily content PLANREAD" }).last();
+  await expect(card).toBeVisible({ timeout: 60_000 });
+  await expect(card.getByRole("heading", { name: "First, once" })).toBeVisible();
+  await expect(card.getByRole("heading", { name: /^Then each time: .*9:00 AM/ })).toBeVisible();
+  await expect(card.getByRole("list")).toHaveCount(2);
+  await expect(card.getByRole("list").first().getByRole("listitem")).toHaveCount(2);
+  const step = card.getByRole("button", { name: /Plan 30 article topics/ });
+  await expect(step).toHaveAttribute("aria-expanded", "false");
+  await expect(card.getByText("pillars first")).toHaveCount(0);
+  await expect(card.getByText("Write 1 Substack post from today's article", { exact: true }), "no title: its first sentence").toBeVisible();
+  const tall = await card.getByRole("listitem").evaluateAll((els) => Math.max(...els.map((e) => e.getBoundingClientRect().height)));
+  expect(tall, "every step on one line").toBeLessThan(64);
+  if (process.env.PLAN_SHOT) await card.screenshot({ path: process.env.PLAN_SHOT });
+  await step.click();
+  await expect(card.getByText("pillars first")).toBeVisible();
+  await step.click();
+  await expect(card.getByText("pillars first")).toHaveCount(0);
+  expect(errors, "browser errors").toEqual([]);
+});
+
 // Found 28 Dec before the release: on a real company "Describe an agent" showed the demo's "Webinar follow-up" whatever
 // was typed, and "From a skill" opened nothing. A skill written here is saved as written, its agent is on the team, the
 // chat can read its steps, and removing the agent puts the skill away (Undo brings both back).
@@ -1596,4 +1620,90 @@ test("A person's own skill is saved as written, becomes an agent, and the chat c
   const it = agents.find((a: { name: string }) => a.name === "Renewal Watcher")!;
   await app.action("frame.removeCustomAgent", { id: it.id }); expect(await team()).toBe(0);
   const { id: _id, ...keep } = it; await app.action("frame.addCustomAgent", keep); expect(await team()).toBe(1);
+});
+
+// approved plans and written playbooks are in the sidebar, in the person's order; up/down and dragging save it.
+test("Playbooks in the sidebar move up and down and by dragging", async ({ page }) => {
+  const names = ["Daily content", "Weekly ads", "Launch week"];
+  const rows = names.map((name, i) => ({ id: `plan:p${i}`, name, state: "running", href: `/agent/playbooks/plan-p${i}`, steps: 5, done: i, waits: i === 1 }));
+  const sent: string[][] = [];
+  await page.route("**/api/v/chief.playbookList*", (r) => r.fulfill({ json: { version: 1, summary: { total: 3 }, rows, nextCursor: null, updatedAt: new Date().toISOString() } }));
+  await page.route("**/api/a/chief.playbookOrder", async (r) => { sent.push(r.request().postDataJSON().ids); await r.fulfill({ json: { ok: true } }); });
+  await openApp(page, app);
+  await page.goto(`${app.base}/agent`);
+  const list = page.getByRole("region", { name: "Playbooks" });
+  const order = () => list.locator("[data-playbook] a").allTextContents();
+  await expect(list.getByText("Waits for your yes")).toBeVisible({ timeout: 30_000 });
+  expect(await order()).toEqual(names);
+  await list.locator("[data-playbook]").nth(2).hover();
+  await list.getByRole("button", { name: "Move Launch week up" }).click();
+  await expect.poll(order).toEqual(["Daily content", "Launch week", "Weekly ads"]);
+  await list.locator('[data-playbook="plan:p1"]').dragTo(list.locator('[data-playbook="plan:p0"]'));
+  await expect.poll(order).toEqual(["Weekly ads", "Daily content", "Launch week"]);
+  expect(sent.at(-1)).toEqual(["plan:p1", "plan:p0", "plan:p2"]);
+});
+
+// numbers given for their posts show against the usual, and adding an account says its price first.
+test("Your posts: given numbers show, what's read and its price are on the page", async ({ page }) => {
+  const posts = Array.from({ length: 6 }, (_, i) => ({ text: `Substack issue ${i + 1}`, posted: `2026-12-${10 + i}`, likes: i === 5 ? 90 : 10 }));
+  const r = await app.action("chief.postResults", { platform: "substack", posts });
+  expect(r.status, JSON.stringify(r.body)).toBe(200);
+  await openApp(page, app);
+  await page.goto(`${app.base}/agent`);
+  await page.getByRole("link", { name: "How your posts did" }).click({ timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: "How your posts did" })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("Substack issue 6")).toBeVisible();
+  await expect(page.getByText("9.0× usual")).toBeVisible();
+  await expect(page.getByText(/once a day · .* a month on your data key/)).toBeVisible();
+  await page.getByRole("button", { name: "Look for what works now" }).click();
+  await page.goto(`${app.base}/agent?open=posts`);
+  await expect(page.getByText("Substack issue 6").first()).toBeVisible({ timeout: 30_000 });
+});
+
+// a playbook has its own goal. Where it's counted is asked only when it can't be found; answered with one tap,
+// their number is kept, and the sidebar and the card show it. Another goal is one tap too.
+test("A playbook's goal is asked once and then counted", async ({ page }) => {
+  await openApp(page, app);
+  await page.goto(`${app.base}/agent`);
+  await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  await send(page, "Book more demos GOALWALK");
+  const goal = page.getByRole("region", { name: "Goal", exact: true });
+  await expect(goal.getByText(/I can't find where that's counted\. Where do you see that number today\?/)).toBeVisible({ timeout: 60_000 });
+  await expect(goal.getByRole("button", { name: "Connect Calendly" })).toBeVisible();
+  await expect(goal.getByRole("button", { name: "Connect Cal.com" })).toBeVisible();
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/goal-ask.png` });
+  await goal.getByRole("button", { name: "I'll tell you the number" }).click();
+  await expect(goal.getByText("you give the number")).toBeVisible();
+  await expect(goal.getByText(/can't find/)).toHaveCount(0);
+  await page.getByRole("button", { name: "Approve the plan" }).click();
+  await goal.getByLabel("Total so far").fill("6");
+  await goal.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(goal.locator("[data-goal-now]")).toContainText("6");
+  await expect(page.getByRole("region", { name: "Playbooks" }).getByText("Demos booked: 6")).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("region", { name: "Playbooks" }).getByRole("link", { name: "Demo push GOALWALK" }).click();
+  await goal.getByRole("button", { name: "Change" }).click();
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/goal-change.png` });
+  await goal.getByLabel("Target").fill("20");
+  await goal.getByRole("button", { name: "Set the target" }).click();
+  await expect(goal.locator("[data-goal-now]")).toContainText("target 20");
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/goal-page.png` });
+  await goal.getByRole("button", { name: "Change" }).click();
+  await goal.getByRole("button", { name: "Website visits" }).click();
+  await goal.getByRole("button", { name: "Close" }).click();
+  await expect(goal.getByRole("button", { name: "Connect Google Analytics" })).toBeVisible();
+});
+
+// The starting points read "Competitor engagers → sales", "Launch influencers + prices": shorthand nobody could guess.
+test("New playbook: every starting point says what it does, and fills the box", async ({ page }) => {
+  await skipFirstRun(app);
+  await openApp(page, app);
+  await page.goto(app.base + "/agent/playbooks/new");
+  for (const [name, text] of [["Reach a competitor's audience", /see who engages/], ["Get booked on 20 podcasts", /20 podcasts by June/], ["Find influencers for a launch", /quoted and reposted/]] as const) {
+    await page.getByRole("button", { name, exact: true }).click();
+    await expect(page.getByRole("textbox", { name: "Message" })).toHaveValue(text);
+  }
+  const names = await page.locator("p:text-is('Start from') ~ button").allInnerTexts();
+  expect(names.length).toBe(8);
+  for (const n of names) expect(n.trim(), n).toMatch(/^(Reach|Grow|Get|Find|Follow|Book) [^→+]+$/);
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
 });

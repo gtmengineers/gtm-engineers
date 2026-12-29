@@ -651,7 +651,7 @@ async fn walk_fixes() {
         "About this app",
         "Settings › Connections",
         "Company › Brain, Brand, ICPs and Memory",
-        "Help › Ask Chief, Book a call with our team",
+        "hello@gtmengineers.si",
         "as long as the question needs and no longer",
         "\"guide\"",
     ] {

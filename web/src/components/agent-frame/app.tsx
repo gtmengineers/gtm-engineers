@@ -12,7 +12,7 @@ import {
 } from "@remixicon/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { AgentAvatar, AgentFrame, FrameHeader, greetingLine, helpLink, ProfileCard, type AgentDef, type FrameArtifact, type FrameLink } from "@/components/agent-ui/kit";
+import { AgentAvatar, AgentFrame, FrameHeader, greetingLine, ProfileCard, type AgentDef, type FrameArtifact, type FrameLink } from "@/components/agent-ui/kit";
 import { CardView } from "./cards";
 import { CampaignRecipe, CompetitorThing } from "./patterns-demo";
 import { peekView, runAction, useView } from "@/components/agent-ui/kit";
@@ -29,6 +29,7 @@ import { Empty, Primary, Skeleton } from "./ui";
 import { useFrameUrl, useThemeParam } from "./url";
 import { ActivityView, BoardView, WorkView } from "./views-work";
 import { Dashboard, ResultsPanel } from "./views-results";
+import { PostsView } from "./posts-view";
 import { liveCompany } from "./frame-api";
 import { CompanyView } from "./views-company";
 import { LiveSetup, SPECS } from "./live-setup";
@@ -51,6 +52,7 @@ export function resolveFrameArtifact(id: string, expanded: boolean, _agent: Agen
     case "results": return liveCompany() ? { id, label: t("Results"), icon: RiBarChartBoxLine, content: <Dashboard variant="empty" /> } : expanded
       ? { id, label: t("Results"), icon: RiBarChartBoxLine, content: <Dashboard variant={a} />, wide: true, bleed: true }
       : { id, label: t("Results"), icon: RiBarChartBoxLine, content: <ResultsPanel variant={a} /> };
+    case "posts": return { id, label: t("Your posts"), icon: RiBarChartBoxLine, content: <PostsView />, wide: true };
     case "activity": return { id, label: t("Activity"), icon: RiPulseLine, content: <ActivityView variant={a} />, wide: true };
     case "company": return { id, label: tx(({ brain: msg("Company brain"), brand: msg("Brand"), icps: "ICPs", competitors: msg("Competitors"), knowledge: msg("Knowledge"), style: msg("Style"), memory: msg("Memory") } as Record<string, string>)[a ?? "brain"] ?? "Company brain"), icon: RiBuilding2Line, content: <CompanyView key={id} section={a} variant={b} />, wide: a === "knowledge" };
     case "connections": return { id, label: t("Connections"), icon: RiLinksLine, content: <ConnectionsView variant={a} />, wide: true };
@@ -182,8 +184,6 @@ export function FrameApp({ agent = "chief", home = false, page }: { agent?: Agen
   const links: FrameLink[] = [
     // One count, on Work only: no dots on the faces.
     { icon: RiListCheck3, id: "work", label: allNeeds ? t("Work · {count}", { count: allNeeds }) : t("Work"), onClick: () => (page ? router.push("/agent?open=work") : open("work")) },
-    // Help, the same on every agent (kit helpLink).
-    helpLink((h) => router.push(h), !page && agent === "chief"),
     { icon: RiSettings4Line, label: msg("Settings"), onClick: () => setSettings("account") },
   ];
   const open = (id: string) => setState({ open: state.open.includes(id) ? state.open : [...state.open, id].slice(-4), active: id, expanded: false, profile: false }, state.open.length ? "replace" : "push");

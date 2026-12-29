@@ -8,7 +8,7 @@ import { fmtList, t, tn, tx, msg } from "@/lib/i18n";
 import { RiArrowRightUpLine, RiCheckLine, RiGroupLine, RiListCheck3, RiMore2Line, RiPushpinLine, RiSettings4Line, RiShareForwardLine, RiTrophyLine, RiUserAddLine } from "@remixicon/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { AgentAvatar, AgentFrame, chatLog, allNotices, AgentMsg, DayChip, EmptyChat, PromptBar, UserMsg, useDraft, useFrame, type AgentDef, type FrameArtifact, type FrameLink, helpLink } from "@/components/agent-ui/kit";
+import { AgentAvatar, AgentFrame, chatLog, allNotices, AgentMsg, DayChip, EmptyChat, PromptBar, UserMsg, useDraft, useFrame, type AgentDef, type FrameArtifact, type FrameLink } from "@/components/agent-ui/kit";
 
 import { resolveFrameArtifact } from "./app";
 import { customAgents, customDef } from "./frame-api";
@@ -346,7 +346,6 @@ export function TeamChatApp({ id }: { id: string }) {
   const faces = c.agents.map(defOf).filter((x): x is AgentDef => !!x);
   const links: FrameLink[] = [
     { icon: RiListCheck3, label: workText, onClick: () => router.push("/agent/chief?open=work") },
-    helpLink((h) => router.push(h)),
     { icon: RiSettings4Line, label: msg("Settings"), onClick: () => setSettings("account") },
   ];
   const resolve = (x: string): FrameArtifact | null => {

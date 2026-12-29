@@ -200,7 +200,7 @@ export type ChiefAsk = { id: string; agent: AgentKey; ask: string; via: "desktop
 /** A tap-to-answer question (one of up to 3 before a plan). */
 export type PlanQuestion = { q: string; choices: string[]; n: number; of: number };
 /** One step of a goal's plan, with what its latest run came to. */
-export type GoalPlanStep = { n: number; agent: AgentKey; agentName: string; what: string; cost: string; costUsd: number; /** About what its writing costs on the person's AI key; absent when it's free. */ writingUsd?: number; repeats: boolean; play?: string; count?: number;
+export type GoalPlanStep = { n: number; agent: AgentKey; agentName: string; /** What it makes, in a few words (older plans have none). */ title?: string; what: string; cost: string; costUsd: number; /** About what its writing costs on the person's AI key; absent when it's free. */ writingUsd?: number; repeats: boolean; play?: string; count?: number;
   state: "todo" | "running" | "waiting" | "done" | "failed" | "skipped"; round?: number; note?: string; links?: { label: string; href: string }[]; chat?: string;
   /** A waiting step's Approve card (sends, posts, spends): answered on the plan card too. */
   approve?: ChiefAsk["approve"] };
@@ -214,8 +214,25 @@ export type GoalPlan = { id: string; title: string; goal: string; state: "draft"
   /** "Spend up to $X a month without asking": off by default; `autoUsd` is $X (the monthly limit until changed). */
   autoSpend?: boolean; autoUsd?: number; pausedWhy?: string; checkAt?: string; approvedAt?: string; chatId?: string;
   /** Its monthly limit stopped it: the higher one the card offers. */ raiseTo?: number;
-  /** A skipped run still waiting for the person's choice. */ skip?: PlanSkip };
+  /** A skipped run still waiting for the person's choice. */ skip?: PlanSkip;
+  /** What it is for, and its number. */ measure?: PlanGoal };
+/** One playbook's goal: the number it should bring, where that is counted, how it stands. `ask`: what is still open. */
+export type PlanGoal = { kind?: string; name?: string; target?: number; source?: string; sourceName?: string; trouble?: string;
+  /** Since it started, and the same length of time before. */ now?: number | null; before?: number | null; days?: number; /** The last 30 days, on a draft. */ lately?: number;
+  /** They give the number; due: a week has gone by. */ told?: boolean; due?: boolean;
+  choices?: { source?: string; connect?: string; kind?: string; /** A page of ours. */ open?: string; name: string }[];
+  ask?: { say: string; why: "goal" | "which" | "nowhere" | "out"; tool?: string; kinds?: { key: string; name: string }[] } };
 export type ChiefPlansView = Page<{ total: number }, GoalPlan>;
+/** The sidebar's Playbooks: approved plans with several steps and written playbooks, in the person's own order. */
+export type PlaybookRow = { id: string; name: string; state: string; href: string; steps: number; done: number; waits: boolean; when?: string; /** What it has brought so far. */ brought?: { name: string; n: number } };
+export type ChiefPlaybookListView = Page<{ total: number }, PlaybookRow>;
+/** Their own posts and what works for them. */
+export type PostPlatform = "linkedin" | "x" | "threads" | "instagram" | "substack" | "newsletter";
+export type PostAccount = { id: string; platform: PostPlatform; handle: string; via: "public" | "connected" | "given"; on: boolean; posts: number; readAt?: string | null; error?: string | null };
+export type OwnPost = { key: string; platform: PostPlatform; url?: string | null; text: string; at?: string | null; numbers: Record<string, number>; source: "public" | "connected" | "given"; score?: number | null; /** The platform's middle result. */ usual?: number | null };
+export type Lesson = { id: string; platform: PostPlatform; rule: string; why: string; posts: string[]; with: number; without: number; metric: string; state: "suggested" | "on" | "off"; outcome?: { at: string; posts: number; after: number; before: number } | null };
+export type ChiefPostsView = Page<{ accounts: PostAccount[]; lessons: Lesson[]; review?: { said: string; posts: number; found: number; at: string } | null;
+  platforms: { key: PostPlatform; name: string; add: boolean; monthUsd: number; connect?: string | null }[]; enough: number; igConnected: boolean; newsletter: boolean }, OwnPost>;
 /** One event of a running answer (chief.runEvents): text as it arrives, a tool step, a retry, the end. */
 export type RunEvent = { seq: number; kind: "status" | "text" | "tool" | "retry" | "session" | "done" | "failed" | "stopped"; data: { t?: string; name?: string; state?: string; in_s?: number; why?: string; message?: string; by?: string }; at: string };
 /** Added tools. */
@@ -365,6 +382,8 @@ declare module "./shape" {
     "chief.plans": ChiefPlansView;
     "chief.memory": ChiefMemoryView;
     "chief.playbooks": ChiefPlaybooksView;
+    "chief.playbookList": ChiefPlaybookListView;
+    "chief.posts": ChiefPostsView;
     "chief.triggers": ChiefTriggersView;
     "chief.finder": Page<FinderSummary & { launchList: Launch[]; state: FinderGroup; counts: Record<FinderGroup, number>; today: FinderToday }, Booster>;
     "frame.library": FrameLibraryView;
@@ -463,8 +482,18 @@ declare module "./shape" {
     "effects.setRule": Action<{ rule: string; on: boolean }, { ok: true; rule: string; on: boolean }>;
     /** Approve the plan on its card: it starts (once), its schedule is made, step 1 goes to its agent. */
     "chief.startPlan": Action<{ id: string; version: number; /** The monthly limit as left on the card. */ limitUsd?: number }, { ok: true; already?: boolean; say?: string }>;
+    "chief.planGoalSet": Action<{ id: string; kind?: string; name?: string; target?: number; source?: string }, { ok: true; measure: PlanGoal }>;
+    "chief.goalNumber": Action<{ id: string; /** New since the last one, */ value?: number; day?: string; /** or the total so far. */ total?: number }, { ok: true; kept: number }>;
     "chief.raisePlanLimit": Action<{ id: string; from: number; to: number }, { ok: true; say: string }>;
     "chief.planAutoSpend": Action<{ id: string; on: boolean; usd?: number | null }, { ok: true; on: boolean; autoUsd: number; say: string }>;
+    "chief.playbookOrder": Action<{ ids: string[] }, { ok: true }>;
+    "chief.postAccountAdd": Action<{ platform: PostPlatform; handle: string }, { ok: true; id: string; error?: string | null }>;
+    "chief.postAccountSet": Action<{ id: string; on: boolean }, { ok: true }>;
+    "chief.postAccountRemove": Action<{ id: string }, { ok: true }>;
+    "chief.postsRead": Action<Record<string, never>, { ok: true; read: number }>;
+    "chief.postsReview": Action<Record<string, never>, { ok: true; said: string; found: number }>;
+    "chief.postResults": Action<{ platform: PostPlatform; posts: Record<string, string | number>[] }, { ok: true; saved: number; leftOut: number; where: string }>;
+    "chief.lessonDecide": Action<{ id: string; state: "on" | "off" | "no"; rule?: string }, { ok: true; rule: string }>;
     "chief.skipChoice": Action<{ plan: string; occurrence: string; choice: "finish" | "anyway" | "skip" }, { ok: true; already?: boolean; choice: string; say?: string }>;
     /** The Chief's first message in a new company's first chat (said in `chat` once, unless post is false). */
     /** A second company of the person's, switched to at once; it opens with the first run. */
@@ -548,6 +577,8 @@ export const frameContracts: AreaContracts = {
     "chief.memory": { summary: ["total"], note: "What the agents remember: notes from chats and ones you added, each with where it came from" },
     "chief.finder": { summary: ["launches", "people", "asked", "prices", "picked", "spent", "budget", "test", "launchList", "state", "counts", "today"], note: "An influencer playbook's finder (params id, state): launches, one group of the people who quoted or reposted them (300 at most), every group's count", sample: { id: "pb-launch" } },
     "chief.triggers": { summary: ["total", "on"], note: "Every trigger: the playbook it runs or the agent it asks, its When in words, on or off, its last run" },
+    "chief.playbookList": { summary: ["total"], note: "The sidebar's Playbooks in the person's order: approved plans with several steps and written playbooks" },
+    "chief.posts": { summary: ["accounts", "lessons", "review", "platforms", "enough", "igConnected", "newsletter"], note: "Their own published posts with their numbers, the accounts read, the lessons and the last review" },
     "chief.playbooks": { summary: ["total", "on", "steps"], note: "Playbooks written in plain English: their steps (can do · partly · not possible), on or off, the last test and run" },
     "chief.dashboard": { summary: ["stats", "chart", "table"], note: "Chief › Dashboard: stat cards, pipeline a week, pipeline by agent" },
     "frame.samples": { summary: ["deck", "ads"], note: "The carousel and ads shown in post previews, Creatives and Ads" },
@@ -629,8 +660,18 @@ export const frameContracts: AreaContracts = {
     "effects.holdAgain": { note: "Try again to hold what may have gone out before a restore" },
     "effects.setRule": { note: "Switch a standing rule on or off (owner)" },
     "chief.startPlan": { note: "Approve a goal's plan: it starts once, its schedule is made and step 1 goes to its agent" },
+    "chief.planGoalSet": { note: "What a playbook is for (demos booked, website visits, post views…), its target, and where that is counted" },
+    "chief.goalNumber": { note: "The number a playbook is judged on, given by the person when nothing connected counts it" },
     "chief.raisePlanLimit": { note: "The person's yes to a higher monthly limit: from the old one shown to the new one; a plan or step the limit stopped carries on" },
     "chief.planAutoSpend": { note: "A plan's \"Spend up to $X a month without asking\" switch: paid data, pictures, videos and research inside the plan are approved automatically while they fit; sends and posts still ask" },
+    "chief.playbookOrder": { note: "The order of the playbooks in the sidebar, the most important first (the Chief is told it)" },
+    "chief.postAccountAdd": { note: "Read this account's own posts once a day (its price is on the button); reads it now" },
+    "chief.postAccountSet": { note: "Daily reads of an account on or off" },
+    "chief.postAccountRemove": { note: "Remove an account and the posts read from it" },
+    "chief.postsRead": { note: "Read the accounts now (not again within 10 minutes)" },
+    "chief.postsReview": { note: "Look at the results now and suggest what to do differently" },
+    "chief.postResults": { note: "Save numbers the person typed, pasted or uploaded for their posts" },
+    "chief.lessonDecide": { note: "A lesson: use it from now on, stop using it, or no" },
     "chief.skipChoice": { note: "A repeating plan's skipped run: finish the last run first, run the new one now anyway, or skip it" },
     "frame.addCompany": { note: "Add a company from the company menu: made, switched to, set up with the first run" },
     "chief.ask": { note: "Ask the AI (in the Mac app the model picked or Auto's for the job; else the company AI, model = a Claude model id or Auto)" },

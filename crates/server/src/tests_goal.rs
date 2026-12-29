@@ -167,6 +167,15 @@ impl W {
             .await
             .expect(sql)
     }
+    async fn forget_checks(&self) {
+        sqlx::query(
+            "delete from chat_message where company_id = $1::uuid and text like 'Checking in%'",
+        )
+        .bind(&self.co)
+        .execute(&self.db)
+        .await
+        .expect("forgot");
+    }
     async fn chat_lines(&self, chat: &str) -> Vec<String> {
         sqlx::query_scalar("select text from chat_message where company_id = $1::uuid and chat_id = $2 and role = 'assistant' and job_id is null order by seq")
             .bind(&self.co)
@@ -5170,4 +5179,267 @@ async fn spend_switch_never_passes_a_monthly_budget() {
     let (ask, _) = w.paid_card(&plan, "clm software").await;
     let a = w.progress(&ask).await["approve"].clone();
     assert!(a["auto"].is_number(), "{a}");
+}
+
+///: a finished one-time plan is a playbook: it is in the sidebar's list, and "Run it again" does every step once
+/// more in a new round. A repeating one isn't "done", and a stopped one doesn't come back.
+#[tokio::test]
+async fn a_finished_plan_runs_again_and_is_a_playbook() {
+    let Some(w) = world("runagain").await else {
+        eprintln!("skipped: no Postgres");
+        return;
+    };
+    let chat = "c-again";
+    let plan = w.started(chat, TWO_STEPS).await;
+    let list = view(&w.app, "chief.playbookList", "", &w.ca).await;
+    assert_eq!(
+        list["rows"][0]["id"],
+        json!(format!("plan:{plan}")),
+        "{list}"
+    );
+    for n in 1..=2 {
+        let s = w.step_job(&plan, 1, n).await.expect("handed on");
+        script::set(&w.co, &[r#"{"answer": "Done it."}"#]);
+        w.run(&s).await;
+        w.advances().await;
+    }
+    sqlx::query("update goal_plans set repeat = null where id::text = $1")
+        .bind(&plan)
+        .execute(&w.db)
+        .await
+        .expect("once");
+    crate::api::actions::goal::sweep(&w.db).await;
+    w.advances().await;
+    sqlx::query("update goal_plans set state = 'done' where id::text = $1")
+        .bind(&plan)
+        .execute(&w.db)
+        .await
+        .expect("done");
+    let v: i32 = sqlx::query_scalar("select version from goal_plans where id::text = $1")
+        .bind(&plan)
+        .fetch_one(&w.db)
+        .await
+        .expect("v");
+    let go = |c: String| {
+        let app = w.app.clone();
+        let plan = plan.clone();
+        async move {
+            post(
+                &app,
+                "chief.startPlan",
+                json!({ "id": plan, "version": v }),
+                &c,
+            )
+            .await
+        }
+    };
+    assert_ne!(go(w.cv.clone()).await.0, StatusCode::OK, "a viewer can't");
+    let (s, r) = go(w.ca.clone()).await;
+    assert_eq!(s, StatusCode::OK, "{r}");
+    assert_eq!(w.plan_row(&plan).await, ("running".to_owned(), 2));
+    // A second click while it runs starts nothing more.
+    assert_eq!(go(w.ca.clone()).await.1["already"], json!(true));
+    assert_eq!(w.plan_row(&plan).await.1, 2);
+    w.advances().await;
+    assert!(w.step_job(&plan, 2, 1).await.is_some(), "step 1 again");
+    // Its own page asks for just this plan.
+    let one = view(&w.app, "chief.plans", &format!("?id={plan}"), &w.ca).await;
+    assert_eq!(one["rows"].as_array().map(Vec::len), Some(1));
+}
+
+/// The posts screen's buttons over the server: a viewer can't, an unreadable account says why, numbers given are kept,
+/// a lesson's yes is kept, and the playbooks' order.
+#[tokio::test]
+async fn posts_and_lessons_over_the_server() {
+    let Some(w) = world("ownposts").await else {
+        eprintln!("skipped: no Postgres");
+        return;
+    };
+    let add = json!({ "platform": "linkedin", "handle": "linkedin.com/in/dana" });
+    assert_ne!(
+        post(&w.app, "chief.postAccountAdd", add.clone(), &w.cv)
+            .await
+            .0,
+        StatusCode::OK
+    );
+    let (s, r) = post(&w.app, "chief.postAccountAdd", add, &w.ca).await;
+    assert_eq!(s, StatusCode::OK, "{r}");
+    let v = view(&w.app, "chief.posts", "", &w.ca).await;
+    assert_eq!(
+        v["summary"]["accounts"][0]["handle"],
+        "https://www.linkedin.com/in/dana"
+    );
+    assert_eq!(
+        v["rows"],
+        json!([]),
+        "made-up rows are never kept as theirs: {v}"
+    );
+    let rows: Vec<Value> = (0..3)
+        .map(|i| json!({ "text": format!("Issue {i}"), "posted": "2026-12-01", "likes": i }))
+        .collect();
+    let (s, r) = post(
+        &w.app,
+        "chief.postResults",
+        json!({ "platform": "Substack", "posts": rows }),
+        &w.ca,
+    )
+    .await;
+    assert_eq!((s, &r["saved"]), (StatusCode::OK, &json!(3)), "{r}");
+    let (s, _) = post(
+        &w.app,
+        "chief.postResults",
+        json!({ "platform": "substack", "posts": [{ "text": "x" }] }),
+        &w.ca,
+    )
+    .await;
+    assert_ne!(s, StatusCode::OK, "no numbers");
+    let id: String = sqlx::query_scalar("insert into lessons (company_id, platform, rule) values ($1::uuid, 'substack', 'Tell a story') returning id::text")
+        .bind(&w.co).fetch_one(&w.db).await.expect("lesson");
+    let (s, r) = post(
+        &w.app,
+        "chief.lessonDecide",
+        json!({ "id": id, "state": "on" }),
+        &w.ca,
+    )
+    .await;
+    assert_eq!((s, &r["rule"]), (StatusCode::OK, &json!("Tell a story")));
+    let (s, _) = post(
+        &w.app,
+        "chief.playbookOrder",
+        json!({ "ids": ["plan:x"] }),
+        &w.ca,
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+}
+
+///: a playbook has its own goal. The Chief's reading of it is kept, the tool says whether where it's counted
+/// is known or still to ask, their answer and the numbers they give are kept without changing the plan, and the
+/// check-in leads with it. An open question isn't repeated every week.
+#[tokio::test]
+async fn a_playbook_keeps_its_goal_and_number() {
+    use crate::api::actions::chat_mcp::{Grant, call};
+    let Some(w) = world("goalnum").await else {
+        eprintln!("skipped: no Postgres");
+        return;
+    };
+    let plan = w.started("c-goal", TWO_STEPS).await;
+    let job: String = sqlx::query_scalar(
+        "insert into jobs (company_id, kind, state, input, attempts, started_at, lease_owner, lease_fence, lease_expires_at, chat_id)
+         values ($1::uuid, 'chief.ask', 'running', $2, 1, now(), 'boot-1', 1, now() + interval '5 minutes', 'c-goal') returning id::text",
+    )
+    .bind(&w.co)
+    .bind(json!({ "chatId": "c-goal", "agent": "chief" }))
+    .fetch_one(&w.db)
+    .await
+    .expect("job");
+    let g = Grant {
+        company: w.co.clone(),
+        user: w.ann.clone(),
+        agent: "chief".into(),
+        agent_name: "Chief of staff".into(),
+        ask: "this one is for booking demos".into(),
+        ask_job: job.clone(),
+        asked: std::sync::Mutex::new(None),
+        fence: Some(1),
+        replay_root: job.clone(),
+    };
+    let before = w.plan_row(&plan).await;
+    let r = call(
+        &w.api,
+        &g,
+        "update_plan",
+        &json!({ "plan": plan, "result": { "kind": "demos" } }),
+    )
+    .await;
+    let said = r.to_string();
+    assert!(
+        said.contains("nowhere") && said.contains("Demos booked"),
+        "{r}"
+    );
+    let m = |w: &W| {
+        let (app, ca) = (w.app.clone(), w.ca.clone());
+        async move { view(&app, "chief.plans", "", &ca).await["rows"][0]["measure"].clone() }
+    };
+    assert_eq!(m(&w).await["ask"]["why"], "nowhere");
+    // Their numbers: said in the chat, or typed on the card. That answers where it's counted.
+    let r = call(
+        &w.api,
+        &g,
+        "goal_number",
+        &json!({ "plan": plan, "value": 4 }),
+    )
+    .await;
+    assert!(r["isError"] != json!(true), "{r}");
+    let now = m(&w).await;
+    assert!(
+        now["now"] == 4.0 && now["told"] == true && now["ask"].is_null(),
+        "{now}"
+    );
+    let v = json!({ "id": plan, "value": 2, "day": "2020-01-01" });
+    assert_ne!(
+        post(&w.app, "chief.goalNumber", v.clone(), &w.cv).await.0,
+        StatusCode::OK,
+        "a viewer can't"
+    );
+    assert_eq!(
+        post(&w.app, "chief.goalNumber", v, &w.ca).await.0,
+        StatusCode::OK
+    );
+    assert_eq!(
+        m(&w).await["now"],
+        4.0,
+        "a number from before it started isn't its doing"
+    );
+    assert_eq!(
+        w.plan_row(&plan).await,
+        before,
+        "the plan itself is as it was"
+    );
+    // The check-in leads with it.
+    let due = |days: i32| {
+        let (db, plan) = (w.db.clone(), plan.clone());
+        async move {
+            sqlx::query("update goal_plans set check_at = now() - interval '1 minute', approved_at = now() - make_interval(days => $2) where id::text = $1")
+                .bind(&plan).bind(days).execute(&db).await.expect("due");
+            crate::api::actions::goal::sweep(&db).await;
+        }
+    };
+    due(3).await;
+    let last = w
+        .chat_lines("c-goal")
+        .await
+        .into_iter()
+        .filter(|l| l.starts_with("Checking in"))
+        .next_back()
+        .expect("line");
+    assert!(
+        last.contains("**. Demos booked since it started: 4."),
+        "{last}"
+    );
+    // Another goal, not counted anywhere: asked at the first check-in, then left to the card.
+    let (s, r) = post(
+        &w.app,
+        "chief.planGoalSet",
+        json!({ "id": plan, "kind": "signups" }),
+        &w.ca,
+    )
+    .await;
+    assert!(
+        s == StatusCode::OK && r["measure"]["ask"]["why"] == "nowhere",
+        "{r}"
+    );
+    // (One check-in a day: each is read and taken away, as if days went by.)
+    let mut asks = vec![];
+    for days in [7, 14] {
+        w.forget_checks().await;
+        due(days).await;
+        let l = w.chat_lines("c-goal").await;
+        let l = l
+            .iter()
+            .rfind(|l| l.starts_with("Checking in"))
+            .expect("line");
+        asks.push(l.contains("Where do you see that number"));
+    }
+    assert_eq!(asks, [true, false]);
 }

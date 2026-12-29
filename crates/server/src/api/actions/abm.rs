@@ -309,6 +309,10 @@ const COMPOSIO_TOOLS: &[(&str, &str)] = &[
     ("github", "GITHUB"),
     ("slack", "SLACK"),
     ("mailchimp", "MAILCHIMP"),
+    ("instagram-business", "INSTAGRAM"),
+    ("analytics", "ANALYTICS"),
+    ("calendly", "CALENDLY"),
+    ("cal-com", "CAL_COM"),
 ];
 const OWN_COMPOSIO: &[(&str, &str)] = &[
     ("gsc", "search-console"),
@@ -316,13 +320,17 @@ const OWN_COMPOSIO: &[(&str, &str)] = &[
     ("github", "github"),
     ("slack", "slack"),
     ("mailchimp", "mailchimp"),
+    ("instagram-business", "instagram-business"),
+    ("analytics", "analytics"),
+    ("calendly", "calendly"),
+    ("cal-com", "cal-com"),
     ("hubspot", "hubspot"),
 ];
 const NANGO_TOOLS: &[(&str, &str)] =
     &[("hubspot", "NANGO_HUBSPOT_KEY"), ("zoho", "NANGO_ZOHO_KEY")];
 /// Customers never see server settings: `missing` keeps their names for our own checks.
 /// Said plainly: nothing is sent anywhere, so it never claims "our team has been told".
-const NOT_READY: &str = "This one can't be connected in this version yet. Help › Book a call and we'll set it up with you.";
+const NOT_READY: &str = "This one can't be connected in this version yet.";
 const NEED_COMPOSIO_KEY: &str = "Add your Composio key first: the box at the top of Connections.";
 
 fn lookup<'a>(t: &[(&str, &'a str)], k: &str) -> Option<&'a str> {

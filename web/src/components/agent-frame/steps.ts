@@ -23,6 +23,8 @@ const STEPS: Record<string, string> = {
   abm_data: msg("Reading your target accounts…"),
   linkedin_data: msg("Reading your LinkedIn posts…"),
   newsletter_data: msg("Reading your newsletter…"),
+  post_results: msg("Reading how your posts did…"),
+  save_post_results: msg("Saving your posts' numbers…"),
   pr_data: msg("Reading your PR work…"),
   ads_data: msg("Reading your ads…"),
   crm_data: msg("Reading your CRM…"),
@@ -58,6 +60,7 @@ const STEPS: Record<string, string> = {
   // chat_tools.rs `every_tool_has_a_step_line` fails on one that doesn't.
   ask_choices: msg("Asking you a question…"),
   plan_goal: msg("Writing the plan…"),
+  goal_number: msg("Keeping your number…"),
   update_plan: msg("Changing the plan…"),
   start_plan: msg("Getting the plan ready to start…"),
   hand_to_agent: msg("Handing it to an agent…"),

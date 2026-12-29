@@ -23,7 +23,10 @@ import { askMessage, dmCap, emailAsk, perK, type Booster, type FinderGroup, type
 import { fmt, money, GOAL_EXAMPLES, goalLine, goalReached, goalNum, PLAN_COST, readGoal, shortDate, type Goal, type GoalCheck } from "@/lib/goals";
 import { FrameApp } from "./app";
 import { agentOf } from "./registry";
-import { AgentTag, Empty, Group, Primary, Skeleton } from "./ui";
+import { AgentTag, Empty, Group, LoadFailed, Primary, Skeleton } from "./ui";
+import { keepChat } from "./past-chats";
+import { PlanCard } from "./plan-card";
+import { PostsView } from "./posts-view";
 import { usePublicOrigin } from "@/lib/public-origin";
 import { Needs247, useDesktop } from "./always-on";
 // An address other tools can reach: https and not this computer.
@@ -49,8 +52,30 @@ const LIST = "/agent?open=flows:playbooks";
 const inFrame = (page: ReactNode) => <Suspense><FrameApp agent="chief" page={page} /></Suspense>;
 export function PlaybooksPage() { const router = useRouter(); useEffect(() => { router.replace(LIST); }, [router]); return null; }
 export const NewPlaybookPage = () => inFrame(<Writer />);
-export const PlaybookIdPage = ({ id }: { id: string }) => inFrame(<PlaybookPage id={id} />);
+export const PlaybookIdPage = ({ id }: { id: string }) => inFrame(id.startsWith("plan-") ? <PlanPage id={id.slice(5)} /> : <PlaybookPage id={id} />);
+/** /agent/posts: their own posts, how they did and what works. */
+export const PostsPage = () => inFrame(<Main title={t("Your posts")} back={{ href: "/agent", label: t("Chief of staff") }}><PostsView /></Main>);
 export const TriggerIdPage = ({ id }: { id: string }) => inFrame(<TriggerPage id={id} />);
+
+/** A playbook that came from a plan in the chat: its card (steps, what each made, runs, cost, limit), run again, and
+ *  the way to its chat to change it. */
+function PlanPage({ id }: { id: string }) {
+  const v = useView("chief.plans", { id });
+  const router = useRouter();
+  const p = v.data?.rows.find((x) => x.id === id);
+  if (v.error && !v.data) return <Main title={t("Playbook")}><LoadFailed onRetry={() => void v.refetch()} /></Main>;
+  if (!v.data) return <Main title={t("Playbook")}><Skeleton rows={4} /></Main>;
+  if (!p) return <Main title={t("Playbook")}><Empty title={t("That playbook is gone.")} action={<Primary label={t("See all playbooks")} href={LIST} />} /></Main>;
+  return (
+    <Main title={p.title}>
+      <PlanCard p={p} />
+      <div className="flex flex-wrap items-center gap-2">
+        {p.chatId && <Primary compact variant="secondary" label={t("Change it in its chat")} onClick={() => { keepChat("chief", p.chatId!); router.push("/agent"); }} />}
+        <Primary compact variant="ghost" label={t("How your posts did")} onClick={() => router.push("/agent/posts")} />
+      </div>
+    </Main>
+  );
+}
 
 /** + › New playbook: a conversation with the chief of staff. You say what you want; it asks one question
  *  at a time with quick replies, tells you gently whether the goal is realistic and what would get you closer, you go
@@ -94,7 +119,7 @@ function Writer() {
             {[...GOAL_EXAMPLES, ...EXAMPLES].map((e) => (
               <button key={e.name} type="button" onClick={() => setText(e.text)} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-1 text-start hover:bg-background-tertiary-default">
                 <RiAddLine className="size-4 shrink-0 text-foreground-icon-secondary" aria-hidden />
-                <span className="text-body-regular text-text-primary">{e.name}</span>
+                <span className="text-body-regular text-text-primary">{tx(e.name)}</span>
               </button>
             ))}
           </div>

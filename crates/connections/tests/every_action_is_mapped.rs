@@ -17,6 +17,7 @@ const NOT_MAPPED: &[(&str, &str)] = &[
     ("SMARTLEAD_API_KEY", "setting"),
     ("SMARTLEAD_BASE_URL", "setting"),
     ("GITHUB_ACTIONS", "setting"),
+    ("CAL_COM", "setting"),
     ("LINKEDIN_SCOPES", "setting"),
     ("LINKEDIN_API_TIER", "setting"),
     ("LINKEDIN_API_VERSION", "setting"),

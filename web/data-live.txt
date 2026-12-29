@@ -2,6 +2,7 @@ search.competitors,search.readCompetitors,frame.session,frame.switchCompany,fram
 chief.pickPlays
 chief.logGoal,chief.planGoal,chief.approvePlan,chief.logGoal,chief.pickPlays,chief.editSteps,frame.peekSite,frame.saveMe,chief.suggestions,chief.suggestionDone,chief.suggestionHide,chief.suggestionUndo,chief.suggestionSpend,chief.suggestionsRun,chief.suggestionPrefs,chief.suggestionsBrief,chief.suggestionsKeep,chief.suggestionsMute,chief.suggestionsQuiet,tools.add,tools.added,tools.declineCall,tools.remove,tools.run,tools.runCall,tools.setAgents,tools.setKind,tools.test,frame.readSite,frame.siteRead,frame.confirmProfile,chief.inbox,chief.inboxSeen,chief.suggestionAnswer,chief.watchers,chief.watcherSet,chief.watcherPreview,chief.steer,chief.suggestionPrefsSet,chief.pauseToday,chief.activity,chief.suggestStats
 chief.memory,chief.memoryEdit,chief.memoryForget,chief.memoryAdd,chief.memoryPin,chief.chat,chief.chats,chief.drafts,chief.renameChat,chief.archiveChat,chief.deleteChat
-chief.runCall,chief.prepareAgain,chief.declineCall,chief.startPlan,chief.skipChoice,chief.plans,chief.planAutoSpend,chief.raisePlanLimit
+chief.runCall,chief.prepareAgain,chief.declineCall,chief.startPlan,chief.skipChoice,chief.plans,chief.planAutoSpend,chief.raisePlanLimit,chief.planGoalSet,chief.goalNumber
 effects.*
 chief.firstNote,frame.addCompany
+chief.playbookList,chief.playbookOrder,chief.posts,chief.postsRead,chief.postsReview,chief.postAccountAdd,chief.postAccountSet,chief.postAccountRemove,chief.postResults,chief.lessonDecide

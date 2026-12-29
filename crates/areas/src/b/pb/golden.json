@@ -66,7 +66,7 @@
      }
     ],
     "url": "https://www.linkedin.com/company/acme-legal/",
-    "name": "Acme Legal engagers → sales"
+    "name": "Reach Acme Legal's audience"
    }
   },
   {
@@ -133,7 +133,7 @@
       "agent": "outbound"
      }
     ],
-    "name": "Website visitors → sales"
+    "name": "Follow up with website visitors"
    }
   },
   {
@@ -176,7 +176,7 @@
       "agent": "outbound"
      }
     ],
-    "name": "Champion job changes → sales"
+    "name": "Reach champions who changed jobs"
    }
   },
   {
@@ -237,7 +237,7 @@
       "agent": "chief"
      }
     ],
-    "name": "$10M in revenue",
+    "name": "Reach $10M in revenue",
     "goal": {
      "kind": "revenue",
      "target": 10000000,
@@ -304,7 +304,7 @@
       "agent": "chief"
      }
     ],
-    "name": "50k followers by Jun 30, 2027",
+    "name": "Grow to 50k followers by Jun 30, 2027",
     "goal": {
      "kind": "followers",
      "target": 50000,
@@ -377,7 +377,7 @@
       "agent": "ads"
      }
     ],
-    "name": "$1,000 on Google + Meta ads",
+    "name": "Get more from $1,000 in Google + Meta ads",
     "goal": {
      "kind": "ads",
      "target": 20,
@@ -509,7 +509,7 @@
       "agent": "chief"
      }
     ],
-    "name": "Launch influencers and their prices",
+    "name": "Find influencers for a launch",
     "goal": {
      "kind": "influencers",
      "target": 1000,
@@ -573,7 +573,7 @@
      }
     ],
     "url": "https://www.linkedin.com/in/jane-doe-12345/",
-    "name": "Jane Doe engagers → sales"
+    "name": "Reach Jane Doe's audience"
    }
   },
   {
@@ -610,7 +610,7 @@
       "agent": null
      }
     ],
-    "name": "LinkedIn engagers"
+    "name": "Track people engaging on LinkedIn"
    }
   },
   {
@@ -681,7 +681,7 @@
       "agent": "outbound"
      }
     ],
-    "name": "Hiring accounts → sales"
+    "name": "Reach companies that are hiring"
    }
   },
   {
@@ -784,7 +784,7 @@
       "agent": "chief"
      }
     ],
-    "name": "12k followers by Mar 1, 2027",
+    "name": "Grow to 12k followers by Mar 1, 2027",
     "goal": {
      "kind": "followers",
      "target": 12000,
@@ -883,7 +883,7 @@
       "agent": "chief"
      }
     ],
-    "name": "$2M in pipeline by Dec 31",
+    "name": "Reach $2M in pipeline by Dec 31",
     "goal": {
      "kind": "revenue",
      "target": 2000000,
@@ -963,7 +963,7 @@
       "agent": "chief"
      }
     ],
-    "name": "40 meetings by Dec 31",
+    "name": "Book 40 meetings by Dec 31",
     "goal": {
      "kind": "meetings",
      "target": 40,
@@ -1043,7 +1043,7 @@
       "agent": "chief"
      }
     ],
-    "name": "40 meetings by Mar 21, 2027",
+    "name": "Book 40 meetings by Mar 21, 2027",
     "goal": {
      "kind": "meetings",
      "target": 40,
@@ -1111,7 +1111,7 @@
       "agent": "ads"
      }
     ],
-    "name": "$5,000 on Google ads",
+    "name": "Get more from $5,000 in Google ads",
     "goal": {
      "kind": "ads",
      "target": 60,
@@ -1191,7 +1191,7 @@
       "agent": "ads"
      }
     ],
-    "name": "$800 on LinkedIn ads",
+    "name": "Get more from $800 in LinkedIn ads",
     "goal": {
      "kind": "ads",
      "target": 16,
@@ -1279,7 +1279,7 @@
       "agent": "chief"
      }
     ],
-    "name": "Launch influencers and their prices",
+    "name": "Find influencers for a launch",
     "goal": {
      "kind": "influencers",
      "target": 500,
@@ -1723,7 +1723,7 @@
       "agent": "chief"
      }
     ],
-    "name": "$10M in revenue by Jun 30, 2028",
+    "name": "Reach $10M in revenue by Jun 30, 2028",
     "goal": {
      "kind": "revenue",
      "target": 10000000,
@@ -1850,7 +1850,7 @@
       "agent": "chief"
      }
     ],
-    "name": "5k followers",
+    "name": "Grow to 5k followers",
     "goal": {
      "kind": "followers",
      "target": 5000,
@@ -2084,7 +2084,7 @@
       "agent": "chief"
      }
     ],
-    "name": "$250k in revenue by Dec 21, 2027",
+    "name": "Reach $250k in revenue by Dec 21, 2027",
     "goal": {
      "kind": "revenue",
      "target": 250000,
@@ -2170,7 +2170,7 @@
       "agent": "chief"
      }
     ],
-    "name": "30k followers by Jan 10, 2027",
+    "name": "Grow to 30k followers by Jan 10, 2027",
     "goal": {
      "kind": "followers",
      "target": 30000,
@@ -2292,7 +2292,7 @@
      }
     ],
     "url": "https://www.linkedin.com/company/acme-legal/",
-    "name": "Acme Legal engagers → ABM"
+    "name": "Reach Acme Legal's audience"
    }
   },
   {
@@ -3866,7 +3866,7 @@
      "dealSize": 30000
     }
    ],
-   "out": "$10M in revenue by Dec 31, 2027"
+   "out": "Reach $10M in revenue by Dec 31, 2027"
   },
   {
    "fn": "goalLine",
@@ -4011,7 +4011,7 @@
      "dealSize": 50000
     }
    ],
-   "out": "$10M in pipeline by Jun 30, 2027"
+   "out": "Reach $10M in pipeline by Jun 30, 2027"
   },
   {
    "fn": "goalLine",
@@ -4165,7 +4165,7 @@
      "dealSize": 20000
     }
    ],
-   "out": "$1M in revenue by Feb 1, 2027"
+   "out": "Reach $1M in revenue by Feb 1, 2027"
   },
   {
    "fn": "goalLine",
@@ -4304,7 +4304,7 @@
      "dealSize": 20000
     }
    ],
-   "out": "$500k in revenue by Dec 1, 2027"
+   "out": "Reach $500k in revenue by Dec 1, 2027"
   },
   {
    "fn": "goalLine",
@@ -4452,7 +4452,7 @@
      "by": "2027-03-31"
     }
    ],
-   "out": "60 meetings by Mar 31, 2027"
+   "out": "Book 60 meetings by Mar 31, 2027"
   },
   {
    "fn": "goalLine",
@@ -4581,7 +4581,7 @@
      "by": "2027-03-31"
     }
    ],
-   "out": "60 meetings by Mar 31, 2027"
+   "out": "Book 60 meetings by Mar 31, 2027"
   },
   {
    "fn": "goalLine",
@@ -4733,7 +4733,7 @@
      "start": 4000
     }
    ],
-   "out": "50k followers by Jun 30, 2027"
+   "out": "Grow to 50k followers by Jun 30, 2027"
   },
   {
    "fn": "goalLine",
@@ -4876,7 +4876,7 @@
      "start": 4000
     }
    ],
-   "out": "5k followers by Jun 30, 2027"
+   "out": "Grow to 5k followers by Jun 30, 2027"
   },
   {
    "fn": "goalLine",
@@ -5016,7 +5016,7 @@
      "by": "2027-01-20"
     }
    ],
-   "out": "$1,000 on Google + Meta ads"
+   "out": "Get more from $1,000 in Google + Meta ads"
   },
   {
    "fn": "goalLine",
@@ -5161,7 +5161,7 @@
      "by": "2027-02-20"
     }
    ],
-   "out": "$2,000 on Meta ads"
+   "out": "Get more from $2,000 in Meta ads"
   },
   {
    "fn": "goalLine",
@@ -5293,7 +5293,7 @@
      "budget": 5000
     }
    ],
-   "out": "Launch influencers and their prices"
+   "out": "Find influencers for a launch"
   },
   {
    "fn": "goalLine",
@@ -5424,7 +5424,7 @@
      "budget": 400
     }
    ],
-   "out": "Launch influencers and their prices"
+   "out": "Find influencers for a launch"
   },
   {
    "fn": "goalLine",

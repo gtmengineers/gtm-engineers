@@ -25,6 +25,11 @@ pub const ROUTES: &[(&str, Via)] = &[
     ("github", Via::Composio("github")),
     ("mailchimp", Via::Composio("mailchimp")),
     ("kit", Via::Composio("kit")),
+    // Their own Instagram (Business or Creator) for its posts and their numbers. "instagram" stays the saved-posts import.
+    ("instagram-business", Via::Composio("instagram")),
+    // Booking calendars: how many calls were booked (areas b/measure.rs).
+    ("calendly", Via::Composio("calendly")),
+    ("cal-com", Via::Composio("cal")),
     ("hubspot", Via::Composio("hubspot")),
     // Zoho CRM (was Nango in the open-source copy): Composio's Zoho toolkit, which keeps the account's region.
     ("zoho-crm", Via::Composio("zoho")),

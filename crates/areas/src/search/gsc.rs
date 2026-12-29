@@ -44,6 +44,10 @@ pub fn tool_name(key: &str) -> &str {
         "webflow" => "Webflow",
         "wordpress" => "WordPress",
         "mailchimp" => "Mailchimp",
+        "instagram-business" => "Instagram",
+        "analytics" => "Google Analytics",
+        "calendly" => "Calendly",
+        "cal-com" => "Cal.com",
         "kit" => "Kit",
         other => other,
     }

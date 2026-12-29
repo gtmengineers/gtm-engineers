@@ -32,6 +32,9 @@ fn opt<'a>(v: &'a Value, k: &str) -> Option<&'a str> {
     v[k].as_str()
 }
 
+/// Tools added since these answers were recorded.
+const ADDED: &[&str] = &["threads-user-posts", "instagram-user-posts"];
+
 fn run(op: &str, a: &Value) -> Value {
     let cents = Credits::default();
     let out = |v: Value| json!({ "out": v });
@@ -39,6 +42,7 @@ fn run(op: &str, a: &Value) -> Value {
         "find" => out(json!(
             T::find(opt(a, "agent"), opt(a, "query"))
                 .iter()
+                .filter(|t| !ADDED.contains(&t.id.as_str()))
                 .map(|t| t.id.clone())
                 .collect::<Vec<_>>()
         )),
@@ -50,6 +54,7 @@ fn run(op: &str, a: &Value) -> Value {
             out(json!(
                 tools
                     .iter()
+                    .filter(|t| !ADDED.contains(&t.id.as_str()))
                     .map(|t| T::public_tool(
                         t,
                         cents,

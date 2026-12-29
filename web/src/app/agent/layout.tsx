@@ -9,7 +9,7 @@ import { DemoOnlyGate } from "./dev-gate";
 import { DesktopOpenListener } from "@/components/agent-frame/suggestions-panel";
 import { LangSync } from "@/components/agent-frame/language";
 import { InboxWatcher } from "@/components/agent-frame/inbox";
-import { BookHost } from "@/components/agent-frame/always-on";
+import { AgentPortal } from "@/components/agent-frame/portal";
 
 // The chat-first agent screens. Their CSS (Tailwind + BoardUI, MIT) loads only here; links to and from the
 // rest of the app are full page loads, so the two kinds of page never share a document. Same Inter as the app, under
@@ -18,5 +18,5 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", axes: ["opsz
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono-source", weight: ["400", "500"] });
 
 export default function AgentLayout({ children }: { children: ReactNode }) {
-  return <div className={`agent-root ${inter.variable} ${mono.variable}`}><NoCompanyCheck /><AgentGuard /><AgentData><FrameExtrasProvider><LangSync /><DesktopOpenListener /><InboxWatcher /><BookHost /><DemoOnlyGate>{children}</DemoOnlyGate></FrameExtrasProvider></AgentData></div>;
+  return <div className={`agent-root ${inter.variable} ${mono.variable}`}><AgentPortal><NoCompanyCheck /><AgentGuard /><AgentData><FrameExtrasProvider><LangSync /><DesktopOpenListener /><InboxWatcher /><DemoOnlyGate>{children}</DemoOnlyGate></FrameExtrasProvider></AgentData></AgentPortal></div>;
 }

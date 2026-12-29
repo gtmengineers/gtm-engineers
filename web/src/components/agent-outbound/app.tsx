@@ -9,7 +9,7 @@ import {
 } from "@remixicon/react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { AgentFrame, FrameHeader, useFrame, ProfileCard, useView, ViewSkeleton, type AgentDef, type FrameArtifact, type FrameLink, helpLink } from "@/components/agent-ui/kit";
+import { AgentFrame, FrameHeader, useFrame, ProfileCard, useView, ViewSkeleton, type AgentDef, type FrameArtifact, type FrameLink } from "@/components/agent-ui/kit";
 import { frameAgents } from "@/components/agent-frame/registry";
 import { useTeamPill, useWorkLabel } from "@/components/agent-frame/frame-api";
 import { SettingsModal } from "@/components/agent-frame/settings";
@@ -107,7 +107,6 @@ export function OutboundApp() {
   const me = agents.find((x) => x.id === "outbound")!;
   const links: FrameLink[] = [
     { icon: RiListCheck3, label: work, onClick: () => setState({ open: ["work"], active: "work", expanded: false, profile: false }, "push") },
-    helpLink((h) => router.push(h)),
     { icon: RiSettings4Line, label: t("Settings"), onClick: () => setSettings("account") },
   ];
   const workOn = state.open.includes("work") && (state.active ?? state.open.at(-1)) === "work";

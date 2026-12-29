@@ -21,6 +21,7 @@ mod outbound;
 pub(crate) mod outbound_jobs;
 pub mod playbook_jobs;
 mod playbooks;
+pub mod posts;
 mod profile;
 pub(crate) mod recheck;
 pub mod runner;
@@ -290,6 +291,15 @@ const NEEDS: &[(&str, Role)] = &[
     ("chief.saveAgentTrigger", Role::Editor),
     ("chief.setTriggerOn", Role::Editor),
     // Proactive suggestions (suggest.rs, pipeline/b/suggest)
+    // Their own posts, what works, and the playbooks' order (posts.rs)
+    ("chief.postAccountAdd", Role::Editor),
+    ("chief.postAccountSet", Role::Editor),
+    ("chief.postAccountRemove", Role::Editor),
+    ("chief.postsRead", Role::Editor),
+    ("chief.postsReview", Role::Editor),
+    ("chief.postResults", Role::Editor),
+    ("chief.lessonDecide", Role::Editor),
+    ("chief.playbookOrder", Role::Editor),
     ("chief.suggestionDone", Role::Editor),
     ("chief.suggestionHide", Role::Editor),
     ("chief.suggestionUndo", Role::Editor),
@@ -343,6 +353,8 @@ const NEEDS: &[(&str, Role)] = &[
     ("creatives.make", Role::Editor),
     // The Chief runs a goal (goal.rs): the plan card's Approve.
     ("chief.startPlan", Role::Editor),
+    ("chief.planGoalSet", Role::Editor),
+    ("chief.goalNumber", Role::Editor),
     // The yes to a higher monthly limit for a running plan.
     ("chief.raisePlanLimit", Role::Editor),
     // A plan's "spend up to $X a month without asking" switch (auto_spend.rs): the yes it gives is an editor's.
@@ -376,6 +388,10 @@ pub const PERSON_ONLY: &[&str] = &[
     "chief.sendTestHook",
     "chief.suggestionSpend",
     "chief.skipChoice",
+    // Switching an account on is the yes to what its daily reads cost.
+    "chief.postAccountAdd",
+    "chief.postAccountSet",
+    "chief.postsRead",
 ];
 /// Is this an action only a person may run? Every `effects.*` action is one too.
 pub fn person_only(name: &str) -> bool {
@@ -481,6 +497,7 @@ pub fn run<'a>(cx: &'a Cx<'a>, name: &'a str, b: &'a Value) -> Fut<'a> {
             n if goal::NAMES.contains(&n) => goal::run(cx, name, b).await,
             n if auto_spend::NAMES.contains(&n) => auto_spend::run(cx, name, b).await,
             n if recheck::NAMES.contains(&n) => recheck::run(cx, name, b).await,
+            n if posts::NAMES.contains(&n) => posts::run(cx, name, b).await,
             n if goal_skip::NAMES.contains(&n) => goal_skip::run(cx, name, b).await,
             n if first_run::NAMES.contains(&n) => first_run::run(cx, name, b).await,
             n if runs::NAMES.contains(&n) => runs::run(cx, name, b).await,
@@ -507,7 +524,7 @@ pub async fn run_as_click(cx: &Cx<'_>, name: &str, body: &Value, what: &str) -> 
         return Err(bad(if what == "work" {
             format!("{name} isn't wired yet")
         } else {
-            format!("{name} can't be done in this version yet. Help › Book a call if you need it.")
+            format!("{name} can't be done in this version yet.")
         }));
     };
     if cx.s.role < need {
