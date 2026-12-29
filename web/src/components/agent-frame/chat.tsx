@@ -458,7 +458,9 @@ export function FrameChat({ agent, chatId, reopened = false, scene, greeting, em
                 {r.cards.length > 0 && r.cards.map((c, j) => <CardView key={j} c={c} />)}
               </AgentMsg>
             ); const { at, late } = place(all.length, opening);
-              return <>{all.slice(0, opening).map((r, i) => draw(r, i, all))}{inbox.history}{all.slice(opening).map((r, i) => <Fragment key={`r${i + opening}`}>{at(i + opening)}{draw(r, i + opening, all)}</Fragment>)}{late}</>; })()}
+              // One list: a turn keeps its place when the chat catches up with the server (moved to another list, its card was
+              // built again, and a click or typed words at that moment were lost).
+              return <>{all.map((r, i) => <Fragment key={`r${i}`}>{i === opening && inbox.history}{i >= opening && at(i)}{draw(r, i, all)}</Fragment>)}{opening >= all.length && inbox.history}{late}</>; })()}
           </div>}
         </div>
       </div>

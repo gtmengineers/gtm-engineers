@@ -50,11 +50,13 @@ export function useReveal(id: string | undefined, whole: string, finished: boole
     if (!more) return;
     let last = performance.now(), frame = 0, drawn = 0;
     const step = (now: number) => {
-      const p = at.current, left = target.current.length - p.n;
+      const p = at.current, left = Math.max(0, target.current.length - p.n), was = p.n;
       p.n = Math.min(target.current.length, p.n + (Math.max(SLOWEST, left / SPREAD) * Math.min(100, Math.max(0, now - last))) / 1000);   // a frame can be stamped a little before now
       last = now;
-      if (now - drawn > 45 || p.n >= target.current.length) { drawn = now; draw((x) => x + 1); }
-      if (p.n < target.current.length) frame = requestAnimationFrame(step);
+      if (p.n > was && (now - drawn > 45 || p.n >= target.current.length)) { drawn = now; draw((x) => x + 1); }
+      // Until it has been drawn with nothing left (`more`), caught up or not: words that arrive in this very frame keep
+      // `more` true, so nothing would start it again.
+      frame = requestAnimationFrame(step);
     };
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);

@@ -7,6 +7,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, renameSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
+import { build } from "esbuild";
 import { FAKE_AI, Stack, serverBin } from "./stack.mjs";
 import { editReply, expect, openApp, pageProblems, routes, send, skipFirstRun, stubSiteRead, watch, type App } from "./helpers";
 
@@ -546,6 +547,50 @@ test("Settings › Connections finds any tool and connects it", async ({ page })
   await expect.poll(() => asked).toBe("notion");
   await expect(page.getByText("Notion is connected")).toBeVisible();
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/all-tools.png` });
+});
+
+// An answer froze half-way (its Continue never came): more words arriving in the very frame the shown part caught up
+// left nothing moving it on. Frames are run by hand here, so it happens every time.
+test("an answer's words keep coming when more arrive just as it catches up", async ({ page }) => {
+  const built = await build({ stdin: { resolveDir: join(process.cwd(), "src/components/agent-frame"), loader: "tsx", contents: `
+    import { useState } from "react"; import { createRoot } from "react-dom/client"; import { useReveal } from "./reveal";
+    const frames = []; window.requestAnimationFrame = (f) => frames.push(f); window.cancelAnimationFrame = (n) => { frames[n - 1] = null; };
+    let at = performance.now(), i = 0, say;
+    // One frame; "with" is what arrives in it.
+    window.frame = (extra) => { at += 50; const end = frames.length; for (i < end; i++) frames[i]?.(at); if (extra) say((x) => x + extra); };
+    function A() { const [w, set] = useState("one two three"); say = set; const r = useReveal("a", w, false); return <p data-n={w.length}>{r.text}</p>; }
+    createRoot(document.body.appendChild(document.createElement("div"))).render(<A />);` },
+    bundle: true, write: false, format: "iife", jsx: "automatic", define: { "process.env.NODE_ENV": '"production"' } });
+  await page.goto("about:blank");
+  await page.addScriptTag({ content: built.outputFiles[0]!.text });
+  await page.locator("p").waitFor({ state: "attached" });
+  const run = (extra?: string) => page.evaluate(async (x) => { (window as unknown as { frame: (x?: string) => void }).frame(x); await new Promise((r) => setTimeout(r, 5)); }, extra);
+  // Every frame brings a word, so some land exactly as it catches up.
+  for (let k = 0; k < 12; k++) await run(" four");
+  for (let k = 0; k < 40; k++) await run();
+  await expect(page.locator("p")).toHaveText(`one two three${" four".repeat(12)}`);
+});
+
+// Right after an answer, the chat reads itself back from the server: its card was built again, and a click or typed words
+// at that moment were lost.
+test("a card stays as it is when the chat catches up", async ({ page }) => {
+  await openApp(page, app);
+  await page.goto(`${app.base}/agent`);
+  await page.locator("#agent-composer-input").waitFor({ timeout: 30_000 });
+  let caughtUp = false;
+  await page.route("**/api/v/chief.chat?*", async (r) => {
+    const res = await r.fetch(); const has = (await res.text()).includes("GOALWALK");
+    if (has) await new Promise((x) => setTimeout(x, 3000));
+    await r.fulfill({ response: res }); caughtUp ||= has;
+  });
+  await send(page, "Book more demos GOALWALK again");
+  const goal = page.getByRole("region", { name: "Goal", exact: true });
+  await expect(goal).toBeVisible({ timeout: 60_000 });
+  await goal.evaluate((n) => { (n as HTMLElement).dataset.same = "yes"; });
+  expect(caughtUp, "seen before it caught up").toBe(false);
+  await expect.poll(() => caughtUp, { timeout: 20_000 }).toBe(true);
+  await page.waitForTimeout(1500);
+  await expect(goal).toHaveAttribute("data-same", "yes");
 });
 
 // The menu bar panel hands an agent a message: every chat says it, once. Only the Chief's did; the others opened and lost it.
