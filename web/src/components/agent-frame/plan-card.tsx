@@ -270,7 +270,7 @@ export function PlanCard({ p }: { p: GoalPlan }) {
             <span className="inline-flex" {...keepPress(`plan:${p.id}:${p.version}`)}><Primary compact label={t("Approve the plan")} busy={busy} disabled={busy || !limitOk} onClick={() => void approve()} /></span>
             <span className="text-body-2-regular text-text-tertiary">{t("Or tell me what to change.")}</span>
           </div>
-        ) : p.state === "done" && !said ? (
+        ) : p.state === "done" ? (
           <div className="flex flex-wrap items-center gap-2">
             <Primary compact variant="secondary" label={t("Run it again")} busy={busy} disabled={busy} onClick={() => void again()} />
             <span className="text-body-2-regular text-text-tertiary">{t("Every step, once more. Paid or sending steps still ask first.")}</span>

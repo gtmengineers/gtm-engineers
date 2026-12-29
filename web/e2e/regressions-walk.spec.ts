@@ -413,7 +413,7 @@ test("Ad library shows the real ads with their own pictures, and search and filt
   const lib = page.locator("[data-ad-library]").last();
   await expect(lib.getByLabel("Company", { exact: true }).locator("option")).toHaveCount(93, { timeout: 30_000 });
   await expect(lib.locator("img").first()).toBeVisible();
-  expect(asked.length).toBeGreaterThan(5);
+  await expect.poll(() => asked.length).toBeGreaterThan(5);
   await lib.getByRole("searchbox").fill("ahrefs");
   await expect(lib.getByRole("status")).toContainText(/^\d+ of 1,067 ads/);
   await lib.getByLabel("Company", { exact: true }).selectOption("Asana");
