@@ -26,7 +26,7 @@ import { agentOf } from "./registry";
 import { AgentTag, Empty, Group, LoadFailed, Primary, Skeleton } from "./ui";
 import { keepChat } from "./past-chats";
 import { PlanCard } from "./plan-card";
-import { PostsView } from "./posts-view";
+import { DataView } from "./data-view";
 import { usePublicOrigin } from "@/lib/public-origin";
 import { Needs247, useDesktop } from "./always-on";
 // An address other tools can reach: https and not this computer.
@@ -35,14 +35,14 @@ const PUBLIC = /^https:\/\/(?!localhost|127\.|\[::1\])/;
 const fail = (what: string) => (e: Error) => toast(what, { description: e.message, status: "error" });
 
 /** The main area of a playbook page: phones get a Back to the agents list (the sidebar is a page of its own there). */
-function Main({ title, children, foot, back = { href: LIST, label: t("Playbooks") } }: { title: string; children: ReactNode; foot?: ReactNode; back?: { href: string; label: string } }) {
+function Main({ title, children, foot, wide = false, back = { href: LIST, label: t("Playbooks") } }: { title: string; children: ReactNode; foot?: ReactNode; wide?: boolean; back?: { href: string; label: string } }) {
   useEffect(() => { document.title = `${title} · GTM Engineers`; }, [title]);
   return (
     <>
       <div className="flex h-12 shrink-0 items-center px-2 pt-[env(safe-area-inset-top)] lg:h-14 lg:px-3">
         <Link href={back.href} className="flex min-h-11 items-center gap-1 rounded-lg px-2 text-body-regular text-text-secondary hover:bg-background-tertiary-default hover:text-text-primary lg:min-h-9"><RiArrowLeftSLine className="size-5" aria-hidden />{tx(back.label)}</Link>
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-8 pt-2 lg:px-6 lg:pt-4"><div className="mx-auto flex w-full max-w-[720px] flex-col gap-6">{children}</div></div>
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-8 pt-2 lg:px-6 lg:pt-4"><div className={`mx-auto flex w-full flex-col gap-6 ${wide ? "max-w-[960px]" : "max-w-[720px]"}`}>{children}</div></div>
       {foot && <div className="shrink-0 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] lg:px-6"><div className="mx-auto w-full max-w-[720px]">{foot}</div></div>}
     </>
   );
@@ -53,8 +53,9 @@ const inFrame = (page: ReactNode) => <Suspense><FrameApp agent="chief" page={pag
 export function PlaybooksPage() { const router = useRouter(); useEffect(() => { router.replace(LIST); }, [router]); return null; }
 export const NewPlaybookPage = () => inFrame(<Writer />);
 export const PlaybookIdPage = ({ id }: { id: string }) => inFrame(id.startsWith("plan-") ? <PlanPage id={id.slice(5)} /> : <PlaybookPage id={id} />);
-/** /agent/posts: their own posts, how they did and what works. */
-export const PostsPage = () => inFrame(<Main title={t("Your posts")} back={{ href: "/agent", label: t("Chief of staff") }}><PostsView /></Main>);
+/** /agent/data: where the numbers come from and what is inside; /agent/posts opens it on their own posts. */
+export const DataPage = () => inFrame(<Main wide title={t("Data")} back={{ href: "/agent", label: t("Chief of staff") }}><DataView /></Main>);
+export const PostsPage = () => inFrame(<Main wide title={t("Your posts")} back={{ href: "/agent", label: t("Chief of staff") }}><DataView start="posts" /></Main>);
 export const TriggerIdPage = ({ id }: { id: string }) => inFrame(<TriggerPage id={id} />);
 
 /** A playbook that came from a plan in the chat: its card (steps, what each made, runs, cost, limit), run again, and

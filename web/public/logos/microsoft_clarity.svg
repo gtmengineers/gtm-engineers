@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" fill="none" viewBox="0 0 80 80">
+<!-- SVG created with Arrow, by QuiverAI (https://quiver.ai) -->
+  <defs>
+    <linearGradient id="paint0_linear_2649_4085" x1="23" x2="52.55" y1="16.93" y2="32.23" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#85ACF7" offset="0"/>
+      <stop stop-color="#79BDF5" offset=".4518"/>
+      <stop stop-color="#97D9F8" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint1_linear_2649_4085" x1="15.09" x2="76.36" y1="31.68" y2="73.21" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3285E0" offset="0"/>
+      <stop stop-color="#2875D2" offset=".5469"/>
+      <stop stop-color="#1D61C0" offset=".8594"/>
+      <stop stop-color="#4377D0" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint2_linear_2649_4085" x1="15.09" x2="65.44" y1="44.04" y2="78.91" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2256CC" offset="0"/>
+      <stop stop-color="#1856B9" offset=".1826"/>
+      <stop stop-color="#1751AE" offset=".6458"/>
+      <stop stop-color="#134BA3" offset=".8594"/>
+      <stop stop-color="#3964B9" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint3_linear_2649_4085" x1="39.62" x2="39.62" y1="68.97" y2="74.93" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2158C2" stop-opacity="0" offset="0"/>
+      <stop stop-color="#4773CA" offset="1"/>
+    </linearGradient>
+  </defs>
+  <path d="m36.49 6.96-21.4 37.09 42.72-12.37-14.23-24.72c-1.67-2.72-5.45-2.72-7.09 0z" fill="url(#paint0_linear_2649_4085)"/>
+  <path d="m57.81 31.68-42.72 12.37-14.46 24.84c-1.7 2.83 0.49 6.05 3.6 6.05h71.66c3.23 0 5.23-3.42 3.57-6.11l-21.65-37.15z" fill="url(#paint1_linear_2649_4085)"/>
+  <path d="m15.09 44.05-14.54 24.84c-1.69 2.83 0.57 6.05 3.68 6.05h71.66c1.44 0 2.63-0.61 3.28-1.63l-64.08-29.26z" fill="url(#paint2_linear_2649_4085)"/>
+  <path d="m0.6 68.8c-1.73 2.83 0.52 6.14 3.63 6.14h71.66c1.44 0 2.63-0.61 3.28-1.52l-1.8-4.34h-75.39l-1.38-0.28z" fill="url(#paint3_linear_2649_4085)"/>
+</svg>

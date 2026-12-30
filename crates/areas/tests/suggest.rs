@@ -650,7 +650,7 @@ async fn no_email_finding_no_paid_card() {
         title,
         "Set up email finding to reach 2 people at Brightline Health."
     );
-    // Email finding runs on the data key: the card opens Settings › Where data comes from.
+    // Email finding runs on the data key: the card opens Settings › Data providers.
     assert_eq!(action["open"]["agent"], "chief");
     assert_eq!(action["open"]["params"]["settings"], "providers");
     // A price asked for anyway refuses, plainly.

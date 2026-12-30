@@ -275,6 +275,38 @@ pub const META: &[Meta] = &[
         false,
         "follow-ups",
     ),
+    m(
+        "ads.followUp",
+        "ads",
+        "What came of a change you said yes to",
+        Lane::Digest,
+        false,
+        "follow-ups",
+    ),
+    m(
+        "chief.followUp",
+        "chief",
+        "What came of a change you said yes to",
+        Lane::Digest,
+        false,
+        "follow-ups",
+    ),
+    m(
+        "ads.wastedSearches",
+        "ads",
+        "Searches that cost money in Google Ads and bring nothing",
+        Lane::Next,
+        false,
+        "googleAds",
+    ),
+    m(
+        "chief.startLoop",
+        "chief",
+        "A connected tool nobody is improving yet",
+        Lane::Digest,
+        false,
+        "loops",
+    ),
     // CRM
     Meta {
         story: Some("CRM"),

@@ -894,6 +894,8 @@ const TOPICS: &[(&[&str], &[&str])] = &[
             "abm.followUp",
             "linkedin.followUp",
             "newsletter.followUp",
+            "ads.followUp",
+            "chief.followUp",
         ],
     ),
     (&["stale", "open work", "untouched"], &["chief.staleWork"]),

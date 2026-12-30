@@ -583,7 +583,7 @@ async fn social_routes() {
         ),
         (
             json!({ "look": { "id": "pop" }, "source": { "text": "x" }, "pay": "fal" }),
-            "Connect your fal key in Settings › Pictures first",
+            "Connect your fal key in Settings › Media first",
         ),
     ] {
         assert_eq!(

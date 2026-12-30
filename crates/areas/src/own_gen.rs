@@ -203,7 +203,7 @@ async fn submit(o: &OwnRun<'_>) -> Result<Value, String> {
         }
         if status == 401 || status == 403 {
             return Err(format!(
-                "{w} didn't accept your key · check it in Settings › Pictures"
+                "{w} didn't accept your key · check it in Settings › Media"
             ));
         }
         if status == 402 || j.to_string().to_lowercase().contains("balance") {

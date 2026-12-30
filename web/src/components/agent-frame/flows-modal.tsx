@@ -26,7 +26,9 @@ import { whenLine, type AgentTrigger } from "@/lib/playbooks";
 import { runAction } from "@/lib/data/hooks";
 import { OPEN_SIGNINS, useConnect } from "./live-jobs";
 import { toast } from "@/components/agent-ui/base/toast/toast";
+import { Logo } from "@/components/agent-ui/kit/logo";
 import { AllTools } from "./all-tools";
+import { ClarityRow } from "./clarity-row";
 
 // "Plays": nearly full screen, every section in a left
 // rail (a side nav, not a tab strip), dense rows three to a line. Addresses stay flows:* so old links keep working.
@@ -103,32 +105,37 @@ function FlowRow({ f, onOpen, onRun }: { f: FlowDef; onOpen: () => void; onRun: 
 /** The desktop app: Slack is dropped there for now. */
 const desktopApp = () => typeof window !== "undefined" && !!(window as { gtmDesktop?: unknown }).gtmDesktop;
 
-export function ComposioKey() {
-  const saved = (useView("frame.keys").data?.rows ?? []).find((k) => String(k.tool).toLowerCase() === "composio");
-  const [key, setKey] = useState(""); const [say, setSay] = useState(""); const [busy, setBusy] = useState(false); const [open, setOpen] = useState(false);
+/** `start`: opened by a Connect elsewhere, so its steps show at once. */
+export function ComposioKey({ start = false }: { start?: boolean } = {}) {
+  const keys = useView("frame.keys");
+  const saved = (keys.data?.rows ?? []).find((k) => String(k.tool).toLowerCase() === "composio");
+  const [key, setKey] = useState(""); const [say, setSay] = useState(""); const [busy, setBusy] = useState(false); const [open, setOpen] = useState(start);
   const save = async () => {
     setBusy(true); setSay("");
-    try { const r = await runAction("frame.saveKey", { tool: "Composio", key: key.trim(), for: t("Signing in your tools") }); setKey(""); setOpen(false); setSay(t("Saved · {value1}", { value1: r.masked })); }
+    try { const r = await runAction("frame.saveKey", { tool: "Composio", key: key.trim(), for: t("Signing in your tools") }); keys.refetch(); setKey(""); setOpen(false); setSay(t("Saved · {value1}", { value1: r.masked })); }
     catch (e) { setSay(e instanceof Error && e.message ? e.message : t("Not saved. Try again.")); }
     setBusy(false);
   };
-  const remove = async () => { setBusy(true); try { await runAction("frame.removeKey", { tool: "Composio" }); setSay(t("Removed")); } catch (e) { setSay(e instanceof Error && e.message ? e.message : t("Not removed. Try again.")); } setBusy(false); };
+  const remove = async () => { setBusy(true); try { await runAction("frame.removeKey", { tool: "Composio" }); keys.refetch(); setSay(t("Removed")); } catch (e) { setSay(e instanceof Error && e.message ? e.message : t("Not removed. Try again.")); } setBusy(false); };
   // A Connect pressed before sign-ins are on opens this step.
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const show = () => { setOpen(true); requestAnimationFrame(() => { box.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); box.current?.querySelector<HTMLInputElement>("input")?.focus(); }); };
+    if (start) show();
     window.addEventListener(OPEN_SIGNINS, show); return () => window.removeEventListener(OPEN_SIGNINS, show);
   }, []);
-  // Tools first; signing them in is one step underneath (no supplier key before any tool).
+  // Says what it is and why, with its name, before asking for anything.
   return (
-    <div ref={box} className="flex flex-col gap-2 rounded-2xl bg-background-primary-default p-4 ring-1 ring-border-button-default">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="text-body-medium text-text-primary">{t("Tool sign-ins")}</span>
-          <span className="text-body-2-regular text-text-secondary" title={t("Search Console, HubSpot and the rest sign in through your own free Composio account")}>{saved ? t("On · Composio key {value1}", { value1: saved.key }) : t("Needed once before Connect works, then 1,500+ tools · free, about 2 min")}</span>
+    <div ref={box} data-composio="" className="flex flex-col gap-3 rounded-2xl bg-background-primary-default p-4 ring-1 ring-border-button-default">
+      <div className="flex flex-wrap items-start gap-3">
+        <Logo name="Composio" domain="composio.dev" size={32} />
+        <span className="flex min-w-0 flex-1 basis-64 flex-col gap-1">
+          <span className="text-body-medium text-text-primary">{saved ? t("Composio is connected") : t("First, connect Composio")}</span>
+          <span className="text-body-2-regular text-text-secondary">{saved ? t("It signs you in to your tools. Pick any tool to connect it. Key {value1}", { value1: saved.key })
+            : t("Composio is the service that signs you in to your tools, like Google Ads, HubSpot and Salesforce. It knows over 2,600 of them. You connect it once, then pick the tools you want. You can start on its free plan.")}</span>
         </span>
-        {saved ? <><Primary label={t("Replace key")} variant="ghost" disabled={busy} onClick={() => setOpen(!open)} /><ConfirmButton label={t("Remove key")} question={t("Remove the sign-ins key? Connected tools stop syncing.")} disabled={busy} onConfirm={() => void remove()} /></>
-          : <Primary label={open ? t("Close") : t("Turn on sign-ins")} variant={open ? "ghost" : "primary"} onClick={() => setOpen(!open)} />}
+        {saved ? <><Primary label={t("Replace key")} variant="ghost" disabled={busy} onClick={() => setOpen(!open)} /><ConfirmButton label={t("Remove key")} question={t("Remove the Composio key? Connected tools stop syncing.")} disabled={busy} onConfirm={() => void remove()} /></>
+          : <Primary label={open ? t("Close") : t("Connect Composio")} variant={open ? "ghost" : "primary"} onClick={() => setOpen(!open)} />}
       </div>
       {open && <>
         <ol className="flex list-decimal flex-col gap-1 ps-5 text-body-2-regular text-text-secondary">
@@ -152,7 +159,7 @@ export function ConnectionsInline() {
   const rows = useView("frame.connections").data?.rows ?? [];
   // Sign-ins first while they're off: it's the step every Connect needs.
   const on = useSignInsOn();
-  return <>{!on && <div className="pb-4"><ComposioKey /></div>}{!desktopApp() && <div className="pb-4"><SlackChat /></div>}<ConnectionRows rows={rows} oneColumn /><AllTools />{on && <div className="pt-4"><ComposioKey /></div>}</>;
+  return <>{!on && <div className="pb-4"><ComposioKey /></div>}{!desktopApp() && <div className="pb-4"><SlackChat /></div>}<ClarityRow /><ConnectionRows rows={rows} oneColumn /><AllTools />{on && <div className="pt-4"><ComposioKey /></div>}</>;
 }
 /** The company's tool sign-ins (its own Composio key) are on. */
 export const useSignInsOn = () => (useView("frame.keys").data?.rows ?? []).some((k) => String(k.tool).toLowerCase() === "composio");
@@ -321,7 +328,7 @@ export function FlowsModal({ id, current, onNav, onClose }: { id: string; curren
       {TRIGGERS.map((t) => <TriggerRow key={t.id} t={t} />)}
     </div></Section>
   </>;
-  else if (tab === "connections") body = <>{liveCompany() && !desktopApp() && <div className="pb-4"><SlackChat /></div>}<ConnectionRows rows={CONNECTIONS} />{liveCompany() && <div className="pt-4"><ComposioKey /></div>}</>;
+  else if (tab === "connections") body = <>{liveCompany() && !desktopApp() && <div className="pb-4"><SlackChat /></div>}{liveCompany() && <div className="pb-4"><AllTools /></div>}{liveCompany() && <ClarityRow />}<ConnectionRows rows={CONNECTIONS} />{liveCompany() && <div className="pt-4"><ComposioKey /></div>}</>;
   else body = <>
     <Section title={t("Suggested this week")} onAll={() => onNav("flows:all")}>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{suggested.map((f) => <TeammateBox key={f.id} f={f} onOpen={() => open(f)} />)}</div>

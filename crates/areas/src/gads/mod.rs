@@ -5,6 +5,7 @@
 //! Everything outside the database goes through ports ([`PlanIo`], [`Writer`], [`PageFns`]) so tests run on fakes and
 //! never pay for a call. The Google Ads connection itself is `gtm_connections::google_ads`.
 
+pub mod block;
 pub mod google;
 pub mod keys;
 pub mod lp_pages;

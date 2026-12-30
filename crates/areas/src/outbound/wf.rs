@@ -123,7 +123,7 @@ pub fn app_live() -> bool {
 pub fn samples_only() -> bool {
     std::env::var("PROVIDER_MODE").as_deref() == Ok("mock") && !gtm_providers::app_live()
 }
-/// Email finding can run for this company: a data key it saved (Settings › Where data comes from) or the server's own
+/// Email finding can run for this company: a data key it saved (Settings › Data providers) or the server's own
 /// (`TREG_TOKEN`). On samples it runs only when the app isn't live, so a live app never writes a made-up address. A
 /// paid "Find N emails" card is posted, and its job runs, only when this says yes.
 pub async fn email_finding_ready(db: &PgPool, ws: &str) -> Result<bool> {

@@ -3,11 +3,13 @@
 //! LinkedIn Ads on our own sign-ins; Bing on the pasted key.
 
 pub mod bing;
+pub mod clarity;
 pub mod google_ads;
 pub mod google_analytics;
 pub mod hubspot;
 pub mod linkedin_ads;
 pub mod meta_ads;
+pub mod salesforce;
 pub mod search_console;
 pub mod zoho_crm;
 
@@ -28,10 +30,12 @@ pub fn all() -> Vec<Arc<dyn Connector>> {
         Arc::new(linkedin_ads::LinkedinAds),
         Arc::new(hubspot::Hubspot),
         Arc::new(zoho_crm::ZohoCrm),
+        Arc::new(salesforce::Salesforce),
         Arc::new(google_analytics::GoogleAnalytics),
         Arc::new(meta_ads::MetaAds),
         Arc::new(bing::Bing),
         Arc::new(google_ads::GoogleAdsSource),
+        Arc::new(clarity::ClaritySource),
     ]
 }
 

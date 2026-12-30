@@ -35,6 +35,8 @@ pub enum Transport {
     },
     /// A tool the company signed in to (`apps.rs`).
     App(crate::apps::App),
+    /// Microsoft Clarity, by the company's sign-in (`clarity.rs`).
+    Clarity(crate::clarity::Clarity),
 }
 
 /// Read or change: a read tool runs freely, a change asks first.
@@ -183,40 +185,12 @@ pub async fn list_tools(t: &Transport) -> Result<Vec<ToolInfo>, String> {
             Err(e) => Err(crate::apps::said(&e)),
         };
     }
+    if let Transport::Clarity(c) = t {
+        return c.list().await;
+    }
     tokio::time::timeout(LIST_TIMEOUT, async {
         let mut s = Session::open(t).await?;
-        let mut out = Vec::new();
-        let mut cursor: Option<String> = None;
-        for _ in 0..20 {
-            let params = cursor
-                .as_ref()
-                .map_or_else(|| json!({}), |c| json!({ "cursor": c }));
-            let r = s.request("tools/list", params).await?;
-            for t in r["tools"].as_array().into_iter().flatten() {
-                let name = t["name"].as_str().unwrap_or("").to_owned();
-                if name.is_empty() {
-                    continue;
-                }
-                out.push(ToolInfo {
-                    kind: classify(&t["annotations"]),
-                    title: t["title"]
-                        .as_str()
-                        .or_else(|| t["annotations"]["title"].as_str())
-                        .unwrap_or("")
-                        .to_owned(),
-                    description: cut(t["description"].as_str().unwrap_or(""), 1000),
-                    schema: t["inputSchema"].clone(),
-                    name,
-                });
-            }
-            cursor = r["nextCursor"]
-                .as_str()
-                .filter(|c| !c.is_empty())
-                .map(str::to_owned);
-            if cursor.is_none() {
-                break;
-            }
-        }
+        let out = list_in(&mut s).await?;
         s.close().await;
         Ok(out)
     })
@@ -224,10 +198,50 @@ pub async fn list_tools(t: &Transport) -> Result<Vec<ToolInfo>, String> {
     .map_err(|_| "The tool took too long to answer (over 30 seconds).".to_owned())?
 }
 
+/// List what an open session offers.
+pub(crate) async fn list_in(s: &mut Session) -> Result<Vec<ToolInfo>, String> {
+    let mut out = Vec::new();
+    let mut cursor: Option<String> = None;
+    for _ in 0..20 {
+        let params = cursor
+            .as_ref()
+            .map_or_else(|| json!({}), |c| json!({ "cursor": c }));
+        let r = s.request("tools/list", params).await?;
+        for t in r["tools"].as_array().into_iter().flatten() {
+            let name = t["name"].as_str().unwrap_or("").to_owned();
+            if name.is_empty() {
+                continue;
+            }
+            out.push(ToolInfo {
+                kind: classify(&t["annotations"]),
+                title: t["title"]
+                    .as_str()
+                    .or_else(|| t["annotations"]["title"].as_str())
+                    .unwrap_or("")
+                    .to_owned(),
+                description: cut(t["description"].as_str().unwrap_or(""), 1000),
+                schema: t["inputSchema"].clone(),
+                name,
+            });
+        }
+        cursor = r["nextCursor"]
+            .as_str()
+            .filter(|c| !c.is_empty())
+            .map(str::to_owned);
+        if cursor.is_none() {
+            break;
+        }
+    }
+    Ok(out)
+}
+
 /// Call one tool (one short session).
 pub async fn call_tool(t: &Transport, tool: &str, args: &Value) -> Result<CallOut, CallErr> {
     if let Transport::App(a) = t {
         return a.call(tool, args).await;
+    }
+    if let Transport::Clarity(c) = t {
+        return c.call(tool, args).await;
     }
     // Set once the call itself is on its way: a failure after that may have done it there.
     let sent = AtomicBool::new(false);
@@ -297,18 +311,20 @@ pub fn cut(s: &str, n: usize) -> String {
     }
 }
 
-enum Session {
+pub(crate) enum Session {
     Http(Http),
     Stdio(Stdio),
 }
 impl Session {
-    async fn open(t: &Transport) -> Result<Self, String> {
+    pub(crate) async fn open(t: &Transport) -> Result<Self, String> {
         let mut s = match t {
             Transport::Http { url, headers } => Session::Http(Http::new(url, headers).await?),
             Transport::Stdio { command, args, env } => {
                 Session::Stdio(Stdio::start(command, args, env)?)
             }
-            Transport::App(_) => return Err("That tool has no server of its own".into()),
+            Transport::App(_) | Transport::Clarity(_) => {
+                return Err("That tool has no server of its own".into());
+            }
         };
         let init = json!({
             "protocolVersion": PROTOCOL,
@@ -325,7 +341,7 @@ impl Session {
         s.notify("notifications/initialized").await?;
         Ok(s)
     }
-    async fn request(&mut self, method: &str, params: Value) -> Result<Value, String> {
+    pub(crate) async fn request(&mut self, method: &str, params: Value) -> Result<Value, String> {
         match self {
             Session::Http(h) => h.request(method, params).await,
             Session::Stdio(x) => x.request(method, params).await,
@@ -345,7 +361,7 @@ impl Session {
             Session::Stdio(x) => x.refused,
         }
     }
-    async fn close(self) {
+    pub(crate) async fn close(self) {
         match self {
             Session::Http(h) => h.close().await,
             Session::Stdio(mut x) => {
@@ -378,7 +394,7 @@ struct Legacy {
     buf: String,
 }
 
-struct Http {
+pub(crate) struct Http {
     client: reqwest::Client,
     url: String,
     headers: reqwest::header::HeaderMap,
@@ -697,12 +713,30 @@ impl Http {
 
 // ---- local: stdio (Mac app only) -----------------------------------------------------------------------------------
 
-struct Stdio {
+pub(crate) struct Stdio {
     child: tokio::process::Child,
     stdin: tokio::process::ChildStdin,
     out: BufReader<tokio::process::ChildStdout>,
     name: String,
     refused: bool,
+}
+
+/// Where to look for a tool's program: an app opened from the Dock doesn't get the shell's PATH, so npx, uvx and the
+/// like were never found there.
+fn program_path() -> std::ffi::OsString {
+    let mut dirs: Vec<std::path::PathBuf> = std::env::var_os("PATH")
+        .map(|p| std::env::split_paths(&p).collect())
+        .unwrap_or_default();
+    if let Some(home) = std::env::var_os("HOME").map(std::path::PathBuf::from) {
+        dirs.extend(
+            [".local/bin", ".volta/bin", ".bun/bin", ".npm-global/bin"].map(|d| home.join(d)),
+        );
+        if let Ok(all) = std::fs::read_dir(home.join(".nvm/versions/node")) {
+            dirs.extend(all.flatten().map(|e| e.path().join("bin")));
+        }
+    }
+    dirs.extend(["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/bin"].map(Into::into));
+    std::env::join_paths(dirs).unwrap_or_else(|_| "/usr/local/bin:/usr/bin:/bin".into())
 }
 
 impl Stdio {
@@ -718,6 +752,7 @@ impl Stdio {
                 c.env(k, v);
             }
         }
+        c.env("PATH", program_path());
         c.args(args)
             .envs(env.iter().map(|(k, v)| (k.as_str(), v.as_str())))
             .stdin(std::process::Stdio::piped())

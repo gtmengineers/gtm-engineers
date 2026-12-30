@@ -470,6 +470,7 @@ pub async fn reconcile(db: &PgPool) -> Result<usize, sqlx::Error> {
 pub async fn daily(db: &PgPool) -> Result<(), sqlx::Error> {
     super::store::ensure_partitions(db, 25, 3).await?;
     super::store::rollup(db).await?;
+    super::link::sync_all(db).await?;
     reconcile(db).await?;
     Ok(())
 }

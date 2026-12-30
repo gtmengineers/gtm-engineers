@@ -23,13 +23,17 @@ test.beforeAll(async () => {
     { match: "Carry on from where you stopped", text: "AC3-CONTINUED: the rest of it." },
     { match: "AC3 essay", text: Array.from({ length: 80 }, (_, i) => `Line ${i + 1} of the AC3 essay.`).join(" ") },
     { match: "markdown please", text: "Here is the plan.\n\n| Keyword | SV |\n|---|---|\n| contract software | 1200 |\n| clause library | 300 |\n\n**Most important:** start with the first.\n\n- Week one\n  - Write the brief\n  - Approve it\n- Week two" },
-    { match: "FLOWWALK plan", tools: [
+    // It stops for a moment after its first words, so they are on screen before the whole answer is there.
+    { match: "FLOWWALK plan", pause: { after: 12, ms: 1500 }, tools: [
       { name: "search_data", args: {}, say: "I'm checking what you track first.", sayMs: 900, writeMs: 1200, runMs: 600 }, { name: "blog_posts", args: {}, runMs: 1200 }],
       text: `**FLOW-ANSWER** starts here.\n\n${Array.from({ length: 24 }, (_, i) => `- **Point ${i + 1}:** a useful line about how a small team picks what to write next.`).join("\n")}\n\nFLOW-END` },
     { match: "1\\. Who writes the social post", text: "THREE-ANSWERED: here is the plan I'd make." },
     { match: "THREEWALK playbook", tools: [{ name: "ask_choices", args: { questions: [{ question: "Who writes the social post?", choices: ["You draft it, I review", "I write it"] }, { question: "Where do your form fills go today?", choices: ["Email", "HubSpot"] }, { question: "What could you spend on ads each month?" }] } }], text: "THREE-ASKED: I'd judge all of it on calls booked." },
     { match: "HANDEDWALK", text: "HANDED-ANSWER: got it." },
     { match: "CONNECTWALK", text: "I can't see your deals yet. HubSpot would count your booked demos.\n\n[Connect HubSpot](/agent?connect=hubspot)\n\nEverything else is in [Settings › Connections](/agent?settings=connections)." },
+    { match: "LOOPWALK searches", text: "LOOP-ADS: these three cost you $40." },
+    { match: "LOOPWALK weekly", text: "LOOP-CHIEF: here is the weekly plan." },
+    { match: "LOOPWALK handed", text: "LOOP-HANDED: got it." },
     { match: "list check", tools: [{ name: "connections", args: {} }], text: "LISTCHECK-ANSWER: none yet." },
     { match: "usage notice please", text: "USAGE-ANSWER: here is today." },
     { match: "board view", text: "CHIP-ANSWER: the board shows ideas, plans and work in progress." },
@@ -481,7 +485,7 @@ test("Settings › Connections with no keys: no open key form, no empty box, fir
   await openApp(page, app);
   await page.goto(`${app.base}/agent?settings=connections`);
   const dlg = page.getByRole("dialog", { name: "Settings" });
-  await expect(dlg.getByText("HubSpot")).toBeVisible({ timeout: 20_000 });
+  await expect(dlg.getByText("HubSpot", { exact: true }).first()).toBeVisible({ timeout: 20_000 });
   // No key field open until its own button is clicked.
   await expect(dlg.getByText("Bing Webmaster Tools")).toBeVisible({ timeout: 20_000 });
   await expect(dlg.getByText("Meta Ads")).toBeVisible();
@@ -518,7 +522,7 @@ test("Settings › Connections lists every tool the Chief's connections read nam
   await openApp(page, app);
   await page.goto(`${app.base}/agent?settings=connections`);
   const dlg = page.getByRole("dialog", { name: "Settings" });
-  await expect(dlg.getByText("HubSpot")).toBeVisible({ timeout: 20_000 });
+  await expect(dlg.getByText("HubSpot", { exact: true }).first()).toBeVisible({ timeout: 20_000 });
   const shown = await dlg.innerText();
   const missing = names.filter((n) => !shown.toLowerCase().includes(n.toLowerCase()));
   expect(missing, "tools the Chief names that Settings › Connections doesn't list").toEqual([]);
@@ -547,6 +551,197 @@ test("Settings › Connections finds any tool and connects it", async ({ page })
   await expect.poll(() => asked).toBe("notion");
   await expect(page.getByText("Notion is connected")).toBeVisible();
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/all-tools.png` });
+});
+
+// Microsoft Clarity: Connect waits for the sign-in in the browser, asks which project is this company's, then says it's on.
+test("Settings › Connections connects Microsoft Clarity", async ({ page }) => {
+  await openApp(page, app);
+  let state: Record<string, unknown> = { can: true, state: "off" }; let picked = "";
+  await page.route("**/api/a/tools.clarity", (r) => {
+    const b = r.request().postDataJSON() ?? {};
+    if (b.start) state = { can: true, state: "waiting", url: "https://clarity.microsoft.com/oauth/authorize" };
+    if (b.project) { picked = b.project; state = { can: true, state: "on" }; }
+    void r.fulfill({ json: state });
+  });
+  await page.addInitScript(() => { const w = window as unknown as { opened: string[] }; w.opened = []; window.open = ((u: string) => { w.opened.push(String(u)); return null; }) as typeof window.open; });
+  await page.goto(`${app.base}/agent?settings=connections`);
+  const row = page.locator("[data-clarity]");
+  await expect(row.getByText("Visitor recordings: where people get stuck on your pages")).toBeVisible({ timeout: 30_000 });
+  const shot = async (n: string) => { if (process.env.SHOTS) { await row.scrollIntoViewIfNeeded(); await page.screenshot({ path: `${process.env.SHOTS}/clarity-${n}.png` }); } };
+  await shot("off");
+  await row.getByRole("button", { name: "Connect" }).click();
+  await expect(row.getByText("Sign in with Microsoft Clarity in the page that opened")).toBeVisible();
+  await expect(row.getByRole("button", { name: "Open the page again" })).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { opened: string[] }).opened), "opened once").toEqual(["https://clarity.microsoft.com/oauth/authorize"]);
+  state = { can: true, state: "failed", error: "You said no on Microsoft Clarity's page. Connect again to change that." };
+  await expect(row.getByText(/You said no/)).toBeVisible({ timeout: 10_000 });
+  await shot("failed");
+  await row.getByRole("button", { name: "Connect" }).click();
+  await expect(row.getByText(/in the page that opened/)).toBeVisible();
+  state = { can: true, state: "pick", projects: [{ id: "p1", name: "Shop · shop.example" }, { id: "p2", name: "Site · site.example" }] };
+  await expect(row.getByText("Which project is this company's?")).toBeVisible({ timeout: 10_000 });
+  await shot("pick");
+  await row.getByRole("button", { name: "Site · site.example" }).click();
+  await expect(row.getByText(/Connected · agents can look at recordings/)).toBeVisible();
+  expect(picked).toBe("p2");
+  await shot("on");
+  // "When I'm trying to change the project, nothing shows up": an account with one project says so, and offers another.
+  let other = false;
+  await page.unroute("**/api/a/tools.clarity");
+  await page.route("**/api/a/tools.clarity", (r) => {
+    const b = r.request().postDataJSON() ?? {};
+    if (b.start) { other = !!b.other; state = other ? { can: true, state: "waiting", url: "https://clarity.microsoft.com/oauth/authorize" } : { can: true, state: "pick", current: "P2", projects: [{ id: "p2", name: "Site · site.example" }] }; }
+    if (b.stop) state = { can: true, state: "on", project: "Site · site.example" };
+    void r.fulfill({ json: state });
+  });
+  await row.getByRole("button", { name: "Change project" }).click();
+  await expect(row.getByText("This is the only project in the account you signed in with")).toBeVisible();
+  await expect(row.getByRole("button", { name: "Site · site.example · in use" })).toBeVisible();
+  await shot("one");
+  await row.getByRole("button", { name: "Cancel" }).click();
+  await expect(row.getByText("Connected · Site · site.example")).toBeVisible();
+  await row.getByRole("button", { name: "Change project" }).click();
+  await row.getByRole("button", { name: "Use another account" }).click();
+  await expect(row.getByText(/in the page that opened/)).toBeVisible();
+  expect(other).toBe(true);
+});
+
+// "No search bar. Where do I connect Clarity from?": found by typing, or first in the list, before any sign-ins key.
+test("Settings › Connections can be searched before tool sign-ins are on", async ({ page }) => {
+  await openApp(page, app);
+  await page.route("**/api/a/tools.clarity", (r) => void r.fulfill({ json: { can: true, state: "off" } }));
+  await page.goto(`${app.base}/agent?settings=connections`);
+  const find = page.getByLabel("Find a tool");
+  await expect(find).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator("[data-clarity]")).toBeInViewport();
+  await expect(page.getByText("HubSpot", { exact: true })).toBeVisible();
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/find-0.png` });
+  await find.fill("clar");
+  await expect(page.locator("[data-clarity]")).toHaveCount(1);
+  await expect(page.getByText("HubSpot", { exact: true })).toHaveCount(0);
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/find-1.png` });
+  // "When I typed in Salesforce, Salesforce is not on the list": every tool is, and Connect carries on after the key.
+  const all = page.locator("[data-all-tools]");
+  await find.fill("salesforce");
+  await expect(all.getByText("Salesforce", { exact: true })).toBeVisible();
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/find-2.png` });
+  let on = false, asked = "";
+  await page.route("**/api/v/frame.keys*", async (r) => { const res = await r.fetch({ url: r.request().url().replace(/[?&]since=[^&]*/, "") }); const j = await res.json(); await r.fulfill({ response: res, json: on ? { ...j, rows: [{ tool: "Composio", key: "••••1234", used: "" }] } : j }); });
+  await page.route("**/api/a/frame.saveKey", (r) => { on = true; void r.fulfill({ json: { ok: true, masked: "••••1234" } }); });
+  // Salesforce is one of our own rows now, so it signs in through that row.
+  await page.route("**/api/a/frame.connectTool", (r) => { asked = r.request().postDataJSON()?.id; void r.fulfill({ json: { state: "on" } }); });
+  await all.getByRole("button", { name: "Connect", exact: true }).first().click();
+  await page.getByPlaceholder("Paste your key").fill("ak_made_up_for_a_test");
+  await page.getByRole("button", { name: "Save key" }).click();
+  await expect.poll(() => asked).toBe("salesforce");
+  await page.unrouteAll({ behavior: "ignoreErrors" });
+  await page.route("**/api/a/tools.clarity", (r) => void r.fulfill({ json: { can: true, state: "off" } }));
+});
+
+// "Just say connect": Google Ads has one button, no set-up choices; pressed before Composio, Google's page follows the key.
+test("Google Ads just says Connect, and opens Google once Composio is connected", async ({ page }) => {
+  await openApp(page, app);
+  let on = false, asked = "";
+  await page.route("**/api/v/frame.keys*", async (r) => { const res = await r.fetch({ url: r.request().url().replace(/[?&]since=[^&]*/, "") }); const j = await res.json(); await r.fulfill({ response: res, json: on ? { ...j, rows: [{ tool: "Composio", key: "••••1234", used: "" }] } : j }); });
+  await page.route("**/api/a/frame.saveKey", (r) => { on = true; void r.fulfill({ json: { ok: true, masked: "••••1234" } }); });
+  await page.route("**/api/a/frame.connectTool", (r) => { asked = r.request().postDataJSON()?.id; void r.fulfill({ json: { state: "link", url: "https://accounts.google.com/made-up" } }); });
+  await page.addInitScript(() => { const w = window as unknown as { opened: string[] }; w.opened = []; window.open = ((u: string) => { w.opened.push(String(u)); return null; }) as typeof window.open; });
+  await page.goto(`${app.base}/agent?settings=connections`);
+  await page.getByLabel("Find a tool").fill("google ads");
+  const all = page.locator("[data-all-tools]");
+  await expect(all.getByRole("button")).toHaveCount(1, { timeout: 30_000 });
+  await expect(all.getByText(/your own|app/i)).toHaveCount(0);
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/google.png` });
+  await all.getByRole("button", { name: "Connect", exact: true }).click();
+  await page.getByPlaceholder("Paste your key").fill("ak_made_up_for_a_test");
+  await page.getByRole("button", { name: "Save key" }).click();
+  await expect.poll(() => asked).toBe("gads");
+  await expect.poll(() => page.evaluate(() => (window as unknown as { opened: string[] }).opened.join())).toContain("accounts.google.com");
+});
+
+// "When I click on Connect on Google Ads, nothing happens": Settings opened on Connections, then Get set up › Ad accounts.
+// Connect asks for Composio right there and goes on by itself; Meta's is the same one button.
+for (const [tool, id] of [["Google Ads", "gads"], ["Meta Ads", "meta-ads"]] as const) test(`Get set up › Ad accounts: ${tool} Connect asks for Composio there, then goes on`, async ({ page }) => {
+  await openApp(page, app);
+  let on = false; const asked: string[] = [];
+  await page.route("**/api/v/frame.keys*", async (r) => { const res = await r.fetch({ url: r.request().url().replace(/[?&]since=[^&]*/, "") }); const j = await res.json(); await r.fulfill({ response: res, json: on ? { ...j, rows: [{ tool: "Composio", key: "••••1234", used: "" }] } : j }); });
+  await page.route("**/api/a/frame.saveKey", (r) => { on = true; void r.fulfill({ json: { ok: true, masked: "••••1234" } }); });
+  await page.route("**/api/a/frame.connectTool", (r) => { if (on) asked.push(r.request().postDataJSON()?.id); void r.fulfill({ json: on ? { state: "link", url: "https://sign-in.example/made-up" } : { state: "setup", say: "not yet" } }); });
+  await page.addInitScript(() => { const w = window as unknown as { opened: string[] }; w.opened = []; window.open = ((u: string) => { w.opened.push(String(u)); return null; }) as typeof window.open; });
+  await page.goto(`${app.base}/agent`);
+  await page.locator("aside").getByRole("button", { name: "Connections" }).click();
+  const dlg = page.getByRole("dialog", { name: "Settings" });
+  await expect(dlg.getByLabel("Find a tool")).toBeVisible({ timeout: 30_000 });
+  await dlg.getByRole("button", { name: "Get set up" }).click();
+  await dlg.getByRole("button", { name: "Show the steps" }).click();
+  await expect(dlg.getByText(/Use your own/)).toHaveCount(0);
+  const connect = dlg.getByRole("button", { name: "Connect", exact: true });
+  await expect(connect).toHaveCount(3);
+  await connect.nth(tool === "Google Ads" ? 0 : 2).click();
+  await expect(dlg.getByPlaceholder("Paste your key")).toBeInViewport();
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/setup-${id}.png` });
+  await dlg.getByPlaceholder("Paste your key").fill("ak_made_up_for_a_test");
+  await dlg.getByRole("button", { name: "Save key" }).click();
+  await expect.poll(() => asked.join()).toBe(id);
+  await expect.poll(() => page.evaluate(() => (window as unknown as { opened: string[] }).opened.join())).toBe("https://sign-in.example/made-up");
+});
+
+// Asked for the page Settings was first opened on, after moving to another one, it stayed where it was.
+test("a link to a Settings page works when Settings was first opened on it", async ({ page }) => {
+  await openApp(page, app);
+  await page.goto(`${app.base}/agent?settings=providers`);
+  const dlg = page.getByRole("dialog", { name: "Settings" });
+  await expect(dlg.getByRole("heading", { name: "Data providers" })).toBeVisible({ timeout: 30_000 });
+  await dlg.getByRole("button", { name: "Media", exact: true }).click();
+  // treg's own button: it comes once the keys are read, and until then the first on the page is fal's.
+  await expect(dlg.getByRole("button", { name: "Add key" })).toHaveCount(5, { timeout: 30_000 });
+  await dlg.getByRole("button", { name: "Add key" }).first().click();
+  await expect(dlg.getByRole("heading", { name: "Data providers" })).toBeVisible();
+});
+
+// "Even when I click on Board": Work from the sidebar always stacked its columns top to bottom.
+test("Work from the sidebar shows its columns side by side", async ({ page }) => {
+  await openApp(page, app);
+  await page.route("**/api/v/frame.work*", (r) => void r.fulfill({ json: { version: "t1", summary: { needs: 1, running: 1, waiting: 0, scheduled: 2, done: 1, total: 5, label: "Work" }, next: null,
+    rows: [["needs", "chief"], ["running", "search"], ["scheduled", "outbound"], ["scheduled", "linkedin"], ["done", "abm"]].map(([group, agent], i) => ({ id: `w${i}`, agent, group, title: `A made-up piece of work ${i + 1}`, sub: "Every Monday" })) } }));
+  await page.goto(`${app.base}/agent`);
+  await page.locator("aside").getByRole("button", { name: /^Work/ }).click();
+  const cols = page.locator("[data-work-board] > section");
+  await expect(cols).toHaveCount(4, { timeout: 30_000 });
+  const at = await cols.evaluateAll((x) => x.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right)]; }));
+  expect(new Set(at.map((x) => x[1])).size, `one row of columns: ${JSON.stringify(at)}`).toBe(1);
+  expect(Math.max(...at.map((x) => x[2]!)), "all four fit").toBeLessThanOrEqual(page.viewportSize()!.width);
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/work.png` });
+});
+
+// Connections was only inside Settings, where nobody found it: it's in the main sidebar.
+test("the main sidebar opens Connections", async ({ page }) => {
+  await openApp(page, app);
+  await page.goto(`${app.base}/agent`);
+  await page.locator("aside").getByRole("button", { name: "Connections" }).click();
+  await expect(page.getByRole("dialog", { name: "Settings" }).getByLabel("Find a tool")).toBeVisible({ timeout: 30_000 });
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/sidebar.png` });
+});
+
+// Settings › Media (was Pictures): treg first, on the data key, then the others, each with its logo.
+test("Settings › Media says treg makes pictures and videos", async ({ page }) => {
+  await openApp(page, app);
+  const st = (dataKey: boolean) => page.route("**/api/ads/keys", (r) => void r.fulfill({ json: { keys: {}, pay: "credits", dataKey } }));
+  await st(false);
+  await page.goto(`${app.base}/agent?settings=pictures`);
+  const dlg = page.getByRole("dialog", { name: "Settings" });
+  await expect(dlg.getByRole("heading", { name: "Media" })).toBeVisible({ timeout: 30_000 });
+  for (const n of ["treg", "fal", "Higgsfield", "ElevenLabs", "OpenAI"]) await expect(dlg.getByText(n, { exact: true })).toBeVisible();
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/media-off.png` });
+  // treg's own button: it comes once the keys are read, and until then the first on the page is fal's.
+  await expect(dlg.getByRole("button", { name: "Add key" })).toHaveCount(5, { timeout: 30_000 });
+  await dlg.getByRole("button", { name: "Add key" }).first().click();
+  await expect(dlg.getByRole("heading", { name: "Data providers" })).toBeVisible();
+  await page.unrouteAll({ behavior: "ignoreErrors" });
+  await st(true);
+  await page.goto(`${app.base}/agent?settings=pictures`);
+  await expect(dlg.getByText("There's nothing else to connect", { exact: false })).toBeVisible({ timeout: 30_000 });
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/media-on.png` });
 });
 
 // An answer froze half-way (its Continue never came): more words arriving in the very frame the shown part caught up
@@ -636,9 +831,9 @@ test("no Help or call booking in the sidebar; the booking window from Settings h
   expect(look.inRoot).toBe(true); expect(look.close).toBe("0px"); expect(look.bg).not.toBe("rgba(0, 0, 0, 0)");
 });
 
-// the "Set up email finding" card pointed to ABM › Data providers; it opens Settings › Where data comes from.
+// the "Set up email finding" card pointed to ABM › Data providers; it opens Settings › Data providers.
 // The server's card (crates/areas/src/b/suggest.rs) is checked by areas/tests/suggest.rs; this is the click.
-test("the 'Set up email finding' card opens Settings › Where data comes from", async ({ page }) => {
+test("the 'Set up email finding' card opens Settings › Data providers", async ({ page }) => {
   const card = { id: "00000000-0000-4000-8000-000000000183", agent: "abm", kind: "abm.emailSetup", subject: "account:brightline.com", status: "open",
     title: "Set up email finding to reach 2 people at Brightline Health.", why: "2 people at Brightline Health have no email. Email finding isn't set up yet.",
     source: "from your buying groups", action: { label: "Set up email finding", open: { agent: "chief", params: { settings: "providers" } }, done: "Opened Settings" },
@@ -651,7 +846,29 @@ test("the 'Set up email finding' card opens Settings › Where data comes from",
   await page.getByRole("button", { name: "Set up email finding" }).first().click({ timeout: 30_000 });
   const dlg = page.getByRole("dialog", { name: "Settings" });
   await expect(dlg).toBeVisible({ timeout: 20_000 });
-  await expect(dlg.locator('[aria-current="page"]')).toHaveText(/Where data comes from/);
+  await expect(dlg.locator('[aria-current="page"]')).toHaveText(/Data providers/);
+});
+
+// The loop is offered as a card once a tool is connected: its button opens the right agent's chat with the ask already
+// said, once, and the answer comes there.
+test("LOOP a card starts the chat it's about, once", async ({ page }) => {
+  test.setTimeout(240_000);
+  const card = (n: number, agent: string, label: string, ask: string) => ({ id: `00000000-0000-4000-8000-0000000004${n}`, agent, kind: n === 10 ? "ads.wastedSearches" : "chief.startLoop", subject: `s${n}`, status: "open",
+    title: `Card ${n}`, why: "Why", source: "from Google Ads", action: { label, open: { agent, params: { ask } } }, paid: null, urgent: false, evidence: [], created_at: new Date().toISOString() });
+  const cards = [card(10, "ads", "See which to block", "LOOPWALK searches"), card(11, "chief", "Set it up", "LOOPWALK weekly"),
+    ...["search", "linkedin", "outbound", "abm"].map((a, i) => card(12 + i, a, `Ask ${a}`, `LOOPWALK handed to ${a}`))];
+  await page.route("**/api/v/chief.suggestions*", (r) => r.fulfill({ json: { version: 1, summary: { items: cards, open_count: cards.length, checked_at: new Date().toISOString() }, rows: cards, nextCursor: null, updatedAt: new Date().toISOString() } }));
+  await page.route("**/api/a/chief.suggestionDone", (r) => r.fulfill({ json: { ok: true, said: "Opened" } }));
+  await openApp(page, app);
+  for (const [label, ask, answer, path] of [["See which to block", "LOOPWALK searches", "LOOP-ADS", "/agent/ads"], ["Set it up", "LOOPWALK weekly", "LOOP-CHIEF", "/agent"],
+    // Every agent has its own chat: only the Chief's used to take the words, the others opened and lost them.
+    ...["search", "linkedin", "outbound", "abm"].map((a) => [`Ask ${a}`, `LOOPWALK handed to ${a}`, "LOOP-HANDED", `/agent/${a}`])]) {
+    await page.goto(`${app.base}/agent/chief?view=dashboard`);
+    await page.getByRole("button", { name: label }).first().click({ timeout: 30_000 });
+    await expect(page.getByText(answer).first()).toBeVisible({ timeout: 30_000 });
+    expect(new URL(page.url()).pathname).toBe(path);
+    await expect(page.getByRole("main").getByText(ask, { exact: true })).toHaveCount(1);
+  }
 });
 
 // "Morning, Alex. Nothing needs you today" and the For today / morning brief card
@@ -2053,12 +2270,13 @@ test("Your posts: given numbers show, what's read and its price are on the page"
   await openApp(page, app);
   await page.goto(`${app.base}/agent`);
   // Its own item beside Work and Library, in line with them (it sat under Playbooks, a few pixels off).
-  const link = page.getByRole("link", { name: "Post results" }).first(), work = page.getByRole("button", { name: /^Work/ }).first();
+  const link = page.getByRole("link", { name: "Data", exact: true }).first(), work = page.getByRole("button", { name: /^Work/ }).first();
   await expect(link).toBeVisible({ timeout: 30_000 });
   const left = async (l: typeof link) => (await l.locator("span").last().boundingBox())!.x;
   expect(Math.abs((await left(link)) - (await left(work)))).toBeLessThanOrEqual(1);
   await link.click();
-  await expect(page.getByRole("heading", { name: "Post results" })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: "Data", exact: true })).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("tab", { name: "Your posts" }).click();
   await expect(page.getByText("Substack issue 6")).toBeVisible();
   await expect(page.getByText("9.0× usual")).toBeVisible();
   // Every place is a row of its own with one button; Add opens the field for the name there.
@@ -2123,4 +2341,42 @@ test("New playbook: every starting point says what it does, and fills the box", 
   expect(names.length).toBe(8);
   for (const n of names) expect(n.trim(), n).toMatch(/^(Reach|Grow|Get|Find|Follow|Book) [^→+]+$/);
   if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
+});
+
+// "Is there a way for me to check what is there in the warehouse?": every tool with when it was last updated, and the rows.
+test("Data shows where the numbers come from, what is inside, and the rows", async ({ page }) => {
+  await openApp(page, app);
+  await page.goto(`${app.base}/agent/data`);
+  await expect(page.getByRole("heading", { name: "Data", exact: true })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("No tools connected yet")).toBeVisible();
+  await page.getByRole("button", { name: "Connect your tools" }).click();
+  const dlg = page.getByRole("dialog", { name: "Settings" });
+  await expect(dlg.getByRole("heading", { name: "Connections" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  const at = new Date().toISOString();
+  await page.route(/\/api\/v\/frame\.data(\?|$)/, (r) => void r.fulfill({ json: { version: 7, nextCursor: null, updatedAt: at, summary: { tools: 3, failing: 1, live: ["Notion"], inside: [
+    { table: "fct_ad_daily", name: "Ads", what: "one campaign on one day", rows: 51, from: "2026-11-01", to: "2026-12-29" }] },
+    rows: [{ id: "google_ads", name: "Google Ads", state: "ok", updatedAt: at, records: 5120, canUpdate: true }, { id: "clarity", name: "Microsoft Clarity", state: "loading", updatedAt: null, records: 40, canUpdate: false },
+      { id: "hubspot", name: "HubSpot", state: "failing", updatedAt: "2026-12-20T10:00:00Z", records: 12, canUpdate: true, error: "HubSpot signed out" }] } }));
+  await page.route("**/api/v/frame.dataRows*", (r) => { const o = Number(new URL(r.request().url()).searchParams.get("offset")); void r.fulfill({ json: { version: 8 + o, nextCursor: null, updatedAt: at, summary: { table: "fct_ad_daily", name: "Ads", what: "one campaign on one day", columns: ["date_day", "campaign_name", "spend"], more: !o, offset: o },
+    rows: o ? [{ date_day: "2026-11-01", campaign_name: "The oldest", spend: 3 }] : Array.from({ length: 50 }, (_, i) => ({ date_day: "2026-12-29", campaign_name: `Campaign ${i + 1}`, spend: 1234.5 })) } }); });
+  await page.route("**/api/a/frame.dataUpdate*", (r) => void r.fulfill({ json: { ok: true, upToDate: true } }));
+  await page.reload();
+  const google = page.locator("[data-tool=google_ads]");
+  await expect(google).toContainText("Updated today", { timeout: 30_000 });
+  await expect(google, "one count, under What's inside").not.toContainText("records");
+  await expect(page.locator("[data-tool=clarity]")).toContainText("Its history is coming in · 40 records");
+  await expect(page.locator("[data-tool=hubspot]")).toContainText("HubSpot signed out");
+  await expect(page.getByText("Asked directly each time, not kept here: Notion")).toBeVisible();
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/data.png` });
+  await google.getByRole("button", { name: "Update now" }).click();
+  await expect(page.getByText("Google Ads is up to date")).toBeVisible();
+  await page.getByRole("button", { name: /^Ads/ }).last().click();
+  await expect(page.getByRole("cell", { name: "Campaign 1", exact: true })).toBeVisible();
+  await expect(page.getByText("1 to 50 of 51")).toBeVisible();
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/rows.png` });
+  await page.getByRole("button", { name: "Older" }).click();
+  await expect(page.getByRole("cell", { name: "The oldest" })).toBeVisible();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(google).toBeVisible();
 });

@@ -1993,6 +1993,384 @@ async fn each_issue_planned_in_a_chat_is_its_own() {
     assert_eq!(seen["issues"].as_array().map(Vec::len), Some(3), "{seen}");
 }
 
+/// Any question across the company's tools is one query: posts, booked calls, cold email, rankings, AI answers, ads and
+/// deals side by side, only this company's, and a table with nothing in it says so.
+#[tokio::test]
+async fn any_question_across_the_companys_data() {
+    let Some(d) = desk("askdata").await else {
+        eprintln!("skipped: no Postgres");
+        return;
+    };
+    let other: String =
+        sqlx::query_scalar("insert into workspaces (name) values ('Other') returning id::text")
+            .fetch_one(&d.db)
+            .await
+            .expect("other");
+    for (co, k) in [(&d.co, 1), (&other, 100)] {
+        for q in [
+            "insert into own_posts (company_id, platform, post_key, body, posted_at, numbers, source) values ($1::uuid, 'linkedin', 'p1', 'How we cut review time', now() - interval '3 days', jsonb_build_object('views', 1000 * $2::int, 'likes', 'n/a'), 'public')",
+            "insert into calendar_bookings (company_id, source, external_id, event, booked_at, cancelled) values ($1::uuid, 'cal_com', 'b1', 'Demo call', now() - interval '2 days', false), ($1::uuid, 'cal_com', 'b2', 'Demo call', now() - interval '2 days', $2::int = 1)",
+            "insert into outbound_events (workspace_id, app, external_id, kind, email, at) select $1::uuid, 'instantly', 's' || n, 'sent', 'a' || n || '@x.com', now() from generate_series(1, 3 * $2::int) n",
+            "insert into rank_checks (company_id, week, keyword, pos) values ($1, current_date, 'clause library', 4 * $2::int)",
+            "insert into ai_checks (company_id, week, prompt_id, question, engine, run, you_at) values ($1, current_date, 'q', 'best clause library', 'ChatGPT', 1, $2::int)",
+            "insert into wh.metrics_daily (company_id, day, source, metric, dims, dims_key, value) values ($1::uuid, current_date - 1, 'google_ads', 'spend', '{\"campaign\": \"c1\"}', 'c1', 50 * $2::int)",
+            "insert into spend (workspace_id, kind, usd) values ($1, 'data', 0.5 * $2::int)",
+        ] {
+            sqlx::query(q)
+                .bind(co)
+                .bind(k)
+                .execute(&d.db)
+                .await
+                .unwrap_or_else(|e| panic!("{q}: {e}"));
+        }
+    }
+    let t = d
+        .tool("chief", "c-ask", "company_data", json!({}))
+        .await
+        .expect("tables");
+    let table = |n: &str| {
+        t["tableList"]
+            .as_array()
+            .expect("tables")
+            .iter()
+            .find(|x| x["table"] == n)
+            .unwrap_or_else(|| panic!("{n}: {t}"))
+            .clone()
+    };
+    assert!(
+        table("wh_mart.fct_booking")["rows"]
+            .as_str()
+            .is_some_and(|r| r.starts_with("2, ")),
+        "{t}"
+    );
+    assert!(
+        table("wh_mart.fct_post")["columns"]
+            .as_str()
+            .is_some_and(|c| c.contains("impressions numeric") && !c.contains("company_id"))
+    );
+    assert!(t["emptyTables"].to_string().contains("wh.deals"), "{t}");
+    // Every table named can be read, and the whole list fits what an API-key chat is given.
+    for m in gtm_areas::wh::ask::MART {
+        let r = d
+            .tool(
+                "ads",
+                "c-ask",
+                "ask_data",
+                json!({ "sql": format!("select * from wh_mart.{} limit 1", m.0) }),
+            )
+            .await
+            .expect(m.0);
+        assert!(r["columns"].is_array(), "{}: {r}", m.0);
+    }
+    let n = crate::api::actions::chat_tools::capped(&t);
+    assert!(
+        !n.contains("(cut at"),
+        "too long for one answer: {} characters",
+        t.to_string().len()
+    );
+    let r = d
+        .tool("chief", "c-ask", "ask_data", json!({ "sql": "select (select sum(impressions) from wh_mart.fct_post)::int as views, (select count(*) from wh_mart.fct_booking where event_name = 'Demo call' and not is_canceled)::int as calls, (select count(distinct lead_email) from wh_mart.fct_outbound_activity where activity_type = 'sent')::int as emailed, (select position from wh_mart.fct_keyword_rank) as pos, (select mention_position from wh_mart.fct_ai_answer) as ai, (select sum(spend) from wh_mart.fct_ad_daily)::int as ads, (select sum(usd) from wh_mart.fct_app_cost)::text as cost" }))
+        .await
+        .expect("asked");
+    assert_eq!(
+        r["foundRows"][0],
+        json!({ "views": 1000, "calls": 1, "emailed": 3, "pos": 4, "ai": 1, "ads": 50, "cost": "0.5" }),
+        "{r}"
+    );
+    // A wrong query says why, so it can be asked again; the app's own tables stay shut.
+    for sql in [
+        "select nope from wh_mart.fct_post",
+        "select * from users",
+        "select * from pipeline.users",
+    ] {
+        let r = d
+            .tool("chief", "c-ask", "ask_data", json!({ "sql": sql }))
+            .await
+            .expect("answered");
+        assert!(r["failed"].is_string(), "{sql}: {r}");
+    }
+}
+
+/// The loop on Google Ads: one list, one yes, blocked where each search ran (never twice), looked at two weeks later,
+/// said in a card and in every agent's prompt, and put back on request.
+#[tokio::test]
+async fn block_searches_then_see_if_it_worked() {
+    use gtm_areas::b::{changes, suggest as S, suggest_prefs};
+    use std::sync::Mutex;
+    use wiremock::{Mock, MockServer, Request, ResponseTemplate, matchers::any};
+    let Some(mut d) = desk("blocksearch").await else {
+        eprintln!("skipped: no Postgres");
+        return;
+    };
+    let google = MockServer::start().await;
+    // (validateOnly, operations) of every change asked for.
+    let asked: Arc<Mutex<Vec<(bool, Value)>>> = Arc::default();
+    let log = asked.clone();
+    Mock::given(any())
+        .respond_with(move |r: &Request| {
+            let b: Value = serde_json::from_slice(&r.body).unwrap_or_default();
+            if r.url.path().ends_with(":mutate") {
+                let ops = b["mutateOperations"].clone();
+                let n = ops.as_array().map_or(0, Vec::len);
+                let check = b["validateOnly"] == true;
+                log.lock().expect("log").push((check, ops));
+                let done: Vec<Value> = if check { vec![] } else {
+                    (0..n).map(|i| json!({ "campaignCriterionResult": { "resourceName": format!("customers/123/campaignCriteria/1~{i}") } })).collect()
+                };
+                return ResponseTemplate::new(200).set_body_json(json!({ "mutateOperationResponses": done }));
+            }
+            let q = b["query"].as_str().unwrap_or("");
+            let rows = if q.contains("campaign_criterion.negative") {
+                json!([{ "campaign": { "id": "1" }, "campaignCriterion": { "keyword": { "text": "Free", "matchType": "PHRASE" } } }])
+            } else if q.contains("FROM ad_group_criterion") {
+                json!([{ "campaign": { "id": "2" }, "adGroupCriterion": { "keyword": { "text": "contract jobs board" } } }])
+            } else {
+                json!([{ "campaign": { "id": "1", "name": "Brand" } }, { "campaign": { "id": "2", "name": "Generic" } }])
+            };
+            ResponseTemplate::new(200).set_body_json(json!([{ "results": rows }]))
+        })
+        .mount(&google)
+        .await;
+    d.api.gads.conn.api = google.uri();
+    d.api.gads.conn.key = gtm_auth::sealed::Keys::fixed(gtm_auth::sealed::Purpose::Abm, [7u8; 32]);
+    let mut iv = [0u8; 12];
+    iv[0] = 1;
+    let sealed = gtm_auth::compat::seal(&[7u8; 32], &iv, json!({ "access": "t", "refresh": "r", "expires": (chrono::Utc::now() + chrono::Duration::hours(2)).timestamp_millis(), "email": "a@b.co" }).to_string().as_bytes()).expect("seal");
+    sqlx::query("insert into client_secrets (workspace_id, name, value) values ($1::uuid, 'google_ads_oauth', $2)").bind(&d.co).bind(sealed).execute(&d.db).await.expect("token");
+    sqlx::query("insert into connections (company_id, tool_key, provider, status, prefs) values ($1::uuid, 'google-ads', 'native', 'active', $2)")
+        .bind(&d.co).bind(json!({ "accounts": [{ "id": "123", "name": "Main", "via": "", "manager": false, "currency": "USD", "test": false }] })).execute(&d.db).await.expect("conn");
+    sqlx::query("insert into wh.sources (company_id, source, status, cursor) values ($1::uuid, 'google_ads', 'ok', '{\"currency\": \"USD\"}')").bind(&d.co).execute(&d.db).await.expect("source");
+    // Days are the company's own (New York): UTC's is already tomorrow there in the evening.
+    // 14 days before: $20 a day and one conversion. After: $10 a day and one.
+    sqlx::query("insert into wh.metrics_daily (company_id, day, source, metric, dims, dims_key, value)
+                 select $1::uuid, (now() at time zone 'America/New_York')::date + n, 'google_ads', m, jsonb_build_object('campaign', c), m || c, case when m = 'conversions' then 1 when n < 0 then 20 else 10 end
+                   from generate_series(-14, 13) n, unnest(array['spend', 'conversions']) m, unnest(array['2']) c")
+        .bind(&d.co).execute(&d.db).await.expect("days");
+    for (term, camp, spend, conv) in [
+        ("contract jobs", "2", 40, 0),
+        ("legal intern", "2", 30, 0),
+        ("contract meme", "2", 20, 0),
+        ("free contract", "1", 9, 0),
+        ("contract software", "2", 60, 3),
+    ] {
+        sqlx::query("insert into wh.metrics_daily (company_id, day, source, metric, dims, dims_key, value)
+                     select $1::uuid, (now() at time zone 'America/New_York')::date - 5, 'google_ads', m, jsonb_build_object('campaign', $3::text, 'term', $2::text), $2 || $3, v
+                       from (values ('term_spend', $4::int), ('term_clicks', 3), ('term_conversions', $5::int)) x(m, v)")
+            .bind(&d.co).bind(term).bind(camp).bind(spend).bind(conv).execute(&d.db).await.expect("term");
+    }
+    suggest_prefs::set_brief(&d.db, &d.co, "off")
+        .await
+        .expect("no brief");
+    // It's offered, with the ask already in it.
+    let p = S::run(&d.db, &d.co, chrono::Utc::now())
+        .await
+        .expect("pass");
+    assert!(p.failed.is_empty(), "{:?}", p.failed);
+    let cards = S::view(&d.db, &d.co, &gtm_areas::b::ViewQuery::default())
+        .await
+        .expect("cards")["summary"]["items"]
+        .to_string();
+    assert!(
+        cards.contains("4 Google searches cost $99 in 30 days and brought nothing"),
+        "{cards}"
+    );
+    assert!(
+        cards.contains("Google Ads is connected. Want it better every week?")
+            && cards.contains("Which Google searches should we block?"),
+        "{cards}"
+    );
+
+    // The searches themselves, the way the Ads agent looks them up.
+    let q = d.tool("ads", "c-b", "ask_data", json!({ "sql": "select search, sum(spend) as spend from wh_mart.fct_ad_search_daily group by 1 having sum(conversions) = 0 order by 2 desc" })).await.expect("asked");
+    assert!(
+        q["foundRows"].as_array().map(Vec::len) == Some(4)
+            && q.to_string().contains("contract jobs"),
+        "{q}"
+    );
+    let list = json!([{ "search": "jobs", "match": "phrase" }, { "search": "Legal intern" }, { "search": "free", "match": "phrase" }]);
+    let card = d
+        .tool(
+            "ads",
+            "c-b",
+            "ads_block_searches",
+            json!({ "searches": list }),
+        )
+        .await
+        .expect("card");
+    assert_eq!(card["title"], "Block 2 searches in Google Ads", "{card}");
+    let line = card["line"].as_str().expect("line");
+    assert!(
+        line.contains("anything with “jobs”, legal intern · in Generic")
+            && line.contains("Careful")
+            && line.contains("contract jobs board"),
+        "{line}"
+    );
+    assert!(
+        asked.lock().expect("log").is_empty(),
+        "nothing is changed before a yes"
+    );
+
+    let run = |name: &'static str, body: Value| {
+        let d = &d;
+        async move {
+            let (user, role) = crate::api::actions::runner::person(&d.db, &json!(d.user), &d.co)
+                .await
+                .expect("person")
+                .expect("member");
+            let s = gtm_areas::b::CompanySession {
+                user,
+                company_id: d.co.clone(),
+                role,
+                session_id: None,
+            };
+            let h = crate::api::actions::chat_tools::local_headers();
+            let cx = crate::api::actions::Cx {
+                api: &d.api,
+                s: &s,
+                h: &h,
+            };
+            crate::api::actions::loops::run(&cx, name, &body).await
+        }
+    };
+    let Ok(r) = run("ads.blockSearches", card["action"]["body"].clone()).await else {
+        panic!("blocked")
+    };
+    assert!(
+        r["say"]
+            .as_str()
+            .is_some_and(|s| s.contains("I'll check on")),
+        "{r}"
+    );
+    {
+        let a = asked.lock().expect("log");
+        assert_eq!(
+            a.iter().map(|x| x.0).collect::<Vec<_>>(),
+            [true, false],
+            "checked, then added"
+        );
+        let t = a[1].1.to_string();
+        assert!(
+            t.contains("campaigns/2")
+                && !t.contains("campaigns/1")
+                && t.contains("legal intern")
+                && t.contains("PHRASE"),
+            "{t}"
+        );
+    }
+    // The same card again adds nothing.
+    let _ = run("ads.blockSearches", card["action"]["body"].clone()).await;
+    assert_eq!(
+        asked.lock().expect("log").iter().filter(|x| !x.0).count(),
+        1
+    );
+    let kept: i64 =
+        sqlx::query_scalar("select count(*) from agent_changes where company_id::text = $1")
+            .bind(&d.co)
+            .fetch_one(&d.db)
+            .await
+            .expect("n");
+    assert_eq!(kept, 1);
+
+    // Too early, nothing; two weeks and the late days on, what came of it.
+    S::run(
+        &d.db,
+        &d.co,
+        chrono::Utc::now() + chrono::Duration::days(15),
+    )
+    .await
+    .expect("early");
+    let seen = || async {
+        S::view(&d.db, &d.co, &gtm_areas::b::ViewQuery::default())
+            .await
+            .expect("cards")["summary"]["items"]
+            .to_string()
+    };
+    assert!(!seen().await.contains("It worked"));
+    S::run(
+        &d.db,
+        &d.co,
+        chrono::Utc::now() + chrono::Duration::days(18),
+    )
+    .await
+    .expect("due");
+    let c = seen().await;
+    assert!(
+        c.contains("It worked: Blocked 2 searches in Google Ads")
+            && c.contains("Cost per conversion: 20 in the 14 days before, 10 in the 14 days after"),
+        "{c}"
+    );
+    let told = changes::chat_block(&d.db, &d.co).await.expect("told");
+    assert!(told.contains("20 → 10 (better)"), "{told}");
+
+    let Ok(u) = run("ads.unblockSearches", json!({})).await else {
+        panic!("put back")
+    };
+    assert!(
+        u["say"].as_str().is_some_and(|s| s.contains("2 taken off")),
+        "{u}"
+    );
+    assert!(
+        asked
+            .lock()
+            .expect("log")
+            .last()
+            .expect("last")
+            .1
+            .to_string()
+            .contains("remove")
+    );
+}
+
+/// Any agent can keep an eye on a change: one number, before and after; a query that can't be read again is said.
+#[tokio::test]
+async fn watch_a_change() {
+    let Some(d) = desk("watchit").await else {
+        return;
+    };
+    let t = |sql: &str| json!({ "what": "New title on /pricing", "number": "clicks", "sql": sql, "better": "up", "unit": "count", "days": 7 });
+    for bad in [
+        "select 1",
+        "select date_day, clicks from wh_mart.fct_search_daily where date_day >= {from} and date_day < {to}",
+        "delete from wh.deals where {from} < {to}",
+    ] {
+        let r = d
+            .tool("search", "c-w", "watch_change", t(bad))
+            .await
+            .expect("answered");
+        assert!(r["failed"].is_string(), "{bad}: {r}");
+    }
+    let r = d.tool("search", "c-w", "watch_change", t("select coalesce(sum(clicks), 0) from wh_mart.fct_search_daily where date_day >= '{from}' and date_day < {to}")).await.expect("watched");
+    assert_eq!(
+        (r["ok"].clone(), r["before"].clone()),
+        (json!(true), json!(0.0)),
+        "{r}"
+    );
+    // A cost with nothing to divide by afterwards: looked at three times, then said, never dropped in silence.
+    let r = d.tool("ads", "c-w", "watch_change", json!({ "what": "Paused the broad ad group", "number": "cost per conversion", "better": "down", "unit": "money", "days": 7,
+        "sql": "select sum(spend) / nullif(sum(conversions), 0) from wh_mart.fct_ad_daily where date_day >= {from} and date_day < {to}" })).await.expect("watched");
+    assert_eq!(r["ok"], true, "{r}");
+    gtm_areas::b::suggest_prefs::set_brief(&d.db, &d.co, "off")
+        .await
+        .expect("no brief");
+    for days in [11, 19, 27] {
+        gtm_areas::b::suggest::run(
+            &d.db,
+            &d.co,
+            chrono::Utc::now() + chrono::Duration::days(days),
+        )
+        .await
+        .expect("pass");
+    }
+    let cards = gtm_areas::b::suggest::view(&d.db, &d.co, &gtm_areas::b::ViewQuery::default())
+        .await
+        .expect("cards")["summary"]["items"]
+        .to_string();
+    assert!(
+        cards.contains("Too few to tell yet: Paused the broad ad group"),
+        "{cards}"
+    );
+}
+
 /// Deals in dollars and rupees were added into one number, and the quiet ones had no currency.
 #[tokio::test]
 async fn crm_data_keeps_currencies_apart() {
@@ -2667,4 +3045,96 @@ async fn the_chat_reads_the_teams_own_skills() {
         )
         .await;
     assert!(!format!("{gone:?}").contains("List contracts"), "{gone:?}");
+}
+
+/// Data: each tool with what it brought in, what is inside, and the rows; another company's are never there.
+#[tokio::test]
+async fn data_page_shows_what_is_kept() {
+    let Some(d) = desk("datapage").await else {
+        eprintln!("skipped: no Postgres");
+        return;
+    };
+    let other: String =
+        sqlx::query_scalar("insert into workspaces (name) values ('Other') returning id::text")
+            .fetch_one(&d.db)
+            .await
+            .expect("other");
+    for (co, n) in [(&d.co, 60), (&other, 5)] {
+        for q in [
+            "insert into wh.sources (company_id, source, enabled, status, last_sync_at) values ($1::uuid, 'google_ads', true, 'ok', now()), ($1::uuid, 'hubspot', false, 'paused', null)",
+            "insert into wh.metrics_daily (company_id, day, source, metric, dims, dims_key, value) select $1::uuid, current_date - i, 'google_ads', 'spend', '{\"campaign\": \"c1\"}', 'c1', $2::int from generate_series(1, $2::int) i",
+            "insert into own_posts (company_id, platform, post_key, body, posted_at, numbers, source) values ($1::uuid, 'linkedin', 'p1', 'How we cut review time', now(), '{\"views\": 10}', 'public')",
+            "insert into wh.deals (company_id, source, external_id, name, amount, created_at) values ($1::uuid, 'hubspot', 'd1', 'Acme pilot', $2::int, now())",
+        ] {
+            sqlx::query(q)
+                .bind(co)
+                .bind(n)
+                .execute(&d.db)
+                .await
+                .unwrap_or_else(|e| panic!("{q}: {e}"));
+        }
+    }
+    let ask = |params: Vec<(&str, &str)>| gtm_areas::b::ViewQuery {
+        params: params
+            .into_iter()
+            .map(|(k, v)| (k.to_owned(), v.to_owned()))
+            .collect(),
+        ..Default::default()
+    };
+    use gtm_areas::b::data_page as D;
+    let v = D::view(&d.db, &d.co, &ask(vec![])).await.expect("data");
+    let rows = v["rows"].as_array().expect("rows");
+    assert_eq!(
+        rows.len(),
+        1,
+        "a tool that never brought anything isn't listed: {v}"
+    );
+    assert_eq!(
+        (&rows[0]["name"], &rows[0]["records"], &rows[0]["state"]),
+        (&json!("Google Ads"), &json!(60), &json!("ok"))
+    );
+    let inside: Vec<(&str, i64)> = v["summary"]["inside"]
+        .as_array()
+        .expect("inside")
+        .iter()
+        .map(|x| {
+            (
+                x["name"].as_str().expect("name"),
+                x["rows"].as_i64().expect("n"),
+            )
+        })
+        .collect();
+    assert_eq!(inside, [("Ads", 60), ("Deals", 1), ("Posts", 1)]);
+    // Every table opens; one with rows shows the newest first, 50 at a time, without our own keys.
+    for t in D::INSIDE {
+        D::rows_view(&d.db, &d.co, &ask(vec![("table", t.0)]))
+            .await
+            .unwrap_or_else(|e| panic!("{}: {e}", t.0));
+    }
+    let r = D::rows_view(&d.db, &d.co, &ask(vec![("table", "fct_ad_daily")]))
+        .await
+        .expect("rows");
+    assert_eq!(r["rows"].as_array().map(Vec::len), Some(50));
+    assert_eq!(r["summary"]["more"], true);
+    assert!(
+        !r["summary"]["columns"].to_string().contains("company_id"),
+        "{}",
+        r["summary"]
+    );
+    let r = D::rows_view(
+        &d.db,
+        &d.co,
+        &ask(vec![("table", "fct_ad_daily"), ("offset", "50")]),
+    )
+    .await
+    .expect("older");
+    assert_eq!(
+        (r["rows"].as_array().map(Vec::len), &r["summary"]["more"]),
+        (Some(10), &json!(false))
+    );
+    // Nothing else can be asked for by name.
+    let r = D::rows_view(&d.db, &d.co, &ask(vec![("table", "users")]))
+        .await
+        .expect("no such");
+    assert_eq!(r["rows"], json!([]));
 }

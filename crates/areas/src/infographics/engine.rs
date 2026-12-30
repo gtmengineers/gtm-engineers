@@ -489,7 +489,7 @@ async fn engine_in(ig: &Ig, v: &Value) -> Result<EngineIn, String> {
             Some(key) => Some(Own { provider: p, key }),
             None => {
                 return Err(format!(
-                    "Your {} key isn't connected any more · connect it in Settings › Pictures",
+                    "Your {} key isn't connected any more · connect it in Settings › Media",
                     if p == "fal" { "fal" } else { "Higgsfield" }
                 ));
             }

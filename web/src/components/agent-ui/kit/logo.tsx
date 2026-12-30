@@ -15,7 +15,7 @@ const FILES: Record<string, string> = {
   hubspot: "hubspot.svg", salesforce: "salesforce.svg", pipedrive: "pipedrive.svg", zoho: "zoho.svg", "zoho crm": "zoho.svg", instantly: "instantly.png", smartlead: "smartlead.png",
   clay: "clay.png", meta: "meta.svg", "meta ads": "meta.svg", facebook: "facebook.svg", instagram: "instagram.svg", twitter: "twitter.svg", x: "twitter.svg", tiktok: "tiktok.svg",
   beehiiv: "beehiiv.svg", mailchimp: "mailchimp.svg", substack: "substack.svg", kit: "kit.png", mailerlite: "mailerlite.png", brevo: "brevo.svg", canva: "canva.svg",
-  stripe: "stripe.svg", zapier: "zapier.svg", outlook: "outlook.svg", "microsoft teams": "microsoft_teams.svg", intercom: "intercom.svg", bing: "bing.svg", airtable: "airtable.svg",
+  stripe: "stripe.svg", zapier: "zapier.svg", outlook: "outlook.svg", "microsoft teams": "microsoft_teams.svg", intercom: "intercom.svg", bing: "bing.svg", "microsoft clarity": "microsoft_clarity.svg", airtable: "airtable.svg",
   apollo: "providers/apollo.svg", hunter: "providers/hunter.png", lusha: "providers/lusha.png", zerobounce: "providers/zerobounce.png", millionverifier: "providers/millionverifier.png",
   findymail: "providers/findymail.png", prospeo: "providers/prospeo.png", leadmagic: "providers/leadmagic.png", dropcontact: "providers/dropcontact.png", wiza: "providers/wiza.png",
   contactout: "providers/contactout.png", predictleads: "providers/predictleads.png", blitz: "providers/blitz.png", icypeas: "providers/icypeas.png", enrow: "providers/enrow.png",

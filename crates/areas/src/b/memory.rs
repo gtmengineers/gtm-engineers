@@ -1356,6 +1356,10 @@ pub async fn background(db: &PgPool, co: &str, user: &str, agent: &str, chat: &s
                 .await
                 .unwrap_or_default(),
         ),
+        scrub(
+            &gone,
+            &super::changes::chat_block(db, co).await.unwrap_or_default(),
+        ),
         super::playbook_list::chat_line(db, co, agent).await,
         super::coworker::chat_cards(db, co, agent, user).await,
         RULES.to_owned(),
@@ -1391,6 +1395,10 @@ pub async fn team_background(
             &super::posts::chat_block(db, co, agent)
                 .await
                 .unwrap_or_default(),
+        ),
+        scrub(
+            &gone,
+            &super::changes::chat_block(db, co).await.unwrap_or_default(),
         ),
         super::playbook_list::chat_line(db, co, agent).await,
         super::coworker::chat_cards(db, co, agent, "").await,

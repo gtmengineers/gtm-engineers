@@ -1342,7 +1342,7 @@ pub async fn check_hear_key(p: &str, key: &str, base: Option<&str>) -> Result<()
     }
 }
 
-pub const NEED_KEY: &str = "Add your fal or Higgsfield key to make this · Settings › Pictures";
+pub const NEED_KEY: &str = "Add your fal or Higgsfield key to make this · Settings › Media";
 
 fn cap(e: &str) -> String {
     let mut c = e.chars();

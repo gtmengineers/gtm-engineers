@@ -99,7 +99,8 @@ function PostRow({ p }: { p: OwnPost }) {
   );
 }
 
-export function PostsView() {
+/** `inside`: on the Data page, which has the heading. */
+export function PostsView({ inside = false }: { inside?: boolean } = {}) {
   const v = useView("chief.posts");
   const [tab, setTab] = useState("all");
   const [busy, setBusy] = useState("");
@@ -122,7 +123,7 @@ export function PostsView() {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-1">
-        <h1 className="text-headline-medium text-text-primary">{t("Post results")}</h1>
+        {!inside && <h1 className="text-headline-medium text-text-primary">{t("Post results")}</h1>}
         <p className="text-body-regular text-text-secondary">{s.review ? tx(s.review.said) : d.rows.length ? t("The first look comes once a platform has {count} posts at least two days old.", { count: String(s.enough) }) : t("Add the places you post. Your agents read how each post did, tell you what works each week, and write the next ones that way.")}</p>
       </header>
       {s.lessons.length > 0 && <section className="flex flex-col gap-2" aria-label={t("What works for you")}><h2 className="px-1 text-body-medium text-text-secondary">{t("What works for you")}</h2>{s.lessons.map((l) => <LessonCard key={l.id} l={l} />)}</section>}

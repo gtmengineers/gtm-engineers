@@ -1,7 +1,7 @@
 //! Creatives makes pictures and videos from chat. Three chat tools, names kept stable for the Chief's
 //! hand-offs: `make_image`, `make_video` and `open_maker`.
 //!
-//! - With a picture key (the person's own fal or Higgsfield key in Settings › Pictures, or their data key when it
+//! - With a picture key (the person's own fal or Higgsfield key in Settings › Media, or their data key when it
 //!   makes pictures), making asks first: an Approve card with the cost. The yes queues one `creatives.make` job, which
 //!   makes the versions with the ad engine (`gads::make`, the same engine as Make › Ad), keeps them in Make as drafts,
 //!   puts a "ready" item in Work and posts the pictures back into the chat.
@@ -25,10 +25,10 @@ pub const TOOLS: &[&str] = &["make_image", "make_video", "open_maker"];
 pub const ACTION: &str = "creatives.make";
 pub const JOB: &str = "creatives.make";
 /// Where the person adds a picture or video key (a real Settings tab: settings.tsx "pictures").
-pub const KEY_PLACE: &str = "Settings › Pictures";
+pub const KEY_PLACE: &str = "Settings › Media";
 /// The one line said when there is no key.
 pub const NO_KEY_LINE: &str =
-    "To make it here from the chat, add your own picture key in Settings › Pictures.";
+    "To make it here from the chat, add your own picture key in Settings › Media.";
 
 /// The makers a chat can open, and what each is for (the video kinds the owner listed).
 const VIDEO_KINDS: &[(&str, &str, &str)] = &[
@@ -248,7 +248,7 @@ fn brief_for(maker: &str, about: &str) -> String {
         .join(" ")
 }
 
-/// A link that opens Settings › Pictures on the agent's own page.
+/// A link that opens Settings › Media on the agent's own page.
 fn settings_link(agent: &str) -> String {
     if agent == "chief" || agent.is_empty() {
         "/agent?settings=pictures".into()
@@ -1468,12 +1468,7 @@ mod settings_paths {
     #[test]
     fn every_settings_path_named_is_a_real_tab() {
         let labels = labels();
-        for must in [
-            "Connections",
-            "Your AI",
-            "Pictures",
-            "Where data comes from",
-        ] {
+        for must in ["Connections", "Your AI", "Media", "Data providers"] {
             assert!(labels.iter().any(|l| l == must), "{must} not in {labels:?}");
         }
         let re = regex::Regex::new(r"(.{0,2})Settings › ([A-Z][^\x22\\.,:;()]*)").expect("re");

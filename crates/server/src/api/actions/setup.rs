@@ -444,8 +444,10 @@ async fn remove_connection(cx: &Cx<'_>, b: &Value) -> AR {
         "gsc" => Some("search-console"),
         "gads" if google_one_click => Some("google-ads"),
         "meta-ads" => Some("meta-ads"),
-        "linkedin" | "github" | "slack" | "mailchimp" | "hubspot" | "instagram-business"
-        | "analytics" | "calendly" | "cal-com" | "webflow" | "kit" => Some(id.as_str()),
+        "linkedin" | "github" | "slack" | "mailchimp" | "hubspot" | "salesforce"
+        | "instagram-business" | "analytics" | "calendly" | "cal-com" | "webflow" | "kit" => {
+            Some(id.as_str())
+        }
         _ => None,
     };
     // Revoke the account itself, on the company's own key or the shared one it was connected with: removing only the
@@ -484,8 +486,12 @@ async fn remove_connection(cx: &Cx<'_>, b: &Value) -> AR {
             .await
             .map_err(|e| other(e.to_string()))?;
     }
-    if id == "hubspot" || id == "zoho" {
-        let source = if id == "zoho" { "zoho_crm" } else { "hubspot" };
+    if let Some(source) = match id.as_str() {
+        "hubspot" => Some("hubspot"),
+        "zoho" => Some("zoho_crm"),
+        "salesforce" => Some("salesforce"),
+        _ => None,
+    } {
         let _ = gtm_areas::wh::sync::disable_source(cx.db(), cx.co(), source).await;
         revoked.push(format!("{id} sign-in"));
     }

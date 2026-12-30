@@ -307,14 +307,16 @@ async fn oneads_routes() {
         (st, v),
         (
             StatusCode::BAD_REQUEST,
-            json!({ "error": "Add your fal key in Settings › Pictures first" })
+            json!({ "error": "Add your fal key in Settings › Media first" })
         )
     );
     let (st, v) = t
         .call("POST", &format!("/api/abm/oneads/{id}/picture"), json!({}))
         .await;
     assert_eq!(st, StatusCode::OK, "{v}");
-    assert_eq!(v["master"]["pictures"]["square"]["state"], "making");
+    // Already "ready" when the stand-in was quicker than the reply.
+    let first = &v["master"]["pictures"]["square"]["state"];
+    assert!(first == "making" || first == "ready", "{first}");
     let mut pic = Value::Null;
     for _ in 0..100 {
         let (_, v) = t

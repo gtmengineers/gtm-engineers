@@ -196,6 +196,7 @@ pub fn composio_key(tool: &str) -> Option<&'static str> {
         "calendly" => Some("calendly"),
         "cal-com" => Some("cal-com"),
         "hubspot" => Some("hubspot"),
+        "salesforce" => Some("salesforce"),
         "webflow" => Some("webflow"),
         "kit" => Some("kit"),
         "gads" => Some("google-ads"),

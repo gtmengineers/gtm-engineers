@@ -8,9 +8,11 @@
 //! - `connectors`: Search Console, Google Analytics, Google Ads, LinkedIn Ads, Meta Ads, Bing, HubSpot, Zoho CRM.
 //! - `facts` / `metrics`: the exact numbers AI CMO and Ask AI quote. `contracts`: the warehouse's written promises.
 
+pub mod ask;
 pub mod connectors;
 pub mod contracts;
 pub mod facts;
+pub mod fresh;
 pub mod link;
 pub mod metrics;
 pub mod store;
@@ -75,6 +77,16 @@ pub const BUILTIN: &[Meta] = &[
         source: "google_ads",
         history_months: 24,
         every_ms: HOUR,
+    },
+    Meta {
+        source: "salesforce",
+        history_months: 0,
+        every_ms: HOUR,
+    },
+    Meta {
+        source: "clarity",
+        history_months: 1,
+        every_ms: 24 * HOUR,
     },
 ];
 

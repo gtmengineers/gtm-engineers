@@ -30,7 +30,7 @@ fn body_of(body: &Bytes) -> Value {
 async fn status_or(api: &Api, company: &str) -> Response {
     match api.gads.key_status(company).await {
         Ok(mut v) => {
-            // The data key makes pictures too when there's no picture key (Settings › Pictures says so).
+            // The data key makes pictures too when there's no picture key (Settings › Media says so).
             v["dataKey"] = json!(api.gads.pictures_on_data_key(company));
             Json(v).into_response()
         }
@@ -214,7 +214,7 @@ pub async fn make_post(
         return error(
             StatusCode::BAD_REQUEST,
             &format!(
-                "Connect your {} key in Settings › Pictures first",
+                "Connect your {} key in Settings › Media first",
                 if p == "fal" { "fal" } else { "Higgsfield" }
             ),
         );

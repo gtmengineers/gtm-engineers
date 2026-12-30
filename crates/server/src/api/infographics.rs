@@ -233,7 +233,7 @@ pub async fn make_post(State(api): State<Api>, headers: HeaderMap, body: Bytes) 
                 let name = if p == "fal" { "fal" } else { "Higgsfield" };
                 return error(
                     StatusCode::BAD_REQUEST,
-                    &format!("Connect your {name} key in Settings › Pictures first"),
+                    &format!("Connect your {name} key in Settings › Media first"),
                 );
             }
         },

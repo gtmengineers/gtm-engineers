@@ -1,4 +1,4 @@
-//! Settings › Where data comes from (`/api/b/data-sources`) on a real Postgres, the free checks against a local stub
+//! Settings › Data providers (`/api/b/data-sources`) on a real Postgres, the free checks against a local stub
 //! (nothing leaves the machine): the view, picking a source, the Cloudflare account, the DataForSEO login, the
 //! company's own Crawl4AI server, and the keys kept where the app keeps them.
 use axum::body::Body;

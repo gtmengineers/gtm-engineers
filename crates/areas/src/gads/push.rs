@@ -20,6 +20,10 @@ static BAD_KW: LazyLock<Regex> =
 fn clip(v: &Value, n: usize) -> String {
     js::slice(js::trim(&WS.replace_all(&sv(v), " ")), n)
 }
+/// A keyword as Google takes it: its forbidden signs out, one space between words.
+pub fn clean_keyword(s: &str) -> String {
+    js::trim(&WS.replace_all(&BAD_KW.replace_all(s, " "), " ")).to_owned()
+}
 fn groups(p: &Plan) -> Vec<(&super::plan::Campaign, &Group)> {
     p.campaigns
         .iter()

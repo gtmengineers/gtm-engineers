@@ -20,7 +20,7 @@ export async function connectFromChat(name: string, openSettings: (tab: string) 
       if (hit?.on) { toast(t("{name} is already connected", { name: hit.name }), { status: "success" }); return; }
       if (hit && hit.how !== "own-app") { await connectTool(hit); return; }
       openSettings("connections");
-      if (!all.ready) { toast(t("Turn on tool sign-ins first, then Connect.")); return; }
+      if (!all.ready) { toast(t("Connect Composio first: click Connections in the sidebar.")); return; }
       toast(t("{name} can't be connected in the app yet", { name }), { description: t("Search All tools for one like it.") });
       return;
     }

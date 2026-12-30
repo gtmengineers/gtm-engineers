@@ -6,9 +6,10 @@ use super::{Conns, Fail, wh};
 use serde_json::{Map, Value, json};
 
 /// Warehouse source → (our tool key, the CRM object that counts as an account).
-pub const CRMS: [(&str, &str, &str); 2] = [
+pub const CRMS: [(&str, &str, &str); 3] = [
     ("hubspot", "hubspot", "company"),
     ("zoho_crm", "zoho-crm", "account"),
+    ("salesforce", "salesforce", "account"),
 ];
 
 pub fn tool_for(source: &str) -> Option<&'static str> {

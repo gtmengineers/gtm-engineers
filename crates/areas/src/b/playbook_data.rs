@@ -356,7 +356,7 @@ pub async fn playbooks_view(db: &PgPool, company: &str, q: &ViewQuery) -> R<Valu
     let budgets = super::schedules::named_choices(db, company)
         .await
         .unwrap_or_default();
-    let crm: Vec<String> = sqlx::query_scalar("select distinct source from wh.sources where company_id = $1::uuid and source in ('hubspot', 'zoho') and enabled")
+    let crm: Vec<String> = sqlx::query_scalar("select distinct source from wh.sources where company_id = $1::uuid and source in ('hubspot', 'zoho_crm', 'salesforce') and enabled")
         .bind(company)
         .fetch_all(db)
         .await
@@ -372,7 +372,7 @@ pub async fn playbooks_view(db: &PgPool, company: &str, q: &ViewQuery) -> R<Valu
         "total": list.len(),
         "on": list.iter().filter(|p| p["state"] == "on").count(),
         "steps": super::pb::CATALOGUE.as_array().map_or(0, Vec::len),
-        "crm": crm.iter().map(|c| if c == "hubspot" { "HubSpot" } else { "Zoho CRM" }).collect::<Vec<_>>(),
+        "crm": crm.iter().map(|c| super::triggers::crm_name(c)).collect::<Vec<_>>(),
         "stages": stages,
         "budgets": budgets.iter().map(|(id, name, _)| json!({ "id": id, "name": name })).collect::<Vec<_>>(),
     });

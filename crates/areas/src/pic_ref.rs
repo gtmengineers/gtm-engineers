@@ -152,9 +152,7 @@ pub async fn upload_to_higgsfield(base: &str, key: &str, input: &mut Value) -> R
             .map_err(|_| no("it couldn't be reached".into()))?;
         let st = r.status().as_u16();
         if st == 401 || st == 403 {
-            return Err(
-                "Higgsfield didn't accept your key · check it in Settings › Pictures".into(),
-            );
+            return Err("Higgsfield didn't accept your key · check it in Settings › Media".into());
         }
         let j: Value = r.json().await.unwrap_or(Value::Null);
         let (Some(to), Some(public)) = (j["upload_url"].as_str(), j["public_url"].as_str()) else {

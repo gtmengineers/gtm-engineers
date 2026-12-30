@@ -15,6 +15,7 @@ pub const WH_SOURCES: &[(&str, &str)] = &[
     ("meta-ads", "meta_ads"),
     ("hubspot", "hubspot"),
     ("zoho-crm", "zoho_crm"),
+    ("salesforce", "salesforce"),
 ];
 
 pub async fn sync_warehouse(db: &PgPool, company: &str) -> Result<(), super::sync::Error> {
@@ -55,12 +56,25 @@ pub async fn sync_warehouse(db: &PgPool, company: &str) -> Result<(), super::syn
     .await
     .ok()
     .flatten();
-    if rows.is_empty() && li.is_none() && ga.is_none() {
+    // Microsoft Clarity is one of the added tools: on while it's there and signed in.
+    let cl: Option<(Option<bool>, Option<bool>)> = sqlx::query_as(
+        "select on_now, enabled from (
+           select exists (select 1 from added_tools a where a.company_id::text = $1 and a.preset = 'clarity' and a.status = 'ok') as on_now,
+                  (select s.enabled from wh.sources s where s.company_id::text = $1 and s.source = 'clarity') as enabled) x
+          where on_now or enabled",
+    )
+    .bind(company)
+    .fetch_optional(db)
+    .await
+    .ok()
+    .flatten();
+    if rows.is_empty() && li.is_none() && ga.is_none() && cl.is_none() {
         return Ok(());
     }
     for (row, source, tool) in [
         (li, "linkedin_ads", "linkedin-ads"),
         (ga, "google_ads", "google-ads"),
+        (cl, "clarity", "clarity"),
     ] {
         let Some((on, enabled)) = row else { continue };
         let (on, enabled) = (on.unwrap_or(false), enabled.unwrap_or(false));
@@ -79,6 +93,22 @@ pub async fn sync_warehouse(db: &PgPool, company: &str) -> Result<(), super::syn
             enable_source(db, BUILTIN, company, src, Some(&tool)).await?;
         } else if !on && enabled {
             disable_source(db, company, src).await?;
+        }
+    }
+    Ok(())
+}
+
+/// Every company's connected tools, checked again: one connected before the app could store its data starts now.
+pub async fn sync_all(db: &PgPool) -> Result<(), sqlx::Error> {
+    let companies: Vec<String> = sqlx::query_scalar(
+        "select distinct company_id::text from connections where status = 'active'
+         union select company_id::text from added_tools where preset = 'clarity' and status = 'ok'",
+    )
+    .fetch_all(db)
+    .await?;
+    for co in companies {
+        if let Err(e) = sync_warehouse(db, &co).await {
+            eprintln!("warehouse link {co}: {e}");
         }
     }
     Ok(())

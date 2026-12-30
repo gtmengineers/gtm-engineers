@@ -1,4 +1,4 @@
-//! The app's `pipeline/providers/sources.check.ts`, in Rust: Settings › Where data comes from picks a source per kind;
+//! The app's `pipeline/providers/sources.check.ts`, in Rust: Settings › Data providers picks a source per kind;
 //! pages, web search, rankings and AI answers go to the picked source on the company's own key and come back in treg's
 //! shape; a picked source without its key says so; treg stays the default; mock mode never calls out. Every source is a
 //! local stub (nothing leaves the machine). One test: the secret lookup and the sources' addresses are process-wide.
@@ -196,7 +196,7 @@ async fn sources_answer_in_tregs_shape_on_the_companys_key() {
             .await
             .expect_err("no key")
             .to_string(),
-        "Add your Firecrawl key first: Settings › Where data comes from."
+        "Add your Firecrawl key first: Settings › Data providers."
     );
     set("key:firecrawl", "fc-test-key-123");
     let r = via("treg.web.extract", json!({ "url": "https://x.com" }))
@@ -316,7 +316,7 @@ async fn sources_answer_in_tregs_shape_on_the_companys_key() {
             .await
             .expect_err("no key")
             .to_string(),
-        "Add your DataForSEO key first: Settings › Where data comes from."
+        "Add your DataForSEO key first: Settings › Data providers."
     );
     set("key:dataforseo", "me@x.com:goodpass");
     let r = via(

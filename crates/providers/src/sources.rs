@@ -1,4 +1,4 @@
-//! Where each kind of data comes from, per company. Settings › Where data comes from saves a source per kind in the
+//! Where each kind of data comes from, per company. Settings › Data providers saves a source per kind in the
 //! company's secrets (`source:<kind>`, nothing saved = treg) and each tool's key (`key:<tool>`).
 //!
 //! treg answers everything. The others answer only what their APIs cover:
@@ -44,7 +44,7 @@ pub fn supports_json() -> Value {
 
 /// The words when a source was picked but its key isn't in (the app's `NeedSourceKey`).
 pub fn need_source_key(name: &str) -> String {
-    format!("Add your {name} key first: Settings › Where data comes from.")
+    format!("Add your {name} key first: Settings › Data providers.")
 }
 /// A source can't be picked for a kind it doesn't cover.
 pub const DOESNT_COVER: &str = "That source doesn't cover this kind of data";
@@ -451,7 +451,7 @@ async fn post_json(
 fn plain(name: &str, status: u16, body: &Value) -> String {
     match status {
         401 | 403 => {
-            format!("{name} didn't accept your key. Check it in Settings › Where data comes from.")
+            format!("{name} didn't accept your key. Check it in Settings › Data providers.")
         }
         402 => format!("Your {name} balance is used up. Top it up on {name}'s site."),
         429 => format!("{name} says slow down. Try again in a minute."),
@@ -739,8 +739,9 @@ async fn dfs_post(key: &str, path: &str, body: &Value) -> Result<Dfs, Error> {
 }
 fn dfs_fail(status: u16, why: &str) -> Answer {
     let error = match status {
-        401 => "DataForSEO didn't accept your login. Check it in Settings › Where data comes from."
-            .to_owned(),
+        401 => {
+            "DataForSEO didn't accept your login. Check it in Settings › Data providers.".to_owned()
+        }
         402 => "Your DataForSEO balance is used up. Top it up on DataForSEO's site.".to_owned(),
         _ if why.is_empty() => "DataForSEO couldn't do that".to_owned(),
         _ => format!("DataForSEO couldn't do that ({})", slice(why, 120)),

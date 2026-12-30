@@ -9,6 +9,13 @@
     "sync": "Sync failing since Dec 3"
   },
   {
+    "id": "salesforce",
+    "tool": "Salesforce",
+    "domain": "salesforce.com",
+    "state": "off",
+    "used": "Results, ABM, Outbound"
+  },
+  {
     "id": "gsc",
     "tool": "Search Console",
     "domain": "search.google.com",

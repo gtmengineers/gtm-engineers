@@ -310,6 +310,8 @@ registerDemo({
     "chief.drafts": () => page({ total: 0 }, []),
     "chief.plans": () => page({ total: 0 }, []),
     "chief.playbookList": () => page({ total: playbooks.length }, playbooks.map((p) => ({ id: `pb:${p.id}`, name: p.name, state: p.state, href: `/agent/playbooks/${p.id}`, steps: p.steps.length, done: 0, waits: false }))),
+    "frame.data": () => page({ tools: 0, failing: 0, live: [], inside: [] }, []),
+    "frame.dataRows": () => page({ table: "", name: "", what: "", columns: [], more: false, offset: 0 }, []),
     "chief.posts": () => page({ accounts: [], lessons: [], review: null, platforms: [], enough: 6, igConnected: false, newsletter: false }, []),
     "chief.suggestions": () => suggestionsPage(),
     "chief.suggestionPrefs": () => suggestionPrefsPage(),

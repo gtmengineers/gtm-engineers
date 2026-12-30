@@ -352,7 +352,7 @@ pub(super) const NO_REACH: &str =
 /// Why a tool's sign-in didn't start, and what to do about it.
 fn sign_in_failed(status: u16) -> String {
     match status {
-        401 | 403 => "Your tool sign-ins key was refused. Put in a new one: Settings › Connections, the box at the top.".into(),
+        401 | 403 => "Your Composio key was refused. Put in a new one: Settings › Connections, the box at the top.".into(),
         429 => "Too many sign-ins were started just now. Wait a minute, then try again.".into(),
         500.. => "The sign-in service is having trouble right now. Try again in a few minutes.".into(),
         _ => format!("The sign-in service wouldn't start this one (error {status})."),

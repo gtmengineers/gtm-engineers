@@ -702,7 +702,7 @@ async fn find_buying_group(ctx: &JobCtx<'_>) -> Result<Done, E> {
 
 /* ------------------------------------------------------------------ Ads › Protect my brand name */
 
-const NEED_DATA_KEY: &str = "Add your data key first: Settings › Where data comes from.";
+const NEED_DATA_KEY: &str = "Add your data key first: Settings › Data providers.";
 /// Where a Google search's ads come from: the cheapest first, a backup when it fails or finds no ads block.
 struct Source {
     endpoint: &'static str,

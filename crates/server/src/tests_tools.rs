@@ -579,6 +579,21 @@ fn continue_names_where_it_stopped() {
     );
 }
 
+/// "We'll send the app" on a page was told to the person as what happens, with advice to add the button already there.
+#[test]
+fn a_pages_words_are_not_what_it_does() {
+    let p = crate::api::actions::chat_tools::PAGES;
+    for x in ["the page says", "haven't tried it", "may already be there"] {
+        assert!(p.contains(x), "{x}");
+    }
+    let src = include_str!("api/actions/chat_tools.rs");
+    assert_eq!(
+        src.matches("{PRICES} {PAGES} {goals}").count(),
+        2,
+        "both kinds of AI get it"
+    );
+}
+
 /// The prompts tell the AI to quote prices only from pages it read in this answer (the CLI's and the key path's).
 #[tokio::test]
 async fn prices_only_from_pages_read_now() {

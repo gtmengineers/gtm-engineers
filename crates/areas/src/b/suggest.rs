@@ -55,6 +55,10 @@ pub const KINDS: &[&str] = &[
     "abm.followUp",
     "linkedin.followUp",
     "newsletter.followUp",
+    "ads.followUp",
+    "chief.followUp",
+    "ads.wastedSearches",
+    "chief.startLoop",
     "abm.dealQuiet",
     "outbound.buyerQuiet",
     "abm.renewalRisk",
@@ -1123,7 +1127,7 @@ pub async fn abm_watch(w: &W<'_>) -> R<Vec<Card>> {
                 ),
                 why: why.clone(),
                 source: msg("from your buying groups", &[]),
-                // Email finding runs on the company's data key: Settings › Where data comes from.
+                // Email finding runs on the company's data key: Settings › Data providers.
                 action: json!({ "label": msg("Set up email finding", &[]),
                     "open": { "agent": "chief", "params": { "settings": "providers" } },
                     "done": msg("Opened Settings", &[]) }),
@@ -1812,6 +1816,16 @@ pub async fn run_with(
         super::coworker::schedule_offers(&w),
         ["search.weeklyRanks", "search.weeklyAi"]
     );
+    watch!(
+        "googleAds",
+        super::suggest_loops::wasted_searches(&w),
+        ["ads.wastedSearches"]
+    );
+    watch!(
+        "loops",
+        super::suggest_loops::start_loop(&w),
+        ["chief.startLoop"]
+    );
     watch_more!(
         "crm",
         &["hubspot", "zoho_crm", "salesforce", "pipedrive"],
@@ -1878,6 +1892,10 @@ pub async fn run_with(
     match super::coworker::follow_ups(&w, &muted).await {
         Ok(n) => pass.posted += n,
         Err(e) => pass.failed.push(("follow-ups".into(), e.to_string())),
+    }
+    match super::changes::due(&w, &muted).await {
+        Ok(n) => pass.posted += n,
+        Err(e) => pass.failed.push(("changes".into(), e.to_string())),
     }
     let r = sqlx::query(
         "update suggestions set status = 'expired', updated_at = $2 where company_id = $1::uuid and status = 'open'
@@ -2420,7 +2438,7 @@ pub async fn price_now(db: &PgPool, co: &str, kind: &str, action: &Value) -> R<i
                     .map_err(|e| Error::Other(e.to_string()))?
             {
                 return Err(Error::Bad(
-                    "Set up email finding in Settings › Where data comes from first".into(),
+                    "Set up email finding in Settings › Data providers first".into(),
                 ));
             }
             Ok(still * email_cents(db, co).await?)

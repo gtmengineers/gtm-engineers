@@ -35,6 +35,12 @@ export function takeAsk(agent: string): string | null {
   if (!pendingAsk || pendingAsk.agent !== agent) return null;
   const t = pendingAsk.text; pendingAsk = null; return t;
 }
+/** A card that starts a chat keeps its words in params.ask: said in that agent's chat. */
+function said<O extends SuggestionOpen & { ask?: string }>(o: O): O {
+  if (!o.params?.ask) return o;
+  const { ask, ...params } = o.params;
+  return { ...o, ask: o.ask ?? ask, params: Object.keys(params).length ? params : undefined };
+}
 /** A message handed to this agent's chat (a card, the menu bar panel, ?ask= on a fresh load), sent to its AI once: when
  *  the chat is `ready` (its own chat open for this person), so opening it can't clear what was just sent. */
 export function useHandedAsk(agent: string, ready: boolean, say: (text: string) => void) {
@@ -50,7 +56,8 @@ export function useHandedAsk(agent: string, ready: boolean, say: (text: string) 
   }, [agent, ready]);
 }
 /** Go to an agent (a panel, a message for its chat) inside this window. */
-export function goInApp(push: (href: string) => void, o: SuggestionOpen & { ask?: string; attach?: boolean }) {
+export function goInApp(push: (href: string) => void, to: SuggestionOpen & { ask?: string; attach?: boolean }) {
+  const o = said(to);
   if (o.ask) pendingAsk = { agent: o.agent, text: o.ask };
   push(hrefFor({ ...o, ask: undefined }));
 }
@@ -305,9 +312,12 @@ export function ForToday({ fallback }: { fallback?: ReactNode }) {
   const router = useRouter();
   const { openArtifact } = useFrame();
   const headId = useId();
-  const open = (o: SuggestionOpen) => {
+  const open = (to: SuggestionOpen) => {
+    const o = said<SuggestionOpen & { ask?: string }>(to);
     const here = typeof window !== "undefined" ? window.location.pathname : "";
-    if (o.agent === "chief" && (here === "/agent" || here === "/agent/chief") && o.panel && !Object.keys(o.params ?? {}).length) openArtifact(o.panel);
+    if (o.ask && o.agent === "chief" && here === "/agent") window.dispatchEvent(new CustomEvent("agent-frame:ask", { detail: o.ask }));
+    else if (o.ask) goInApp(router.push, o);
+    else if (o.agent === "chief" && (here === "/agent" || here === "/agent/chief") && o.panel && !Object.keys(o.params ?? {}).length) openArtifact(o.panel);
     else router.push(hrefFor(o));
   };
   if (error && !items.length) return <>{fallback ?? null}</>;
@@ -334,7 +344,7 @@ export function DesktopOpenListener() {
     const f = (e: Event) => {
       const d = (e as CustomEvent<SuggestionOpen & { ask?: string | null; attach?: boolean; panel?: string | null }>).detail;
       if (!d?.agent) return;
-      const o = { agent: d.agent, panel: d.panel ?? undefined, params: d.params ?? undefined, ask: d.ask ?? undefined, attach: !!d.attach };
+      const o = said({ agent: d.agent, panel: d.panel ?? undefined, params: d.params ?? undefined, ask: d.ask ?? undefined, attach: !!d.attach });
       const path = o.agent === "chief" ? ["/agent", "/agent/chief"] : [`/agent/${o.agent}`];
       const here = path.includes(window.location.pathname);
       if (here && !o.attach && !Object.keys(o.params ?? {}).length) {

@@ -4,7 +4,7 @@ import { t, tx, msg } from "@/lib/i18n";
 // here from the view it fills. Opened by id from any agent's chat: run:outbound.find, run:abm.accounts,
 // run:linkedin.week, run:pr.ideas, run:pr.journalists, run:pr.podcasts, run:newsletter.plan. Same kit look as the
 // set-up forms: a title, one quiet line, one blue button, plain rows.
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { RiLoader4Line } from "@remixicon/react";
 import { runAction, useThing, useView, type DataResult } from "@/components/agent-ui/kit";
 import dynamic from "next/dynamic";
@@ -143,22 +143,27 @@ export function LiveRun({ id }: { id: string }) {
 /** Tool sign-ins (ComposioKey) opens its key step when this fires. */
 export const OPEN_SIGNINS = "gtm:open-signins";
 
+/** The tool whose Connect was pressed before Composio was connected: it goes on by itself once it is. */
+let waiting: string | null = null;
+
 /** Connections › Connect: the tool's own sign-in page (state "link"), or what's missing / why not here. */
 export function useConnect() {
   const [say, setSay] = useState(""); const [busy, setBusy] = useState(false);
   // With no tool sign-ins yet, the first Connect opens that step itself instead of failing quietly.
   const signIns = (useView("frame.keys").data?.rows ?? []).some((k) => String(k.tool).toLowerCase() === "composio");
   const go = async (id: string) => {
-    setBusy(true); setSay("");
+    setBusy(true); setSay(""); mine.current = null;
     try {
       const r = await runAction("frame.connectTool", { id });
       if (r.state === "link" && r.url) window.open(r.url, "_blank", "noopener");
-      else if (!signIns) { window.dispatchEvent(new Event(OPEN_SIGNINS)); setSay(t("Turn on tool sign-ins first, then Connect.")); }
+      else if (!signIns) { waiting = mine.current = id; window.dispatchEvent(new Event(OPEN_SIGNINS)); setSay(t("Connect Composio first, then this opens by itself.")); }
       else setSay(r.say ?? t("This one can't be connected in this version yet."));
     }
     catch (e) { setSay(e instanceof Error && e.message ? tx(e.message) : t("That didn't work. Please try again.")); }
     setBusy(false);
   };
+  const mine = useRef<string | null>(null); const goRef = useRef(go); goRef.current = go;
+  useEffect(() => { const id = mine.current; if (!signIns || !id || waiting !== id) return; waiting = mine.current = null; void goRef.current(id); }, [signIns]);
   return { go, say, busy };
 }
 

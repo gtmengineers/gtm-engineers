@@ -201,7 +201,7 @@ pub async fn set_post(
         return error(
             StatusCode::BAD_REQUEST,
             &format!(
-                "Connect your {} key in Settings › Pictures first",
+                "Connect your {} key in Settings › Media first",
                 if p == "fal" { "fal" } else { "Higgsfield" }
             ),
         );

@@ -1,11 +1,11 @@
 "use client";
 // Getting set up on your own accounts: Settings › Get set up (a checklist that never blocks),
-// Settings › Where data comes from (treg recommended, Composio Instant, Firecrawl Alexandria; more choices per kind of
+// Settings › Data providers (treg recommended, Composio Instant, Firecrawl Alexandria; more choices per kind of
 // data) and Settings › Always on (run on a small server while the laptop sleeps). Same Group/Row/Primary kit as the rest
 // of Settings.
 import { liveCompany } from "./frame-api";
 import { RiArrowRightUpLine, RiCheckLine } from "@remixicon/react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useFrame } from "@/components/agent-ui/kit";
 import { cx } from "@/components/agent-ui/utils/cx";
 import { runAction, useView } from "@/components/agent-ui/kit";
@@ -13,8 +13,8 @@ import { useAis } from "./ai-models";
 import { Chip } from "@/components/agent-ui/base/badges/chip";
 import { Logo } from "@/components/agent-ui/kit/logo";
 import { MacAis } from "./mac-ais";
-import { ConnectionsInline } from "./flows-modal";
-import { ConnectButton } from "./live-jobs";
+import { ComposioKey, ConnectionsInline } from "./flows-modal";
+import { ConnectButton, OPEN_SIGNINS } from "./live-jobs";
 import { ConfirmButton } from "@/components/agent-ui/kit/a11y";
 import { BookCall } from "./always-on";
 import { Bar, CopyButton, Group, Line, Primary, Row, Status, ToolLogo } from "./ui";
@@ -84,7 +84,7 @@ export function SetupChecklist({ go, close }: { go: (tab: string) => void; close
       body: <><MacAis /><Row label={<span className="flex items-center gap-2"><Logo name="Anthropic" size={24} />{t("Or an API key")}</span>} sub={t("Anthropic, OpenAI or OpenRouter, billed to you there")}><Primary label={t("Add API key")} variant="secondary" onClick={() => go("ai")} /></Row></> },
     { id: "company", title: msg("Your company"), sub: s?.company?.site || msg("Your website"), done: !!s?.company?.site, open: s?.company?.site ? msg("Edit") : msg("Add website"), logo: s?.company?.site ? [s.company.name ?? "", s.company.site] : undefined,
       body: <Row label={t("What every agent knows about you")} sub={t("Products, buyers, competitors, style")}><Primary label={t("Open Company brain")} variant="secondary" onClick={() => { if (liveCompany()) { go("company-brain"); return; } close?.(); window.dispatchEvent(new CustomEvent("agent-frame:go", { detail: "company:brain" })); }} /></Row> },
-    { id: "data", title: msg("Where your data comes from"), sub: dataOn ? "treg" : msg("Keywords, rankings and people · 2 min"), done: dataOn, open: dataOn ? msg("Change") : msg("Choose a source"), logo: dataOn ? ["treg", "treg.to"] : undefined,
+    { id: "data", title: msg("Data providers"), sub: dataOn ? "treg" : msg("Keywords, rankings and people · 2 min"), done: dataOn, open: dataOn ? msg("Change") : msg("Choose a source"), logo: dataOn ? ["treg", "treg.to"] : undefined,
       body: <DataSources bare /> },
     { id: "tools", title: msg("Connect your tools"), sub: toolsOn ? msg("Search Console, HubSpot") : msg("Search Console, HubSpot · 5 min"), done: toolsOn, open: toolsOn ? msg("Open") : msg("Connect your tools"),
       body: <ConnectionsInline /> },
@@ -192,6 +192,9 @@ export function signInOrigin(): string {
  *  app of the company's); otherwise the person's own app is the only way in, so nobody lands on a broken consent page. */
 export function AdApps({ only }: { only?: "google-ads" | "linkedin" } = {}) {
   const kv = useView("frame.keys"); const keys = (kv.data?.rows ?? []) as { tool: string; key: string }[];
+  // Google Ads signs in through Composio in one click: pressed before Composio is connected, that step opens and
+  // Google's page follows by itself once it is.
+  const signIns = has(keys, "composio"); const wantGoogle = useRef(false);
   const [open, setOpen] = useState<string | null>(null);
   const [vals, setVals] = useState<Record<string, string>>({}); const [say, setSay] = useState(""); const [busy, setBusy] = useState(false);
   const origin = signInOrigin();
@@ -234,7 +237,7 @@ export function AdApps({ only }: { only?: "google-ads" | "linkedin" } = {}) {
     const front = () => { if (document.visibilityState === "visible") all(); };
     window.addEventListener("focus", front); document.addEventListener("visibilitychange", front);
     return () => { window.removeEventListener("focus", front); document.removeEventListener("visibilitychange", front); };
-  }, [savedIds, only]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [savedIds, only, signIns]); // eslint-disable-line react-hooks/exhaustive-deps
   const connectKey = async () => {
     setBusy(true); setSay("");
     try {
@@ -270,8 +273,15 @@ export function AdApps({ only }: { only?: "google-ads" | "linkedin" } = {}) {
     }
     catch (e) { setSay(e instanceof Error ? e.message : t("That didn't work")); }
   };
+  const connectRef = useRef(connect); connectRef.current = connect;
+  useEffect(() => { if (signIns && wantGoogle.current) { wantGoogle.current = false; void connectRef.current("gads"); } }, [signIns]);
+  const google = () => { if (signIns) { void connect("gads"); return; } wantGoogle.current = true; window.dispatchEvent(new Event(OPEN_SIGNINS)); };
+  // Get set up has no Composio box of its own: it opens right here, above the accounts, when one of them needs it.
+  const [ask, setAsk] = useState(false);
+  useEffect(() => { if (only) return; const f = () => setAsk(true); window.addEventListener(OPEN_SIGNINS, f); return () => window.removeEventListener(OPEN_SIGNINS, f); }, [only]);
   return (
     <div className="flex flex-col">
+      {!only && ask && !signIns && <div className="py-3 pe-3"><ComposioKey start /></div>}
       {back && <Row label={tx(back.say)}><Primary label={t("Close")} variant="ghost" onClick={() => setBack(null)} /></Row>}
       {apps.map((a) => { const sa = a.id === "google-ads" ? st[a.id]?.serviceAccount : null;
         const own = keys.some((k) => k.tool.toLowerCase() === ({ "google-ads": "google ads app", linkedin: "linkedin app" } as const)[a.id]);
@@ -281,7 +291,7 @@ export function AdApps({ only }: { only?: "google-ads" | "linkedin" } = {}) {
         const noAccounts = !!sa && st[a.id]?.state === "pick_account" && !st[a.id]?.accounts?.length; return (
         <div key={a.id} className="flex flex-col border-b border-separator-border last:border-b-0">
           <Row label={<span className="flex items-center gap-2"><ToolLogo name={a.logo} size={24} />{a.name}</span>}
-            sub={!saved ? (a.id === "google-ads" && only ? t("One click once tool sign-ins are on, or your own Google app") : a.sub) : noAccounts ? <span className="flex flex-wrap items-center gap-1">{t("Add {sa} as a user in Google Ads › Admin › Access and security ", { sa })}<CopyButton text={sa!} /></span> : st[a.id]?.state === "ready" ? t("Connected · {value1}", { value1: st[a.id]!.name || "account picked" }) : st[a.id]?.state === "pick_account" ? t("Signed in · pick the ad account") : st[a.id]?.state === "reconnect" ? (st[a.id]!.error || t("Signed out · connect again")) : builtIn ? t("Your campaigns, spend and results") : t("Your app is saved · connect to sign in")}>
+            sub={!saved ? (a.id === "google-ads" ? t("Your campaigns, spend and results") : a.sub) : noAccounts ? <span className="flex flex-wrap items-center gap-1">{t("Add {sa} as a user in Google Ads › Admin › Access and security ", { sa })}<CopyButton text={sa!} /></span> : st[a.id]?.state === "ready" ? t("Connected · {value1}", { value1: st[a.id]!.name || "account picked" }) : st[a.id]?.state === "pick_account" ? t("Signed in · pick the ad account") : st[a.id]?.state === "reconnect" ? (st[a.id]!.error || t("Signed out · connect again")) : builtIn ? t("Your campaigns, spend and results") : t("Your app is saved · connect to sign in")}>
             <span className="flex items-center gap-1">
               {noAccounts && <Primary label={t("Check")} variant="secondary" onClick={() => void read(a.id)} />}
               {saved && a.connect && st[a.id]?.state === "pick_account" && !noAccounts && (
@@ -291,7 +301,10 @@ export function AdApps({ only }: { only?: "google-ads" | "linkedin" } = {}) {
                 </select>
               )}
               {saved && !sa && a.connect && (st[a.id]?.state === "not_connected" || st[a.id]?.state === "reconnect" || !st[a.id]) && <Primary label={st[a.id]?.state === "reconnect" ? t("Connect again") : t("Connect")} onClick={() => void connect(a.connect!)} />}
-              <Primary label={isOpen ? t("Close") : sa ? t("Change key") : own ? t("Change app") : t("Use your own app")} title={t("Your own {name} app: its client ID and secret, kept sealed on this computer", { name: a.name })} variant={saved ? "ghost" : "secondary"} onClick={() => { setOpen(isOpen ? null : a.id); setSay(""); setVals({}); }} />
+              {!saved && !isOpen && a.id === "google-ads" && <Primary label={t("Connect")} variant="ghost" onClick={google} />}
+              {/* Google Ads just says Connect. Its own-app set-up shows only to whoever already has one, and
+                  LinkedIn Ads has no other way in, so there it opens from Connect. */}
+              {(isOpen || sa || own || (a.id === "linkedin" && !saved)) && <Primary label={isOpen ? t("Close") : sa ? t("Change key") : own ? t("Change app") : t("Connect")} title={t("Your own {name} app: its client ID and secret, kept sealed on this computer", { name: a.name })} variant="ghost" onClick={() => { setOpen(isOpen ? null : a.id); setSay(""); setVals({}); }} />}
             </span>
           </Row>
           {isOpen && (
@@ -334,8 +347,7 @@ export function AdApps({ only }: { only?: "google-ads" | "linkedin" } = {}) {
 type MetaV = { connected: boolean; status?: string; adAccount?: { id: string; name: string | null } | null; page?: { id: string; name: string | null } | null; lastError?: string | null; admin?: boolean };
 type Opt = { id: string; name: string | null };
 export function MetaRow() {
-  const [v, setV] = useState<MetaV | null>(null); const [open, setOpen] = useState(false);
-  const [token, setToken] = useState(""); const [say, setSay] = useState(""); const [busy, setBusy] = useState(false);
+  const [v, setV] = useState<MetaV | null>(null); const [say, setSay] = useState(""); const [busy, setBusy] = useState(false);
   const [accounts, setAccounts] = useState<Opt[]>([]); const [acc, setAcc] = useState(""); const [pages, setPages] = useState<Opt[]>([]); const [page, setPage] = useState("");
   const load = async () => { const j = await (await fetch("/api/meta", { cache: "no-store" })).json().catch(() => null); if (j && typeof j.connected === "boolean") setV(j); return j as MetaV | null; };
   const opts = async (account?: string) => {
@@ -361,18 +373,8 @@ export function MetaRow() {
       <Row label={<span className="flex items-center gap-2"><ToolLogo name="Meta Ads" size={24} />{t("Meta Ads")}</span>} sub={tx(sub)}>
         {v?.connected && v.adAccount
           ? <ConfirmButton label={t("Disconnect")} question={t("Disconnect Meta Ads?")} onConfirm={() => void act({ action: "disconnect" }).then((ok) => { if (ok) void load(); })} />
-          : !picking && <span className="flex items-start gap-1">{!open && <ConnectButton id="meta-ads" />}<Primary label={open ? t("Close") : t("Use your own key")} variant="ghost" onClick={() => { setOpen(!open); setSay(""); setToken(""); }} /></span>}
+          : !picking && <ConnectButton id="meta-ads" />}
       </Row>
-      {open && !v?.connected && (
-        <div className="flex flex-col gap-2.5 pb-4 ps-3 pe-3">
-          <span className="flex flex-wrap items-center gap-x-2 text-body-2-regular text-text-secondary">{t("Business Settings › System users › Generate token, with ads_management.")}<a href="https://business.facebook.com/settings/system-users" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 text-text-primary underline-offset-2 hover:underline">{t("Open Business Settings")}<RiArrowRightUpLine className="size-3.5" aria-hidden /></a>
-          </span>
-          <div className="flex flex-wrap items-center gap-2">
-            <input type="password" aria-label={t("Meta access key")} autoComplete="off" value={token} onChange={(e) => setToken(e.target.value)} placeholder={t("Paste the key")} className={cx(inputCls, "flex-1 basis-56")} />
-            <Primary label={t("Save key")} busy={busy} disabled={busy || token.trim().length < 20} onClick={async () => { if (await act({ action: "connect", token: token.trim() })) { setToken(""); setOpen(false); await load(); void opts(); } }} />
-          </div>
-        </div>
-      )}
       {picking && (
         <div className="flex flex-wrap items-center gap-2 pb-4 ps-3 pe-3">
           <select aria-label={t("Meta ad account")} value={acc} onChange={(e) => { setAcc(e.target.value); setPage(""); setPages([]); if (e.target.value) void opts(e.target.value); }} className={cx(inputCls, "flex-1 basis-44")}>
@@ -391,7 +393,7 @@ export function MetaRow() {
   );
 }
 
-// ---- Settings › Where data comes from -------------------------------------------------------------------------------------
+// ---- Settings › Data providers -------------------------------------------------------------------------------------
 const SOURCES: { id: Source; name: string; tag?: string; sub: string; note: string; more: string; get: [string, string]; help: string; tool: string; domain: string; covers: string }[] = [ // data-ok: the choices on screen, not records
   { id: "treg", name: "treg", tag: msg("Recommended"), sub: msg("Everything your agents look up, one key"), note: msg("Pay as you go"), more: msg("Keywords, rankings, backlinks, AI answers, people and emails, ad libraries, pictures"), get: [msg("Get a key"), "https://treg.to"], help: msg("Settings › API keys in treg"), tool: "treg", domain: "treg.to", covers: msg("Everything") },
   { id: "firecrawl", name: "Firecrawl", sub: msg("Reading websites and web search"), note: msg("1,000 free a month"), more: msg("Reads pages and runs web searches on your Firecrawl credits"), get: [msg("Get a key"), "https://www.firecrawl.dev/app/api-keys"], help: msg("API keys in your Firecrawl dashboard"), tool: "Firecrawl", domain: "firecrawl.dev", covers: msg("Websites, web search") },
@@ -418,41 +420,47 @@ export function DataSources({ bare = false }: { bare?: boolean }) {
       if (x.id === "dataforseo") { await post({ dataforseo: `${acct.trim()}:${key.trim()}` }); setKey(""); setAcct(""); setOpen(null); setSay(t("DataForSEO connected")); setBusy(false); return; }
       if (x.id === "crawl4ai") { await post({ crawl4aiUrl: acct.trim(), crawl4aiToken: key.trim() }); setKey(""); setAcct(""); setOpen(null); setSay(t("Crawl4AI connected")); setBusy(false); return; }
       if (x.id === "cloudflare") await post({ cloudflareAccount: acct });
-      await runAction("frame.saveKey", { tool: x.tool, key: key.trim(), for: t("Where your data comes from") });
+      await runAction("frame.saveKey", { tool: x.tool, key: key.trim(), for: t("Data providers") });
       setKey(""); setAcct(""); setOpen(null); await load(); setSay(t("{value1} key saved", { value1: x.name }));
     } catch (e) { setSay(e instanceof Error && e.message ? e.message : t("Not saved. Try again.")); }
     setBusy(false);
   };
   const pickKind = async (kind: DataKind, source: Source) => { setSay(""); try { await post({ kind, source }); } catch (e) { setSay((e as Error).message); } };
   const name = (id: Source) => SOURCES.find((x) => x.id === id)!.name;
+  const source = (x: typeof SOURCES[number]) => { const saved = !!v?.keys[x.id]; const isOpen = open === x.id; return (
+      <div key={x.id} className="flex flex-col border-b border-separator-border last:border-b-0">
+        <Row label={<span className="flex items-center gap-2"><Logo name={x.name} domain={x.domain} size={24} />{x.name}{x.tag && <Chip variant="caption" color="blue">{tx(x.tag)}</Chip>}</span>}
+      sub={<span title={tx(x.more)}>{saved ? t("Saved · covers {value1}", { value1: tx(x.covers).toLowerCase() }) : `${tx(x.sub)} · ${tx(x.note)}`}</span>}>
+      <Primary label={isOpen ? t("Close") : saved ? t("Replace key") : t("Add key")} variant={saved ? "ghost" : x.id === "treg" ? "primary" : "secondary"} onClick={() => { setOpen(isOpen ? null : x.id); setKey(""); setAcct(""); setSay(""); }} />
+        </Row>
+        {isOpen && (
+      <div className="flex flex-col gap-2.5 pb-4 ps-3 pe-3">
+        <span className="flex flex-wrap items-center gap-x-2 text-body-2-regular text-text-secondary">{tx(x.help)}
+          <a href={x.get[1]} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 text-text-primary underline-offset-2 hover:underline">{tx(x.get[0])}<RiArrowRightUpLine className="size-3.5" aria-hidden /></a>
+        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          {x.id === "dataforseo" && <input aria-label={t("DataForSEO API login")} autoComplete="off" value={acct} onChange={(e) => setAcct(e.target.value)} placeholder={t("API login (an email)")} className={cx(inputCls, "flex-1 basis-44")} />}
+          {x.id === "crawl4ai" && <input aria-label={t("Crawl4AI server address")} autoComplete="off" value={acct} onChange={(e) => setAcct(e.target.value)} placeholder="http://localhost:11235" className={cx(inputCls, "flex-1 basis-44")} />}
+          {x.id === "cloudflare" && <input aria-label={t("Cloudflare account ID")} autoComplete="off" value={acct} onChange={(e) => setAcct(e.target.value)} placeholder={t("Account ID")} className={cx(inputCls, "flex-1 basis-44")} />}
+          <input type="password" aria-label={t("{value1} key", { value1: x.name })} autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)} placeholder={x.id === "cloudflare" ? t("API token") : x.id === "dataforseo" ? t("API password") : x.id === "crawl4ai" ? t("Token (if you set one)") : t("Paste your key")} className={cx(inputCls, "flex-1 basis-56")} />
+          <Primary label={t("Save key")} busy={busy} disabled={busy || (x.id === "crawl4ai" ? !acct.trim() : key.trim().length < (x.id === "dataforseo" ? 4 : 8)) || ((x.id === "cloudflare" || x.id === "dataforseo") && !acct.trim())} onClick={() => void save(x)} />
+        </div>
+      </div>
+        )}
+      </div>
+    );
+  };
   return (
     <>
-      {!bare && <Line>{t("Keywords, rankings, competitors and people come from here. You pay them directly.")}</Line>}
-      <Group title={t("Your keys")}>
-        {SOURCES.map((x) => { const saved = !!v?.keys[x.id]; const isOpen = open === x.id; return (
-          <div key={x.id} className="flex flex-col border-b border-separator-border last:border-b-0">
-            <Row label={<span className="flex items-center gap-2"><Logo name={x.name} domain={x.domain} size={24} />{x.name}{x.tag && <Chip variant="caption" color="blue">{tx(x.tag)}</Chip>}</span>}
-              sub={<span title={tx(x.more)}>{saved ? t("Saved · covers {value1}", { value1: tx(x.covers).toLowerCase() }) : `${tx(x.sub)} · ${tx(x.note)}`}</span>}>
-              <Primary label={isOpen ? t("Close") : saved ? t("Replace key") : t("Add key")} variant={saved ? "ghost" : x.id === "treg" ? "primary" : "secondary"} onClick={() => { setOpen(isOpen ? null : x.id); setKey(""); setAcct(""); setSay(""); }} />
-            </Row>
-            {isOpen && (
-              <div className="flex flex-col gap-2.5 pb-4 ps-3 pe-3">
-                <span className="flex flex-wrap items-center gap-x-2 text-body-2-regular text-text-secondary">{tx(x.help)}
-                  <a href={x.get[1]} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 text-text-primary underline-offset-2 hover:underline">{tx(x.get[0])}<RiArrowRightUpLine className="size-3.5" aria-hidden /></a>
-                </span>
-                <div className="flex flex-wrap items-center gap-2">
-                  {x.id === "dataforseo" && <input aria-label={t("DataForSEO API login")} autoComplete="off" value={acct} onChange={(e) => setAcct(e.target.value)} placeholder={t("API login (an email)")} className={cx(inputCls, "flex-1 basis-44")} />}
-                  {x.id === "crawl4ai" && <input aria-label={t("Crawl4AI server address")} autoComplete="off" value={acct} onChange={(e) => setAcct(e.target.value)} placeholder="http://localhost:11235" className={cx(inputCls, "flex-1 basis-44")} />}
-                  {x.id === "cloudflare" && <input aria-label={t("Cloudflare account ID")} autoComplete="off" value={acct} onChange={(e) => setAcct(e.target.value)} placeholder={t("Account ID")} className={cx(inputCls, "flex-1 basis-44")} />}
-                  <input type="password" aria-label={t("{value1} key", { value1: x.name })} autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)} placeholder={x.id === "cloudflare" ? t("API token") : x.id === "dataforseo" ? t("API password") : x.id === "crawl4ai" ? t("Token (if you set one)") : t("Paste your key")} className={cx(inputCls, "flex-1 basis-56")} />
-                  <Primary label={t("Save key")} busy={busy} disabled={busy || (x.id === "crawl4ai" ? !acct.trim() : key.trim().length < (x.id === "dataforseo" ? 4 : 8)) || ((x.id === "cloudflare" || x.id === "dataforseo") && !acct.trim())} onClick={() => void save(x)} />
-                </div>
-              </div>
-            )}
-          </div>
-        ); })}
-      </Group>
-      <Group title={t("By kind of data")}>
+      {/* Says what a provider is, which one to take and what it costs, before asking for a key. */}
+      <div className="flex flex-col gap-1 rounded-2xl bg-background-primary-default p-4 ring-1 ring-border-button-default">
+        <span className="text-body-medium text-text-primary">{t("What is a data provider?")}</span>
+        <span className="text-body-2-regular text-text-secondary">{t("Your agents look things up for you: keywords, rankings, competitors, companies and people. That data comes from a data provider.")}</span>
+        <span className="text-body-2-regular text-text-secondary">{t("The easiest is treg: one key covers all of it. There's no monthly plan. You add money there and pay only for what your agents look up. We don't add anything on top.")}</span>
+      </div>
+      <Group title={t("Start here")}>{SOURCES.filter((x) => x.id === "treg").map(source)}</Group>
+      <Group title={t("Or use one you already have")}>{SOURCES.filter((x) => x.id !== "treg").map(source)}</Group>
+      <Group title={t("Which provider each kind of data uses")}>
         {(["pages", "search", "seo", "ai"] as const).map((k) => (
           <Row key={k} label={tx(KIND_LABEL[k])} sub={v && v.sources[k] !== "treg" && !v.keys[v.sources[k]] ? t("Add your {value1} key above", { value1: name(v.sources[k]) }) : undefined}>
             <select aria-label={t("{value1} from", { value1: KIND_LABEL[k] })} value={v?.sources[k] ?? "treg"} disabled={!v} onChange={(e) => void pickKind(k, e.target.value as Source)} className={cx(inputCls, "w-48")}>
@@ -461,7 +469,7 @@ export function DataSources({ bare = false }: { bare?: boolean }) {
           </Row>
         ))}
         <Row label={t("People, companies, ads")} value={<span title={t("Only treg covers these for now")}>{"treg"}</span>} />
-        <Row label={t("Pictures")} value={<span title={t("Or your own fal, OpenAI or Gemini key")}>{t("treg or your own key")}</span>} />
+        <Row label={t("Pictures and videos")} value={<span title={t("Settings › Media: treg, or your own fal or Higgsfield key")}>{t("treg or your own key")}</span>} />
       </Group>
       <Status className="text-body-2-regular text-text-tertiary">{tx(say)}</Status>
     </>

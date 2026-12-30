@@ -10,7 +10,7 @@ import {
   RiPushpinLine,
   RiHammerLine,
   RiFileTextLine,
-  RiBarChartBoxLine, RiBookShelfLine,
+  RiDatabase2Line, RiBookShelfLine, RiPlugLine,
   RiCalendarScheduleLine,
   RiArrowLeftSLine,
   RiChat3Line,
@@ -27,6 +27,7 @@ import {
   RiBookOpenLine,
   RiMoreLine,
   RiLayoutLine} from "@remixicon/react";
+import { isLive } from "@/lib/data/api";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { UNSAFE_PortalProvider } from "react-aria";
 
@@ -518,7 +519,7 @@ export function AgentFrame({
     },
     setExpanded: (on) => onState({ ...state, expanded: on }, "replace"),
     openProfile: () => onState({ ...state, profile: true }, state.open.length ? "replace" : "push"),
-    openSettings: (tab) => (onSettings ? onSettings(tab) : setSettingsTab(tab)),
+    openSettings: (tab) => { window.dispatchEvent(new CustomEvent("agent-frame:settings-page", { detail: tab })); if (onSettings) onSettings(tab); else setSettingsTab(tab); },
   };
   // The Help chat and Settings can be opened from anywhere too: "agent-frame:help", "agent-frame:settings".
   const [help, setHelp] = useState(false);
@@ -629,7 +630,7 @@ export function AgentFrame({
                   onFlows={() => api.openArtifact("flows")}
                   flowsOn={!!flowsId}
                   onNew={onNew}
-                  links={withLibrary(links, () => api.openArtifact("library"))}
+                  links={withLibrary(links, () => api.openArtifact("library"), () => (isLive("frame.session") ? api.openSettings("connections") : api.openArtifact("flows:connections")))}
                   team={team}
                   onAddAgent={onAddAgent}
                   onGroupChat={onGroupChat}
@@ -648,7 +649,7 @@ export function AgentFrame({
                 <h1 className="sr-only">{agent?.name ?? "GTM Engineers"}</h1>
                 {page ? <div data-frame-page className="flex min-h-0 flex-1 flex-col">{page}</div> : <>
                 {header}
-                {viewPage && <div data-view-page className="min-h-0 flex-1 overflow-y-auto px-4 pt-2 pb-4"><div className="mx-auto w-full max-w-[880px]">{viewPage}</div></div>}
+                {viewPage && <div data-view-page className="min-h-0 flex-1 overflow-y-auto px-4 pt-2 pb-4"><div className="@container mx-auto w-full max-w-[880px] has-[[data-work-board]]:max-w-none">{viewPage}</div></div>}
                 <div data-view-open={viewPage ? "" : undefined} className={cx("flex flex-col", viewPage ? "shrink-0" : "min-h-0 flex-1")}>{center}</div>
                 </>}
               </main>
@@ -784,13 +785,15 @@ function TabStrip({ activeId, children }: { activeId?: string; children: ReactNo
   );
 }
 
-/** The sidebar's Post results and Library links, right under Work (pattern 1), on every page that has a Work link. */
-function withLibrary(links: FrameLink[], open: () => void): FrameLink[] {
+/** The sidebar's Library and Data links, right under Work (pattern 1), on every page that has a Work link, then
+ *  Connections. */
+function withLibrary(links: FrameLink[], open: () => void, connect: () => void): FrameLink[] {
   if (links.some((l) => l.label === "Library")) return links;
+  const plug: FrameLink = { icon: RiPlugLine, id: "connections", label: msg("Connections"), onClick: connect };
   const at = links.findIndex((l) => l.id === "work" || /^Work\b/.test(l.label));
   const lib: FrameLink = { icon: RiBookShelfLine, label: msg("Library"), onClick: open };
-  const posts: FrameLink = { icon: RiBarChartBoxLine, label: msg("Post results"), href: "/agent/posts" };
-  return at < 0 ? [posts, lib, ...links] : [...links.slice(0, at + 1), posts, lib, ...links.slice(at + 1)];
+  const data: FrameLink = { icon: RiDatabase2Line, label: msg("Data"), href: "/agent/data" };
+  return at < 0 ? [lib, data, plug, ...links] : [...links.slice(0, at + 1), lib, data, plug, ...links.slice(at + 1)];
 }
 
 /** The agent's own screens as a row of quiet text tabs under the chat header (was a menu behind the name

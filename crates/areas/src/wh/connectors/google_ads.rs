@@ -41,6 +41,69 @@ async fn rows(w: &Wh, company: &str, account: &str, via: &str, q: &str) -> SR<Ve
         .map_err(mapped)
 }
 
+/// How far back the searches behind the clicks are read the first time.
+const TERM_DAYS: i64 = 90;
+
+async fn terms(
+    w: &Wh,
+    co: &str,
+    accounts: &[gtm_connections::google_ads::AdAccount],
+    from: &str,
+    to: &str,
+) -> SR<()> {
+    let mut out: Vec<Metric> = vec![];
+    for a in accounts {
+        let q = format!(
+            "SELECT segments.date, campaign.id, search_term_view.search_term, metrics.cost_micros, metrics.clicks, metrics.conversions FROM search_term_view WHERE segments.date BETWEEN '{from}' AND '{to}' AND metrics.clicks > 0"
+        );
+        // One search can come from two ad groups of a campaign: one row for both.
+        let mut by: std::collections::BTreeMap<(String, String, String), (f64, f64, f64)> =
+            std::collections::BTreeMap::new();
+        for r in rows(w, co, &a.id, &a.via, &q).await? {
+            let (Some(day), Some(term)) = (
+                r["segments"]["date"].as_str().filter(|d| d.len() == 10),
+                r["searchTermView"]["searchTerm"]
+                    .as_str()
+                    .filter(|t| !t.is_empty()),
+            ) else {
+                continue;
+            };
+            if r["campaign"]["id"].is_null() {
+                continue;
+            }
+            let (day, campaign, term) = (
+                day.to_owned(),
+                js::tpl(&r["campaign"]["id"]),
+                js::slice(&term.to_lowercase(), 200),
+            );
+            let n = |v: &Value| {
+                Some(js::to_number(v))
+                    .filter(|x| x.is_finite())
+                    .unwrap_or(0.)
+            };
+            let m = &r["metrics"];
+            let e = by.entry((day, campaign, term)).or_default();
+            e.0 += n(&m["costMicros"]) / 1e6;
+            e.1 += n(&m["clicks"]);
+            e.2 += n(&m["conversions"]);
+        }
+        for ((day, campaign, term), (spend, clicks, conversions)) in by {
+            let d = dims(&[("account", &a.id), ("campaign", &campaign), ("term", &term)]);
+            // Conversions are written at 0 too: Google takes some back later.
+            out.push(Metric::new(&day, "term_spend", &d, round2(spend)));
+            out.push(Metric::new(&day, "term_clicks", &d, clicks));
+            out.push(Metric::new(
+                &day,
+                "term_conversions",
+                &d,
+                round2(conversions),
+            ));
+        }
+    }
+    put_metrics(&w.db, co, "google_ads", &out).await?;
+    Ok(())
+}
+
 fn s(v: &Value) -> Value {
     if v.is_null() { Value::Null } else { v.clone() }
 }
@@ -115,6 +178,27 @@ impl Connector for GoogleAdsSource {
                 }
             }
             let written = put_metrics(&w.db, co, "google_ads", &out).await?;
+            // What people typed before they clicked: 90 days the first time, then the last 7 again. Its own date, so a
+            // company whose campaigns are already read gets its searches too. A failure never stops the numbers above.
+            let mut terms_until = if same {
+                cur_str(&c.cursor, "terms_until").map(str::to_owned)
+            } else {
+                None
+            };
+            let newest = iso(end);
+            if terms_until.as_deref() != Some(newest.as_str()) {
+                let from = terms_until
+                    .as_deref()
+                    .and_then(|d| chrono::NaiveDate::parse_from_str(d, "%Y-%m-%d").ok())
+                    .map_or(end - chrono::Duration::days(TERM_DAYS), |d| {
+                        d - chrono::Duration::days(REVISE_DAYS)
+                    });
+                match terms(w, co, &accounts, &iso(from), &newest).await {
+                    Ok(()) => terms_until = Some(newest),
+                    Err(e @ SyncError::RateLimited(_)) => return Err(e),
+                    Err(_) => {} // tried again next time
+                }
+            }
             let mut names_at = if same {
                 cur_str(&c.cursor, "names_at").map(str::to_owned)
             } else {
@@ -159,6 +243,9 @@ impl Connector for GoogleAdsSource {
             cur.insert("currency".into(), json!(currencies.first()));
             if currencies.len() > 1 {
                 cur.insert("currencies".into(), json!(currencies));
+            }
+            if let Some(t) = terms_until {
+                cur.insert("terms_until".into(), json!(t));
             }
             if let Some(n) = names_at {
                 cur.insert("names_at".into(), json!(n));

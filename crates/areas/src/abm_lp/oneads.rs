@@ -237,7 +237,7 @@ pub async fn start_picture(lp: &Lp, company: &str, user: &str, id: &str) -> R<Va
         return Err(LpError::new(
             400,
             format!(
-                "Add your {} key in Settings › Pictures first",
+                "Add your {} key in Settings › Media first",
                 if pay == "fal" { "fal" } else { "Higgsfield" }
             ),
         ));

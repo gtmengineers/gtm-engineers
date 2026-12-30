@@ -23,6 +23,7 @@ pub const NAMES: &[&str] = &[
     "tools.run",
     "tools.directory",
     "tools.connectApp",
+    "tools.clarity",
 ];
 
 /// One-click tools: (id, name, address). Instantly's own hosted MCP takes the API key as a bearer header
@@ -301,8 +302,9 @@ pub async fn run(cx: &Cx<'_>, name: &str, b: &Value) -> AR {
             Ok(json!({ "ok": true, "tool": store::view(&a, &f.secret) }))
         }
         "tools.remove" => {
-            if let Some(a) = store::get(db, co, &id).await?
-                && let Transport::App(app) = store::transport(db, co, &a).await?
+            let a = store::get(db, co, &id).await?;
+            if let Some(a) = &a
+                && let Transport::App(app) = store::transport(db, co, a).await?
                 && let Some(account) = &app.account
             {
                 // Signed out there too, or it says why not (it used to look removed and stay signed in).
@@ -313,6 +315,10 @@ pub async fn run(cx: &Cx<'_>, name: &str, b: &Value) -> AR {
             }
             if !store::remove(db, co, &id).await? {
                 return Err(bad(cx.tr("That tool is gone", &[])));
+            }
+            if a.is_some_and(|a| a.preset.as_deref() == Some(gtm_connections::clarity::PRESET)) {
+                gtm_connections::clarity::sign_out(db, co).await?;
+                into_warehouse(db, co).await;
             }
             Ok(json!({ "ok": true }))
         }
@@ -334,15 +340,111 @@ pub async fn run(cx: &Cx<'_>, name: &str, b: &Value) -> AR {
         "tools.run" => run_approved(cx, b).await,
         "tools.directory" => directory(cx, b).await,
         "tools.connectApp" => connect_app(cx, b).await,
+        "tools.clarity" => clarity(cx, b).await,
         _ => Err(AErr::Other(format!("no action {name}"))),
     }
+}
+
+/// Its visits come into the warehouse from now on (or stop coming).
+async fn into_warehouse(db: &gtm_db::PgPool, co: &str) {
+    if let Err(e) = gtm_areas::wh::link::sync_warehouse(db, co).await {
+        eprintln!("[clarity] warehouse {co}: {e}");
+    }
+}
+
+/// Microsoft Clarity: sign in in this computer's browser (`start`), pick the company's project (`project`), and it's one of the
+/// company's tools, on for every agent. With neither: how it's going.
+async fn clarity(cx: &Cx<'_>, b: &Value) -> AR {
+    use gtm_connections::clarity as c;
+    let (db, co) = (cx.db(), cx.co());
+    let was = store::list(db, co)
+        .await?
+        .into_iter()
+        .find(|a| a.preset.as_deref() == Some(c::PRESET));
+    if g(b, "start") == &json!(true) {
+        // The sign-in comes back to this computer.
+        if !mcp::stdio_allowed() {
+            return Err(bad(
+                cx.tr("Microsoft Clarity connects only in the Mac app.", &[])
+            ));
+        }
+        c::start(db, co, g(b, "other") == &json!(true));
+        // Usually there at once: the page can open from the click itself.
+        for _ in 0..50 {
+            if c::state(co) != Some(c::State::Starting) {
+                break;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+        }
+    }
+    if g(b, "stop") == &json!(true) {
+        c::forget(co);
+    }
+    let now = c::state(co);
+    let picked = sv(g(b, "project"));
+    if let Some(c::State::Pick(ps, signed)) = &now
+        && let Some(p) = ps
+            .iter()
+            .find(|p| p.id == picked)
+            // Just signed in with one project: that's the one. Change project always shows what there is.
+            .or_else(|| ps.first().filter(|_| ps.len() == 1 && !signed.kept()))
+    {
+        let agents: Vec<String> = match &was {
+            Some(a) => a.agents.clone(),
+            None => AGENT_KEYS.iter().map(|a| (*a).to_owned()).collect(),
+        };
+        if !c::pick(db, co, signed, p).await? {
+            c::forget(co);
+            return Ok(json!({ "can": true, "state": "failed", "error": c::ENDED }));
+        }
+        let address = c::address();
+        let place = store::Place {
+            id: was.as_ref().map(|a| a.id.as_str()),
+            name: was.as_ref().map_or(c::NAME, |a| a.name.as_str()),
+            transport: "http",
+            url: Some(&address),
+            command: None,
+            args: &[],
+            preset: Some(c::PRESET),
+            agents: &agents,
+            by: cx.user_id(),
+        };
+        let id = store::save(db, co, &place).await?;
+        store::set_tools(db, co, &id, &c::tools()).await?;
+        c::forget(co);
+        into_warehouse(db, co).await;
+        return Ok(json!({ "can": true, "state": "on", "project": p.name }));
+    }
+    let can = mcp::stdio_allowed();
+    Ok(match now {
+        Some(c::State::Starting) => json!({ "can": can, "state": "starting" }),
+        Some(c::State::Waiting(url)) => json!({ "can": can, "state": "waiting", "url": url }),
+        Some(c::State::Pick(ps, _)) => {
+            let current = c::chosen(db, co).await.map(|p| p.id);
+            json!({ "can": can, "state": "pick", "current": current, "projects": ps.iter().map(|p| json!({ "id": p.id, "name": p.name })).collect::<Vec<_>>() })
+        }
+        Some(c::State::Failed(e)) => json!({ "can": can, "state": "failed", "error": e }),
+        None if was.is_some() && !c::signed_in(db, co).await => {
+            json!({ "can": can, "state": "failed", "error": c::ENDED })
+        }
+        None if was.is_some() => {
+            let name = c::chosen(db, co).await.map(|p| p.name);
+            json!({ "can": can, "state": "on", "project": name.filter(|n| !n.is_empty()) })
+        }
+        None => json!({ "can": can, "state": "off" }),
+    })
 }
 
 // ---- any tool, by signing in ------------------------------------------------------------------------------------------
 
 /// The Connections row that already reads this tool by itself (its data feeds the agents), when there is one.
-fn own_row(key: &str) -> Option<&'static str> {
-    let id = if key == "search-console" { "gsc" } else { key };
+fn own_row(key: Option<&str>, slug: &str) -> Option<&'static str> {
+    let id = match (key.unwrap_or(""), slug) {
+        ("search-console", _) => "gsc",
+        ("google-ads", _) => "gads",
+        (_, "linkedin_ads") => "lads",
+        (k, _) => k,
+    };
     gtm_areas::b::frame_company::TOOL_CATALOG
         .iter()
         .find_map(|t| {
@@ -363,16 +465,18 @@ async fn client(cx: &Cx<'_>) -> Result<Option<gtm_connections::composio::Client>
     }))
 }
 async fn directory(cx: &Cx<'_>, b: &Value) -> AR {
-    let Some(c) = client(cx).await? else {
-        return Ok(json!({ "ready": false, "rows": [], "total": 0 }));
-    };
     let (q, cursor) = (
         js::slice(js::trim(&sv(g(b, "q"))), 80),
         js::slice(&sv(g(b, "cursor")), 400),
     );
-    let (mut rows, next, total) = gtm_connections::apps::directory(&c, &q, &cursor)
-        .await
-        .map_err(|e| bad(gtm_connections::apps::said(&e)))?;
+    let c = client(cx).await?;
+    let (mut rows, next, total) = match &c {
+        Some(c) => gtm_connections::apps::directory(c, &q, &cursor)
+            .await
+            .map_err(|e| bad(gtm_connections::apps::said(&e)))?,
+        // Found and picked before sign-ins are on.
+        None => gtm_connections::apps::known(&q, &cursor),
+    };
     let on: Vec<String> = store::list(cx.db(), cx.co())
         .await?
         .into_iter()
@@ -380,10 +484,10 @@ async fn directory(cx: &Cx<'_>, b: &Value) -> AR {
         .filter_map(|a| a.args.first().cloned())
         .collect();
     for r in &mut rows {
-        r["row"] = json!(r["key"].as_str().and_then(own_row));
+        r["row"] = json!(own_row(r["key"].as_str(), r["slug"].as_str().unwrap_or("")));
         r["on"] = json!(on.iter().any(|s| Some(s.as_str()) == r["slug"].as_str()));
     }
-    Ok(json!({ "ready": true, "rows": rows, "next": next, "total": total }))
+    Ok(json!({ "ready": c.is_some(), "rows": rows, "next": next, "total": total }))
 }
 /// `app:<toolkit>`: a sign-in to a tool from the directory (its return is `connections_return`).
 pub const APP: &str = "app:";
@@ -581,6 +685,10 @@ pub async fn offered(db: &gtm_db::PgPool, co: &str, agent: &str) -> Vec<Offered>
     match store::for_agent(db, co, agent).await {
         Ok(l) => l
             .into_iter()
+            // Agents read Clarity's visits from the warehouse (company_data, ask_data), never from Clarity.
+            .filter(|(server, _)| {
+                server.preset.as_deref() != Some(gtm_connections::clarity::PRESET)
+            })
             .map(|(server, tool)| {
                 let n = seen.entry(server.id.clone()).or_default();
                 *n += 1;
@@ -1128,6 +1236,39 @@ mod tests {
         assert_eq!(
             json_in("Sure: {\"use\": \"T2\", \"args\": {}} ok").expect("json")["use"],
             "T2"
+        );
+    }
+}
+
+#[cfg(test)]
+mod own_row_tests {
+    /// Google Ads showed twice in the search: its own row, and again from the full list.
+    #[test]
+    fn a_tool_with_its_own_row_is_never_listed_twice() {
+        let mut twice = vec![];
+        for t in gtm_areas::b::frame_company::TOOL_CATALOG.iter() {
+            let (id, name) = (
+                t["id"].as_str().unwrap_or(""),
+                t["tool"].as_str().unwrap_or(""),
+            );
+            if gtm_areas::b::frame_company::hidden(id) || name.is_empty() {
+                continue;
+            }
+            let (rows, _, _) = gtm_connections::apps::known(name, "");
+            for r in rows.iter().filter(|r| {
+                r["name"]
+                    .as_str()
+                    .is_some_and(|n| n.eq_ignore_ascii_case(name))
+            }) {
+                if super::own_row(r["key"].as_str(), r["slug"].as_str().unwrap_or("")).is_none() {
+                    twice.push(name.to_owned());
+                }
+            }
+        }
+        assert!(twice.is_empty(), "listed twice: {twice:?}");
+        assert_eq!(
+            super::own_row(Some("google-ads"), "googleads"),
+            Some("gads")
         );
     }
 }

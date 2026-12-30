@@ -12,11 +12,13 @@ mod chat;
 pub mod chat_mcp;
 pub mod chat_tools;
 pub mod creatives_make;
+pub mod data;
 pub mod delegate;
 pub mod effects;
 pub mod first_run;
 pub mod goal;
 pub mod goal_skip;
+pub mod loops;
 mod outbound;
 pub(crate) mod outbound_jobs;
 pub mod playbook_jobs;
@@ -295,6 +297,7 @@ const NEEDS: &[(&str, Role)] = &[
     ("chief.postAccountAdd", Role::Editor),
     ("chief.postAccountSet", Role::Editor),
     ("chief.postAccountRemove", Role::Editor),
+    ("frame.dataUpdate", Role::Editor),
     ("chief.postsRead", Role::Editor),
     ("chief.postsReview", Role::Editor),
     ("chief.postResults", Role::Editor),
@@ -328,6 +331,7 @@ const NEEDS: &[(&str, Role)] = &[
     ("tools.run", Role::Editor),
     ("tools.directory", Role::Viewer),
     ("tools.connectApp", Role::Owner),
+    ("tools.clarity", Role::Owner),
     // External actions (effects.rs): an uncertain send is resolved by a person; standing rules are switched by an owner.
     ("effects.resolve", Role::Editor),
     ("effects.restored", Role::Editor),
@@ -351,6 +355,9 @@ const NEEDS: &[(&str, Role)] = &[
     ("chief.prepareAgain", Role::Editor),
     ("chief.addAccounts", Role::Editor),
     ("chief.brandCheck", Role::Editor),
+    // Searches blocked in Google Ads, and put back (loops.rs): after a yes in chat.
+    ("ads.blockSearches", Role::Editor),
+    ("ads.unblockSearches", Role::Editor),
     // Creatives makes pictures and videos from a chat's Approve card (creatives_make.rs).
     ("creatives.make", Role::Editor),
     // The Chief runs a goal (goal.rs): the plan card's Approve.
@@ -386,6 +393,8 @@ pub const PERSON_ONLY: &[&str] = &[
     "linkedin.approvePost",
     "linkedin.publishDue",
     "newsletter.send",
+    "ads.blockSearches",
+    "ads.unblockSearches",
     "creatives.approve",
     "chief.sendTestHook",
     "chief.suggestionSpend",
@@ -500,6 +509,8 @@ pub fn run<'a>(cx: &'a Cx<'a>, name: &'a str, b: &'a Value) -> Fut<'a> {
             n if auto_spend::NAMES.contains(&n) => auto_spend::run(cx, name, b).await,
             n if recheck::NAMES.contains(&n) => recheck::run(cx, name, b).await,
             n if posts::NAMES.contains(&n) => posts::run(cx, name, b).await,
+            n if data::NAMES.contains(&n) => data::run(cx, b).await,
+            n if loops::NAMES.contains(&n) => loops::run(cx, name, b).await,
             n if goal_skip::NAMES.contains(&n) => goal_skip::run(cx, name, b).await,
             n if first_run::NAMES.contains(&n) => first_run::run(cx, name, b).await,
             n if runs::NAMES.contains(&n) => runs::run(cx, name, b).await,

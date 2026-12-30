@@ -231,6 +231,12 @@ export type PostPlatform = "linkedin" | "x" | "threads" | "instagram" | "substac
 export type PostAccount = { id: string; platform: PostPlatform; handle: string; via: "public" | "connected" | "given"; on: boolean; posts: number; readAt?: string | null; error?: string | null };
 export type OwnPost = { key: string; platform: PostPlatform; url?: string | null; text: string; at?: string | null; numbers: Record<string, number>; source: "public" | "connected" | "given"; score?: number | null; /** The platform's middle result. */ usual?: number | null };
 export type Lesson = { id: string; platform: PostPlatform; rule: string; why: string; posts: string[]; with: number; without: number; metric: string; state: "suggested" | "on" | "off"; outcome?: { at: string; posts: number; after: number; before: number } | null };
+/** One place the company's numbers come from. */
+export type DataTool = { id: string; name: string; state: "ok" | "loading" | "failing" | "off"; updatedAt?: string | null; records: number; canUpdate: boolean; daily?: boolean; error?: string | null };
+/** One table of what is inside. */
+export type DataInside = { table: string; name: string; what: string; rows: number; from?: string | null; to?: string | null };
+export type FrameDataView = Page<{ tools: number; failing: number; live: string[]; inside: DataInside[] }, DataTool>;
+export type FrameDataRowsView = Page<{ table: string; name: string; what: string; columns: string[]; more: boolean; offset: number }, Record<string, unknown>>;
 export type ChiefPostsView = Page<{ accounts: PostAccount[]; lessons: Lesson[]; review?: { said: string; posts: number; found: number; at: string } | null;
   platforms: { key: PostPlatform; name: string; add: boolean; monthUsd: number; connect?: string | null }[]; enough: number; igConnected: boolean; newsletter: boolean }, OwnPost>;
 /** One event of a running answer (chief.runEvents): text as it arrives, a tool step, a retry, the end. */
@@ -243,6 +249,7 @@ export type AddedTool = { id: string; name: string; transport: "http" | "stdio" 
   headers: string[]; env: string[]; tools: (AddedToolFound & { auto?: "read" | "change"; flipped?: boolean })[] };
 /** A tool in the directory. row: the Connections row that reads it by itself. how: what signing in takes. */
 export type DirectoryTool = { slug: string; name: string; about: string; logo?: string | null; actions?: number | null; how: "sign-in" | "key" | "none" | "own-app"; row?: string | null; on?: boolean };
+export type ClarityState = { can: boolean; state: "off" | "starting" | "waiting" | "pick" | "failed" | "on"; url?: string | null; projects?: { id: string; name: string }[]; /** The one it reads now. */ current?: string | null; project?: string | null; error?: string };
 export type AddedToolCall = { id: string; server: string; tool: string; agent: string; kind: "read" | "change"; state: string; error?: string | null; at: string };
 export type AddedToolForm = { name?: string; url?: string; command?: string; key?: string; preset?: string; headers?: { name: string; value: string }[]; env?: { name: string; value: string }[] };
 export type AddedToolsView = { tools: AddedTool[]; calls: AddedToolCall[]; presets: { id: string; name: string; url: string; hasKey: boolean }[]; desktop: boolean };
@@ -386,6 +393,8 @@ declare module "./shape" {
     "chief.playbooks": ChiefPlaybooksView;
     "chief.playbookList": ChiefPlaybookListView;
     "chief.posts": ChiefPostsView;
+    "frame.data": FrameDataView;
+    "frame.dataRows": FrameDataRowsView;
     "chief.triggers": ChiefTriggersView;
     "chief.finder": Page<FinderSummary & { launchList: Launch[]; state: FinderGroup; counts: Record<FinderGroup, number>; today: FinderToday }, Booster>;
     "frame.library": FrameLibraryView;
@@ -468,6 +477,7 @@ declare module "./shape" {
     "tools.remove": Action<{ id: string }, { ok: true }>;
     "tools.directory": Action<{ q?: string; cursor?: string }, { ready: boolean; rows: DirectoryTool[]; next?: string | null; total: number }>;
     "tools.connectApp": Action<{ slug: string }, { state: "link" | "on" | "need-key"; url?: string }>;
+    "tools.clarity": Action<{ start?: boolean; /** Sign in with another account. */ other?: boolean; stop?: boolean; project?: string }, ClarityState>;
     "tools.setAgents": Action<{ id: string; agents: string[] }, { ok: true }>;
     "tools.setKind": Action<{ id: string; tool: string; kind: "read" | "change" }, { ok: true }>;
     "tools.runCall": Action<{ callId: string }, { ok: true; result?: string; failed?: string; changed?: string }>;
@@ -494,6 +504,7 @@ declare module "./shape" {
     "chief.postAccountAdd": Action<{ platform: PostPlatform; handle: string }, { ok: true; id: string; error?: string | null }>;
     "chief.postAccountSet": Action<{ id: string; on: boolean }, { ok: true }>;
     "chief.postAccountRemove": Action<{ id: string }, { ok: true }>;
+    "frame.dataUpdate": Action<{ id: string }, { ok: true; upToDate: boolean; note?: string | null }>;
     "chief.postsRead": Action<Record<string, never>, { ok: true; read: number }>;
     "chief.postsReview": Action<Record<string, never>, { ok: true; said: string; found: number }>;
     "chief.postResults": Action<{ platform: PostPlatform; posts: Record<string, string | number>[] }, { ok: true; saved: number; leftOut: number; where: string }>;
@@ -582,6 +593,8 @@ export const frameContracts: AreaContracts = {
     "chief.finder": { summary: ["launches", "people", "asked", "prices", "picked", "spent", "budget", "test", "launchList", "state", "counts", "today"], note: "An influencer playbook's finder (params id, state): launches, one group of the people who quoted or reposted them (300 at most), every group's count", sample: { id: "pb-launch" } },
     "chief.triggers": { summary: ["total", "on"], note: "Every trigger: the playbook it runs or the agent it asks, its When in words, on or off, its last run" },
     "chief.playbookList": { summary: ["total"], note: "The sidebar's Playbooks in the person's order: approved plans with several steps and written playbooks" },
+    "frame.data": { summary: ["tools", "failing", "live", "inside"], note: "Data: each tool the numbers come from, and what is inside" },
+    "frame.dataRows": { summary: ["table", "name", "what", "columns", "more", "offset"], note: "The newest rows of one table (params table, offset)", sample: { table: "fct_post" } },
     "chief.posts": { summary: ["accounts", "lessons", "review", "platforms", "enough", "igConnected", "newsletter"], note: "Their own published posts with their numbers, the accounts read, the lessons and the last review" },
     "chief.playbooks": { summary: ["total", "on", "steps"], note: "Playbooks written in plain English: their steps (can do · partly · not possible), on or off, the last test and run" },
     "chief.dashboard": { summary: ["stats", "chart", "table"], note: "Chief › Dashboard: stat cards, pipeline a week, pipeline by agent" },
@@ -651,6 +664,7 @@ export const frameContracts: AreaContracts = {
     "tools.test": { note: "Test connection: list a tool's tools (a saved one by id, or the form before saving)" },
     "tools.add": { note: "Add a tool (tested first; key or headers kept sealed)" },
     "tools.remove": { note: "Remove an added tool and its key" },
+    "tools.clarity": { note: "Microsoft Clarity: sign in in this computer's browser, pick the company's project, or how it's going" },
     "tools.setAgents": { note: "Which agents may use an added tool" },
     "tools.setKind": { note: "Flip a tool between read (runs freely) and change (asks first)" },
     "tools.runCall": { note: "Yes to an agent's change through an added tool: it runs now" },
@@ -672,6 +686,7 @@ export const frameContracts: AreaContracts = {
     "chief.postAccountAdd": { note: "Read this account's own posts once a day (its price is on the button); reads it now" },
     "chief.postAccountSet": { note: "Daily reads of an account on or off" },
     "chief.postAccountRemove": { note: "Remove an account and the posts read from it" },
+    "frame.dataUpdate": { note: "Read a connected tool again now", sample: { id: "google_ads" } },
     "chief.postsRead": { note: "Read the accounts now (not again within 10 minutes)" },
     "chief.postsReview": { note: "Look at the results now and suggest what to do differently" },
     "chief.postResults": { note: "Save numbers the person typed, pasted or uploaded for their posts" },

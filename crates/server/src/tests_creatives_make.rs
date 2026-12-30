@@ -1,6 +1,6 @@
 //! Creatives makes from chat, on real Postgres with the company AI scripted and a stand-in picture service
 //! (no paid call anywhere):
-//! - no key: nothing is made or spent; the maker opens filled in, and the one line names Settings › Pictures;
+//! - no key: nothing is made or spent; the maker opens filled in, and the one line names Settings › Media;
 //! - a video with no kind: the four kinds, each a link to its maker;
 //! - with a key: an Approve card with the cost; nothing runs before the yes; the yes queues one job, which makes the
 //!   versions, keeps them in Make as drafts, puts a Work item up and posts the pictures back into the chat;
@@ -178,7 +178,7 @@ async fn creatives_makes_from_chat() {
         sys.contains("make_image") && sys.contains("make_video") && sys.contains("open_maker"),
         "{sys}"
     );
-    assert!(sys.contains("Settings › Pictures"), "{sys}");
+    assert!(sys.contains("Settings › Media"), "{sys}");
     assert!(
         sys.contains("don't hand back a page or a post they have already published"),
         "{sys}"
@@ -204,7 +204,7 @@ async fn creatives_makes_from_chat() {
     assert!(p["approve"].is_null(), "no card without a key: {p}");
     let seen = last_prompt();
     assert!(seen.contains("\"noKey\":true"), "{seen}");
-    assert!(seen.contains("Settings › Pictures"), "{seen}");
+    assert!(seen.contains("Settings › Media"), "{seen}");
     assert!(
         seen.contains("/agent/creatives?open=make:fill:d-"),
         "{seen}"

@@ -64,7 +64,7 @@ pub fn ad_runner(me: Gads, ads: Ads) -> crate::durable::Runner {
                 Some(p) => {
                     let key = me.get_key(&company, &p).await.ok().flatten().ok_or_else(|| {
                         format!(
-                            "Your {} key isn't connected any more · connect it in Settings › Pictures",
+                            "Your {} key isn't connected any more · connect it in Settings › Media",
                             if p == "fal" { "fal" } else { "Higgsfield" }
                         )
                     })?;

@@ -531,7 +531,7 @@ async fn google_ads_routes() {
         (st, v),
         (
             StatusCode::BAD_REQUEST,
-            json!({ "error": "Connect your fal key in Settings › Pictures first" })
+            json!({ "error": "Connect your fal key in Settings › Media first" })
         )
     );
     let (st, v) = json_of(call("POST", "/api/ads/make", json!({ "brief": "A calendar", "headline": "Close in 3 days", "size": "meta-4x5", "versions": 1, "brand": { "name": "Fernway", "colors": ["#0f5132", "blue"] } })).await).await;

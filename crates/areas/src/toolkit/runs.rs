@@ -114,7 +114,7 @@ pub async fn list_for(
         .collect())
 }
 
-/// A live app with no data key: the plain refusal (Settings › Where data comes from), never sample rows.
+/// A live app with no data key: the plain refusal (Settings › Data providers), never sample rows.
 pub fn needs_data_key() -> ToolError {
     ToolError::new(409, gtm_providers::NEED_DATA_KEY)
 }

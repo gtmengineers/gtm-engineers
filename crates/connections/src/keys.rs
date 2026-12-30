@@ -267,7 +267,7 @@ pub mod tokens {
     }
 }
 
-/// The company's own data key (Settings › Where data comes from): the app's `key:treg`, kept as the app keeps it
+/// The company's own data key (Settings › Data providers): the app's `key:treg`, kept as the app keeps it
 /// ([`secrets`]), so a key saved on either side is read by both. Keys saved before this (Rust's own `TREG_TOKEN` row,
 /// sealed with the connections key) are still read; a save or removal clears them.
 pub mod data {

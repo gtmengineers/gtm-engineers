@@ -521,6 +521,16 @@ impl Conn<'_> {
                 )
                 .await
             }
+            // Who booked one call. Only a call's own id goes into the address.
+            "CALENDLY_LIST_EVENT_INVITEES" => {
+                let event = a["event"].as_str().unwrap_or("");
+                let id = event.rsplit('/').next().unwrap_or("");
+                self.get(
+                    format!("{CALENDLY}/scheduled_events/{}/invitees", enc(&json!(id))),
+                    q(&[("count", Some("10".into()))]),
+                )
+                .await
+            }
             "CAL_FETCH_ALL_BOOKINGS" => {
                 self.call_with(
                     "GET",

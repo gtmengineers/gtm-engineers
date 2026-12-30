@@ -1,0 +1,1363 @@
+[
+ {
+  "table": "fct_ad_search_daily",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "what people typed into Google before clicking an ad, per campaign and day",
+  "key": [
+   "date_day",
+   "platform",
+   "account_id",
+   "campaign_id",
+   "search"
+  ],
+  "tenant": true,
+  "readBy": [
+   "agents",
+   "Data page"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "date_day",
+    "type": "date",
+    "required": true
+   },
+   {
+    "name": "platform",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "account_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "campaign_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "campaign_name",
+    "type": "text"
+   },
+   {
+    "name": "search",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "clicks",
+    "type": "bigint"
+   },
+   {
+    "name": "spend",
+    "type": "numeric"
+   },
+   {
+    "name": "conversions",
+    "type": "numeric"
+   }
+  ],
+  "freshness": "1 day"
+ },
+ {
+  "table": "fct_session",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "one visit to the website, recorded by Microsoft Clarity",
+  "key": [
+   "session_id"
+  ],
+  "tenant": true,
+  "readBy": [
+   "agents",
+   "Data page"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "source_relation",
+    "type": "text"
+   },
+   {
+    "name": "session_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "session_start",
+    "type": "timestamptz"
+   },
+   {
+    "name": "session_minutes",
+    "type": "numeric"
+   },
+   {
+    "name": "active_minutes",
+    "type": "numeric"
+   },
+   {
+    "name": "page_count",
+    "type": "integer"
+   },
+   {
+    "name": "click_count",
+    "type": "integer"
+   },
+   {
+    "name": "first_page_path",
+    "type": "text"
+   },
+   {
+    "name": "last_page_path",
+    "type": "text"
+   },
+   {
+    "name": "dead_click_count",
+    "type": "integer"
+   },
+   {
+    "name": "rage_click_count",
+    "type": "integer"
+   },
+   {
+    "name": "quickback_click_count",
+    "type": "integer",
+    "desc": "Went to a page and straight back"
+   },
+   {
+    "name": "error_count",
+    "type": "integer",
+    "desc": "Script and click errors"
+   },
+   {
+    "name": "recording_url",
+    "type": "text"
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz"
+   }
+  ],
+  "freshness": "1 day"
+ },
+ {
+  "table": "fct_session_page",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "one page seen in one visit",
+  "key": [
+   "session_id",
+   "page_number"
+  ],
+  "tenant": true,
+  "readBy": [
+   "agents",
+   "Data page"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "session_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "session_start",
+    "type": "timestamptz"
+   },
+   {
+    "name": "page_number",
+    "type": "integer",
+    "required": true
+   },
+   {
+    "name": "page_url",
+    "type": "text"
+   },
+   {
+    "name": "url_path",
+    "type": "text"
+   },
+   {
+    "name": "page_seconds",
+    "type": "integer"
+   },
+   {
+    "name": "dead_click_count",
+    "type": "integer"
+   },
+   {
+    "name": "rage_click_count",
+    "type": "integer"
+   },
+   {
+    "name": "quickback_click_count",
+    "type": "integer",
+    "desc": "Went to a page and straight back"
+   },
+   {
+    "name": "error_count",
+    "type": "integer",
+    "desc": "Script and click errors"
+   },
+   {
+    "name": "stuck_on",
+    "type": "text",
+    "desc": "What was clicked when it went wrong"
+   },
+   {
+    "name": "recording_url",
+    "type": "text"
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz"
+   }
+  ],
+  "freshness": "1 day"
+ },
+ {
+  "table": "fct_session_page_daily",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "one page on one day, counted by Microsoft Clarity",
+  "key": [
+   "date_day",
+   "page_url"
+  ],
+  "tenant": true,
+  "readBy": [
+   "agents",
+   "Data page"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "source_relation",
+    "type": "text"
+   },
+   {
+    "name": "date_day",
+    "type": "date",
+    "required": true
+   },
+   {
+    "name": "page_url",
+    "type": "text"
+   },
+   {
+    "name": "url_path",
+    "type": "text"
+   },
+   {
+    "name": "is_whole_site",
+    "type": "boolean",
+    "desc": "The whole site: never add it to the pages"
+   },
+   {
+    "name": "sessions",
+    "type": "bigint"
+   },
+   {
+    "name": "dead_click_count",
+    "type": "bigint"
+   },
+   {
+    "name": "rage_click_count",
+    "type": "bigint"
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz"
+   }
+  ],
+  "freshness": "1 day"
+ },
+ {
+  "table": "fct_post",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "one post the company published",
+  "key": [
+   "platform",
+   "post_id"
+  ],
+  "tenant": true,
+  "readBy": [
+   "agents",
+   "Data page"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "platform",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "post_id",
+    "type": "text",
+    "required": true,
+    "desc": "The post's own key on its platform"
+   },
+   {
+    "name": "page_id",
+    "type": "uuid"
+   },
+   {
+    "name": "page_name",
+    "type": "text"
+   },
+   {
+    "name": "post_url",
+    "type": "text"
+   },
+   {
+    "name": "created_timestamp",
+    "type": "timestamptz",
+    "desc": "When it was published"
+   },
+   {
+    "name": "post_message",
+    "type": "text"
+   },
+   {
+    "name": "impressions",
+    "type": "numeric",
+    "desc": "Times it was seen (views)"
+   },
+   {
+    "name": "reach",
+    "type": "numeric"
+   },
+   {
+    "name": "clicks",
+    "type": "numeric"
+   },
+   {
+    "name": "likes",
+    "type": "numeric"
+   },
+   {
+    "name": "comments",
+    "type": "numeric"
+   },
+   {
+    "name": "shares",
+    "type": "numeric",
+    "desc": "Reposts"
+   },
+   {
+    "name": "saves",
+    "type": "numeric"
+   },
+   {
+    "name": "new_followers",
+    "type": "numeric"
+   },
+   {
+    "name": "numbers_from",
+    "type": "text"
+   },
+   {
+    "name": "read_at",
+    "type": "timestamptz"
+   }
+  ],
+  "freshness": "1 day"
+ },
+ {
+  "table": "fct_email_campaign",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "one newsletter issue sent",
+  "key": [
+   "platform",
+   "campaign_id"
+  ],
+  "tenant": true,
+  "readBy": [
+   "agents",
+   "Data page"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "platform",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "campaign_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "send_timestamp",
+    "type": "timestamptz"
+   },
+   {
+    "name": "subject_line",
+    "type": "text"
+   },
+   {
+    "name": "archive_url",
+    "type": "text"
+   },
+   {
+    "name": "sends",
+    "type": "numeric"
+   },
+   {
+    "name": "unique_opens",
+    "type": "numeric",
+    "desc": "People who opened it"
+   },
+   {
+    "name": "unique_clicks",
+    "type": "numeric",
+    "desc": "People who clicked"
+   },
+   {
+    "name": "unsubscribes",
+    "type": "numeric"
+   },
+   {
+    "name": "open_rate",
+    "type": "numeric"
+   },
+   {
+    "name": "click_rate",
+    "type": "numeric"
+   },
+   {
+    "name": "new_subscribers",
+    "type": "numeric"
+   },
+   {
+    "name": "numbers_from",
+    "type": "text"
+   },
+   {
+    "name": "read_at",
+    "type": "timestamptz"
+   }
+  ],
+  "freshness": "1 day"
+ },
+ {
+  "table": "fct_booking",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "one call booked in the calendar",
+  "key": [
+   "calendar",
+   "booking_id"
+  ],
+  "tenant": true,
+  "readBy": [
+   "agents",
+   "Data page"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "calendar",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "booking_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "event_name",
+    "type": "text"
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "desc": "When it was booked"
+   },
+   {
+    "name": "start_time",
+    "type": "timestamptz",
+    "desc": "When the call is"
+   },
+   {
+    "name": "end_time",
+    "type": "timestamptz"
+   },
+   {
+    "name": "status",
+    "type": "text"
+   },
+   {
+    "name": "is_canceled",
+    "type": "boolean"
+   },
+   {
+    "name": "is_rescheduled",
+    "type": "boolean",
+    "desc": "Moved: the new time is a call of its own"
+   },
+   {
+    "name": "is_no_show",
+    "type": "boolean",
+    "desc": "Empty when the calendar doesn't say"
+   },
+   {
+    "name": "cancel_reason",
+    "type": "text"
+   },
+   {
+    "name": "invitee_email",
+    "type": "text",
+    "pii": true,
+    "desc": "Who booked it"
+   },
+   {
+    "name": "invitee_domain",
+    "type": "text"
+   },
+   {
+    "name": "account_id",
+    "type": "uuid",
+    "desc": "The company it came from, by the guest's address"
+   },
+   {
+    "name": "utm_source",
+    "type": "text"
+   },
+   {
+    "name": "utm_medium",
+    "type": "text"
+   },
+   {
+    "name": "utm_campaign",
+    "type": "text"
+   }
+  ],
+  "freshness": "1 hour"
+ },
+ {
+  "table": "fct_outbound_activity",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "one cold email event",
+  "key": [
+   "activity_id"
+  ],
+  "tenant": true,
+  "readBy": [
+   "agents",
+   "Data page"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "activity_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "occurred_at",
+    "type": "timestamptz"
+   },
+   {
+    "name": "activity_type",
+    "type": "text"
+   },
+   {
+    "name": "app",
+    "type": "text"
+   },
+   {
+    "name": "campaign_id",
+    "type": "text"
+   },
+   {
+    "name": "campaign_name",
+    "type": "text"
+   },
+   {
+    "name": "lead_email",
+    "type": "text",
+    "pii": true
+   },
+   {
+    "name": "send_user_email",
+    "type": "text"
+   },
+   {
+    "name": "sequence_step",
+    "type": "integer"
+   },
+   {
+    "name": "variant",
+    "type": "integer"
+   }
+  ]
+ },
+ {
+  "table": "fct_outbound_reply",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "one reply to a cold email",
+  "key": [
+   "reply_id"
+  ],
+  "tenant": true,
+  "readBy": [
+   "agents",
+   "Data page"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "reply_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "received_at",
+    "type": "timestamptz"
+   },
+   {
+    "name": "app",
+    "type": "text"
+   },
+   {
+    "name": "campaign_id",
+    "type": "text"
+   },
+   {
+    "name": "campaign_name",
+    "type": "text"
+   },
+   {
+    "name": "lead_email",
+    "type": "text",
+    "pii": true
+   },
+   {
+    "name": "lead_name",
+    "type": "text",
+    "pii": true
+   },
+   {
+    "name": "lead_company_name",
+    "type": "text"
+   },
+   {
+    "name": "job_title",
+    "type": "text"
+   },
+   {
+    "name": "subject",
+    "type": "text"
+   },
+   {
+    "name": "reply_text",
+    "type": "text"
+   },
+   {
+    "name": "intent",
+    "type": "text"
+   },
+   {
+    "name": "status",
+    "type": "text"
+   },
+   {
+    "name": "answered_at",
+    "type": "timestamptz"
+   }
+  ]
+ },
+ {
+  "table": "fct_buying_signal",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "one sign that a company may buy",
+  "key": [
+   "signal_id"
+  ],
+  "tenant": true,
+  "readBy": [
+   "agents",
+   "Data page"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "signal_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "occurred_at",
+    "type": "timestamptz"
+   },
+   {
+    "name": "source",
+    "type": "text"
+   },
+   {
+    "name": "signal_type",
+    "type": "text"
+   },
+   {
+    "name": "company_domain",
+    "type": "text"
+   },
+   {
+    "name": "company_name",
+    "type": "text"
+   },
+   {
+    "name": "signal_score",
+    "type": "integer",
+    "desc": "How much the sign counts"
+   },
+   {
+    "name": "url_path",
+    "type": "text"
+   },
+   {
+    "name": "person_name",
+    "type": "text",
+    "pii": true
+   },
+   {
+    "name": "job_title",
+    "type": "text"
+   },
+   {
+    "name": "is_target_account",
+    "type": "boolean"
+   }
+  ]
+ },
+ {
+  "table": "fct_company_score",
+  "schema": "wh_mart",
+  "kind": "dim",
+  "grain": "one company on the target list, with its score now",
+  "key": [
+   "company_domain"
+  ],
+  "tenant": true,
+  "readBy": [
+   "agents",
+   "Data page"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "company_domain",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "company_name",
+    "type": "text"
+   },
+   {
+    "name": "tier",
+    "type": "integer"
+   },
+   {
+    "name": "buying_stage",
+    "type": "text",
+    "desc": "unknown, aware, engaged or opportunity"
+   },
+   {
+    "name": "buying_stage_since",
+    "type": "timestamptz"
+   },
+   {
+    "name": "intent_score",
+    "type": "integer"
+   },
+   {
+    "name": "intent_score_7_days_ago",
+    "type": "integer",
+    "desc": "The score a week before"
+   },
+   {
+    "name": "last_signal_at",
+    "type": "timestamptz"
+   },
+   {
+    "name": "excluded_reason",
+    "type": "text",
+    "desc": "Filled when the company is left out of outreach"
+   },
+   {
+    "name": "scored_at",
+    "type": "timestamptz"
+   }
+  ]
+ },
+ {
+  "table": "fct_keyword_rank",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "one tracked keyword's place in Google in one week",
+  "key": [
+   "date_week",
+   "keyword",
+   "market"
+  ],
+  "tenant": true,
+  "readBy": [
+   "agents",
+   "Data page"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "date_week",
+    "type": "date",
+    "required": true
+   },
+   {
+    "name": "search_engine",
+    "type": "text"
+   },
+   {
+    "name": "keyword",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "market",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "position",
+    "type": "integer"
+   },
+   {
+    "name": "best_position",
+    "type": "integer",
+    "desc": "The best place up to that week"
+   },
+   {
+    "name": "page_url",
+    "type": "text"
+   },
+   {
+    "name": "url_path",
+    "type": "text"
+   },
+   {
+    "name": "serp_features",
+    "type": "jsonb"
+   },
+   {
+    "name": "places_read",
+    "type": "integer",
+    "desc": "How far down the results were read"
+   },
+   {
+    "name": "checked_at",
+    "type": "timestamptz"
+   }
+  ],
+  "freshness": "7 days"
+ },
+ {
+  "table": "fct_ai_answer",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "one AI answer to one tracked question in one week",
+  "key": [
+   "run_id"
+  ],
+  "tenant": true,
+  "readBy": [
+   "agents",
+   "Data page"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "run_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "date_week",
+    "type": "date"
+   },
+   {
+    "name": "prompt_id",
+    "type": "text"
+   },
+   {
+    "name": "prompt",
+    "type": "text"
+   },
+   {
+    "name": "model",
+    "type": "text"
+   },
+   {
+    "name": "run_number",
+    "type": "integer"
+   },
+   {
+    "name": "is_mentioned",
+    "type": "boolean"
+   },
+   {
+    "name": "mention_position",
+    "type": "integer",
+    "desc": "Its place among the brands the answer names"
+   },
+   {
+    "name": "is_cited",
+    "type": "boolean",
+    "desc": "The answer links to the company's own site"
+   },
+   {
+    "name": "mentions",
+    "type": "jsonb"
+   },
+   {
+    "name": "response",
+    "type": "text"
+   },
+   {
+    "name": "checked_at",
+    "type": "timestamptz"
+   }
+  ],
+  "freshness": "7 days"
+ },
+ {
+  "table": "fct_ai_citation",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "one page an AI answer cites",
+  "key": [
+   "run_id",
+   "citation_index"
+  ],
+  "tenant": true,
+  "readBy": [
+   "agents",
+   "Data page"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "run_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "citation_index",
+    "type": "integer",
+    "required": true
+   },
+   {
+    "name": "date_week",
+    "type": "date"
+   },
+   {
+    "name": "prompt_id",
+    "type": "text"
+   },
+   {
+    "name": "prompt",
+    "type": "text"
+   },
+   {
+    "name": "model",
+    "type": "text"
+   },
+   {
+    "name": "url",
+    "type": "text"
+   },
+   {
+    "name": "hostname",
+    "type": "text"
+   },
+   {
+    "name": "is_own_site",
+    "type": "boolean",
+    "desc": "The page is on the company's site"
+   }
+  ],
+  "freshness": "7 days"
+ },
+ {
+  "table": "competitors",
+  "schema": "wh_mart",
+  "kind": "dim",
+  "grain": "one tracked competitor",
+  "key": [
+   "domain"
+  ],
+  "tenant": true,
+  "readBy": [
+   "agents",
+   "Data page"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "domain",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "name",
+    "type": "text"
+   },
+   {
+    "name": "watch",
+    "type": "boolean"
+   },
+   {
+    "name": "dr",
+    "type": "integer"
+   },
+   {
+    "name": "traffic",
+    "type": "integer"
+   },
+   {
+    "name": "keywords",
+    "type": "integer"
+   },
+   {
+    "name": "pages",
+    "type": "integer"
+   },
+   {
+    "name": "links",
+    "type": "integer"
+   },
+   {
+    "name": "gaps",
+    "type": "integer"
+   },
+   {
+    "name": "ads",
+    "type": "integer"
+   },
+   {
+    "name": "ai_named",
+    "type": "integer"
+   },
+   {
+    "name": "prompts",
+    "type": "integer"
+   },
+   {
+    "name": "new_pages",
+    "type": "integer"
+   },
+   {
+    "name": "latest_change",
+    "type": "jsonb"
+   },
+   {
+    "name": "read_at",
+    "type": "timestamptz"
+   },
+   {
+    "name": "failed",
+    "type": "boolean"
+   },
+   {
+    "name": "sort",
+    "type": "smallint"
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz"
+   }
+  ]
+ },
+ {
+  "table": "dim_playbook",
+  "schema": "wh_mart",
+  "kind": "dim",
+  "grain": "one playbook",
+  "key": [
+   "playbook_id"
+  ],
+  "tenant": true,
+  "readBy": [
+   "agents",
+   "Data page"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "playbook_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "title",
+    "type": "text"
+   },
+   {
+    "name": "goal",
+    "type": "text"
+   },
+   {
+    "name": "state",
+    "type": "text"
+   },
+   {
+    "name": "counts",
+    "type": "text"
+   },
+   {
+    "name": "counts_name",
+    "type": "text"
+   },
+   {
+    "name": "target",
+    "type": "numeric"
+   },
+   {
+    "name": "counted_in",
+    "type": "text"
+   },
+   {
+    "name": "monthly_limit_usd",
+    "type": "numeric"
+   },
+   {
+    "name": "approved_at",
+    "type": "timestamptz"
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz"
+   }
+  ]
+ },
+ {
+  "table": "fct_playbook_number",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "a playbook's goal number on one day, as the person gave it",
+  "key": [
+   "playbook_id",
+   "day"
+  ],
+  "tenant": true,
+  "readBy": [
+   "agents",
+   "Data page"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "playbook_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "day",
+    "type": "date",
+    "required": true
+   },
+   {
+    "name": "value",
+    "type": "double precision"
+   }
+  ]
+ },
+ {
+  "table": "fct_change",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "one change an agent made and what came of it",
+  "key": [
+   "change_id"
+  ],
+  "tenant": true,
+  "readBy": [
+   "agents",
+   "Data page"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "changed_on",
+    "type": "date"
+   },
+   {
+    "name": "agent",
+    "type": "text"
+   },
+   {
+    "name": "what",
+    "type": "text"
+   },
+   {
+    "name": "why",
+    "type": "text"
+   },
+   {
+    "name": "measured_by",
+    "type": "text"
+   },
+   {
+    "name": "days",
+    "type": "integer"
+   },
+   {
+    "name": "before",
+    "type": "numeric"
+   },
+   {
+    "name": "after",
+    "type": "numeric"
+   },
+   {
+    "name": "state",
+    "type": "text"
+   },
+   {
+    "name": "verdict",
+    "type": "text"
+   },
+   {
+    "name": "change_id",
+    "type": "uuid",
+    "required": true
+   }
+  ]
+ },
+ {
+  "table": "fct_app_cost",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "one amount this app spent for the company",
+  "key": [
+   "occurred_at",
+   "kind",
+   "what"
+  ],
+  "tenant": true,
+  "readBy": [
+   "agents",
+   "Data page"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "occurred_at",
+    "type": "timestamptz",
+    "required": true
+   },
+   {
+    "name": "kind",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "what",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "usd",
+    "type": "numeric"
+   }
+  ]
+ }
+]

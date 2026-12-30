@@ -122,6 +122,11 @@ const REASONS: &[(&str, &str, &str)] = &[
         "the raw call; publish_post claims first",
     ),
     (
+        "areas/src/gads/block.rs",
+        "mutate",
+        "the raw call: a check that changes nothing, or block and unblock, which claim first",
+    ),
+    (
         "areas/src/wh/connectors/linkedin_ads.rs",
         "run",
         "only reads",

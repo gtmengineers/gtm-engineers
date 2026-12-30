@@ -220,7 +220,9 @@ export function useLive(id: string | undefined, running: boolean): Live {
           else if (e.kind === "retry") s.retryIn = e.data.in_s;
           else if (e.kind === "status" && e.data.by) s.by = e.data.by;
         }
-        setLive({ text: s.text, note: s.note, step: s.step, steps: s.steps, retryIn: s.retryIn, by: s.by, quietFor: Math.round((Date.now() - s.lastAt) / 1000) });
+        // The words after a tool start with the blank lines that set them apart from what was said before it; the finished
+        // answer has none, and a different first letter would start the whole answer again.
+        setLive({ text: s.text.trimStart(), note: s.note, step: s.step, steps: s.steps, retryIn: s.retryIn, by: s.by, quietFor: Math.round((Date.now() - s.lastAt) / 1000) });
       }).catch(() => {}).finally(() => { busy = false; });
     };
     read();

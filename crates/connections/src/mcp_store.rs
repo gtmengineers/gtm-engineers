@@ -140,6 +140,12 @@ pub async fn transport(db: &PgPool, company: &str, a: &Added) -> Result<Transpor
             account: a.args.get(1).cloned().filter(|x| !x.is_empty()),
         }));
     }
+    if a.preset.as_deref() == Some(crate::clarity::PRESET) {
+        return Ok(Transport::Clarity(crate::clarity::Clarity {
+            db: db.clone(),
+            company: company.to_owned(),
+        }));
+    }
     let s = secret(db, company, &a.id).await?;
     Ok(if a.transport == "stdio" {
         Transport::Stdio {

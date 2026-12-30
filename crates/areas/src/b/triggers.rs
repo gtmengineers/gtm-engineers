@@ -1795,6 +1795,14 @@ pub fn when_of(t: &TriggerRow, hook: Option<&str>) -> Value {
     Value::Object(m)
 }
 
+pub(super) fn crm_name(source: &str) -> &'static str {
+    match source {
+        "hubspot" => "HubSpot",
+        "salesforce" => "Salesforce",
+        _ => "Zoho CRM",
+    }
+}
+
 /// The CRM names and budgets a trigger's form offers (both views share them).
 async fn crm_choices(db: &PgPool, company: &str) -> (Vec<Value>, Vec<Value>) {
     let budgets = super::schedules::named_choices(db, company)
@@ -1803,23 +1811,12 @@ async fn crm_choices(db: &PgPool, company: &str) -> (Vec<Value>, Vec<Value>) {
         .into_iter()
         .map(|(id, name, _)| json!({ "id": id, "name": name }))
         .collect();
-    let crm: Vec<String> = sqlx::query_scalar("select distinct source from wh.sources where company_id = $1::uuid and source in ('hubspot', 'zoho') and enabled")
+    let crm: Vec<String> = sqlx::query_scalar("select distinct source from wh.sources where company_id = $1::uuid and source in ('hubspot', 'zoho_crm', 'salesforce') and enabled")
         .bind(company)
         .fetch_all(db)
         .await
         .unwrap_or_default();
-    (
-        crm.iter()
-            .map(|c| {
-                json!(if c == "hubspot" {
-                    "HubSpot"
-                } else {
-                    "Zoho CRM"
-                })
-            })
-            .collect(),
-        budgets,
-    )
+    (crm.iter().map(|c| json!(crm_name(c))).collect(), budgets)
 }
 /// `[...new Set(Object.values(names))].slice(0, 60)`.
 fn stage_list(names: &Map<String, Value>) -> Vec<Value> {

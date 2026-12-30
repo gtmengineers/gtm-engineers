@@ -648,6 +648,375 @@ for line in sys.stdin:
     print(json.dumps({"jsonrpc": "2.0", "id": m["id"], "result": r}), flush=True)
 "#;
 
+/// Clarity as it behaves: a code is good once and only with its verifier, a refresh token works once and using an old
+/// one ends the sign-in, and each answer says which project it's from.
+#[derive(Default)]
+struct FakeClarity {
+    challenge: String,
+    n: u32,
+    refresh: String,
+    access: String,
+    revoked: Vec<String>,
+    asked: Vec<Value>,
+    from: Vec<String>,
+    one: bool,
+}
+type Fake = Arc<std::sync::Mutex<FakeClarity>>;
+fn fake_tokens(f: &mut FakeClarity) -> Response {
+    f.n += 1;
+    (f.refresh, f.access) = (format!("refresh-{}", f.n), format!("access-{}", f.n));
+    axum::Json(json!({ "access_token": f.access, "refresh_token": f.refresh, "expires_in": 3600 }))
+        .into_response()
+}
+async fn fake_clarity(State(f): State<Fake>, req: axum::extract::Request) -> Response {
+    use base64::Engine;
+    use sha2::Digest;
+    let (req, body) = req.into_parts();
+    let path = req.uri.path().to_owned();
+    let head = |k: &str| {
+        let v = req.headers.get(k).and_then(|v| v.to_str().ok());
+        v.unwrap_or_default().to_owned()
+    };
+    let (auth, project, agent) = (
+        head("authorization"),
+        head("x-clarity-project-id"),
+        head("user-agent"),
+    );
+    let body = axum::body::to_bytes(body, 100_000).await.expect("body");
+    let form: std::collections::HashMap<String, String> =
+        url::form_urlencoded::parse(&body).into_owned().collect();
+    let mut f = f.lock().expect("fake");
+    let over = || {
+        (
+            StatusCode::BAD_REQUEST,
+            axum::Json(json!({ "error": "invalid_grant" })),
+        )
+            .into_response()
+    };
+    f.from.push(agent);
+    if path == "/oauth/revoke" {
+        f.revoked.push(form["token"].clone());
+        return StatusCode::OK.into_response();
+    }
+    if path == "/oauth/token" {
+        if form["grant_type"] == "refresh_token" {
+            if form["refresh_token"] != f.refresh {
+                (f.refresh, f.access) = Default::default();
+                return over();
+            }
+            return fake_tokens(&mut f);
+        }
+        let sum = base64::engine::general_purpose::URL_SAFE_NO_PAD
+            .encode(sha2::Sha256::digest(form["code_verifier"].as_bytes()));
+        if form["code"] != "the-code" || sum != f.challenge {
+            return over();
+        }
+        f.challenge.clear();
+        return fake_tokens(&mut f);
+    }
+    if f.access.is_empty() || auth != format!("Bearer {}", f.access) {
+        return StatusCode::UNAUTHORIZED.into_response();
+    }
+    if path == "/mcp/projects/list" {
+        if f.one {
+            return axum::Json(json!({ "projects": [{ "projectId": "p1", "name": "Shop", "hostname": "shop.example" }] })).into_response();
+        }
+        return axum::Json(json!({ "projects": [{ "projectId": "p1", "name": "Shop", "hostname": "shop.example" }, { "projectId": "p2", "name": "Toolco", "hostname": "toolco.example" }] })).into_response();
+    }
+    f.asked
+        .push(serde_json::from_slice(&body).unwrap_or(Value::Null));
+    axum::Json(json!({ "path": path, "read": project })).into_response()
+}
+
+/// Microsoft Clarity: Connect waits for the sign-in in the browser, asks which project is this company's, and from then
+/// on every agent can read that project and no other. Signing out and picking projects stay out of agents' hands.
+#[tokio::test]
+async fn clarity_connects_and_reads_its_own_project() {
+    use gtm_connections::clarity as C;
+    let _one = ONE.lock().await;
+    let Some(pg) = gtm_db::testing::TempPg::start().await else {
+        return;
+    };
+    let db = gtm_db::connect(&pg.url, 6).await.expect("connect");
+    let co: String =
+        sqlx::query_scalar("insert into workspaces (name) values ('Toolco') returning id::text")
+            .fetch_one(&db)
+            .await
+            .expect("ws");
+    let ann = gtm_auth::own::user_by_email(&db, "ann@toolco.example", "Ann Owner")
+        .await
+        .expect("ann");
+    sqlx::query("insert into memberships (user_id, scope, scope_id, role) values ($1::uuid, 'company', $2::uuid, 'owner')").bind(&ann.id).bind(&co).execute(&db).await.expect("role");
+    let ca = format!(
+        "gtm_sid={}",
+        gtm_auth::own::start_session(&db, &ann.id)
+            .await
+            .expect("sid")
+    );
+    let mut api = crate::api::Api::from_env(db.clone());
+    api.auth = Arc::new(Auth::Own);
+    let app = crate::api::routes(api, true);
+    let fake: Fake = Arc::default();
+    let l = tokio::net::TcpListener::bind("127.0.0.1:0")
+        .await
+        .expect("bind");
+    let base = format!("http://{}", l.local_addr().expect("addr"));
+    let site = axum::Router::new()
+        .fallback(fake_clarity)
+        .with_state(fake.clone());
+    tokio::spawn(async move { axum::serve(l, site).await });
+    C::base_for_tests(&base);
+    // The browser: signs in on the page and comes back to the app.
+    let browser = |page: &Value, how: &'static str| {
+        let u = url::Url::parse(page.as_str().expect("a page")).expect("url");
+        let q: std::collections::HashMap<String, String> = u.query_pairs().into_owned().collect();
+        assert_eq!(q["client_id"], "clarity-mcp-client");
+        fake.lock().expect("fake").challenge = q["code_challenge"].clone();
+        let to = format!("{}?state={}&{how}", q["redirect_uri"], q["state"]);
+        async move {
+            let r = gtm_providers::http().get(to).send().await.expect("back");
+            r.text().await.expect("page")
+        }
+    };
+
+    // On a server there's no computer to run it on.
+    mcp::allow_stdio_for_tests(false);
+    let (_, r) = post(&app, "tools.clarity", json!({}), &ca).await;
+    assert_eq!(
+        (r["can"].clone(), r["state"].clone()),
+        (json!(false), json!("off")),
+        "{r}"
+    );
+    let (s, _) = post(&app, "tools.clarity", json!({ "start": true }), &ca).await;
+    assert_ne!(s, StatusCode::OK);
+    mcp::allow_stdio_for_tests(true);
+
+    let until = |want: &'static str| {
+        let (app, ca) = (app.clone(), ca.clone());
+        async move {
+            for _ in 0..100 {
+                let (_, r) = post(&app, "tools.clarity", json!({}), &ca).await;
+                if r["state"] == want {
+                    return r;
+                }
+                tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+            }
+            panic!("never {want}")
+        }
+    };
+    post(&app, "tools.clarity", json!({ "start": true }), &ca).await;
+    let first = until("waiting").await;
+    // Someone else's link, and a connection that says nothing, change nothing.
+    let u = url::Url::parse(first["url"].as_str().expect("url")).expect("url");
+    let back = u
+        .query_pairs()
+        .find(|(k, _)| k == "redirect_uri")
+        .expect("back")
+        .1
+        .into_owned();
+    let port = url::Url::parse(&back).expect("back").port().expect("port");
+    let _silent = tokio::net::TcpStream::connect(("127.0.0.1", port))
+        .await
+        .expect("silent");
+    let r = gtm_providers::http()
+        .get(format!("{back}?state=theirs&code=the-code"))
+        .send()
+        .await
+        .expect("sent");
+    assert_eq!(r.status().as_u16(), 404);
+    // Said no there.
+    assert!(
+        browser(&first["url"], "error=access_denied")
+            .await
+            .contains("Not connected")
+    );
+    assert!(
+        until("failed").await["error"]
+            .to_string()
+            .contains("You said no")
+    );
+    post(&app, "tools.clarity", json!({ "start": true }), &ca).await;
+    until("waiting").await;
+    // Cancelled, then started again: the first try can't answer over the second.
+    let (_, r) = post(&app, "tools.clarity", json!({ "stop": true }), &ca).await;
+    assert_eq!(r["state"], "off");
+    post(&app, "tools.clarity", json!({ "start": true }), &ca).await;
+    let r = until("waiting").await;
+    assert!(
+        browser(&r["url"], "code=the-code")
+            .await
+            .contains("Signed in")
+    );
+    let r = until("pick").await;
+    assert_eq!(
+        r["projects"][1],
+        json!({ "id": "p2", "name": "Toolco · toolco.example" }),
+        "{r}"
+    );
+    let (_, r) = post(&app, "tools.clarity", json!({ "project": "p2" }), &ca).await;
+    assert_eq!(r["state"], "on", "{r}");
+
+    // Agents never ask Clarity: its visits are in the warehouse, and coming in from now.
+    assert!(AT::offered(&db, &co, "search").await.is_empty());
+    let source = || async {
+        sqlx::query_scalar::<_, bool>(
+            "select enabled from wh.sources where company_id::text = $1 and source = 'clarity'",
+        )
+        .bind(&co)
+        .fetch_optional(&db)
+        .await
+        .expect("source")
+    };
+    assert_eq!(source().await, Some(true));
+    let t = mcp::Transport::Clarity(C::Clarity {
+        db: db.clone(),
+        company: co.clone(),
+    });
+    let v = mcp::call_tool(
+        &t,
+        "query-analytics-dashboard",
+        &json!({ "query": "rage clicks", "projectId": "p1" }),
+    )
+    .await
+    .expect("answered")
+    .text;
+    assert!(v.contains("p2") && !v.contains("p1"), "{v}");
+    // Sealed, and never on a screen.
+    let kept: String =
+        sqlx::query_scalar("select value from client_secrets where name = 'clarity:sign-in'")
+            .fetch_one(&db)
+            .await
+            .expect("kept");
+    assert!(!kept.contains("refresh-1"), "{kept}");
+    let (_, r) = post(&app, "tools.added", json!({}), &ca).await;
+    assert!(!r.to_string().contains("access-"), "{r}");
+    // Turned down early (Microsoft ended the hour): five questions at once refresh it once and all get their answer.
+    fake.lock().expect("fake").access = "moved-on".into();
+    let ask = |tool: &'static str| {
+        let t = mcp::Transport::Clarity(C::Clarity {
+            db: db.clone(),
+            company: co.clone(),
+        });
+        async move { mcp::call_tool(&t, tool, &json!({ "query": "x" })).await }
+    };
+    let (a, b, c, d, e) = tokio::join!(
+        ask("query-analytics-dashboard"),
+        ask("list-session-recordings"),
+        ask("query-analytics-dashboard"),
+        ask("query-analytics-dashboard"),
+        ask("list-session-recordings")
+    );
+    for r in [a, b, c, d, e] {
+        assert!(r.expect("answered").text.contains("p2"));
+    }
+    assert_eq!(fake.lock().expect("fake").n, 2);
+    // Test connection keeps it to the two.
+    let id: String = sqlx::query_scalar("select id::text from added_tools")
+        .fetch_one(&db)
+        .await
+        .expect("id");
+    let (_, r) = post(&app, "tools.test", json!({ "id": id }), &ca).await;
+    assert_eq!(r["tools"].as_array().map(Vec::len), Some(2), "{r}");
+    // Changing project: already signed in, one row still.
+    post(&app, "tools.clarity", json!({ "start": true }), &ca).await;
+    until("pick").await;
+    // A question asked while it's open renews the sign-in: picking keeps the new one.
+    fake.lock().expect("fake").access = "moved-on".into();
+    ask("query-analytics-dashboard").await.expect("answered");
+    let (_, r) = post(&app, "tools.clarity", json!({ "project": "p1" }), &ca).await;
+    assert_eq!(r["state"], "on", "{r}");
+    fake.lock().expect("fake").access = "moved-on".into();
+    let r = ask("query-analytics-dashboard").await.expect("answered");
+    assert!(r.text.contains("p1"), "{}", r.text);
+    let n: i64 = sqlx::query_scalar("select count(*) from added_tools")
+        .fetch_one(&db)
+        .await
+        .expect("n");
+    assert_eq!(n, 1);
+    // Only one project left there: Change project still shows it, which one is on, and takes another account.
+    fake.lock().expect("fake").one = true;
+    let (_, r) = post(&app, "tools.clarity", json!({}), &ca).await;
+    assert_eq!(r["project"], "Shop · shop.example", "{r}");
+    post(&app, "tools.clarity", json!({ "start": true }), &ca).await;
+    let r = until("pick").await;
+    assert_eq!(
+        (r["current"].clone(), r["projects"].as_array().map(Vec::len)),
+        (json!("p1"), Some(1)),
+        "{r}"
+    );
+    post(
+        &app,
+        "tools.clarity",
+        json!({ "start": true, "other": true }),
+        &ca,
+    )
+    .await;
+    until("waiting").await;
+    // Cancelled: still connected as before.
+    let (_, r) = post(&app, "tools.clarity", json!({ "stop": true }), &ca).await;
+    assert_eq!(
+        (r["state"].clone(), r["project"].clone()),
+        (json!("on"), json!("Shop · shop.example")),
+        "{r}"
+    );
+    fake.lock().expect("fake").one = false;
+    // And the loop is offered.
+    gtm_areas::b::suggest_prefs::set_brief(&db, &co, "off")
+        .await
+        .expect("no brief");
+    gtm_areas::b::suggest::run(&db, &co, chrono::Utc::now())
+        .await
+        .expect("pass");
+    let cards = gtm_areas::b::suggest::view(&db, &co, &gtm_areas::b::ViewQuery::default())
+        .await
+        .expect("cards")["summary"]["items"]
+        .to_string();
+    assert!(
+        cards.contains("Microsoft Clarity is connected. Want it better every week?"),
+        "{cards}"
+    );
+    // Ended at Microsoft: it says so, and Settings asks to connect again.
+    fake.lock().expect("fake").refresh = "gone".into();
+    fake.lock().expect("fake").access = "gone".into();
+    let e = ask("query-analytics-dashboard").await.expect_err("ended");
+    assert!(e.why.contains("Connect it again") && !e.unsure, "{e:?}");
+    assert_eq!(
+        post(&app, "tools.clarity", json!({}), &ca).await.1["state"],
+        "failed"
+    );
+    // Connected again, then removed: signed out here and there.
+    post(&app, "tools.clarity", json!({ "start": true }), &ca).await;
+    let r = until("waiting").await;
+    browser(&r["url"], "code=the-code").await;
+    until("pick").await;
+    post(&app, "tools.clarity", json!({ "project": "p2" }), &ca).await;
+    let last = fake.lock().expect("fake").refresh.clone();
+    let (s, _) = post(&app, "tools.remove", json!({ "id": id }), &ca).await;
+    assert_eq!(s, StatusCode::OK);
+    let left: i64 =
+        sqlx::query_scalar("select count(*) from client_secrets where name = 'clarity:sign-in'")
+            .fetch_one(&db)
+            .await
+            .expect("left");
+    assert_eq!(left, 0);
+    for _ in 0..50 {
+        if fake.lock().expect("fake").revoked.contains(&last) {
+            break;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+    }
+    let f = fake.lock().expect("fake");
+    assert!(f.revoked.contains(&last));
+    assert!(f.from.iter().all(|a| a.starts_with("gtm-engineers/")));
+    assert!(
+        f.asked
+            .iter()
+            .all(|q| q["projectId"].is_null() && q["filters"]["projectId"].is_null())
+    );
+    drop(f);
+    mcp::allow_stdio_for_tests(false);
+}
+
 // ---- the Mac app: the chat answered by the person's own AI through the app's AI bridge --------------------------------
 
 const DESKTOP_CHILD: &str = "GTM_ADDED_TOOLS_DESKTOP_CHILD";

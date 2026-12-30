@@ -269,7 +269,11 @@ pub async fn places(db: &PgPool, co: &str, m: &Value) -> Result<Vec<Place>, sqlx
         out.push(place("gsc", "Search Console", true));
     }
     if matches!(k, "demos" | "leads" | "deals") {
-        for (src, name) in [("hubspot", "HubSpot"), ("zoho_crm", "Zoho CRM")] {
+        for (src, name) in [
+            ("hubspot", "HubSpot"),
+            ("zoho_crm", "Zoho CRM"),
+            ("salesforce", "Salesforce"),
+        ] {
             if has(src) {
                 // A new deal may or may not be a demo: asked, unless new deals are the goal.
                 out.push(place(
@@ -324,7 +328,9 @@ fn offers(k: &str, on: &[String]) -> Vec<(&'static str, String)> {
     {
         out.push(("analytics", "It's a conversion in Google Analytics".into()));
     }
-    if matches!(k, "demos" | "leads" | "deals") && !has("hubspot") {
+    if matches!(k, "demos" | "leads" | "deals")
+        && !["hubspot", "zoho_crm", "salesforce"].iter().any(|c| has(c))
+    {
         out.push(("hubspot", "Connect HubSpot".into()));
     }
     if k == "clicks" && !has("search_console") {
@@ -341,6 +347,7 @@ fn source_name(source: &str) -> String {
         "ga" => "Google Analytics",
         "gsc" => "Search Console",
         "crm" if rest == "zoho_crm" => return "Zoho CRM · new deals".into(),
+        "crm" if rest == "salesforce" => return "Salesforce · new deals".into(),
         "crm" => return "HubSpot · new deals".into(),
         "posts" => "Your posts",
         "replies" => "Your inbox here",
@@ -761,24 +768,167 @@ pub async fn tell(
 
 // ---- booking calendars -----------------------------------------------------------------------------------------------
 
-/// One booking as a calendar gives it. No names or emails are kept.
-fn booking(source: &str, b: &Value) -> Option<(String, String, DateTime<Utc>, bool)> {
-    let s = |v: &Value| {
-        v.as_str()
-            .map(|x| js::trim(x).to_owned())
-            .unwrap_or_default()
-    };
-    let (id, event, at) = if source == "calendly" {
-        (s(&b["uri"]), s(&b["name"]), s(&b["created_at"]))
+/// One booking as a calendar gives it, under the names Calendly and Cal.com share. Of the person who booked, only the
+/// email is kept: it's what ties a call to a company and its deal.
+#[derive(Debug, Default, Clone, PartialEq)]
+struct Booking {
+    id: String,
+    event: String,
+    booked_at: DateTime<Utc>,
+    start: Option<DateTime<Utc>>,
+    end: Option<DateTime<Utc>>,
+    status: String,
+    cancelled: bool,
+    why: Option<String>,
+    guest: Guest,
+}
+#[derive(Debug, Default, Clone, PartialEq)]
+struct Guest {
+    email: Option<String>,
+    /// None: the calendar doesn't say.
+    no_show: Option<bool>,
+    rescheduled: Option<bool>,
+    utm: [Option<String>; 3],
+}
+fn time(v: &Value) -> Option<DateTime<Utc>> {
+    Some(
+        DateTime::parse_from_rfc3339(v.as_str()?.trim())
+            .ok()?
+            .with_timezone(&Utc),
+    )
+}
+fn words(v: &Value, max: usize) -> Option<String> {
+    let s = js::trim(v.as_str()?);
+    (!s.is_empty()).then(|| js::slice(s, max))
+}
+fn email(v: &Value) -> Option<String> {
+    words(v, 254)
+        .map(|e| e.to_lowercase())
+        .filter(|e| e.contains('@'))
+}
+fn booking(source: &str, b: &Value) -> Option<Booking> {
+    let calendly = source == "calendly";
+    let (id, event, at, start, end) = if calendly {
+        (
+            &b["uri"],
+            &b["name"],
+            &b["created_at"],
+            &b["start_time"],
+            &b["end_time"],
+        )
     } else {
-        (s(&b["uid"]), s(&b["eventType"]["slug"]), s(&b["createdAt"]))
+        (
+            &b["uid"],
+            &b["eventType"]["slug"],
+            &b["createdAt"],
+            &b["start"],
+            &b["end"],
+        )
     };
-    let at = DateTime::parse_from_rfc3339(&at).ok()?.with_timezone(&Utc);
-    let cancelled = matches!(
-        b["status"].as_str(),
-        Some("canceled" | "cancelled" | "rejected")
-    );
-    (!id.is_empty()).then(|| (id, js::slice(&event, 80), at, cancelled))
+    let said = b["status"].as_str().unwrap_or("").to_lowercase();
+    let cancelled = matches!(said.as_str(), "canceled" | "cancelled" | "rejected");
+    let who = &b["attendees"][0];
+    let guest = if calendly {
+        Guest::default()
+    } else {
+        Guest {
+            email: email(&who["email"]),
+            no_show: who["absent"].as_bool(),
+            rescheduled: Some(words(&b["rescheduledToUid"], 200).is_some()),
+            utm: [None, None, None],
+        }
+    };
+    Some(Booking {
+        id: words(id, 500)?,
+        event: words(event, 80).unwrap_or_default(),
+        booked_at: time(at)?,
+        start: time(start),
+        end: time(end),
+        // One word for the same thing: Calendly says active, Cal.com accepted.
+        status: match said.as_str() {
+            "active" | "accepted" => "booked".into(),
+            "cancelled" => "canceled".into(),
+            _ => said,
+        },
+        cancelled,
+        why: words(
+            if calendly {
+                &b["cancellation"]["reason"]
+            } else {
+                &b["cancellationReason"]
+            },
+            300,
+        ),
+        guest,
+    })
+}
+/// Who booked a Calendly call, from its own list of guests.
+fn invitee(j: &Value) -> Option<Guest> {
+    let g = j["collection"].as_array()?.first()?;
+    let utm = |k: &str| words(&g["tracking"][k], 200);
+    Some(Guest {
+        email: email(&g["email"]),
+        no_show: Some(!g["no_show"].is_null()),
+        rescheduled: g["rescheduled"].as_bool(),
+        utm: [utm("utm_source"), utm("utm_medium"), utm("utm_campaign")],
+    })
+}
+
+/// Guests read in one go; the rest follow the next time, newest calls first.
+const GUESTS: i64 = 40;
+/// Calendly names the guest in a request of its own: once when the call is booked, once more after it was held (did they
+/// come). What can't be read is tried again next time, and never stops the bookings being counted.
+async fn guests(
+    db: &PgPool,
+    search: &crate::search::Search,
+    co: &str,
+    now: DateTime<Utc>,
+) -> R<()> {
+    let due: Vec<String> = sqlx::query_scalar(
+        "select external_id from calendar_bookings where company_id = $1::uuid and source = 'calendly'
+            and (invitee_read_at is null or (end_time < $2 - interval '1 hour' and invitee_read_at < end_time + interval '1 hour'))
+          order by booked_at desc limit $3",
+    )
+    .bind(co)
+    .bind(now)
+    .bind(GUESTS)
+    .fetch_all(db)
+    .await?;
+    for id in due {
+        let j = match search
+            .run_tool(
+                co,
+                "calendly",
+                "CALENDLY_LIST_EVENT_INVITEES",
+                &json!({ "event": id }),
+            )
+            .await
+        {
+            Ok(j) => j,
+            Err(e) => {
+                eprintln!("[calendar] calendly guests {co}: {}", e.message);
+                return Ok(());
+            }
+        };
+        let g = invitee(&j).unwrap_or_default();
+        let [source, medium, campaign] = &g.utm;
+        sqlx::query(
+            "update calendar_bookings set invitee_email = coalesce($3, invitee_email), no_show = $4, rescheduled = $5, utm_source = $6, utm_medium = $7,
+                    utm_campaign = $8, invitee_read_at = $9 where company_id = $1::uuid and source = 'calendly' and external_id = $2",
+        )
+        .bind(co)
+        .bind(&id)
+        .bind(&g.email)
+        .bind(g.no_show)
+        .bind(g.rescheduled)
+        .bind(source)
+        .bind(medium)
+        .bind(campaign)
+        .bind(now)
+        .execute(db)
+        .await?;
+    }
+    Ok(())
 }
 
 /// Read the signed-in calendars whose turn it is (`every`: not again before that). The last 90 days each time, so a call
@@ -810,7 +960,7 @@ pub async fn read_calendars(
                 // One transaction: a booking is one row under its own id, and what the calendar no longer has (deleted
                 // there, or another account signed in now) stops counting.
                 let mut tx = db.begin().await?;
-                let ids: Vec<&str> = rows.iter().map(|r| r.0.as_str()).collect();
+                let ids: Vec<&str> = rows.iter().map(|r| r.id.as_str()).collect();
                 // Signed in anew and none of what was read before is there: another account, so its older bookings go too.
                 let other: bool = sqlx::query_scalar(
                     "select coalesce(count(*) > 0 and not bool_or(external_id = any($4)), false)
@@ -824,17 +974,28 @@ pub async fn read_calendars(
                 .bind(&via)
                 .fetch_one(&mut *tx)
                 .await?;
-                for (id, event, at, off) in rows {
+                for r in rows {
                     sqlx::query(
-                        "insert into calendar_bookings (company_id, source, external_id, event, booked_at, cancelled) values ($1::uuid, $2, $3, $4, $5, $6)
-                         on conflict (company_id, source, external_id) do update set event = excluded.event, booked_at = excluded.booked_at, cancelled = excluded.cancelled",
+                        "insert into calendar_bookings (company_id, source, external_id, event, booked_at, cancelled, start_time, end_time, status, cancel_reason, invitee_email, no_show, rescheduled)
+                         values ($1::uuid, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
+                         on conflict (company_id, source, external_id) do update set event = excluded.event, booked_at = excluded.booked_at, cancelled = excluded.cancelled,
+                           start_time = excluded.start_time, end_time = excluded.end_time, status = excluded.status, cancel_reason = excluded.cancel_reason,
+                           invitee_email = coalesce(excluded.invitee_email, calendar_bookings.invitee_email), no_show = coalesce(excluded.no_show, calendar_bookings.no_show),
+                           rescheduled = coalesce(excluded.rescheduled, calendar_bookings.rescheduled)",
                     )
                     .bind(co)
                     .bind(source)
-                    .bind(id)
-                    .bind(event)
-                    .bind(at)
-                    .bind(off)
+                    .bind(&r.id)
+                    .bind(&r.event)
+                    .bind(r.booked_at)
+                    .bind(r.cancelled)
+                    .bind(r.start)
+                    .bind(r.end)
+                    .bind(&r.status)
+                    .bind(&r.why)
+                    .bind(&r.guest.email)
+                    .bind(r.guest.no_show)
+                    .bind(r.guest.rescheduled)
                     .execute(&mut *tx)
                     .await?;
                 }
@@ -856,6 +1017,9 @@ pub async fn read_calendars(
                     .execute(&mut *tx)
                     .await?;
                 tx.commit().await?;
+                if source == "calendly" {
+                    guests(db, search, co, now).await?;
+                }
                 None
             }
             Err(e) => {
@@ -891,7 +1055,7 @@ async fn calendar(
     co: &str,
     source: &str,
     from: DateTime<Utc>,
-) -> Result<Vec<(String, String, DateTime<Utc>, bool)>, String> {
+) -> Result<Vec<Booking>, String> {
     let calendly = source == "calendly";
     let slug = if calendly {
         "CALENDLY_LIST_SCHEDULED_EVENTS"
@@ -927,6 +1091,28 @@ async fn calendar(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn a_booking_says_when_how_it_went_and_who() {
+        let b = booking("cal-com", &json!({ "uid": "u1", "eventType": { "slug": "demo" }, "createdAt": "2026-12-20T10:00:00Z", "start": "2026-12-22T15:00:00Z",
+            "end": "2026-12-22T15:30:00Z", "status": "accepted", "attendees": [{ "email": "Ann@Acme.com", "name": "Ann", "absent": true }] })).expect("booking");
+        assert_eq!((b.status.as_str(), b.cancelled), ("booked", false));
+        assert_eq!(b.guest.email.as_deref(), Some("ann@acme.com"));
+        assert_eq!(b.guest.no_show, Some(true));
+        assert!(b.start.is_some() && b.end > b.start);
+        let b = booking("calendly", &json!({ "uri": "https://api.calendly.com/scheduled_events/E1", "name": "Demo", "created_at": "2026-12-20T10:00:00Z",
+            "status": "canceled", "cancellation": { "reason": "Sick" } })).expect("booking");
+        assert_eq!(
+            (b.status.as_str(), b.cancelled, b.why.as_deref()),
+            ("canceled", true, Some("Sick"))
+        );
+        assert_eq!(b.guest, Guest::default(), "asked for on its own");
+        let g = invitee(&json!({ "collection": [{ "email": "bo@acme.com", "no_show": null, "rescheduled": false, "tracking": { "utm_source": "linkedin" } }] })).expect("guest");
+        assert_eq!(
+            (g.email.as_deref(), g.no_show, g.utm[0].as_deref()),
+            (Some("bo@acme.com"), Some(false), Some("linkedin"))
+        );
+        assert!(booking("calendly", &json!({ "uri": "x" })).is_none());
+    }
     #[test]
     fn goals_read_from_the_persons_words() {
         let g = |w: &str| guess(w).map(|k| k.key);

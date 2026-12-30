@@ -935,6 +935,13 @@ pub async fn run_until(
             "off (no Node queue in this database)"
         }
     );
+    // Tools connected before this version could store their data start now.
+    let link_db = db.clone();
+    tokio::spawn(async move {
+        if let Err(e) = gtm_areas::wh::link::sync_all(&link_db).await {
+            eprintln!("gtm worker: warehouse link: {e}");
+        }
+    });
     let cron_db = db.clone();
     let cron_task = tokio::spawn(async move { cron::run(cron_db, schedules, stop_rx).await });
     // Every minute: runs whose lease ran out, approvals nobody answered, sends left open (runs.rs).

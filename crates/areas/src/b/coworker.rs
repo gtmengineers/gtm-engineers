@@ -25,21 +25,25 @@ pub const FOLLOW_UP_DAYS: i64 = 3;
 /// The morning brief's time when none is set.
 pub const BRIEF_AT: &str = "09:00";
 
-fn follow_kind(agent: &str) -> &'static str {
+pub(crate) fn follow_kind(agent: &str) -> &'static str {
     match agent {
         "search" => "search.followUp",
         "outbound" => "outbound.followUp",
         "linkedin" => "linkedin.followUp",
         "newsletter" => "newsletter.followUp",
+        "ads" => "ads.followUp",
+        "chief" | "creatives" | "pr" => "chief.followUp",
         _ => "abm.followUp",
     }
 }
-fn agent_of(kind: &str) -> &'static str {
+pub(crate) fn agent_of(kind: &str) -> &'static str {
     match kind.split('.').next().unwrap_or("") {
         "search" => "search",
         "outbound" => "outbound",
         "linkedin" => "linkedin",
         "newsletter" => "newsletter",
+        "ads" => "ads",
+        "chief" => "chief",
         _ => "abm",
     }
 }

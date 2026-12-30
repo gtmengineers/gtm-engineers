@@ -197,6 +197,13 @@ pub const BROAD: &str = "Outcome goals (more meetings, demos, pipeline, sign-ups
      many, with the reason for each. What the person asked for always wins: \"just outbound\", or steps they set out \
      themselves, are planned exactly so.";
 
+/// The loop, for any agent and any tool: find, change, check.
+pub const LOOP: &str = "The loop (when somebody wants something to get better over time: ads, search traffic, posts, emails): \
+     a repeating plan whose steps are 1 find what to change, from the numbers (company_data, ask_data), 2 show it and get \
+     one yes, 3 make the change, 4 keep watching it (watch_change) and, each run, start from what the last changes did. \
+     Weekly unless they say otherwise, few changes at a time so it's clear what worked. If the tool it needs isn't \
+     connected, offer to connect it first.";
+
 /// What `plan_goal` tells the Chief when an outcome goal's plan uses one agent (the Chief's own steps aside). Advice
 /// beside the plan, never a refusal: the plan is shown either way.
 pub fn one_agent_note(goal: &str, steps: &[Value]) -> Option<&'static str> {

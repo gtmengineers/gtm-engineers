@@ -106,10 +106,7 @@ async fn abm_and_list_emails_only_from_the_real_waterfall() {
     .await
     .err()
     .expect("refused");
-    assert_eq!(
-        e,
-        "Set up email finding in Settings › Where data comes from first"
-    );
+    assert_eq!(e, "Set up email finding in Settings › Data providers first");
     assert_eq!(spent(&db).await, (0, 0.0));
     assert_eq!(
         emails(&db).await,
@@ -271,10 +268,7 @@ async fn a_list_without_email_finding_is_refused() {
     .await
     .err()
     .expect("refused");
-    assert_eq!(
-        e,
-        "Set up email finding in Settings › Where data comes from first"
-    );
+    assert_eq!(e, "Set up email finding in Settings › Data providers first");
     assert_eq!(spent(&db).await, (0, 0.0));
     let l = records::of_kind(&db, CO3, "outbound.LEADS")
         .await

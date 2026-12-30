@@ -16,6 +16,7 @@ chrono = "0.4"
 getrandom = "0.4"
 gtm-auth = { version = "0.1.0", path = "../auth" }
 hmac = "0.12"
+iana-time-zone = "0.1"
 jsonwebtoken = "9"
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls-native-roots"] }
 serde_json = "1"

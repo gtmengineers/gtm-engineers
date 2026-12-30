@@ -86,7 +86,7 @@ export function answerFor(h, ask, extra = {}) {
   const n = counter(h);
   const fill = (t) => String(t).replaceAll("{n}", String(n)).replaceAll("{ask}", ask.slice(0, 120)).replaceAll("{turn}", String(extra.turn ?? 1));
   const sub = (v) => (typeof v === "string" ? v.replaceAll("$ask", ask).replaceAll("$keywords", keywords(ask)) : Array.isArray(v) ? v.map(sub) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, sub(x)])) : v);
-  return { text: fill(rule?.text ?? s.default ?? DEFAULT_SCRIPT.default), tools: (rule?.tools || []).map((t) => ({ ...t, args: sub(t.args || {}) })), rule: rule?.match ?? null };
+  return { text: fill(rule?.text ?? s.default ?? DEFAULT_SCRIPT.default), tools: (rule?.tools || []).map((t) => ({ ...t, args: sub(t.args || {}) })), rule: rule?.match ?? null, pause: rule?.pause ?? null };
 }
 
 // ---------------------------------------------------------------------------------------------------------- argument policy
@@ -263,7 +263,7 @@ async function claude(argv, h) {
     else console.error(`No conversation found with session ID: ${resume}`);
     return 1;
   }
-  const { text, tools } = answerFor(h, ask, { turn: (prior?.turns?.length ?? 0) + 1 });
+  const { text, tools, pause } = answerFor(h, ask, { turn: (prior?.turns?.length ?? 0) + 1 });
   // Like the real CLI, the session is on disk from its start: a run killed mid-answer (Stop, a crash) can be resumed.
   writeFileSync(sfile, JSON.stringify({ turns: [...(prior?.turns || []), { ask, answer: null }] }));
   const mcp = [];
@@ -344,6 +344,7 @@ async function claude(argv, h) {
     }
     if (stream && partial) out({ type: "stream_event", event: { type: "content_block_delta", index: 0, delta: { type: "text_delta", text: words[i] } }, session_id: session });
     if (per) await sleep(per);
+    if (pause && i + 1 === pause.after) await sleep(pause.ms); // stops for a moment partway, as a real answer does
   }
   if (fault.fault === "cut") { log(h, { ...entry, answer: null }); process.kill(process.pid, "SIGKILL"); }
   const schema = argv.includes("--json-schema");

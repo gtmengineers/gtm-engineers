@@ -6,6 +6,7 @@
 
 pub mod actions;
 pub mod apps;
+pub mod clarity;
 pub mod composio;
 pub mod google_ads;
 pub mod keys;

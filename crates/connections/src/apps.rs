@@ -87,6 +87,49 @@ pub async fn directory(
     ))
 }
 
+/// Every tool's name before the company has a sign-in account, so it can be found and picked first: slug, name, how it
+/// signs in, what it's for. Most used first. The live list takes over once there is one.
+const KNOWN: &str = include_str!("tools_list.tsv");
+const PAGE: usize = 30;
+/// The same page as [`directory`], from the list the app comes with.
+pub fn known(q: &str, cursor: &str) -> (Vec<Value>, Option<String>, i64) {
+    let q = q.trim().to_lowercase();
+    let mut all: Vec<(usize, [&str; 4])> = KNOWN
+        .lines()
+        .filter_map(|l| {
+            let mut f = l.split('\t');
+            let t = [f.next()?, f.next()?, f.next()?, f.next().unwrap_or("")];
+            let name = t[1].to_lowercase();
+            // The name itself, then names that start with it, then the rest that have it.
+            let rank = if q.is_empty() || name == q {
+                0
+            } else if name.starts_with(&q) {
+                1
+            } else if name.contains(&q) || t[0].contains(&q) {
+                2
+            } else {
+                return None;
+            };
+            Some((rank, t))
+        })
+        .collect();
+    all.sort_by_key(|(rank, _)| *rank);
+    let from: usize = cursor.parse().unwrap_or(0);
+    let rows = all
+        .iter()
+        .skip(from)
+        .take(PAGE)
+        .map(|(_, [slug, name, how, about])| {
+            json!({
+                "slug": slug, "name": name, "about": about, "how": how, "actions": null,
+                "logo": format!("https://logos.composio.dev/api/{slug}"), "key": tools::key_for_toolkit(slug),
+            })
+        })
+        .collect();
+    let next = (from + PAGE < all.len()).then(|| (from + PAGE).to_string());
+    (rows, next, all.len() as i64)
+}
+
 /// Where a sign-in goes: a page to open, or nothing to sign in to.
 pub enum Start {
     Link(String),
@@ -401,7 +444,7 @@ pub fn said(e: &ConnectError) -> String {
         .and_then(|(_, r)| r.split(':').next())
         .and_then(|n| n.trim().parse::<u16>().ok());
     match status {
-        Some(401 | 403) => "Your tool sign-ins key was refused. Put in a new one: Settings › Connections.".into(),
+        Some(401 | 403) => "Your Composio key was refused. Put in a new one: Settings › Connections.".into(),
         Some(404) => "There is no such tool or action.".into(),
         Some(429) => "Too many requests just now. Try again in a minute.".into(),
         Some(s) => format!("The sign-in service said no (error {s})."),
@@ -440,5 +483,25 @@ mod answers {
             .await
             .expect_err("not done");
         assert!(e.unsure);
+    }
+}
+
+#[cfg(test)]
+mod known_tests {
+    use super::known;
+    #[test]
+    fn every_tool_is_found_before_sign_ins_are_on() {
+        let (rows, next, total) = known("", "");
+        assert!(total > 2000 && rows.len() == 30 && next.is_some());
+        let (rows, _, _) = known(" SalesForce ", "");
+        assert_eq!(rows[0]["name"], "Salesforce");
+        assert_eq!(rows[0]["how"], "sign-in");
+        // Pages follow on, and end.
+        let a = known("google", "");
+        let b = known("google", a.1.as_deref().expect("more"));
+        assert_ne!(a.0[0]["slug"], b.0[0]["slug"]);
+        assert!(known("no such tool at all", "").0.is_empty());
+        // Ours to show: the sign-in service itself is never on the list.
+        assert!(known("composio", "").0.is_empty());
     }
 }

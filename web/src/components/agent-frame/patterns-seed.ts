@@ -89,7 +89,7 @@ addIntents([
     howTo: ["Press the blue + › Add an agent.", "Paste a skills.sh or GitHub link, or describe it.", "Check its tools on the review screen, then Add agent."] },
   { id: "help:export", label: "Export a table to CSV", sub: "Any table", phrases: ["export", "export csv", "download a list", "download csv"], go: go("library"),
     howTo: ["Open the table (Library, or any list).", "Press ⋯ at the top right › Export CSV.", "It downloads what's shown, with your filters."] },
-  { id: "help:wallet", label: "Your data keys", sub: "Settings › Where data comes from", phrases: ["wallet", "budget", "add money", "spend", "how much did we spend", "data key", "api key"], go: settings("providers"),
+  { id: "help:wallet", label: "Your data keys", sub: "Settings › Data providers", phrases: ["wallet", "budget", "add money", "spend", "how much did we spend", "data key", "api key"], go: settings("providers"),
     howTo: walletOn() ? ["Open Settings › Wallet & budgets.", "Add money or change each budget; agents stop and ask at the limit."] : ["Open Settings › Spend & budgets.", "Change each budget; agents stop and ask at the limit."] },
 ]);
 // Every schedule the workspace knows (pattern 5) comes from the frame.schedules view (lib/data/demo/frame.ts).

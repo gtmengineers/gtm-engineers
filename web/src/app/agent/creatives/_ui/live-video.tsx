@@ -86,7 +86,7 @@ export function AiGate() {
 export function PayLine({ pay, to }: { pay: VideoPay; to: string }) {
   const { openArtifact } = useFrame();
   if (pay) return <Grey>{t("Billed by {value1} to your account", { value1: PROVIDER_NAME[pay] })}</Grey>;
-  return <Group><Row label={t("Add your fal or Higgsfield key to {to}", { to })} value={<Primary label={t("Add key")} variant="secondary" title={t("Settings › Pictures")} onClick={() => openArtifact("pays")} />} /></Group>;
+  return <Group><Row label={t("Add your fal or Higgsfield key to {to}", { to })} value={<Primary label={t("Add key")} variant="secondary" title={t("Settings › Media")} onClick={() => openArtifact("pays")} />} /></Group>;
 }
 
 const RATIO: Record<string, [string, string]> = { "9:16": ["9 / 16", "max-w-[300px]"], "1:1": ["1 / 1", "max-w-[420px]"], "16:9": ["16 / 9", "max-w-[640px]"] };

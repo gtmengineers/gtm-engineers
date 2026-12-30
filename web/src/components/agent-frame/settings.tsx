@@ -9,7 +9,7 @@ import {
   RiBankCardLine, RiBellLine, RiBuilding2Line, RiCloseLine, RiCodeSSlashLine, RiDatabase2Line, RiLayoutGridLine, RiPaletteLine,
   RiRobot2Line, RiTeamLine, RiUser3Line, RiListCheck3, RiCloudLine, RiMailLine, RiArchiveLine, RiGlobalLine, RiDownload2Line,
 } from "@remixicon/react";
-import { useState, type ComponentType, type ReactNode } from "react";
+import { useEffect, useState, type ComponentType, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { SegmentedControl, SegmentedControlItem } from "@/components/agent-ui/base/segmented-control/segmented-control";
 import { cx } from "@/components/agent-ui/utils/cx";
@@ -37,12 +37,12 @@ export const SETTINGS_TABS: [string, string, Icon][] = [
   ["setup", msg("Get set up"), RiListCheck3], ["alwayson", msg("Always on"), RiCloudLine], ["backups", msg("Backups"), RiArchiveLine], ["public", msg("Public address"), RiGlobalLine], ["bring", msg("Import your company"), RiDownload2Line],
   ["account", msg("Account"), RiUser3Line], ["appearance", msg("Appearance"), RiPaletteLine], ["notifications", msg("Notifications"), RiBellLine], ["watch", msg("What I watch"), RiEyeLine],
   ["ai", msg("Your AI"), RiRobot2Line], ["team", msg("Team"), RiTeamLine], ["wallet", walletOn() ? msg("Wallet & budgets") : msg("Spend & budgets"), RiBankCardLine],
-  ["providers", msg("Where data comes from"), RiDatabase2Line], ["pictures", msg("Pictures"), RiImage2Line], ["install", msg("Email and files"), RiMailLine], ["org", msg("Organization and workspaces"), RiBuilding2Line], ["workspaces", msg("Workspaces"), RiLayoutGridLine],
+  ["providers", msg("Data providers"), RiDatabase2Line], ["pictures", msg("Media"), RiImage2Line], ["install", msg("Email and files"), RiMailLine], ["org", msg("Organization and workspaces"), RiBuilding2Line], ["workspaces", msg("Workspaces"), RiLayoutGridLine],
   ["developers", msg("Developers"), RiCodeSSlashLine],
   ["keys", msg("All keys"), RiKey2Line],
   ["products", msg("Products"), RiShoppingBag3Line],
 ];
-// Settings › Pictures: the company's own picture and video key (fal or Higgsfield), the one the chat makes
+// Settings › Media: the company's own picture and video key (fal or Higgsfield), the one the chat makes
 // pictures and videos with. The same panel as Creatives › Who pays, loaded only when opened.
 const PictureKeys = dynamic(() => import("@/app/agent/creatives/_ui/live").then((m) => () => <m.LivePays bare />), { loading: () => null });
 // Company profile (Brand; ICPs; Knowledge and Style were URL-only): each row opens that section
@@ -53,8 +53,8 @@ const COMPANY_LINKS: [string, string, Icon, string][] = [
 ];
 // Grouped so every key lives in one group (audit minor 14: keys were in four places): Your AI, data, tool sign-ins and the
 // list of all keys sit together. Workspaces shows inside Organization; Always on is a row in Get set up (both ids still open).
-const GROUPS: [string, string[]][] = [[msg("Start here"), ["setup", "backups", "public", "bring"]], [msg("You"), ["account", "appearance", "notifications", "watch"]],
-  [msg("AI, data and keys"), ["ai", "providers", "pictures", "connections", "keys", "install"]], [msg("Company profile"), [...COMPANY_LINKS.filter((x) => x[0] !== "connections").map((x) => x[0]), "products"]],
+const GROUPS: [string, string[]][] = [[msg("Start here"), ["setup", "connections", "backups", "public", "bring"]], [msg("You"), ["account", "appearance", "notifications", "watch"]],
+  [msg("AI, data and keys"), ["ai", "providers", "pictures", "keys", "install"]], [msg("Company profile"), [...COMPANY_LINKS.filter((x) => x[0] !== "connections").map((x) => x[0]), "products"]],
   [msg("Company"), ["team", "wallet", "org", "developers"]]];
 
 export function SettingsModal({ open, onClose, initial = "account" }: { open: boolean; onClose: () => void; initial?: string }) {
@@ -63,6 +63,11 @@ export function SettingsModal({ open, onClose, initial = "account" }: { open: bo
   const [tab, setTab] = useState(t0 || "account");
   const [variant, setVariant] = useState<string | undefined>(v0);
   const [scrolled, setScrolled] = useState(false);
+  // Already open, and asked for another page from inside: the frame's own copy of the page may not have changed.
+  useEffect(() => {
+    const f = (e: Event) => { const [id, v] = String((e as CustomEvent<string>).detail).split(":"); setTab(id || "account"); setVariant(v); setScrolled(false); };
+    window.addEventListener("agent-frame:settings-page", f); return () => window.removeEventListener("agent-frame:settings-page", f);
+  }, []);
   if (!open) return null;
   const go = (id: string) => { setTab(id); setVariant(undefined); setScrolled(false); };
   // On a real company, Connections and the Company profile show here, inside Settings (their own title on top).

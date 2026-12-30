@@ -53,6 +53,12 @@ pub static CONTRACTS: LazyLock<Vec<Contract>> = LazyLock::new(|| {
     serde_json::from_str(include_str!("contracts.json")).expect("warehouse contracts")
 });
 
+/// The contracts of the tables this app added (posts, bookings, sessions, signals…), after Fivetran's names. Kept apart
+/// from the list above, which is checked word for word against Node's; these are checked against the database itself.
+pub static SHARED: LazyLock<Vec<Contract>> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("contracts_shared.json")).expect("shared contracts")
+});
+
 fn logical(t: &str) -> &'static str {
     match t {
         "uuid" | "text" | "character" => "string",

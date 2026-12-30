@@ -331,7 +331,7 @@ export function TeamChatApp({ id }: { id: string }) {
   });
   // Open and reading: new messages are read as they arrive (the unread badge stays honest).
   const count = live?.msgs.length ?? 0;
-  useEffect(() => { void markRead(id); }, [id, count]);
+  useEffect(() => { markRead(id).catch(() => {}); }, [id, count]);   // cut off by a reload: read again when it opens
   // ?state=asked: Sarah asks ABM here and it answers (demo of "@agent asks that agent").
   const asked = useRef(false);
   useEffect(() => {

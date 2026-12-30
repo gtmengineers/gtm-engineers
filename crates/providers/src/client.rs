@@ -91,7 +91,7 @@ fn only_saved_key() -> Option<String> {
 }
 
 /// What a call without any data key says (the app's `NeedDataKey`).
-pub const NEED_DATA_KEY: &str = "Add your data key first: Settings › Where data comes from.";
+pub const NEED_DATA_KEY: &str = "Add your data key first: Settings › Data providers.";
 
 /// The app is live (`APP_MODE`, else `NEXT_PUBLIC_APP_MODE`, is "live"; the Mac app always is). A live app never
 /// answers from samples, recordings or `PROVIDER_MODE=mock`: without a key it says [`NEED_DATA_KEY`].

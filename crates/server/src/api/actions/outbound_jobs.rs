@@ -374,7 +374,7 @@ pub(crate) async fn enrich_abm_with(
     ids: &[Value],
 ) -> Result<Done, E> {
     if !email_ready(db, engine, company).await? {
-        return Err("Set up email finding in Settings › Where data comes from first".into());
+        return Err("Set up email finding in Settings › Data providers first".into());
     }
     let ids: Vec<String> = ids.iter().map(js::string).collect();
     let rows: Vec<(String, String, String)> = sqlx::query_as(
@@ -459,7 +459,7 @@ pub(crate) async fn enrich_leads_with(
 ) -> Result<Done, E> {
     let demo = demo_finder(company, gtm_areas::outbound::wf::app_live());
     if !demo && !email_ready(db, engine, company).await? {
-        return Err("Set up email finding in Settings › Where data comes from first".into());
+        return Err("Set up email finding in Settings › Data providers first".into());
     }
     let want: Option<Vec<String>> = input["ids"]
         .as_array()
@@ -1549,8 +1549,7 @@ async fn find(ctx: &JobCtx<'_>) -> Result<Done, E> {
 }
 
 /// What `outbound.find` says when the company can't search for people yet. Nothing is called or charged.
-pub(crate) const FIND_NOT_SET_UP: &str =
-    "Set up a data key in Settings › Where data comes from first";
+pub(crate) const FIND_NOT_SET_UP: &str = "Set up a data key in Settings › Data providers first";
 
 /// The saved ICP as the Find people screen's filters (`outbound::search::describe` reads them): titles, industries,
 /// where, and the size band ("50–500 people").

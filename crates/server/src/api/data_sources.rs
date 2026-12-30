@@ -1,4 +1,4 @@
-//! Settings › Where data comes from (the chat-first app's `app/api/b/data-sources/route.ts`).
+//! Settings › Data providers (the chat-first app's `app/api/b/data-sources/route.ts`).
 //! GET: the source per kind and which keys are in (anyone on the company). POST (owners): `{kind, source}` picks a
 //! source; `{cloudflareAccount}` saves the Cloudflare account id next to its token; `{dataforseo}` saves a DataForSEO
 //! login after a free check of it; `{crawl4aiUrl, crawl4aiToken?}` saves the company's own Crawl4AI server after a

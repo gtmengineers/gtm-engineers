@@ -12,6 +12,7 @@ import { RiImageLine, RiLoader4Line } from "@remixicon/react";
 import { useEffect, useRef, useState } from "react";
 import { useFrame } from "@/components/agent-ui/kit";
 import { ConfirmButton } from "@/components/agent-ui/kit/a11y";
+import { Named } from "@/components/agent-ui/kit/logo";
 import { cx } from "@/components/agent-ui/utils/cx";
 import { walletOn } from "@/lib/mode";
 import { AutoTextarea } from "@/components/agent-search/ui";
@@ -360,13 +361,13 @@ export function LiveStyles() {
 
 /* ================================================================ Who pays: the wallet or the company's own fal / Higgsfield key */
 
-const HELP: Record<GenProvider, { line: string; models: string; where: string; ph: string }> = {
-  fal: { line: msg("Pictures and video · billed by fal"), models: msg("GPT Image 2.5 and Hailuo video"), where: "https://fal.ai/dashboard/keys", ph: msg("fal API key") },
-  higgsfield: { line: msg("Pictures and video · billed by Higgsfield"), models: msg("Grok Image and Hailuo video"), where: "https://console.higgsfield.ai", ph: msg("Key ID:secret") },
+const HELP: Record<GenProvider, { line: string; models: string; where: string; domain: string; ph: string }> = {
+  fal: { line: msg("Pictures, ad videos and AI presenters · billed by fal"), models: msg("GPT Image 2.5 and Hailuo video"), where: "https://fal.ai/dashboard/keys", domain: "fal.ai", ph: msg("fal API key") },
+  higgsfield: { line: msg("Pictures, ad videos and AI presenters · billed by Higgsfield"), models: msg("Grok Image and Hailuo video"), where: "https://console.higgsfield.ai", domain: "higgsfield.ai", ph: msg("Key ID:secret") },
 };
 
 export function LivePays({ bare }: { bare?: boolean } = {}) {
-  const { status, connect, remove, setDefault } = useGenKeys();
+  const { status, connect, remove, setDefault } = useGenKeys(); const { openSettings } = useFrame();
   const [open, setOpen] = useState<GenProvider | null>(null); const [key, setKey] = useState(""); const [busy, setBusy] = useState(false); const [err, setErr] = useState("");
   const save = async (p: GenProvider) => { setBusy(true); setErr(""); try { await connect(p, key.trim()); setKey(""); setOpen(null); } catch (e) { setErr((e as Error).message); } setBusy(false); };
   const ownKeys = Object.keys(status?.keys ?? {}) as GenProvider[];
@@ -375,18 +376,24 @@ export function LivePays({ bare }: { bare?: boolean } = {}) {
   return (
     <div className="flex flex-col gap-4">
       {!bare && <PanelTitle title={t("Who pays")} sub={walletOn() ? t("Pictures and video: your wallet at cost, or your own key") : t("Pictures and video: billed to your own account, at cost")} />}
-      {bare && <Grey>{t("Your own key for pictures and videos. The agents make them on it when you approve, billed to your account.")}</Grey>}
+      {/* What makes them, which one to take and what it costs, before asking for a key. */}
+      {bare && <div className="flex flex-col gap-1 rounded-2xl bg-background-primary-default p-4 ring-1 ring-border-button-default">
+        <span className="text-body-medium text-text-primary">{t("What makes your pictures and videos?")}</span>
+        <span className="text-body-2-regular text-text-secondary">{status?.dataKey ? t("Your agents make ads, carousels and videos with treg, on the key you already added. There's nothing else to connect.") : t("Your agents make ads, carousels and videos with treg, on the same key as your data. Add it once and both work.")}</span>
+        <span className="text-body-2-regular text-text-secondary">{t("You see the price and approve before anything is made.")}</span>
+      </div>}
       {pays.length > 1 && <Group title={t("Pay with")}>
         <div className="flex flex-wrap gap-1 p-1">{pays.map((p) => <button key={p} type="button" aria-pressed={cur === p} onClick={() => void setDefault(p).catch(() => {})} className={cx("min-h-9 cursor-pointer rounded-full px-3 text-body-2-medium ring-1 ring-inset ring-separator-border", cur === p ? "bg-background-tertiary-default text-text-primary" : "text-text-secondary")}>{p === "credits" ? t("Wallet") : t("My {value1} account", { value1: PROVIDER_NAME[p] })}</button>)}</div>
         <Grey>{t("You can still switch each time you make something.")}</Grey>
       </Group>}
-      {status?.dataKey && <Group>
-        <Row label={t("Your data key")} sub={ownKeys.length ? t("Used when you pick it on a card") : t("Makes pictures and videos too · each card shows the price")} value={<span className="text-body-2-medium text-text-secondary">{t("On")}</span>} />
-      </Group>}
-      <Group>
+      <Group title={bare ? t("Start here") : undefined}>
+        <Row label={<Named name="treg" domain="treg.to" size={24} />} sub={!status?.dataKey ? t("Pictures and ad videos · same key as your data") : ownKeys.length ? t("Used when you pick it on a card") : t("Makes your pictures and ad videos")}
+          value={!status ? undefined : status.dataKey ? <span className="text-body-2-medium text-text-secondary">{t("On")}</span> : <Primary label={t("Add key")} onClick={() => openSettings("providers")} />} />
+      </Group>
+      <Group title={bare ? t("Or use one you already have") : undefined}>
         {(["fal", "higgsfield"] as GenProvider[]).map((p) => { const k = status?.keys[p]; return (
           <div key={p} className="flex flex-col gap-2 py-1">
-            <Row label={t("Your own {value1} key", { value1: PROVIDER_NAME[p] })} sub={k ? t("Key …{last4} · checked {value1}", { last4: k.last4, value1: new Date(k.at).toLocaleDateString("en-US", { day: "numeric", month: "short" }) }) : `${HELP[p].line} · ${HELP[p].models}`}
+            <Row label={<Named name={PROVIDER_NAME[p]} domain={HELP[p].domain} size={24} />} sub={k ? t("Key …{last4} · checked {value1}", { last4: k.last4, value1: new Date(k.at).toLocaleDateString("en-US", { day: "numeric", month: "short" }) }) : `${HELP[p].line} · ${HELP[p].models}`}
               value={k ? <ConfirmButton label={t("Remove key")} question={t("Remove the key?")} onConfirm={() => void remove(p).catch(() => {})} /> : open !== p ? <Primary label={t("Add key")} variant="ghost" onClick={() => { setOpen(p); setKey(""); setErr(""); }} /> : undefined} />
             {open === p && !k && <div className="flex flex-col gap-2 px-1 pb-2">
               <input type="password" autoComplete="off" autoFocus aria-label={t("{value1} key", { value1: PROVIDER_NAME[p] })} placeholder={HELP[p].ph} value={key} onChange={(e) => { setKey(e.target.value); setErr(""); }} onKeyDown={(e) => e.key === "Enter" && key.trim() && void save(p)} className={input} />
@@ -403,9 +410,9 @@ export function LivePays({ bare }: { bare?: boolean } = {}) {
 /* The company's own speech key (ElevenLabs or OpenAI): videos hear a recording's words on it instead of on this computer.
    Kept sealed on the server (/api/video/keys); only the last 4 characters come back. ElevenLabs also voices presenters. */
 type Hear = "elevenlabs" | "openai";
-const HEAR: Record<Hear, { name: string; line: string; where: string; ph: string }> = {
-  elevenlabs: { name: "ElevenLabs", line: msg("Scribe · billed by ElevenLabs · also voices presenters"), where: "https://elevenlabs.io/app/settings/api-keys", ph: msg("ElevenLabs API key") },
-  openai: { name: "OpenAI", line: msg("Whisper · billed by OpenAI"), where: "https://platform.openai.com/api-keys", ph: msg("OpenAI API key") },
+const HEAR: Record<Hear, { name: string; line: string; where: string; domain: string; ph: string }> = {
+  elevenlabs: { name: "ElevenLabs", line: msg("Scribe · billed by ElevenLabs · also voices presenters"), where: "https://elevenlabs.io/app/settings/api-keys", domain: "elevenlabs.io", ph: msg("ElevenLabs API key") },
+  openai: { name: "OpenAI", line: msg("Whisper · billed by OpenAI"), where: "https://platform.openai.com/api-keys", domain: "openai.com", ph: msg("OpenAI API key") },
 };
 function SpeechKeys() {
   const [keys, setKeys] = useState<Partial<Record<Hear, { last4: string } | null>> | null>(null); const [failed, setFailed] = useState(false);
@@ -423,7 +430,7 @@ function SpeechKeys() {
     <Group title={t("Words in your recordings")}>
       {failed ? <LoadFailed what={t("your speech keys")} onRetry={load} /> : !keys ? <Skeleton rows={2} /> : (["elevenlabs", "openai"] as Hear[]).map((p) => { const k = keys?.[p]; return (
         <div key={p} className="flex flex-col gap-2 py-1">
-          <Row label={t("Your own {value1} key", { value1: HEAR[p].name })} sub={k ? t("Key …{last4}", { last4: k.last4 }) : HEAR[p].line}
+          <Row label={<Named name={HEAR[p].name} domain={HEAR[p].domain} size={24} />} sub={k ? t("Key …{last4}", { last4: k.last4 }) : HEAR[p].line}
             value={k ? <ConfirmButton label={t("Remove key")} question={t("Remove the key?")} onConfirm={() => void call("DELETE", undefined, t("?provider={p}", { p })).catch(() => {})} /> : open !== p ? <Primary label={t("Add key")} variant="ghost" onClick={() => { setOpen(p); setKey(""); setErr(""); }} /> : undefined} />
           {open === p && !k && <div className="flex flex-col gap-2 px-1 pb-2">
             <input type="password" autoComplete="off" autoFocus aria-label={t("{value1} key", { value1: HEAR[p].name })} placeholder={HEAR[p].ph} value={key} onChange={(e) => { setKey(e.target.value); setErr(""); }} onKeyDown={(e) => e.key === "Enter" && key.trim() && void save(p)} className={input} />
