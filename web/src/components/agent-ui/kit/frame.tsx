@@ -754,7 +754,7 @@ export function FrameHeader({ agent, needs = 0, onWork, workOn, actions, backHre
             </DropdownTrigger>
             <DropdownPopover aria-label={t("More")} placement="bottom end" className="w-56">
               {onWork && <DropdownItem onSelect={onWork}>{needs ? t("Work · {count} need you", { count: needs }) : t("Work")}</DropdownItem>}
-              {menu.map((m) => <DropdownItem key={m.label} onSelect={m.onSelect}>{tx(m.label)}</DropdownItem>)}
+              {menu.map((m) => <DropdownItem key={m.label} onSelect={onNew && m.onSelect === onNew ? () => { typeNext(); onNew(); } : m.onSelect}>{tx(m.label)}</DropdownItem>)}
             </DropdownPopover>
           </Dropdown>
         )}
@@ -764,6 +764,18 @@ export function FrameHeader({ agent, needs = 0, onWork, workOn, actions, backHre
     {switcher && <ViewTabs agent={agent} />}
     </>
   );
+}
+
+/** New chat picked from the "…" menu: as it closes, the menu hands the cursor back to its own button, so the next words
+ *  typed went nowhere. That hand-back goes to the message box instead, unless the person has clicked somewhere else. */
+function typeNext() {
+  const stop = () => { window.clearTimeout(end); document.removeEventListener("focusin", back); document.removeEventListener("pointerdown", stop, true); };
+  const back = (e: FocusEvent) => {
+    if (!(e.target as HTMLElement).matches("button[aria-haspopup], button[aria-expanded]")) return;
+    stop(); window.setTimeout(() => document.querySelector<HTMLElement>("#agent-composer-input")?.focus({ preventScroll: true }), 0); // ui-timer: after the menu's own focus
+  };
+  const end = window.setTimeout(stop, 1000); // ui-timer: a menu closes well within this
+  document.addEventListener("focusin", back); document.addEventListener("pointerdown", stop, true);
 }
 
 /** The open-work tabs: they scroll sideways; the fade shows only while more tabs are hidden to the right, and the

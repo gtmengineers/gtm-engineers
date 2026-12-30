@@ -1259,6 +1259,25 @@ test("switching chats: A's slow load never replaces B; B failing to load never l
   }
 });
 
+// New chat picked from the "…" menu left the cursor on that menu's button as it closed, so the next words typed went
+// nowhere (and Enter opened the menu again). A person's keys go to whatever has the cursor: nothing is clicked here.
+test("New chat from the menu: you can type straight away, in every agent", async ({ page }) => {
+  test.setTimeout(4 * 60_000);
+  await openApp(page, app);
+  for (const path of ["/agent", "/agent/abm", "/agent/outbound", "/agent/linkedin", "/agent/pr", "/agent/search", "/agent/newsletter", "/agent/creatives"]) {
+    await page.goto(app.base + path);
+    const box = page.locator("#agent-composer-input");
+    await box.waitFor({ timeout: 30_000 });
+    await page.waitForTimeout(800);
+    await page.locator('button[aria-label="More"]').first().click();
+    await page.getByRole("menuitem", { name: "New chat", exact: true }).or(page.getByRole("button", { name: "New chat", exact: true })).last().click();
+    await page.waitForTimeout(400);
+    await page.keyboard.type("typed at once");
+    await expect(box, `${path}: the words are in the box`).toHaveValue("typed at once", { timeout: 5000 });
+    await box.fill("");
+  }
+});
+
 // every agent's chat takes a file. A real company's file goes to the app,
 // which reads its text; the question names it ("Attached: <name> · <id>") and the agent reads it with its attachment
 // tool. Before, a real company's chat had no "+" at all.
