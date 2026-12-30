@@ -1,5 +1,57 @@
 [
  {
+  "table": "fct_daily_number",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "one number of one tool on one day",
+  "key": [
+   "date_day",
+   "source",
+   "number_name",
+   "currency_code"
+  ],
+  "tenant": true,
+  "readBy": [
+   "agents",
+   "Data page"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "date_day",
+    "type": "date",
+    "required": true
+   },
+   {
+    "name": "source",
+    "type": "text"
+   },
+   {
+    "name": "number_name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "currency_code",
+    "type": "text",
+    "desc": "Only for money"
+   },
+   {
+    "name": "value",
+    "type": "numeric"
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz"
+   }
+  ],
+  "freshness": "1 day"
+ },
+ {
   "table": "fct_ad_search_daily",
   "schema": "wh_mart",
   "kind": "fct",

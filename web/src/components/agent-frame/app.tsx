@@ -23,7 +23,7 @@ import { agentOf, emptyFor, frameAgents, type AgentKey } from "./registry";
 import { sceneById, type Msg, type Scene } from "./scenes";
 import { FrameChat } from "./chat";
 import { newChatId } from "./ask";
-import { chatOwner, keepChat, lastChat, OPEN_CHAT, PastChats } from "./past-chats";
+import { chatOwner, keepChat, claimChat, lastChat, OPEN_CHAT, PastChats } from "./past-chats";
 import { DraftPanel } from "./drafts";
 import { SettingsModal } from "./settings";
 import { Empty, Primary, Skeleton } from "./ui";
@@ -141,7 +141,9 @@ export function FrameApp({ agent = "chief", home = false, page }: { agent?: Agen
   const owner = useView("frame.session").data ? chatOwner() : "";
   // Another company or person signed in: never the last person's chat id.
   const wasOwner = useRef(owner);
+  const shown = useRef(chat); shown.current = chat;
   useEffect(() => {
+    if (owner && !wasOwner.current && !scene && !shown.current.reopened) claimChat(agent, shown.current.id);
     const switched = !!wasOwner.current && wasOwner.current !== owner; wasOwner.current = owner;
     const id = scene ? null : lastChat(agent);
     setChat((c) => (id ? (c.id === id ? c : { id, reopened: true }) : c.reopened || switched ? { id: newChatId(), reopened: false } : c));

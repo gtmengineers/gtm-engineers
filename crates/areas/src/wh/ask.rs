@@ -24,6 +24,11 @@ const TABLES: &[&str] = &[
 /// itself ([`tables`]), so what the AI is told is always what is there. (name, the day column, what one row is.)
 pub const MART: &[(&str, Option<&str>, &str)] = &[
     (
+        "fct_daily_number",
+        Some("date_day"),
+        "one number of one tool on one day, for every tool: start here when a question spans several tools or asks how things are going overall, then open the other tables for the why. number_name: ad_spend (by currency_code), ad_clicks, ad_leads, ad_conversions, search_clicks, search_impressions, website_visits, website_key_events, recorded_visits, dead_clicks, rage_clicks, calls_booked, deals_created, deals_won, amount_won, cold_emails_sent, cold_email_replies, buying_signals, posts_published, newsletters_sent. Add days up; a day that isn't here had none or wasn't read yet",
+    ),
+    (
         "fct_ad_daily",
         Some("date_day"),
         "one ad campaign on one day (Google, LinkedIn, Meta): add days up; cost per lead = sum(spend) / nullif(sum(leads), 0). currency_code says USD when the account gave no currency",
@@ -433,7 +438,9 @@ pub async fn tables(db: &PgPool, co: &str) -> Result<Value, String> {
     for (n, _, about) in &list {
         let c = counts.iter().find(|c| c.0 == *n);
         if c.is_none_or(|c| c.1 == 0) {
-            empty.push(format!("{n}: {about}"));
+            // Nothing in it: only what it would hold, so there's room for the tables that do.
+            let what = about.split([':', ';', '.']).next().unwrap_or(about);
+            empty.push(format!("{n}: {what}"));
             continue;
         }
         let c = c.expect("counted");
@@ -443,8 +450,10 @@ pub async fn tables(db: &PgPool, co: &str) -> Result<Value, String> {
         };
         full.push(json!({ "table": n, "what": about, "rows": format!("{}{days}", c.1), "columns": cols.get(n) }));
     }
+    let held: Vec<&str> = full.iter().filter_map(|t| t["table"].as_str()).collect();
+    let guide = super::guide::fitting(&held);
     Ok(
-        json!({ "rules": RULES, "tableList": full, "emptyTables": empty, "connected": sources, "tool_records": records, "stillComing": super::fresh::still_coming(db, co).await }),
+        json!({ "rules": RULES, "guide": guide, "tableList": full, "emptyTables": empty, "connected": sources, "tool_records": records, "stillComing": super::fresh::still_coming(db, co).await }),
     )
 }
 

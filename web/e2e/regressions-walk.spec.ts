@@ -187,6 +187,25 @@ test("064 Claude's extra-usage message shows a plain card under the answer", asy
   await app.fault("none");
 });
 
+// A message sent before the app knew who was signed in was remembered without an owner: a reload opened a new chat.
+test("a message sent before the session loads still reopens after a reload", async ({ page }) => {
+  let slow = true, late = 0;
+  await page.route("**/api/v/frame.session*", async (r) => {
+    if (slow) { await new Promise((ok) => setTimeout(ok, 4_000)); late++; }
+    await r.continue().catch(() => {});
+  });
+  await openApp(page, app);
+  await send(page, "usage notice please, sent early");
+  expect(late, "sent before the session was in").toBe(0);
+  const log = page.getByRole("log", { name: "Conversation" });
+  await expect.poll(() => late, { timeout: 20_000 }).toBeGreaterThan(0);
+  await expect(log.getByText("usage notice please, sent early")).toBeVisible({ timeout: 30_000 });
+  await expect(log.getByText(/USAGE-ANSWER/)).toBeVisible({ timeout: 60_000 });
+  slow = false;
+  await page.reload();
+  await expect(log.getByText("usage notice please, sent early"), "the same chat after a reload").toBeVisible({ timeout: 20_000 });
+});
+
 // an answer that starts with a tool showed nothing (or "Working: search_data", the
 // tool's own name) until the model had written the whole call. The step shows in plain words within 2 s of sending, as
 // a line above the answer, and stays there when the answer comes.
@@ -832,6 +851,7 @@ test("a message handed to any agent's chat is sent there, once", async ({ page }
 // The small window said "nothing" three times and listed its own housekeeping. Nothing waiting: what to start instead.
 test("The small window offers something to start when nothing waits", async ({ page }) => {
   await openApp(page, app);
+  await page.waitForURL("**/agent"); // signing in goes on to the home screen: opening another page before that is cut off
   await page.route("**/api/v/chief.suggestions*", async (r) => { const res = await r.fetch(); const j = await res.json(); await r.fulfill({ response: res, json: { ...j, rows: [], items: [], open_count: 0, brief: { id: "b1", day: "2026-12-29", made_at: new Date().toISOString(), title: "Your morning brief", happened: ["Quiet since the last brief: nothing new came in."], needs: [], open: 0, today: [], quiet: true } } }); });
   await page.goto(`${app.base}/agent/quick`);
   await expect(page.getByText("Nothing is waiting for you. What should we work on?")).toBeVisible({ timeout: 30_000 });

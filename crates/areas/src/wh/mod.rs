@@ -13,6 +13,7 @@ pub mod connectors;
 pub mod contracts;
 pub mod facts;
 pub mod fresh;
+pub mod guide;
 pub mod link;
 pub mod metrics;
 pub mod store;

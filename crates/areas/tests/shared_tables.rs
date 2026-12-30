@@ -235,3 +235,87 @@ async fn who_booked_a_calendly_call_is_asked_once_and_again_after_it() {
         ]
     );
 }
+
+/// The guide's queries all run, need only tables that exist, and one company with several calls and deals isn't counted
+/// twice.
+#[tokio::test]
+async fn every_example_in_the_guide_runs() {
+    use gtm_areas::wh::guide;
+    let Some(pg) = TempPg::start().await else {
+        return;
+    };
+    let db = gtm_db::connect(&pg.url, 4).await.expect("connect");
+    let co = company(&db, "Fernway").await;
+    let known = |t: &&str| *t == "deals" || ask::MART.iter().any(|m| m.0 == *t);
+    for (tables, how) in guide::JOINS {
+        assert!(tables.iter().all(&known), "{how}");
+    }
+    for q in [
+        "insert into entities (id, workspace_id, kind, key, attrs) values ('00000000-0000-4000-8000-00000000ac01', $1::uuid, 'company', 'acme.com', '{\"name\": \"Acme\"}')",
+        "insert into wh.deals (company_id, source, external_id, name, amount, created_at, won, account_id) values ($1::uuid, 'hubspot', 'd1', 'Pilot', 1, now(), true, '00000000-0000-4000-8000-00000000ac01'), ($1::uuid, 'hubspot', 'd2', 'More', 1, now(), null, '00000000-0000-4000-8000-00000000ac01')",
+        "insert into calendar_bookings (company_id, source, external_id, event, booked_at, cancelled, status, invitee_email) values ($1::uuid, 'cal-com', 'b1', 'demo', now(), false, 'booked', 'ann@acme.com'), ($1::uuid, 'cal-com', 'b2', 'demo', now(), false, 'booked', 'bo@acme.com'), ($1::uuid, 'cal-com', 'b3', 'demo', now(), false, 'booked', 'joe@gmail.com')",
+        "insert into rank_checks (company_id, week, keyword, pos, url) values ($1, '2026-12-14', 'clause library', 4, 'https://www.fernway.example/a'), ($1, '2026-12-21', 'clause library', 9, 'https://www.fernway.example/a')",
+    ] {
+        sqlx::query(q)
+            .bind(&co)
+            .execute(&db)
+            .await
+            .unwrap_or_else(|e| panic!("{q}: {e}"));
+    }
+    for (question, tables, q) in guide::EXAMPLES {
+        assert!(
+            tables.iter().all(|t| known(t) && q.contains(*t)),
+            "{question}"
+        );
+        let r = sql(&db, &co, q).await;
+        if *question == "How many booked calls became deals?" {
+            assert_eq!(
+                r,
+                [json!({ "calls": 3, "companies_with_a_deal": 1, "deals": 2, "won": 1 })]
+            );
+        }
+        if *question == "Which keywords slipped?" {
+            assert_eq!(r[0]["position"], 9, "{r:?}");
+        }
+    }
+    let t = ask::tables(&db, &co).await.expect("tables");
+    let asked: Vec<&str> = t["guide"]["examples"]
+        .as_array()
+        .expect("examples")
+        .iter()
+        .filter_map(|e| e["question"].as_str())
+        .collect();
+    assert_eq!(
+        asked,
+        [
+            "How are we doing across everything?",
+            "How many booked calls became deals?",
+            "Which keywords slipped?"
+        ]
+    );
+    // The daily summary says what the tables it's made of say, for this company only.
+    let r = sql(
+        &db,
+        &co,
+        "select source, number_name, value::int as n from wh_mart.fct_daily_number order by 1, 2",
+    )
+    .await;
+    assert_eq!(
+        r,
+        [
+            json!({ "source": "cal-com", "number_name": "calls_booked", "n": 3 }),
+            json!({ "source": "hubspot", "number_name": "deals_created", "n": 2 })
+        ],
+        "a won deal without a close date has no day"
+    );
+    let other = company(&db, "Other").await;
+    assert_eq!(
+        sql(
+            &db,
+            &other,
+            "select count(*)::int as n from wh_mart.fct_daily_number"
+        )
+        .await,
+        [json!({ "n": 0 })]
+    );
+}

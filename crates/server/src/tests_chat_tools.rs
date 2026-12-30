@@ -3117,7 +3117,16 @@ async fn data_page_shows_what_is_kept() {
             )
         })
         .collect();
-    assert_eq!(inside, [("Ads", 60), ("Deals", 1), ("Posts", 1)]);
+    // The ads' three numbers a day (no leads were given), a deal created, a post published.
+    assert_eq!(
+        inside,
+        [
+            ("Every day, all tools", 182),
+            ("Ads", 60),
+            ("Deals", 1),
+            ("Posts", 1)
+        ]
+    );
     // Every table opens; one with rows shows the newest first, 50 at a time, without our own keys.
     for t in D::INSIDE {
         D::rows_view(&d.db, &d.co, &ask(vec![("table", t.0)]))

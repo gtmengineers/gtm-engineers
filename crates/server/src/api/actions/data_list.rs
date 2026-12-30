@@ -10,6 +10,8 @@ const KEEP: Duration = Duration::from_secs(600);
 const WAIT: Duration = Duration::from_secs(2);
 /// Past this many characters the columns are left out.
 const LONG: usize = 9000;
+/// Past this many characters the example queries are left to `company_data`.
+const EXAMPLES: usize = 5000;
 
 struct Kept {
     at: Instant,
@@ -134,8 +136,48 @@ fn said(v: &Value, tz: &str) -> String {
             "\nIn wh_mart.fct_tool_record, fields holds:\n{all}"
         ));
     }
+    // How the tables go together and questions that work, for what is held. Long lists leave the examples to company_data.
+    let g = &v["guide"];
+    let mut guide = String::new();
+    let joins: Vec<&str> = g["joins"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(Value::as_str)
+        .collect();
+    if !joins.is_empty() {
+        guide.push_str(&format!(
+            "\nHow they go together:\n- {}",
+            joins.join("\n- ")
+        ));
+    }
+    let examples: Vec<String> = g["examples"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|e| {
+            format!(
+                "- {} {}",
+                e["question"].as_str().unwrap_or(""),
+                e["sql"].as_str().unwrap_or("")
+            )
+        })
+        .collect();
+    if !examples.is_empty() {
+        let all = examples.join("\n");
+        if all.chars().count() <= EXAMPLES {
+            guide.push_str(&format!(
+                "\nQueries that work, to start from (change the days and names to fit):\n{all}"
+            ));
+        } else {
+            guide.push_str("\n(company_data has example queries.)");
+        }
+    }
+    if let Some(c) = g["counting"].as_str() {
+        guide.push_str(&format!("\nHow this company counts: {c}"));
+    }
     format!(
-        "The company's own numbers, ready for ask_data (no need to look the tables up first). These hold something now, with the days they cover; company_data says which others are empty:\n{tables}\nHow to ask: {} The company's timezone is {tz}.",
+        "The company's own numbers, ready for ask_data (no need to look the tables up first). These hold something now, with the days they cover; company_data says which others are empty:\n{tables}{guide}\nHow to ask: {} The company's timezone is {tz}.",
         gtm_areas::wh::ask::RULES
     )
 }

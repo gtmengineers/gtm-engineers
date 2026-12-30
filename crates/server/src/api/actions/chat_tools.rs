@@ -270,7 +270,8 @@ pub const TOOLS: &[Tool] = &[
         agents: AREA_ALL,
         kind: Kind::Do,
         about: "Keep a note every agent reads (a fact, a preference, a rule), pinned into every prompt, only \
-                when the person clearly asks to keep it (in any language: \"remember that…\", \"recuerda que…\"). A note that corrects an older one replaces it (the old one stays in history). A fact that is true only for a while (\"this week\", \"until Friday\", \"for the launch\") gets \"until\": its last day (YYYY-MM-DD); it drops out after that. Set \"restriction\": true when the note holds something back (never, don't, only, pause, exclude, in any language), else false. The person sees \"Noted\" with Undo. Never a password or key",
+                when the person clearly asks to keep it (in any language: \"remember that…\", \"recuerda que…\") or tells you how \
+                they count something (\"for us a lead is…\", \"we don't count students\"). A note that corrects an older one replaces it (the old one stays in history). A fact that is true only for a while (\"this week\", \"until Friday\", \"for the launch\") gets \"until\": its last day (YYYY-MM-DD); it drops out after that. Set \"restriction\": true when the note holds something back (never, don't, only, pause, exclude, in any language), else false. The person sees \"Noted\" with Undo. Never a password or key",
         args: "{\"text\": \"…\", \"restriction\": true or false, \"until\": \"YYYY-MM-DD (only for a time-bound fact)\"}",
     },
     Tool {
@@ -1916,6 +1917,12 @@ pub async fn read(at: &At<'_>, cx: &Cx<'_>, name: &str, a: &Value) -> Value {
         "company_data" => match gtm_areas::wh::ask::tables(db, co).await {
             Ok(mut v) => {
                 v["timezone"] = json!(gtm_areas::b::schedules::company_tz(db, co).await);
+                // The tables come first: example queries only as far as there's room in one answer.
+                while capped(&v).contains("(cut at")
+                    && v["guide"]["examples"]
+                        .as_array_mut()
+                        .is_some_and(|e| e.pop().is_some())
+                {}
                 v
             }
             Err(e) => json!({ "failed": e }),
@@ -1929,8 +1936,13 @@ pub async fn read(at: &At<'_>, cx: &Cx<'_>, name: &str, a: &Value) -> Value {
                 let others = gtm_areas::wh::fresh::app_sources(db, co, sql).await;
                 let mut sources = gtm_areas::wh::fresh::sources_of(sql);
                 sources.extend(others.iter().map(String::as_str));
-                let mut looked =
-                    follow_up::look(at, cx, &sources, sql.contains("fct_booking")).await;
+                let mut looked = follow_up::look(
+                    at,
+                    cx,
+                    &sources,
+                    sql.contains("fct_booking") || sql.contains("fct_daily_number"),
+                )
+                .await;
                 looked.add_calendars_and_posts(cx, sql).await;
                 match gtm_areas::wh::ask::query(cx.db(), cx.co(), sql).await {
                     Ok(v) => {

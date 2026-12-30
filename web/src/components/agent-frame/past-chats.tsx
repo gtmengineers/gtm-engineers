@@ -26,6 +26,15 @@ export function lastChat(agent: string): string | null {
 export function keepChat(agent: string, id: string | null) {
   try { if (id) window.localStorage.setItem(KEY(agent), id); else window.localStorage.removeItem(KEY(agent)); } catch { /* private mode: the chat still works, it just won't reopen */ }
 }
+/** A chat started before the session loaded was kept without an owner: once the company and person are known it's
+ *  theirs, or a reload would open a new chat. Only the chat this screen started, never one left by someone else. */
+export function claimChat(agent: string, id: string) {
+  try {
+    const early = `gtm-chat:${agent}`;
+    if (!chatOwner() || window.localStorage.getItem(early) !== id) return;
+    keepChat(agent, id); window.localStorage.removeItem(early);
+  } catch { /* private mode */ }
+}
 /** Open a past chat in the agent's screen (app.tsx listens). */
 export const OPEN_CHAT = "agent-frame:open-chat";
 export function openChat(agent: string, id: string) {
@@ -58,7 +67,9 @@ export function useKeptChat(agent: string, fresh = false) {
   // Another company or person signed in: their own kept chat, or a new one; never the last
   // person's chat id, in New chat too.
   const was = useRef(owner);
+  const shown = useRef(chat); shown.current = chat;
   useEffect(() => {
+    if (owner && !was.current && !shown.current.reopened) claimChat(agent, shown.current.id);
     const switched = !!was.current && was.current !== owner; was.current = owner;
     if (fresh) { if (switched) setChat({ id: newChatId(), reopened: false }); return; }
     const id = lastChat(agent);

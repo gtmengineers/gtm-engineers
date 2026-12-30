@@ -10,6 +10,12 @@ use sqlx::PgPool;
 
 /// (table, the time column, the name people see, one row in words).
 pub const INSIDE: &[(&str, &str, &str, &str)] = &[
+    (
+        "fct_daily_number",
+        "date_day",
+        "Every day, all tools",
+        "one number of one tool on one day",
+    ),
     ("fct_ad_daily", "date_day", "Ads", "one campaign on one day"),
     (
         "fct_ad_search_daily",

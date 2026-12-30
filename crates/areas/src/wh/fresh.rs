@@ -14,6 +14,21 @@ const SEARCH: &[&str] = &["search_console", "bing_webmaster"];
 
 /// The tools a table's rows come from.
 const FROM: &[(&str, &[&str])] = &[
+    (
+        "fct_daily_number",
+        &[
+            "google_ads",
+            "linkedin_ads",
+            "meta_ads",
+            "search_console",
+            "bing_webmaster",
+            "google_analytics",
+            "clarity",
+            "hubspot",
+            "zoho_crm",
+            "salesforce",
+        ],
+    ),
     ("fct_ad_daily", ADS),
     ("dim_campaign", ADS),
     ("fct_ad_search_daily", &["google_ads"]),
@@ -413,7 +428,7 @@ pub fn mark_calendars(said: &mut [Value], behind: &[String]) {
 pub async fn calendars_and_posts(db: &PgPool, co: &str, tz: &str, sql: &str) -> Vec<Value> {
     let w = words(sql);
     let mut out = vec![];
-    if w.contains("fct_booking") {
+    if w.contains("fct_booking") || w.contains("fct_daily_number") {
         let rows: Vec<(String, DateTime<Utc>, Option<String>)> = sqlx::query_as(
             "select r.source, r.last_at, r.last_error from calendar_reads r join connections c on c.company_id = r.company_id and c.tool_key = r.source and c.status = 'active'
               where r.company_id::text = $1 order by 1",
@@ -432,7 +447,8 @@ pub async fn calendars_and_posts(db: &PgPool, co: &str, tz: &str, sql: &str) -> 
             out.push(v);
         }
     }
-    if w.contains("fct_post") || w.contains("fct_email_campaign") {
+    if w.contains("fct_post") || w.contains("fct_email_campaign") || w.contains("fct_daily_number")
+    {
         let rows: Vec<(String, Option<DateTime<Utc>>)> = sqlx::query_as(
             "select platform, max(last_at) from post_accounts where company_id::text = $1 and enabled group by 1 order by 1",
         )
