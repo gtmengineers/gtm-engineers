@@ -7,7 +7,9 @@ import { useFrame, useView } from "@/components/agent-ui/kit";
 import { toast } from "@/components/agent-ui/base/toast/toast";
 import { runAction } from "@/lib/data/hooks";
 import { msg, t, tn, tx } from "@/lib/i18n";
+import { HubspotKey } from "./hubspot-key";
 import { PostsView } from "./posts-view";
+import { Every } from "./tool-tile";
 import { Empty, Group, LoadFailed, Primary, Row, Skeleton, Tabs, ToolLogo } from "./ui";
 
 const n0 = (x: number) => x.toLocaleString("en-US", { maximumFractionDigits: 2 });
@@ -24,6 +26,7 @@ const day = (d?: string | null) => (d ? new Date(`${d}T12:00:00`).toLocaleDateSt
 
 function ToolRow({ x }: { x: DataTool }) {
   const [busy, setBusy] = useState(false);
+  const [withKey, setWithKey] = useState(false);
   const { openSettings } = useFrame();
   const update = async () => {
     setBusy(true);
@@ -33,17 +36,41 @@ function ToolRow({ x }: { x: DataTool }) {
     } catch (e) { toast(t("Couldn't update it"), { description: e instanceof Error ? e.message : String(e), status: "error" }); }
     setBusy(false);
   };
+  const older = async (keep: boolean) => {
+    setBusy(true);
+    try { await runAction("frame.dataAll", keep ? { id: x.id, keep } : { id: x.id }); toast(keep ? t("The last 3 months are kept up to date") : t("The rest of {name} is coming in", { name: x.name }), { status: "success" }); }
+    catch (e) { toast(t("Couldn't save it"), { description: e instanceof Error ? e.message : String(e), status: "error" }); }
+    setBusy(false);
+  };
+  const coming = x.coming ?? [], big = coming[0]?.state, calls = coming[0]?.calls ?? 0;
+  const choose = big === "ask" || big === "paused" || big === "recent";
+  // A chunk is 10 calls, then half a minute's rest: about 4 seconds a call.
+  const hours = Math.max(1, Math.round((calls * 4) / 3600));
   // How much is kept is under What's inside: a count here too gave two totals that didn't match (this one also counted the
   // whole-site numbers no table lists). Only while its history comes in, to show it's moving.
   const at = x.updatedAt ? t("Updated {when}", { when: when(x.updatedAt) }) : "";
   const line = x.state === "off" ? t("Not connected now. What it brought in is kept") : x.state === "loading" ? t("Its history is coming in") : x.daily ? [at, t("once a day")].filter(Boolean).join(" · ") : at;
   return (
     <div data-tool={x.id}>
-      <Row label={<span className="flex items-center gap-2"><ToolLogo name={logoOf(x.name)} size={24} />{x.name}</span>}
-        sub={<>{x.error && <span className="block text-text-primary">{tx(x.error)}</span>}{[line, x.state !== "loading" || !x.records ? "" : tn(x.records, "{count} record", "{count} records", { count: n0(x.records) })].filter(Boolean).join(" · ")}</>}>
+      <Row className={choose ? "border-b-0" : undefined} label={<span className="flex items-center gap-2"><ToolLogo name={logoOf(x.name)} size={24} />{x.name}</span>}
+        sub={<>{x.error && <span className="block text-text-primary">{tx(x.error)}</span>}{[line, x.state !== "loading" || !x.records ? "" : tn(x.records, "{count} record", "{count} records", { count: n0(x.records) })].filter(Boolean).join(" · ")}
+          {coming.map((c) => <span key={c.what} className="block" data-coming="">{c.what === "companies" ? t("{have} of {total} companies are in, the latest first", { have: n0(c.have), total: n0(c.total) }) : t("{have} of {total} contacts are in, the latest first", { have: n0(c.have), total: n0(c.total) })}</span>)}
+</>}>
         {x.state === "failing" || x.state === "off" ? <Primary compact variant="ghost" label={t("Open Connections")} onClick={() => openSettings("connections")} /> : null}
+        {x.every ? <Every x={x} /> : null}
         {x.canUpdate && <Primary compact variant="ghost" label={t("Update now")} busy={busy} disabled={busy} onClick={() => void update()} />}
       </Row>
+      {choose && (
+        <div className="flex flex-col gap-2 border-b border-separator-border pb-3 pe-3" data-older={big}>
+          {big !== "recent" && <p className="text-body-2-regular text-text-primary">{big === "ask" ? t("Your deals and the last 3 months are in. Copying the rest needs about {calls} Composio calls and {hours} hours with the app open. Composio's free plan has {free} calls a month, shared by all your tools. A HubSpot key is free and uses none of them.", { calls: n0(calls), hours: n0(hours), free: "10,000" }) : t("Paused at half of Composio's free calls, so your other tools keep working. It goes on next month")}</p>}
+          <div className="flex flex-wrap gap-2">
+            <Primary compact variant="secondary" label={t("Copy with a HubSpot key")} disabled={busy} onClick={() => setWithKey(!withKey)} />
+            <Primary compact variant="ghost" label={t("Copy through Composio")} busy={busy} disabled={busy} onClick={() => void older(false)} />
+            {big === "ask" && <Primary compact variant="ghost" label={t("Keep the last 3 months")} disabled={busy} onClick={() => void older(true)} />}
+          </div>
+        </div>
+      )}
+      {withKey && <HubspotKey start onSaved={() => { setWithKey(false); toast(t("The rest of {name} is coming in", { name: x.name }), { status: "success" }); }} />}
     </div>
   );
 }
@@ -112,7 +139,13 @@ function Everything() {
     <div className="flex flex-col gap-6">
       {d.rows.length ? <Group title={t("Where it comes from")} action={connect}>{d.rows.map((r) => <ToolRow key={r.id} x={r} />)}</Group>
         : <Empty title={t("No tools connected yet")} line={t("Connect Google Ads, Search Console, your CRM and the rest. Their numbers are kept here, on your computer, and your agents answer from them.")} action={connect} />}
+      {s.calls && <p className="px-1 text-body-2-regular text-text-secondary" data-calls="">
+        {s.calls.month > s.calls.free
+          ? <span className="text-text-primary">{t("These updates use about {count} Composio calls a month. Its free plan stops at {free}: pick a longer time for some tools, or use a paid Composio plan.", { count: n0(s.calls.month), free: n0(s.calls.free) })}</span>
+          : t("Composio calls: {sent} this month. These updates use about {count} a month; its free plan has {free}.", { sent: n0(s.calls.sent), count: n0(s.calls.month), free: n0(s.calls.free) })}
+      </p>}
       {s.live.length > 0 && <p className="px-1 text-body-2-regular text-text-secondary">{t("Asked directly each time, not kept here: {tools}", { tools: s.live.join(", ") })}</p>}
+      {!!s.asked?.length && <p className="px-1 text-body-2-regular text-text-secondary" data-asked="">{t("Read only when you ask, because a lookup there can cost money or it has no list to copy: {tools}", { tools: s.asked.join(", ") })}</p>}
       {s.inside.length > 0 && (
         <Group title={t("What's inside")}>
           {s.inside.map((i) => <Row key={i.table} label={tx(i.name)} onClick={() => setOpen(i.table)} value={<span className="tabular-nums">{tn(i.rows, "{count} row", "{count} rows", { count: n0(i.rows) })}</span>}
@@ -129,10 +162,10 @@ export function DataView({ start = "all" }: { start?: "all" | "posts" }) {
     <div className="flex min-w-0 flex-col gap-6">
       <header className="flex flex-col gap-3">
         <span className="flex flex-col gap-1">
-          <h1 className="text-headline-medium text-text-primary">{t("Data")}</h1>
-          <p className="text-body-regular text-text-secondary">{t("Everything your agents know from your tools, in one place. They update it before they answer.")}</p>
+          <h1 className="text-headline-medium text-text-primary">{t("Data warehouse")}</h1>
+          <p className="text-body-regular text-text-secondary">{t("Everything your agents know from your tools, in one place. They answer from it and keep it up to date.")}</p>
         </span>
-        <Tabs label={t("Data")} items={[["all", t("Everything")], ["posts", t("Your posts")]]} value={tab} onChange={setTab} />
+        <Tabs label={t("Data warehouse")} items={[["all", t("Everything")], ["posts", t("Your posts")]]} value={tab} onChange={setTab} />
       </header>
       {tab === "posts" ? <PostsView inside /> : <Everything />}
     </div>

@@ -8,8 +8,7 @@ export const SYNC_SOURCE: Record<string, string> = {
   "google-ads": "google_ads", "meta-ads": "meta_ads", "linkedin-ads": "linkedin_ads", analytics: "google_analytics",
   "search-console": "search_console", hubspot: "hubspot", "zoho-crm": "zoho_crm", "bing-webmaster": "bing_webmaster",
 };
-const CHOICES: [number, string][] = [[60, "Every hour"], [360, "Every 6 hours"], [1440, "Once a day"], [2880, "Every 2 days"], [10080, "Once a week"]];
-const DEMO_DEFAULT: Record<string, number> = { google_ads: 60, meta_ads: 60, linkedin_ads: 60, hubspot: 60, zoho_crm: 60 };
+const CHOICES: [number, string][] = [[60, "Every hour"], [360, "Every 6 hours"], [720, "Every 12 hours"], [1440, "Once a day"], [2880, "Every 2 days"], [10080, "Once a week"]];
 type S = { source: string; everyMinutes: number; isDefault: boolean; defaultMinutes: number; lastSyncAt: string | null; nextRunAt: string | null; status: string; enabled: boolean; lastError: string | null };
 
 const ago = (iso: string | null) => { if (!iso) return "not yet"; const m = Math.round((Date.now() - new Date(iso).getTime()) / 60_000); return m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`; };
@@ -22,7 +21,7 @@ export function SyncEvery({ tool, live }: { tool: string; live: boolean }) {
   const load = useCallback(async () => {
     if (!source) return;
     if (!live) {
-      const def = DEMO_DEFAULT[source] ?? 1440;
+      const def = 1440;
       setS((x) => x ?? { source, everyMinutes: def, isDefault: true, defaultMinutes: def, lastSyncAt: new Date(Date.now() - 18 * 60_000).toISOString(), nextRunAt: new Date(Date.now() + (def - 18) * 60_000).toISOString(), status: "ok", enabled: true, lastError: null });
       return;
     }

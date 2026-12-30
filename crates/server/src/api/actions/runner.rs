@@ -707,6 +707,16 @@ pub(crate) async fn person(
     Ok(role.map(|r| (su, r)))
 }
 
+/// What an answer knows, with the list of the company's tables.
+async fn with_data(db: &gtm_db::PgPool, co: &str, background: String) -> String {
+    let list = super::data_list::block(db, co).await;
+    if list.is_empty() {
+        background
+    } else {
+        format!("{background}\n\n{list}")
+    }
+}
+
 async fn chat_answer(ctx: &JobCtx<'_>) -> Result<Done, E> {
     let db = ctx.db();
     let i = &ctx.input;
@@ -768,6 +778,7 @@ async fn chat_answer(ctx: &JobCtx<'_>) -> Result<Done, E> {
                         eprintln!("chat: {x}");
                         gtm_areas::b::memory::NOTES_UNREAD.to_owned()
                     })?;
+                    let background = with_data(db, &ctx.company, background).await;
                     let write_in = gtm_areas::b::write_in::chat_line_for(db, &ctx.company).await;
                     // The team chat so far goes with the question.
                     let said =
@@ -1197,6 +1208,8 @@ async fn ask(ctx: &JobCtx<'_>) -> Result<Done, E> {
                 .await
                 .map_err(|x| x.to_string())?
         };
+        // The tables that hold the company's numbers, so asking them takes no step to find them.
+        let background = with_data(db, &ctx.company, background).await;
         // The first conversation (the answer to "What matters most this quarter?"): where things stand.
         let first = super::first_run::context(ctx.db(), &ctx.company, &ask, &said).await;
         let background = if first.is_empty() {

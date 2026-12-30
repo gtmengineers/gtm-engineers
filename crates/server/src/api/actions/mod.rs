@@ -13,9 +13,11 @@ pub mod chat_mcp;
 pub mod chat_tools;
 pub mod creatives_make;
 pub mod data;
+pub mod data_list;
 pub mod delegate;
 pub mod effects;
 pub mod first_run;
+pub mod follow_up;
 pub mod goal;
 pub mod goal_skip;
 pub mod loops;
@@ -298,6 +300,8 @@ const NEEDS: &[(&str, Role)] = &[
     ("chief.postAccountSet", Role::Editor),
     ("chief.postAccountRemove", Role::Editor),
     ("frame.dataUpdate", Role::Editor),
+    ("frame.dataEvery", Role::Editor),
+    ("frame.dataAll", Role::Editor),
     ("chief.postsRead", Role::Editor),
     ("chief.postsReview", Role::Editor),
     ("chief.postResults", Role::Editor),
@@ -509,7 +513,7 @@ pub fn run<'a>(cx: &'a Cx<'a>, name: &'a str, b: &'a Value) -> Fut<'a> {
             n if auto_spend::NAMES.contains(&n) => auto_spend::run(cx, name, b).await,
             n if recheck::NAMES.contains(&n) => recheck::run(cx, name, b).await,
             n if posts::NAMES.contains(&n) => posts::run(cx, name, b).await,
-            n if data::NAMES.contains(&n) => data::run(cx, b).await,
+            n if data::NAMES.contains(&n) => data::run(cx, n, b).await,
             n if loops::NAMES.contains(&n) => loops::run(cx, name, b).await,
             n if goal_skip::NAMES.contains(&n) => goal_skip::run(cx, name, b).await,
             n if first_run::NAMES.contains(&n) => first_run::run(cx, name, b).await,

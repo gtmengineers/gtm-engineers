@@ -9,6 +9,7 @@ pub mod apps;
 pub mod clarity;
 pub mod composio;
 pub mod google_ads;
+pub mod hubspot_key;
 pub mod keys;
 pub mod mcp;
 pub mod mcp_store;
@@ -16,6 +17,7 @@ pub mod own_apps;
 pub mod proxy;
 pub mod service;
 pub mod tools;
+pub mod usage;
 pub mod webhook;
 
 /// Our status words. Unknown provider words count as failed, so the screen shows "Reconnect".

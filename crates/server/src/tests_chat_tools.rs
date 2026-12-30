@@ -3093,6 +3093,19 @@ async fn data_page_shows_what_is_kept() {
         (&rows[0]["name"], &rows[0]["records"], &rows[0]["state"]),
         (&json!("Google Ads"), &json!(60), &json!("ok"))
     );
+    // Once a day unless the company picks another time for it.
+    assert_eq!(rows[0]["every"], 1440);
+    gtm_areas::wh::sync::set_every(
+        &d.db,
+        gtm_areas::wh::BUILTIN,
+        &d.co,
+        "google_ads",
+        Some(720.),
+    )
+    .await
+    .expect("every 12 hours");
+    let v2 = D::view(&d.db, &d.co, &ask(vec![])).await.expect("data");
+    assert_eq!(v2["rows"][0]["every"], 720);
     let inside: Vec<(&str, i64)> = v["summary"]["inside"]
         .as_array()
         .expect("inside")

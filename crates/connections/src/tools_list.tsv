@@ -1,141 +1,141 @@
-gmail	Gmail	sign-in	Email
-github	GitHub	sign-in	Developer tools
-googlecalendar	Google Calendar	sign-in	Scheduling & booking
-notion	Notion	sign-in	Notes
-googlesheets	Google Sheets	sign-in	Spreadsheets
-slack	Slack	sign-in	Team chat
-supabase	Supabase	sign-in	Developer tools
-outlook	Outlook	sign-in	Email
-perplexityai	Perplexity AI	key	Artificial intelligence
-twitter	Twitter	own-app	Social media accounts
-googledrive	Google Drive	sign-in	File management & storage
-googledocs	Google Docs	sign-in	Documents
-hubspot	HubSpot	sign-in	CRM
-linear	Linear	sign-in	Project management
-airtable	Airtable	sign-in	Productivity
-serpapi	SerpApi	key	Web search & research
-jira	Jira	sign-in	Project management
-firecrawl	Firecrawl	key	Web scraping & browser
-tavily	Tavily	key	Web search & research
-youtube	YouTube	sign-in	Video & audio
-slackbot	Slackbot	sign-in	Team chat
-canvas	Canvas	key	Online courses
-bitbucket	Bitbucket	sign-in	Developer tools
-googletasks	Google Tasks	sign-in	Task management
-discord	Discord	sign-in	Team chat
-figma	Figma	sign-in	Images & design
-reddit	Reddit	sign-in	Social media accounts
-cal	Cal	sign-in	Scheduling & booking
-wrike	Wrike	sign-in	Project management
-exa	Exa	key	Web search & research
-sentry	Sentry	sign-in	Developer tools
-snowflake	Snowflake	own-app	Databases
-hackernews	Hacker News	none	News & lifestyle
-elevenlabs	ElevenLabs	key	Audio & speech
-microsoft_teams	Microsoft Teams	sign-in	Team chat
-asana	Asana	sign-in	Project management
-peopledatalabs	People Data Labs	key	People & contact data
-shopify	Shopify	own-app	Ecommerce
-linkedin	LinkedIn	sign-in	Social media accounts
-google_maps	Google Maps	sign-in	Places & weather
-one_drive	OneDrive	sign-in	File management & storage
-docusign	DocuSign	own-app	Signatures
-discordbot	Discord Bot	sign-in	Team chat
-salesforce	Salesforce	sign-in	CRM
-calendly	Calendly	sign-in	Scheduling & booking
-trello	Trello	sign-in	Project management
-apollo	Apollo	key	People & contact data
-semrush	Semrush	key	Marketing
-mem0	Mem0	key	Artificial intelligence
-neon	Neon	key	Databases
-posthog	PostHog	key	Analytics
-clickup	ClickUp	sign-in	Productivity
-brevo	Brevo	key	Email newsletters
-stripe	Stripe	sign-in	Payment processing
-klaviyo	Klaviyo	key	Marketing automation
-browserbase_tool	Browserbase	key	Web scraping & browser
-mailchimp	Mailchimp	sign-in	Email newsletters
-attio	Attio	sign-in	CRM
-googlemeet	Google Meet	sign-in	Video conferencing
-zoho	Zoho	sign-in	CRM
-fireflies	Fireflies	key	Ai meeting assistants
-dropbox	Dropbox	sign-in	File management & storage
-shortcut	Shortcut	key	Project management
-confluence	Confluence	sign-in	Team collaboration
-freshdesk	Freshdesk	key	CRM
+gmail	Gmail	sign-in	Read, draft and send your email	ours
+github	GitHub	sign-in	Your code, issues and pull requests	ours
+googlecalendar	Google Calendar	sign-in	Your meetings and who is in them	ours
+notion	Notion	sign-in	Your team's pages, notes and databases	ours
+googlesheets	Google Sheets	sign-in	Read and update your spreadsheets	ours
+slack	Slack	sign-in	Read channels and send messages	ours
+supabase	Supabase	sign-in	Your app's database and users	ours
+outlook	Outlook	sign-in	Read, draft and send your email	ours
+perplexityai	Perplexity AI	key	Ask the web and get answers with sources	ours
+twitter	Twitter	own-app	Read and publish posts on X	ours
+googledrive	Google Drive	sign-in	Find and read your files	ours
+googledocs	Google Docs	sign-in	Read and write your documents	ours
+hubspot	HubSpot	sign-in	Your deals, contacts and companies	ours
+linear	Linear	sign-in	Your team's issues and projects	ours
+airtable	Airtable	sign-in	Your bases, tables and records	ours
+serpapi	SerpApi	key	Google results for any search	ours
+jira	Jira	sign-in	Your team's tickets and sprints	ours
+firecrawl	Firecrawl	key	Read any website as clean text	ours
+tavily	Tavily	key	Search the web for your agents	ours
+youtube	YouTube	sign-in	Your channel, videos and comments	ours
+slackbot	Slackbot	sign-in	Post to Slack as an app	ours
+canvas	Canvas	key	Your courses, students and assignments	ours
+bitbucket	Bitbucket	sign-in	Your code and pull requests	ours
+googletasks	Google Tasks	sign-in	Your to-do lists	ours
+discord	Discord	sign-in	Your Discord profile and servers	ours
+figma	Figma	sign-in	Read your design files and comments	ours
+reddit	Reddit	sign-in	Read and join conversations in communities	ours
+cal	Cal	sign-in	The calls people book with you	ours
+wrike	Wrike	sign-in	Your team's projects and tasks	ours
+exa	Exa	key	Find pages and companies by meaning	ours
+sentry	Sentry	sign-in	Errors your app runs into	ours
+snowflake	Snowflake	own-app	Ask questions of your data	ours
+hackernews	Hacker News	none	Stories and comments, as they come	ours
+elevenlabs	ElevenLabs	key	Turn text into natural speech	ours
+microsoft_teams	Microsoft Teams	sign-in	Read chats and send messages	ours
+asana	Asana	sign-in	Your team's projects and tasks	ours
+peopledatalabs	People Data Labs	key	Details on people and companies	ours
+shopify	Shopify	own-app	Your orders, products and customers	ours
+linkedin	LinkedIn	sign-in	Post as you or your company	ours
+google_maps	Google Maps	sign-in	Find places and get directions	ours
+one_drive	OneDrive	sign-in	Find and read your files	ours
+docusign	DocuSign	own-app	Send documents and see who signed	ours
+discordbot	Discord Bot	sign-in	Post to Discord as a bot	ours
+salesforce	Salesforce	sign-in	Your deals, contacts and companies	ours
+calendly	Calendly	sign-in	The calls people book with you	ours
+trello	Trello	sign-in	Your boards, lists and cards	ours
+apollo	Apollo	key	Find people and companies to reach	ours
+semrush	Semrush	key	Keywords, rankings and competitors	ours
+mem0	Mem0	key	Long-term memory for AI apps	ours
+neon	Neon	key	Your Postgres databases	ours
+posthog	PostHog	key	How people use your product	ours
+clickup	ClickUp	sign-in	Your team's tasks and docs	ours
+brevo	Brevo	key	Your email campaigns and contacts	ours
+stripe	Stripe	sign-in	Payments, customers and subscriptions	ours
+klaviyo	Klaviyo	key	Your email and text campaigns	ours
+browserbase_tool	Browserbase	key	A browser your agents can use	ours
+mailchimp	Mailchimp	sign-in	Your newsletters and subscribers	ours
+attio	Attio	sign-in	Your deals, contacts and companies	ours
+googlemeet	Google Meet	sign-in	Your calls and their recordings	ours
+zoho	Zoho	sign-in	Your deals, contacts and companies	ours
+fireflies	Fireflies	key	Notes and transcripts from your calls	ours
+dropbox	Dropbox	sign-in	Find and read your files	ours
+shortcut	Shortcut	key	Your team's stories and sprints	ours
+confluence	Confluence	sign-in	Your team's pages and spaces	ours
+freshdesk	Freshdesk	key	Your support tickets	ours
 borneo	Borneo	key	Security & identity tools
-mixpanel	Mixpanel	key	Analytics
-coda	Coda	key	Productivity
+mixpanel	Mixpanel	key	How people use your product	ours
+coda	Coda	key	Your team's docs and tables	ours
 acculynx	Acculynx	key	CRM
-ahrefs	Ahrefs	key	Seo & ai visibility
-affinity	Affinity	key	CRM
-amplitude	Amplitude	key	Analytics
-heygen	HeyGen	key	Media generation
+ahrefs	Ahrefs	key	Backlinks, keywords and rankings	ours
+affinity	Affinity	key	Your deals and relationships	ours
+amplitude	Amplitude	key	How people use your product	ours
+heygen	HeyGen	key	Make videos with a presenter	ours
 agencyzoom	AgencyZoom	key	CRM
-googlebigquery	Google BigQuery	sign-in	Databases
-microsoft_clarity	Microsoft Clarity	key	Analytics
+googlebigquery	Google BigQuery	sign-in	Ask questions of your data	ours
+microsoft_clarity	Microsoft Clarity	key	Recordings of visits to your site	ours
 coinbase	Coinbase	key	Developer tools
-monday	Monday	sign-in	Project management
-semanticscholar	Semantic Scholar	key	Web search & research
-sendgrid	SendGrid	key	Transactional email
+monday	Monday	sign-in	Your team's boards and tasks	ours
+semanticscholar	Semantic Scholar	key	Find research papers	ours
+sendgrid	SendGrid	key	Send emails from your app	ours
 junglescout	Jungle Scout	key	Ecommerce
-pipedrive	Pipedrive	sign-in	CRM
-bamboohr	BambooHR	key	Human resources
-whatsapp	WhatsApp	sign-in	Phone & sms
-dynamics365	Dynamics 365	sign-in	CRM
-zendesk	Zendesk	sign-in	CRM
-googlephotos	Google Photos	sign-in	Images & design
+pipedrive	Pipedrive	sign-in	Your deals, contacts and pipeline	ours
+bamboohr	BambooHR	key	Your people and time off	ours
+whatsapp	WhatsApp	sign-in	Message customers on WhatsApp	ours
+dynamics365	Dynamics 365	sign-in	Your deals, contacts and companies	ours
+zendesk	Zendesk	sign-in	Your support tickets	ours
+googlephotos	Google Photos	sign-in	Your photos and albums	ours
 lmnt	LMNT	key	Audio & speech
-metaads	Meta Ads	sign-in	Ads & conversion
-zenrows	ZenRows	key	Ai web scraping
+metaads	Meta Ads	sign-in	Your Facebook and Instagram ads	ours
+zenrows	ZenRows	key	AI web scraping
 googlesuper	Google Super	sign-in	File management & storage
 yousearch	You.com	key	Web search & research
 linkup	Linkup	key	Web search & research
-listennotes	Listen Notes	key	Video & audio
-typefully	Typefully	key	Social media marketing
-bolna	Bolna	key	Ai agents
+listennotes	Listen Notes	key	Search podcasts and episodes	ours
+typefully	Typefully	key	Write and schedule posts	ours
+bolna	Bolna	key	AI agents
 rocketlane	Rocketlane	key	Project management
-zoom	Zoom	sign-in	Video conferencing
+zoom	Zoom	sign-in	Your meetings and recordings	ours
 onepage	Onepage	key	Productivity
 entelligence	Entelligence	none	Artificial intelligence
 retellai	Retell AI	key	Artificial intelligence
-servicenow	ServiceNow	key	It operations
-googleads	Google Ads	sign-in	Ads & conversion
-pagerduty	PagerDuty	sign-in	Server monitoring
+servicenow	ServiceNow	key	IT operations
+googleads	Google Ads	sign-in	Your campaigns, spend and results	ours
+pagerduty	PagerDuty	sign-in	Alerts and who is on call	ours
 toneden	Toneden	key	Social media marketing
 rafflys	Rafflys	key	Social media marketing
 finage	Finage	key	Analytics
 fomo	Fomo	key	Marketing automation
 bannerbear	Bannerbear	key	Images & design
-miro	Miro	sign-in	Team collaboration
-share_point	SharePoint	sign-in	Documents
-mocean	Mocean	key	Phone & sms
+miro	Miro	sign-in	Your boards and sticky notes	ours
+share_point	SharePoint	sign-in	Your team's files and sites	ours
+mocean	Mocean	key	Phone & SMS
 formcarry	Formcarry	key	Forms & surveys
 appdrag	AppDrag	key	Developer tools
 metatextai	Metatextai	key	Artificial intelligence
-breezy_hr	Breezy Hr	key	Hr talent & recruitment
+breezy_hr	Breezy Hr	key	HR talent & recruitment
 launch_darkly	LaunchDarkly	key	Developer tools
-mailerlite	MailerLite	key	Email newsletters
-contentful	Contentful	sign-in	Developer tools
-close	Close	key	CRM
+mailerlite	MailerLite	key	Your newsletters and subscribers	ours
+contentful	Contentful	sign-in	Your website's content	ours
+close	Close	key	Your leads, calls and deals	ours
 docmosis	Docmosis	key	Documents
 ably	Ably	key	Developer tools
 more_trees	More Trees	key	News & lifestyle
-netsuite	Netsuite	own-app	Accounting
-moz	Moz	key	Seo & ai visibility
-recallai	Recall.ai	key	Ai meeting assistants
+netsuite	Netsuite	own-app	Your orders, invoices and accounts	ours
+moz	Moz	key	Your site's authority and links	ours
+recallai	Recall.ai	key	AI meeting assistants
 apaleo	Apaleo	sign-in	Scheduling & booking
 survey_monkey	SurveyMonkey	key	Forms & surveys
 zoho_books	Zoho Books	sign-in	Accounting
 zoho_inventory	Zoho Inventory	sign-in	Accounting
-facebook	Facebook	sign-in	Social media accounts
+facebook	Facebook	sign-in	Your Pages and how posts do	ours
 tinypng	TinyPNG	key	Images & design
 mopinion	Mopinion	key	Analytics
 crustdata	Crustdata	key	Company data
 front	Front	key	Customer support
 webex	Webex	sign-in	Video conferencing
 brandfetch	Brandfetch	key	Company data
-canva	Canva	sign-in	Images & design
+canva	Canva	sign-in	Your designs and templates	ours
 digicert	Digicert	key	Security & identity tools
 dailybot	Dailybot	key	Team collaboration
 linkhut	Linkhut	sign-in	Bookmark managers
@@ -145,7 +145,7 @@ box	Box	sign-in	File management & storage
 smugmug	SmugMug	key	Images & design
 productboard	Productboard	sign-in	Product management
 blackbaud	Blackbaud	sign-in	Fundraising
-webflow	Webflow	key	Website builders
+webflow	Webflow	key	Publish and edit your site	ours
 amcards	Amcards	key	Marketing automation
 simplesat	Simplesat	key	CRM
 flutterwave	Flutterwave	key	Payment processing
@@ -159,16 +159,16 @@ demio	Demio	key	Webinars
 altoviz	Altoviz	key	Accounting
 d2lbrightspace	D2L Brightspace	own-app	Education
 blackboard	Blackboard	own-app	Education
-lever	Lever	key	Hr talent & recruitment
+lever	Lever	key	HR talent & recruitment
 zoho_bigin	Zoho Bigin	sign-in	CRM
 pandadoc	PandaDoc	key	Documents
 workiom	Workiom	key	Productivity
 lexoffice	Lexoffice	key	Accounting
 gorgias	Gorgias	sign-in	CRM
-google_analytics	Google Analytics	sign-in	Analytics
+google_analytics	Google Analytics	sign-in	Visits and sign-ups, page by page	ours
 todoist	Todoist	sign-in	Task management
 zoho_desk	Zoho Desk	sign-in	CRM
-ashby	Ashby	key	Hr talent & recruitment
+ashby	Ashby	key	HR talent & recruitment
 datarobot	DataRobot	key	Artificial intelligence
 ngrok	Ngrok	key	Developer tools
 square	Square	sign-in	Payment processing
@@ -178,7 +178,7 @@ dialpad	Dialpad	sign-in	Communication
 formsite	Formsite	key	Forms & surveys
 ynab	YNAB	sign-in	Accounting
 kommo	Kommo	own-app	CRM
-deel	Deel	own-app	Hr talent & recruitment
+deel	Deel	own-app	HR talent & recruitment
 tisane	Tisane Labs	key	Artificial intelligence
 coinmarketcal	CoinMarketCal	key	Analytics
 browseai	Browseai	key	Web scraping & browser
@@ -195,8 +195,8 @@ foursquare	Foursquare	key	Analytics
 open_sea	OpenSea	key	Ecommerce
 humanloop	Humanloop	key	Artificial intelligence
 auth0	Auth0	own-app	Security & identity tools
-zoominfo	Zoominfo	own-app	CRM
-gong	Gong	sign-in	Analytics
+zoominfo	Zoominfo	own-app	Find people and companies to reach	ours
+gong	Gong	sign-in	Your sales calls and what was said	ours
 placekey	Placekey	key	Analytics
 datagma	Datagma	key	Analytics
 servicem8	Servicem8	sign-in	Scheduling & booking
@@ -206,13 +206,13 @@ chmeetings	Chmeetings	key	Event management
 cloudflare	Cloudflare	key	Security & identity tools
 harvest	Harvest	sign-in	Time tracking software
 wakatime	WakaTime	sign-in	Time tracking software
-xero	Xero	own-app	Accounting
+xero	Xero	own-app	Your invoices and accounts	ours
 boldsign	Boldsign	sign-in	Signatures
 active_campaign	ActiveCampaign	key	Marketing automation
-zoho_mail	Zoho Mail	sign-in	Email
+zoho_mail	Zoho Mail	sign-in	Read, draft and send your email	ours
 mural	Mural	sign-in	Team collaboration
 brex	Brex	key	Accounting
-intercom	Intercom	sign-in	Customer support
+intercom	Intercom	sign-in	Your customer conversations	ours
 eventbrite	Eventbrite	sign-in	Event management
 beeminder	Beeminder	key	Task management
 rocket_reach	RocketReach	key	CRM
@@ -221,10 +221,10 @@ exist	Exist	sign-in	Analytics
 zenserp	Zenserp	key	Web search & research
 zoho_invoice	Zoho Invoice	sign-in	Proposal & invoice management
 stack_exchange	Stack Exchange	sign-in	Developer tools
-botbaba	Botbaba	key	Ai chatbots
+botbaba	Botbaba	key	AI chatbots
 twitch	Twitch	sign-in	Video & audio
 datadog	Datadog	key	Server monitoring
-waboxapp	Waboxapp	key	Phone & sms
+waboxapp	Waboxapp	key	Phone & SMS
 echtpost	Echtpost	key	Documents
 0codekit	0CodeKit	key	Developer tools
 0xarchive	0xArchive	key	Analytics
@@ -236,11 +236,11 @@ _21risk_mcp	21RISK MCP	own-app	Business intelligence
 21st_mcp	21st MCP	own-app	
 _2chat	2chat	key	Communication
 _2chat_mcp	2Chat MCP	own-app	
-2slides_mcp	2Slides MCP	own-app	Ai content generation
+2slides_mcp	2Slides MCP	own-app	AI content generation
 3gppscout_mcp	3GPP Scout MCP	own-app	
 44api	44API	key	Taxes
 7shifts	7shifts	key	Human resources
-_8090	8090	key	Ai agents
+_8090	8090	key	AI agents
 _8x8_connect	8x8 Contact Center and Work	key	Communication
 a1lane_mcp	A1 Lane MCP	own-app	
 a7s_mcp	A7s MCP	own-app	
@@ -276,12 +276,12 @@ affinda_mcp	Affinda MCP	own-app
 aftership	AfterShip	key	Ecommerce
 agencyhandy_mcp	Agency Handy MCP	own-app	
 agent_mail	Agent Mail	key	Email
-agent37	Agent37	key	Ai agents
+agent37	Agent37	key	AI agents
 agenticblue_mcp	Agentic Blue MCP	own-app	
 agenticpost_mcp	AgenticPost MCP	own-app	Social media marketing
 agent_mail_mcp	AgentMail MCP	own-app	
-agentphone	AgentPhone	key	Phone & sms
-agentql	Agentql	key	Ai web scraping
+agentphone	AgentPhone	key	Phone & SMS
+agentql	Agentql	key	AI web scraping
 agenty	Agenty	key	Web scraping & browser
 agenty_mcp	Agenty MCP	own-app	Web scraping & browser
 agile_crm	Agile CRM	key	CRM
@@ -290,7 +290,7 @@ agility_cms	Agility CMS	key	Website builders
 aginera_mcp	Aginera MCP	own-app	
 aha	Aha!	own-app	Product management
 ahrefs_mcp	Ahrefs MCP	own-app	Analytics
-ai_ark	AI Ark	key	Hr talent & recruitment
+ai_ark	AI Ark	key	HR talent & recruitment
 ai_ml_api	AI/ML API	key	Artificial intelligence
 ai_ml_api_mcp	AI/ML API MCP	own-app	
 aikido	Aikido Security	own-app	Security & identity tools
@@ -311,7 +311,7 @@ aiwyn_tax_mcp	Aiwyn Tax MCP	none	Taxes
 akkrudata_mcp	AkkruData MCP	own-app	
 akta	Akta	key	Company data
 alexein_ai_mcp	Alexein AI MCP	own-app	
-algodocs	Algodocs	key	Ai document extraction
+algodocs	Algodocs	key	AI document extraction
 algolia	Algolia	key	Developer tools
 algomo_mcp	Algomo MCP	own-app	
 alion	Alion	key	Business intelligence
@@ -325,28 +325,28 @@ alphaxiv_mcp	alphaXiv MCP	own-app
 alpic_mcp	Alpic MCP	own-app	
 alttext_ai	AltText.ai	key	Artificial intelligence
 alttext_ai_mcp	AltText.ai MCP	own-app	
-alt_text_lab	AltTextLab	key	Ai content generation
-alwen_mcp	Alwen MCP	own-app	Ai assistants
+alt_text_lab	AltTextLab	key	AI content generation
+alwen_mcp	Alwen MCP	own-app	AI assistants
 amara	Amara	key	Video & audio
 amazing_marvin	Amazing Marvin	key	Productivity
 amazon_connect	Amazon Connect	key	Customer support
-amazon_workspaces	Amazon WorkSpaces	key	It operations
+amazon_workspaces	Amazon WorkSpaces	key	IT operations
 ambee	Ambee	key	Places & weather
 ambient_weather	Ambient Weather	key	Internet of things
 ambiguous_mcp	Ambiguous MCP	key	
-amelia	Amelia	own-app	Ai assistants
+amelia	Amelia	own-app	AI assistants
 amplitude_mcp	Amplitude MCP	own-app	
 anakin_io	Anakin	key	Web scraping & browser
 anam_mcp	Anam MCP	own-app	
 anaplan	Anaplan	own-app	Business intelligence
-anchor_browser	Anchor Browser	key	Ai agents
+anchor_browser	Anchor Browser	key	AI agents
 anchor_browser_mcp	Anchor Browser MCP	own-app	
-android_texter	Android Texter	key	Phone & sms
+android_texter	Android Texter	key	Phone & SMS
 announcekit_mcp	AnnounceKit MCP	own-app	
 annsa_mcp	Annsa MCP	own-app	
 anonyflow	Anonyflow	key	Security & identity tools
 anrok	Anrok	key	Taxes
-anthropic_administrator	Anthropic Administrator	key	Ai models
+anthropic_administrator	Anthropic Administrator	key	AI models
 anyapi	AnyAPI	key	Developer tools
 any_db	AnyDB	key	Databases
 anyuse_mcp	Anyuse MCP	own-app	
@@ -359,11 +359,11 @@ api_bible	API.Bible	key	Developer tools
 api2pdf	API2PDF	key	Documents
 apiant_mcp	Apiant MCP	own-app	
 apiflash	Apiflash	key	Images & design
-apiframe	Apiframe	key	Ai content generation
+apiframe	Apiframe	key	AI content generation
 apify	Apify	key	Web scraping & browser
 apify_mcp	Apify MCP	own-app	
 apilio	Apilio	key	Internet of things
-apipie_ai	APIpie AI	key	Ai models
+apipie_ai	APIpie AI	key	AI models
 apitemplate_io	Apitemplate	key	Documents
 apiverve	Apiverve	key	Developer tools
 apiverve_mcp	APIVerve MCP	own-app	
@@ -385,7 +385,7 @@ artificial_analysis	Artificial Analysis	key	Artificial intelligence
 aryn	Aryn	key	Documents & ocr
 ascora	Ascora	key	CRM
 asin_data_api	ASIN Data API	key	Ecommerce
-askline_mcp	Askline MCP	own-app	Seo & ai visibility
+askline_mcp	Askline MCP	own-app	SEO & AI visibility
 aspect_workforce	Aspect Workforce	key	Human resources
 assembled	Assembled	key	Human resources
 assemblyai	AssemblyAI	key	Audio & speech
@@ -406,13 +406,13 @@ audioscrape_mcp	Audioscrape MCP	own-app
 audo_mcp	Audo MCP	own-app	
 corehost_game_servers_mcp	Australian Game Server Hosting with Low Ping MCP	own-app	
 authyo	Authyo	key	Security & identity tools
-autobound	Autobound	key	Ai sales tools
+autobound	Autobound	key	AI sales tools
 autom	Autom	key	Web search & research
 autotask	Autotask PSA	key	CRM
 avaza	Avaza	key	Project management
 aviationstack	AviationStack	key	Lifestyle & entertainment
 aviato	Aviato	key	Sales & crm
-avoma	Avoma	key	Ai meeting assistants
+avoma	Avoma	key	AI meeting assistants
 aweber	AWeber	own-app	Marketing automation
 aws_marketplace_mcp	AWS Marketplace MCP	none	Commerce
 axiom_mcp	Axiom MCP	own-app	
@@ -420,8 +420,8 @@ ayhire_mcp	AyHire MCP	own-app
 ayrshare	Ayrshare	key	Social media marketing
 azure_blob_storage	Azure Blob Storage	own-app	File management & storage
 azure_devops	Azure DevOps	key	Developer tools
-azure_monitor_activity_log	Azure Monitor Activity Log	own-app	It operations
-azure_resource_manager	Azure Resource Manager	own-app	It operations
+azure_monitor_activity_log	Azure Monitor Activity Log	own-app	IT operations
+azure_resource_manager	Azure Resource Manager	own-app	IT operations
 azure_sql	Azure SQL	own-app	Databases
 backendless	Backendless	key	Developer tools
 balancos_mcp	Balanços.AI MCP	own-app	
@@ -439,10 +439,10 @@ beach_day_api	Beach Day API	key	Lifestyle & entertainment
 beaconchain	beaconcha.in	key	Analytics
 beaconstac	Beaconstac	key	Marketing
 beamer	Beamer	key	Notifications
-beatapi	BeatAPI	key	Ai content generation
+beatapi	BeatAPI	key	AI content generation
 beatra_mcp	Beatra MCP	own-app	
 beatview_mcp	Beatview MCP	own-app	
-beehiiv	Beehiiv	key	Email newsletters
+beehiiv	Beehiiv	key	Your newsletters and subscribers	ours
 beehiiv_mcp	beehiiv MCP	own-app	
 bench	Bench	none	Developer tools
 benchlm_data_mcp	BenchLM Data MCP	own-app	
@@ -475,7 +475,7 @@ bitly	Bitly	key	Url shortener
 bitquery	Bitquery	key	Analytics
 bitquery_mcp	Bitquery MCP	own-app	
 bfl	Black Forest Labs	key	Media generation
-bland_ai	Bland AI	key	Ai agents
+bland_ai	Bland AI	key	AI agents
 blazemeter	Blazemeter	key	Developer tools
 bleemeo_mcp	Bleemeo MCP	own-app	
 blindpay	BlindPay	key	Payment processing
@@ -484,7 +484,7 @@ blitz_api	Blitz API	key	Sales & crm
 blitz_api_mcp	Blitz API MCP	own-app	
 blocknative	Blocknative	key	Developer tools
 blooio	Blooio	key	Communication
-bluepillow	Blue Pillow Hotels & Stays	key	Ai agents
+bluepillow	Blue Pillow Hotels & Stays	key	AI agents
 bluebarry	Bluebarry	key	Analytics
 bluebox_mcp	Bluebox MCP	own-app	
 bluefox_email	BlueFox Email	key	Email
@@ -496,16 +496,16 @@ bolt_iot	Bolt Iot	key	Internet of things
 bonsai	Bonsai	key	Databases
 bookingmood	Bookingmood	key	Scheduling & booking
 booqable	Booqable	key	Scheduling & booking
-boost_ai	boost.ai	own-app	Ai chatbots
+boost_ai	boost.ai	own-app	AI chatbots
 bootkey_mcp	Bootkey MCP	own-app	
 bota_mcp	Bota MCP	own-app	
 botdog	Botdog	key	Sales & crm
-botmape	BotMape	key	Ai chatbots
-botpenguin	BotPenguin	key	Ai chatbots
-botpress	Botpress	key	Ai chatbots
-botsonic	Botsonic	key	Ai chatbots
-botstar	Botstar	key	Ai chatbots
-botster	Botster	key	Ai web scraping
+botmape	BotMape	key	AI chatbots
+botpenguin	BotPenguin	key	AI chatbots
+botpress	Botpress	key	AI chatbots
+botsonic	Botsonic	key	AI chatbots
+botstar	Botstar	key	AI chatbots
+botster	Botster	key	AI web scraping
 bouncer	Bouncer	key	People & contact data
 bouncify	Bouncify	key	People & contact data
 box_mcp	Box MCP	own-app	
@@ -549,7 +549,7 @@ bunnycdn	BunnyCDN	key	Developer tools
 buzzberg_mcp	Buzzberg MCP	own-app	
 buzzsearch_mcp	BuzzSearch MCP	own-app	
 byteforms	Byteforms	key	Forms & surveys
-byte_plus_ark	BytePlus Ark	key	Ai models
+byte_plus_ark	BytePlus Ark	key	AI models
 b_tir_mcp	Bâtir à Rabais MCP	own-app	Commerce
 cabinpanda	Cabinpanda	key	Forms & surveys
 cacoo	Cacoo	key	Images & design
@@ -558,11 +558,11 @@ calabrio_one	Calabrio ONE	key	Human resources
 calendarhero	CalendarHero	key	Scheduling & booking
 calendly_mcp	Calendly MCP	own-app	
 callback24	Callback24	key	Call tracking
-callerapi	Callerapi	key	Phone & sms
+callerapi	Callerapi	key	Phone & SMS
 calligraphy_maker_by_studio99_mcp	Calligraphy Maker by Studio99 MCP	own-app	Images & design
-callingly	Callingly	key	Phone & sms
+callingly	Callingly	key	Phone & SMS
 callonthego	CallOnTheGo	key	Call tracking
-callpage	Callpage	key	Phone & sms
+callpage	Callpage	key	Phone & SMS
 callrail	CallRail	key	Call tracking
 camb_ai	CAMB.AI	key	Audio & speech
 camino_ai_mcp	Camino AI MCP	own-app	
@@ -573,9 +573,9 @@ canny	Canny	key	Product management
 canva_mcp	Canva MCP	own-app	Content & files
 capsolver	CapSolver	key	Developer tools
 capsule_crm	Capsule CRM	sign-in	CRM
-captions	Captions	key	Ai content generation
+captions	Captions	key	AI content generation
 capturekit	CaptureKit	key	Developer tools
-capy	Capy	key	Ai agents
+capy	Capy	key	AI agents
 carbon_voice_mcp	Carbon Voice MCP	own-app	
 carbone	Carbone	key	Documents
 carbone_mcp	Carbone MCP	own-app	
@@ -610,10 +610,10 @@ chartly	Chartly	key	Images & design
 chartmogul	ChartMogul	key	Analytics
 chartmogul_mcp	ChartMogul MCP	own-app	
 chaser	Chaser	key	Accounting
-chatbotkit	Chatbotkit	key	Ai chatbots
-chatfai	Chatfai	key	Ai chatbots
-chatforma	Chatforma	key	Ai chatbots
-chatfuel_mcp	Chatfuel MCP	own-app	Ai chatbots
+chatbotkit	Chatbotkit	key	AI chatbots
+chatfai	Chatfai	key	AI chatbots
+chatforma	Chatforma	key	AI chatbots
+chatfuel_mcp	Chatfuel MCP	own-app	AI chatbots
 check_cherry	Check Cherry	key	CRM
 checkflow	CheckFlow	key	Project management
 checkvist	Checkvist	key	
@@ -637,7 +637,7 @@ clickfunnels	ClickFunnels 2.0	key	Marketing automation
 clickhouse	ClickHouse	key	Databases
 clickhouse_mcp	ClickHouse MCP	own-app	Databases
 clickmeeting	Clickmeeting	key	Webinars
-clicksend	ClickSend	key	Phone & sms
+clicksend	ClickSend	key	Phone & SMS
 clickup_mcp	ClickUp MCP	own-app	
 clientary	Clientary	key	Project management
 clientify_mcp	Clientify MCP	own-app	
@@ -646,9 +646,9 @@ clio_manage	Clio Manage	own-app	Legal & public records
 cliperoni_mcp	Cliperoni MCP	own-app	
 clipflux_mcp	ClipFlux MCP	own-app	
 clockify	Clockify	key	Time tracking software
-cloro	Cloro	key	Ai web scraping
+cloro	Cloro	key	AI web scraping
 close_mcp	Close MCP	own-app	
-cloud_66	Cloud 66	own-app	It operations
+cloud_66	Cloud 66	own-app	IT operations
 cloud_66_mcp	Cloud 66 MCP	own-app	
 cloudcart	Cloudcart	key	Ecommerce
 cloudconvert	CloudConvert	key	File management & storage
@@ -676,7 +676,7 @@ cockroachdb_mcp	CockroachDB MCP	own-app	Databases
 codacy	Codacy	key	Developer tools
 codemagic	Codemagic	key	Developer tools
 codereadr	Codereadr	key	Developer tools
-cody	Cody	key	Ai assistants
+cody	Cody	key	AI assistants
 cohere	Cohere	key	Artificial intelligence
 coinbase_agents_mcp	Coinbase for Agents	own-app	
 coinbase_wallet_mcp	Coinbase Wallet MCP	own-app	
@@ -684,9 +684,9 @@ coingecko	CoinGecko	key	Market data
 coinmarketcap	CoinMarketCap	key	Analytics
 coinranking	Coinranking	key	Analytics
 college_football_data	College Football Data	key	Analytics
-colorcraft_mcp	ColorCraft MCP	own-app	Ai content generation
+colorcraft_mcp	ColorCraft MCP	own-app	AI content generation
 coloring_magic_art_mcp	Coloring Magic Art MCP	own-app	
-cometapi	CometAPI	key	Ai models
+cometapi	CometAPI	key	AI models
 commcare	CommCare	key	Forms & surveys
 commerce_layer	Commerce Layer	own-app	Commerce
 commercetools	commercetools	own-app	Commerce
@@ -696,7 +696,7 @@ company_url_finder	Company URL Finder	key	Sales & crm
 companycam	CompanyCam	key	Project management
 companyenrich	CompanyEnrich	key	Company data
 compdf	ComPDF	key	Documents
-conductor	Conductor	key	Ai agents
+conductor	Conductor	key	AI agents
 configcat	ConfigCat	key	Developer tools
 connecteam	Connecteam	key	Human resources
 connectwise_psa	ConnectWise PSA (Manage)	key	CRM
@@ -706,7 +706,7 @@ consensus_mcp	Consensus MCP	own-app
 constant_contact	Constant Contact	own-app	Marketing
 contactout	ContactOut	key	People & contact data
 contacts_plus	Contacts+	own-app	Contact management
-contentdrips	Contentdrips	key	Ai content generation
+contentdrips	Contentdrips	key	AI content generation
 contentful_graphql	Contentful Graphql	key	Developer tools
 contentful_mcp	Contentful MCP	own-app	
 contentmaschine_mcp	ContentMaschine MCP	own-app	
@@ -721,10 +721,10 @@ conversion_tools	Conversion Tools	key	Documents
 convertapi	Convertapi	key	Documents
 convex	Convex	key	Developer tools
 conveyor	Conveyor	key	Security & identity tools
-convolo_ai	Convolo AI	key	Ai sales tools
+convolo_ai	Convolo AI	key	AI sales tools
 copper	Copper	key	CRM
-copyleaks	Copyleaks	key	Ai content generation
-coresignal	Coresignal	key	Ai web scraping
+copyleaks	Copyleaks	key	AI content generation
+coresignal	Coresignal	key	AI web scraping
 corpoapi	CorpoAPI	key	Business intelligence
 corrently	Corrently	key	Analytics
 corridome_mcp	Corridome MCP	own-app	
@@ -735,7 +735,7 @@ court_rules_mcp	Court Rules MCP	own-app	Legal & public records
 cradl_ai	Cradl AI	own-app	Documents & ocr
 craft_mcp	Craft MCP	own-app	
 craftmypdf	Craftmypdf	key	Documents
-crawl4ai	Crawl4AI	key	Ai web scraping
+crawl4ai	Crawl4AI	key	AI web scraping
 crawlbase	Crawlbase	key	Web scraping & browser
 creatify_mcp	Creatify MCP	own-app	Media generation
 creative_claw_mcp	Creative Claw MCP	own-app	
@@ -743,7 +743,7 @@ creatomate	Creatomate	key	Video & audio
 creatomate_mcp	Creatomate MCP	own-app	
 creem	Creem	key	Payment processing
 cresva_mcp	Cresva MCP	own-app	
-crew_ai	CrewAI	key	Ai agents
+crew_ai	CrewAI	key	AI agents
 crisp	Crisp	key	Customer support
 cronfree_time_scheduler	Cronfree Time Scheduler	key	Scheduling & booking
 cronly	Cronly	key	Server monitoring
@@ -751,7 +751,7 @@ crossprobe_mcp	Crossprobe MCP	own-app	Developer tools
 crowdin	Crowdin	sign-in	Developer tools
 crowdstrike_falcon	CrowdStrike Falcon	own-app	Security & identity tools
 crowterminal	CrowTerminal	key	Developer tools
-crunchbase	Crunchbase	key	Business intelligence
+crunchbase	Crunchbase	key	Companies, funding and investors	ours
 csvbox	CSVBox	key	Spreadsheets
 cubite_mcp	Cubite MCP	own-app	
 cue_decks_mcp	Cue Decks MCP	own-app	Documents
@@ -763,7 +763,7 @@ currents_api	Currents API	key	News & lifestyle
 cursor	Cursor	key	Developer tools
 customerio	Customer.io	key	Marketing automation
 customerio_mcp	Customer.io MCP	own-app	CRM
-customgpt	Customgpt	key	Ai chatbots
+customgpt	Customgpt	key	AI chatbots
 customjs	Customjs	key	Developer tools
 cutt_ly	Cutt.ly	key	Url shortener
 cve_now_mcp	cve.now MCP	none	
@@ -779,9 +779,9 @@ databox	Databox	key	Analytics
 databox_mcp	Databox MCP	own-app	
 databricks	Databricks	key	Developer tools
 datadog_mcp	Datadog MCP	own-app	Server monitoring
-dataforb2b	DataForB2B	key	Ai sales tools
+dataforb2b	DataForB2B	key	AI sales tools
 dataforb2b_mcp	DataForB2B MCP	own-app	
-dataforseo	DataForSEO	key	Seo & ai visibility
+dataforseo	DataForSEO	key	SEO & AI visibility
 datascope	Datascope	key	Forms & surveys
 dayonelead_mcp	DayOneLead MCP	own-app	
 daytona	Daytona	sign-in	Developer tools
@@ -816,13 +816,13 @@ devolens	Devolens / Cryptolens	key	Developer tools
 dexcom	Dexcom	own-app	Fitness
 dexio_mcp	Dexio MCP	own-app	
 dialmycalls	Dialmycalls	key	Communication
-dialogflow_cx	Dialogflow CX	own-app	Ai chatbots
-dice_mcp	Dice MCP	none	Hr talent & recruitment
+dialogflow_cx	Dialogflow CX	own-app	AI chatbots
+dice_mcp	Dice MCP	none	HR talent & recruitment
 dictionary_api	Dictionary Api	key	Education
 didit	Didit	key	Security & identity tools
 diffbot	Diffbot	key	Web scraping & browser
 diffbot_mcp	Diffbot MCP	own-app	
-dify	Dify	key	Ai agents
+dify	Dify	key	AI agents
 digital_humani	Digital Humani	key	Developer tools
 digital_ocean	DigitalOcean	key	Developer tools
 digitalocean_mcp	DigitalOcean MCP	own-app	Developer tools
@@ -840,14 +840,14 @@ docparser	Docparser	key	Documents & ocr
 docraptor	DocRaptor	key	Developer tools
 docsautomator	Docsautomator	key	Documents
 docsautomator_mcp	DocsAutomator MCP	own-app	
-docsbot_ai	DocsBot AI	key	Ai chatbots
+docsbot_ai	DocsBot AI	key	AI chatbots
 docsumo	Docsumo	key	Documents & ocr
 docugenerate	DocuGenerate	key	Documents
 documenso	Documenso	key	Signatures
 documentero	Documentero	key	Documents
 documint	Documint	key	Documents
 docupilot	Docupilot	key	Documents
-docupipe	DocuPipe	key	Ai document extraction
+docupipe	DocuPipe	key	AI document extraction
 docupost	DocuPost	key	Documents
 docupost_mcp	DocuPost MCP	own-app	
 docupotion	DocuPotion	key	Documents
@@ -869,7 +869,7 @@ dripcel	Dripcel	key	Marketing automation
 dromo	Dromo	key	Spreadsheets
 drop_to_cdn	Drop to CDN	key	File management & storage
 dropcontact	Dropcontact	key	Contact management
-dropleads	Dropleads	key	Ai sales tools
+dropleads	Dropleads	key	AI sales tools
 druckling_mcp	Druckling MCP	own-app	
 dryos_mcp	Dryos MCP	own-app	
 dub	Dub	sign-in	Url shortener
@@ -882,7 +882,7 @@ dynapictures	Dynapictures	key	Images & design
 dynatrace	Dynatrace	own-app	Analytics
 dynosend	Dynosend	key	Email
 e2b	E2B	key	Developer tools
-eagle_doc	Eagle doc	key	Ai document extraction
+eagle_doc	Eagle doc	key	AI document extraction
 earningsfeed_mcp	Earnings Feed MCP	own-app	
 easy_email_verification	Easy Email Verification	key	Email
 easy_email_verification_mcp	Easy Email Verification MCP	own-app	
@@ -896,7 +896,7 @@ edrone_mcp	edrone MCP	own-app
 educaplay_mcp	Educaplay MCP	own-app	Education
 edworking	Edworking	key	Project management
 egnyte	Egnyte	own-app	File management & storage
-elai	Elai	key	Ai content generation
+elai	Elai	key	AI content generation
 elastic_email	Elastic Email	key	Email
 elasticemail_mcp	Elastic Email MCP	own-app	
 elasticsearch	Elasticsearch	key	Databases
@@ -923,7 +923,7 @@ enginemailer	Enginemailer	key	Email newsletters
 getengram_mcp	Engram MCP	own-app	
 enhancv_mcp	Enhancv MCP	own-app	
 enigma	Enigma	key	Business intelligence
-enrich	Enrich	key	Ai sales tools
+enrich	Enrich	key	AI sales tools
 enrich_layer	Enrich Layer	key	Sales & crm
 eodhd_apis	EODHD APIs	key	Market data
 eonik_mcp	eonik MCP	own-app	
@@ -938,7 +938,7 @@ espocrm	Espocrm	key	CRM
 esputnik	Esputnik	key	Marketing automation
 etermin	Etermin	key	Scheduling & booking
 etherscan	Etherscan	key	Developer tools
-etincel_mcp	Etincel MCP	own-app	Ai content generation
+etincel_mcp	Etincel MCP	own-app	AI content generation
 eulerpool	Eulerpool	key	Analytics
 evaboot_mcp	Evaboot MCP	own-app	
 evenium	Evenium	key	Event management
@@ -961,13 +961,13 @@ excalidraw_mcp	Excalidraw MCP	none	Images & design
 excel	Excel	sign-in	Spreadsheets
 beexcellent_mcp	Excellent MCP	own-app	Sales & crm
 exceptionless	Exceptionless	key	Developer tools
-explorium	Explorium	key	Ai sales tools
+explorium	Explorium	key	AI sales tools
 explorium_mcp	Explorium MCP	key	
 expo_mcp	Expo MCP	own-app	
 expofp	Expofp	key	Event management
 extend_mcp	Extend MCP	own-app	
-extracta_ai	Extracta.ai	key	Ai document extraction
-extrovert	Extrovert	key	Ai sales tools
+extracta_ai	Extracta.ai	key	AI document extraction
+extrovert	Extrovert	key	AI sales tools
 fabeo_mcp	Fabeo MCP	own-app	
 faceup	Faceup	key	Customer support
 fairing	Fairing	key	Forms & surveys
@@ -977,7 +977,7 @@ fairvalid_mcp	FairValid MCP	own-app
 faithgpt_mcp	FaithGPT MCP	own-app	
 fal_ai	Fal.ai	key	Media generation
 faraday	Faraday	key	Artificial intelligence
-fathom	Fathom	sign-in	Ai meeting assistants
+fathom	Fathom	sign-in	AI meeting assistants
 fathom_mcp	Fathom MCP	own-app	
 feathery	Feathery	key	Forms & surveys
 feedbear	FeedBear	key	Product management
@@ -986,7 +986,7 @@ felt	Felt	key	Developer tools
 felt_mcp	Felt MCP	own-app	
 fenbs_mcp	Fenbs MCP	own-app	Project management
 fever_mcp	Fever MCP	own-app	
-fiber	Fiber	key	Hr talent & recruitment
+fiber	Fiber	key	HR talent & recruitment
 fibery	Fibery	key	Project management
 fidel_api	Fidel API	key	Developer tools
 fieldroutes	FieldRoutes (PestRoutes)	key	CRM
@@ -1017,7 +1017,7 @@ firmable	Firmable	key	Business intelligence
 firmable_mcp	Firmable MCP	key	
 firmao	Firmao	key	CRM
 firstemployee_mcp	First Employee MCP	own-app	Productivity
-firstmonday_mcp	First Monday MCP	own-app	Hr talent & recruitment
+firstmonday_mcp	First Monday MCP	own-app	HR talent & recruitment
 fish_audio	Fish Audio	key	Audio & speech
 fittins_ai_mcp	Fittins AI MCP	own-app	
 mcp_fiuto_ai_mcp	Fiuto MCP	own-app	
@@ -1035,14 +1035,14 @@ flora_mcp	FLORA MCP	own-app
 flotiq	Flotiq	key	Content & files
 flourish_mcp	Flourish MCP	own-app	Images & design
 flowaccount_mcp	FlowAccount MCP	own-app	
-flowiseai	Flowiseai	key	Ai agents
+flowiseai	Flowiseai	key	AI agents
 flowleap_patent_ai_mcp	FlowLeap Patent AI MCP	own-app	
 flowlines_mcp	Flowlines MCP	own-app	
 flowstep_mcp	Flowstep MCP	own-app	
 fluxguard	Fluxguard	key	Server monitoring
 fly	Fly	key	Developer tools
 fly_mcp	Fly MCP	own-app	Developer tools
-foliora_mcp	Foliora MCP	own-app	Seo & ai visibility
+foliora_mcp	Foliora MCP	own-app	SEO & AI visibility
 folk	Folk	key	CRM
 folk_mcp	folk MCP	own-app	
 follow_up_boss	Follow Up Boss	key	CRM
@@ -1075,7 +1075,7 @@ fullpath	Fullpath	key	Sales & crm
 fullstory	FullStory	key	Analytics
 tryfundable	Fundable	key	Sales & crm
 fundup_mcp	Fundup AI MCP	own-app	
-fuseai	FuseAI	key	Ai sales tools
+fuseai	FuseAI	key	AI sales tools
 fuseai_mcp	FuseAI MCP	own-app	
 fusedesk	FuseDesk	key	Customer support
 futureagi	FutureAGI	key	Artificial intelligence
@@ -1083,7 +1083,7 @@ fynk	fynk	key	Documents
 gagelist	Gagelist	own-app	Developer tools
 gainflow_mcp	Gainflow MCP	own-app	
 gainsight_mcp	Gainsight MCP	own-app	
-gamma	Gamma	key	Ai content generation
+gamma	Gamma	key	AI content generation
 gan_ai	Gan.AI	key	Media generation
 garmlink_mcp	garmlink MCP	own-app	
 gatherup	Gatherup	key	Reviews
@@ -1092,7 +1092,7 @@ gelato	Gelato	key	Ecommerce
 gelee_mcp	Gelee MCP	own-app	
 gemfury	Gemfury	key	Developer tools
 gemini	Gemini	key	Artificial intelligence
-gemini_notebook	Gemini Notebook	own-app	Ai assistants
+gemini_notebook	Gemini Notebook	own-app	AI assistants
 gender_api	Gender API	key	Developer tools
 gender_api_mcp	Gender API MCP	own-app	
 genderapi_io	GenderAPI.io	key	Developer tools
@@ -1101,7 +1101,7 @@ genesys	Genesys Cloud	own-app	Customer support
 genfeed_mcp	Genfeed MCP	own-app	
 genius	Genius	own-app	Lifestyle & entertainment
 genlook_virtual_try_on_mcp	Genlook Virtual Try-On MCP	own-app	
-genter	Genter	key	Ai agents
+genter	Genter	key	AI agents
 gentoon_mcp	GenToon MCP	own-app	Images & design
 geoapify	Geoapify	key	Places & weather
 geocodio	Geocodio	key	Developer tools
@@ -1110,7 +1110,7 @@ geolith_mcp	geolith MCP	own-app
 getanyapi	GetAnyAPI	key	Developer tools
 getdot	GetDot	key	Business intelligence
 getform	Getform	key	Forms & surveys
-getleads	GetLeads	key	Ai sales tools
+getleads	GetLeads	key	AI sales tools
 getprospect	Getprospect	key	Marketing
 getresponse	GetResponse	key	Marketing automation
 getresponse_mcp	GetResponse MCP	own-app	Marketing automation
@@ -1152,7 +1152,7 @@ google_adsense	Google AdSense	sign-in	Ads & conversion
 google_apps_script	Google Apps Script	own-app	Developer tools
 google_business_profile	Google Business Profile	sign-in	Marketing
 google_chat	Google Chat	own-app	Productivity
-google_chrome_enterprise	Google Chrome Enterprise	own-app	It operations
+google_chrome_enterprise	Google Chrome Enterprise	own-app	IT operations
 google_classroom	Google Classroom	sign-in	Education
 google_cloud_console	Google Cloud Console	key	Developer tools
 google_cloud_identity	Google Cloud Identity	own-app	Security & identity tools
@@ -1169,9 +1169,9 @@ google_health	Google Health	own-app	Fitness
 googlekeep	Google Keep	own-app	Notes
 google_kubernetes_engine	Google Kubernetes Engine	own-app	Developer tools
 google_merchant	Google Merchant Center	own-app	Ecommerce
-google_search_console	Google Search Console	sign-in	Analytics
+google_search_console	Google Search Console	sign-in	What people search before they find you	ours
 google_site_verification	Google Site Verification	own-app	Website & app building
-googleslides	Google Slides	sign-in	Documents
+googleslides	Google Slides	sign-in	Read and make presentations	ours
 google_stitch	Google Stitch	key	
 google_tag_manager	Google Tag Manager	own-app	Marketing
 google_alert_center	Google Workspace Alert Center	own-app	Security & identity tools
@@ -1183,24 +1183,24 @@ gosquared	Gosquared	key	Analytics
 go_table	GoTable	key	Scheduling & booking
 goto_connect	GoTo Connect	own-app	Communication
 go_to_training	GoTo Training	own-app	Education
-gptbots	GPTBots	key	Ai agents
+gptbots	GPTBots	key	AI agents
 gradium	Gradium	key	Audio & speech
 grafana	Grafana	key	Developer tools
 grafana_cloud_mcp	Grafana Cloud MCP	own-app	
 grafbase	Grafbase	key	Developer tools
-grain	Grain	key	Ai meeting assistants
+grain	Grain	key	AI meeting assistants
 grain_mcp	Grain MCP	own-app	
 granola_mcp	Granola MCP	own-app	Productivity
 granted_mcp	Granted MCP	none	Fundraising
 graphhopper	GraphHopper	key	Places & weather
-greenhouse	Greenhouse	sign-in	Hr talent & recruitment
+greenhouse	Greenhouse	sign-in	HR talent & recruitment
 greptile_mcp	Greptile MCP	own-app	
 greynoise	GreyNoise	key	Security & identity tools
 ttrpg_mcp	Grimoire MCP	own-app	Lifestyle & entertainment
 griptape	Griptape	key	Artificial intelligence
 grist	Grist	key	Productivity
 grok	Grok	key	Artificial intelligence
-groqcloud	GroqCloud	key	Ai models
+groqcloud	GroqCloud	key	AI models
 growthbook_mcp	GrowthBook MCP	own-app	
 gtmetrix	GTmetrix	key	Developer tools
 gtmetrix_mcp	GTmetrix MCP	own-app	
@@ -1216,8 +1216,8 @@ handwrytten	Handwrytten	key	Marketing automation
 happy_scribe	Happy Scribe	key	Transcription
 harmonic	Harmonic	key	Sales & crm
 harness	Harness	key	Developer tools
-harnessrouter	HarnessRouter	key	Ai agents
-harvestapi	HarvestAPI	key	Hr talent & recruitment
+harnessrouter	HarnessRouter	key	AI agents
+harvestapi	HarvestAPI	key	HR talent & recruitment
 harvey	Harvey	key	Artificial intelligence
 hashnode	Hashnode	key	Developer tools
 hashnode_mcp	Hashnode MCP	own-app	
@@ -1257,7 +1257,7 @@ hitpay	HitPay	key	Payment processing
 hive	Hive	key	Project management
 hjarni	Hjarni	key	Notes
 hjarni_mcp	Hjarni MCP	own-app	
-hlr_lookup	HLR Lookup	key	Phone & sms
+hlr_lookup	HLR Lookup	key	Phone & SMS
 hmrc_vat	HMRC VAT (Making Tax Digital)	own-app	Taxes
 holded	Holded	key	Sales & crm
 honcho	Honcho	key	Artificial intelligence
@@ -1275,9 +1275,9 @@ html_to_image	HTML to Image	key	Images & design
 htmlcss_to_image	HTML/CSS to Image	key	Images & design
 hub_planner	Hub Planner	key	Productivity
 hugging_face	Hugging Face	sign-in	Artificial intelligence
-hitl	Human Approval - HITL Platform	key	Ai agents
+hitl	Human Approval - HITL Platform	key	AI agents
 humanitix	Humanitix	key	Event management
-hunter	Hunter	key	People & contact data
+hunter	Hunter	key	Find and check work emails	ours
 hunter_mcp	Hunter MCP	own-app	
 hydradb	HydraDB	key	Databases
 hypaware_mcp	HypAware MCP	own-app	
@@ -1287,7 +1287,7 @@ hyperbrowser	Hyperbrowser	key	Web scraping & browser
 hyperise	Hyperise	key	Marketing automation
 hypotize	Hypotize	key	Product management
 hypotize_mcp	Hypotize MCP	own-app	
-hystruct	Hystruct	key	Ai web scraping
+hystruct	Hystruct	key	AI web scraping
 ibm_x_force_exchange	IBM X-Force Exchange	key	Security & identity tools
 iconik	iconik	key	Content & files
 icons8	Icons8	key	Images & design
@@ -1301,27 +1301,27 @@ idrive_mcp	IDrive MCP	own-app
 ignav_flights	Ignav Flights	key	Lifestyle & entertainment
 ignav_flights_mcp	Ignav Flights MCP	own-app	
 ignisign	Ignisign	key	Signatures
-ilert	iLert	key	It operations
+ilert	iLert	key	IT operations
 i_love_pdf	iLovePDF	key	Documents
 imagekit_io	ImageKit	key	Images & design
-imagerouter	ImageRouter	key	Ai content generation
+imagerouter	ImageRouter	key	AI content generation
 imagior	Imagior	key	Images & design
 imejis_io	Imejis.io	key	Images & design
 imejis_io_mcp	Imejis.io MCP	own-app	
 imgbb	ImgBB	key	Images & design
 imgix	Imgix	key	Images & design
 imply_polaris	Imply Polaris	key	Analytics
-inblog	Inblog	key	Ai content generation
+inblog	Inblog	key	AI content generation
 incident_io	incident.io	key	Developer tools
 inductive_bio_mcp	Inductive Bio MCP	own-app	
 infisical	Infisical	key	Security & identity tools
 influxdb_cloud	InfluxDB Cloud	key	Databases
 inistate	Inistate	key	App builder
 initialed_ai__quotes_and_contracts_for_small_business_mcp	Initialed AI: Quotes and Contracts for Small Business MCP	own-app	
-insighto_ai	Insighto.ai	key	Ai chatbots
+insighto_ai	Insighto.ai	key	AI chatbots
 inspo_mcp	Inspo MCP	none	
-instagram	Instagram	sign-in	Social media accounts
-instantly	Instantly	key	Drip emails
+instagram	Instagram	sign-in	Your posts and how they do	ours
+instantly	Instantly	key	Your cold email campaigns and replies	ours
 instatus	Instatus	key	Server monitoring
 instatus_mcp	Instatus MCP	own-app	
 intelliprint	Intelliprint	key	Documents
@@ -1344,7 +1344,7 @@ ip_registry	IPRegistry	key	Analytics
 iqair_airvisual	IQAir AirVisual	key	Developer tools
 ironclad	Ironclad	own-app	Documents
 iterable	Iterable	key	Marketing
-iterant_mcp	Iterant MCP	own-app	Seo & ai visibility
+iterant_mcp	Iterant MCP	own-app	SEO & AI visibility
 iterate	Iterate	key	Forms & surveys
 itm_platform	ITM Platform	key	Project management
 ixigo_mcp	ixigo MCP	none	Scheduling & booking
@@ -1361,15 +1361,15 @@ jira_service_management	Jira Service Management	own-app	Support
 job_search	Job Search	key	Human resources
 jobber	Jobber	own-app	CRM
 jobnimbus	JobNimbus	key	CRM
-jogg_ai	JoggAI	key	Ai content generation
-jotform	Jotform	key	Forms & surveys
+jogg_ai	JoggAI	key	AI content generation
+jotform	Jotform	key	Answers to your forms	ours
 jotform_sign	Jotform Sign	key	Signatures
 judge_me	Judge.me	own-app	Reviews
-juicebox_mcp	Juicebox MCP	own-app	Hr talent & recruitment
+juicebox_mcp	Juicebox MCP	own-app	HR talent & recruitment
 jumpcloud	JumpCloud	key	Security & identity tools
 just_one_api	Just One API	key	Social & creator data
 kadmo_mcp	Kadmo MCP	own-app	Artificial intelligence
-kadoa	Kadoa	key	Ai web scraping
+kadoa	Kadoa	key	AI web scraping
 kaggle	Kaggle	key	Artificial intelligence
 kahoot_mcp	Kahoot MCP	own-app	
 kajabi	Kajabi	own-app	Online courses
@@ -1380,7 +1380,7 @@ kapso	Kapso	key	Communication
 kapso_mcp	Kapso MCP	own-app	Communication
 kapwing_mcp	Kapwing MCP	own-app	
 keen_io	Keen.io	key	Analytics
-keenable	Keenable	key	Ai web scraping
+keenable	Keenable	key	AI web scraping
 keiki_mcp	Keiki MCP	own-app	
 kernel	Kernel	key	Developer tools
 kernel_mcp	Kernel MCP	own-app	
@@ -1390,7 +1390,7 @@ kibana	Kibana	key	Analytics
 kick	Kick	own-app	Social media accounts
 kickbox	Kickbox	key	Email
 kieai	Kieai	key	Artificial intelligence
-kinsy_mcp	Kinsy MCP	own-app	Ai content generation
+kinsy_mcp	Kinsy MCP	own-app	AI content generation
 kintone	Kintone	key	Human resources
 kintone_rest	Kintone REST	own-app	App builder
 kipper_mcp	Kipper MCP	own-app	Accounting
@@ -1410,7 +1410,7 @@ kobotoolbox	KoboToolbox	key	Forms & surveys
 kommunicate	Kommunicate	key	Communication
 konghq_mcp	Kong Konnect MCP	own-app	
 kontent_ai	Kontent.ai	key	Documents
-kore_ai	Kore.ai XO	key	Ai agents
+kore_ai	Kore.ai XO	key	AI agents
 korzy_mcp	Korzy MCP	own-app	
 kraken_io	Kraken.io	key	Images & design
 krea_mcp	Krea MCP	own-app	
@@ -1418,15 +1418,15 @@ kroger	Kroger	own-app	Ecommerce
 ktemia_mcp	Ktemia MCP	own-app	Scheduling & booking
 kuickr_mcp	Kuickr MCP	own-app	
 kuliko_mcp	Kuliko AI MCP	own-app	
-kyvvu	Kyvvu	key	Ai agents
+kyvvu	Kyvvu	key	AI agents
 l2s	L2s	key	Url shortener
 lagrowthmachine	La Growth Machine	key	Marketing automation
 labs64_netlicensing	Labs64 NetLicensing	key	Developer tools
-labsmobile	LabsMobile	key	Phone & sms
-lakera_guard	Lakera Guard	key	Ai safety compliance detection
+labsmobile	LabsMobile	key	Phone & SMS
+lakera_guard	Lakera Guard	key	AI safety compliance detection
 lambdatest	Lambdatest	key	Developer tools
-landbot	Landbot	key	Ai chatbots
-langbase	Langbase	key	Ai agents
+landbot	Landbot	key	AI chatbots
+langbase	Langbase	key	AI agents
 langfuse	Langfuse	key	Developer tools
 langsmith_mcp	LangSmith MCP	own-app	
 laposta	Laposta	key	Email newsletters
@@ -1442,13 +1442,13 @@ leadiq	LeadIQ	key	Sales & crm
 leadmagic	LeadMagic	key	People & contact data
 leadoku	Leadoku	key	Sales & crm
 leadreef_mcp	LeadReef MCP	own-app	
-leadsforge	Leadsforge	key	Ai sales tools
+leadsforge	Leadsforge	key	AI sales tools
 ledg_mcp	Ledg MCP	own-app	
-leexi	Leexi	key	Ai meeting assistants
+leexi	Leexi	key	AI meeting assistants
 legal_data_hunter_mcp	Legal Data Hunter MCP	own-app	
 leiga	Leiga	key	Project management
 lejr_mcp	Lejr MCP	own-app	
-lemlist	Lemlist	key	Marketing automation
+lemlist	Lemlist	key	Your outreach campaigns and replies	ours
 lemon_squeezy	Lemon Squeezy	key	Ecommerce
 lessonspace	Lessonspace	key	Education
 letterly_mcp	Letterly MCP	own-app	Productivity
@@ -1457,16 +1457,16 @@ levea_mcp	Levea MCP	own-app
 leverly	Leverly	key	Sales & crm
 lightspeed	Lightspeed Retail X-Series	own-app	Commerce
 lilt_mcp	LILT MCP	own-app	
-limadata	LimaData	key	Ai sales tools
+limadata	LimaData	key	AI sales tools
 line	LINE	key	Communication
 linear_mcp	Linear MCP	own-app	
 linguapop	Linguapop	key	Education
 linguin_ai	Linguin AI	key	Artificial intelligence
-linkedin_ads	Linkedin Ads	own-app	Marketing
+linkedin_ads	Linkedin Ads	own-app	Your campaigns, spend and leads	ours
 linkly	Linkly	key	Url shortener
 linkly_mcp	Linkly MCP	own-app	
 link_twin	LinkTwin	key	Url shortener
-linode	Linode	key	It operations
+linode	Linode	key	IT operations
 linq	Linq	key	Communication
 listclean	Listclean	key	Email
 litescribe_mcp	LiteScribe MCP	own-app	
@@ -1475,7 +1475,7 @@ livesession	Livesession	key	Analytics
 livestorm_mcp	Livestorm MCP	own-app	
 llamaindex_mcp	LlamaIndex MCP	own-app	
 llm_api	LLM API	key	Artificial intelligence
-llmwhisperer	LLMWhisperer	key	Ai document extraction
+llmwhisperer	LLMWhisperer	key	AI document extraction
 lob	Lob	key	Marketing automation
 lodgify	Lodgify	key	Scheduling & booking
 logfire_mcp	Logfire MCP	own-app	
@@ -1501,11 +1501,11 @@ lunarcrush_mcp	LunarCrush MCP	own-app
 lusha	Lusha	key	People & contact data
 lusor_mcp	Lusor MCP	own-app	Artificial intelligence
 lyravox_mcp	Lyravox MCP	own-app	
-lyzr	Lyzr	key	Ai agents
+lyzr	Lyzr	key	AI agents
 made_mcp	Made MCP	own-app	
-magic_hour	Magic Hour	key	Ai content generation
+magic_hour	Magic Hour	key	AI content generation
 magic_patterns_mcp	Magic Patterns MCP	own-app	
-magicslides	MagicSlides	key	Ai content generation
+magicslides	MagicSlides	key	AI content generation
 magicslides_mcp	MagicSlides MCP	own-app	
 magnetic	Magnetic	key	Project management
 mailbluster	MailBluster	key	Email newsletters
@@ -1559,7 +1559,7 @@ mem0_mcp	Mem0 MCP	own-app
 memberspot	Memberspot	key	Online courses
 memberstack	Memberstack	key	Security & identity tools
 membervault	Membervault	key	Online courses
-memelord	Memelord	key	Ai content generation
+memelord	Memelord	key	AI content generation
 memelord_mcp	Memelord MCP	key	
 memocore_mcp	Memocore MCP	own-app	
 merchantpro	MerchantPro	key	Ecommerce
@@ -1572,7 +1572,7 @@ metricool_mcp	Metricool MCP	own-app	Social media marketing
 metronome	Metronome	key	Accounting
 mezmo	Mezmo	key	Server monitoring
 microsoft_365	Microsoft 365	sign-in	Email
-microsoft_copilot	Microsoft 365 Copilot	own-app	Ai assistants
+microsoft_copilot	Microsoft 365 Copilot	own-app	AI assistants
 microsoft_advertising	Microsoft Advertising	own-app	Ads & conversion
 microsoft_bookings	Microsoft Bookings	sign-in	Scheduling & booking
 microsoft_dataverse	Microsoft Dataverse	own-app	Databases
@@ -1580,7 +1580,7 @@ microsoft_defender	Microsoft Defender	own-app	Security & identity tools
 microsoft_dynamics_365_business_central	Microsoft Dynamics 365 Business Central	own-app	Accounting
 microsoft_entra_id	Microsoft Entra ID	own-app	Security & identity tools
 microsoft_fabric	Microsoft Fabric	sign-in	Business intelligence
-microsoft_intune	Microsoft Intune	own-app	It operations
+microsoft_intune	Microsoft Intune	own-app	IT operations
 microsoft_learn_mcp	Microsoft Learn MCP	none	Developer tools
 onenote	Microsoft OneNote	sign-in	Productivity
 microsoft_planner	Microsoft Planner	sign-in	Project management
@@ -1593,10 +1593,10 @@ microsoft_viva_engage	Microsoft Viva Engage	own-app	Team collaboration
 microsoft_word	Microsoft Word	sign-in	Documents
 midpage_mcp	Midpage MCP	own-app	
 mighty_networks	Mighty Networks	key	Team collaboration
-mihu_ai	Mihu AI	key	Ai agents
+mihu_ai	Mihu AI	key	AI agents
 millionphones	MillionPhones	key	Sales & crm
 mindbody	Mindbody	key	Fitness
-minelead	Minelead.io	key	Ai sales tools
+minelead	Minelead.io	key	AI sales tools
 minerstat	Minerstat	key	Server monitoring
 minimax	MiniMax	key	Artificial intelligence
 mintlify	Mintlify	key	Developer tools
@@ -1617,7 +1617,7 @@ moco	Moco	key	Project management
 modelry	Modelry	key	Ecommerce
 modem	Modem	key	Analytics
 modem_mcp	Modem MCP	own-app	
-moderationapi	Moderation API	key	Ai safety compliance detection
+moderationapi	Moderation API	key	AI safety compliance detection
 mollie	Mollie	key	Payment processing
 moltsets	MoltSets	key	Sales & crm
 monday_mcp	Monday MCP	own-app	Project management
@@ -1650,7 +1650,7 @@ myemailverifier	MyEmailVerifier	key	Email
 myoamigo_mcp	MyoAmigo MCP	own-app	Fitness
 namsor	NamSor	key	Artificial intelligence
 nango	Nango	key	Developer tools
-nano_nets	Nanonets	key	Ai document extraction
+nano_nets	Nanonets	key	AI document extraction
 nanonets_ocr	Nanonets OCR	key	Documents & ocr
 narwhal_api	Narwhal API	key	Analytics
 nasa	Nasa	key	Developer tools
@@ -1677,8 +1677,8 @@ nextdns	Nextdns	key	Security & identity tools
 nextiva	Nextiva	key	Communication
 mytime	Nextiva: MyTime Partners API	key	Scheduling & booking
 nextlang_mcp	NextLang MCP	own-app	
-ngram	Ngram	key	Ai content generation
-cognigy	NiCE Cognigy	key	Ai agents
+ngram	Ngram	key	AI content generation
+cognigy	NiCE Cognigy	key	AI agents
 nice_cxone	NICE CXone	own-app	Customer support
 niftyimages	Niftyimages	key	Marketing automation
 nightbot	Nightbot	own-app	Gaming
@@ -1691,9 +1691,9 @@ nocrm_io	NoCRM.io	key	CRM
 noloco	Noloco	key	App builder
 noloco_mcp	Noloco MCP	own-app	App builder
 northflank	Northflank	key	Developer tools
-notebook_lm	NotebookLM	sign-in	Ai assistants
+notebook_lm	NotebookLM	sign-in	AI assistants
 notion_mcp	Notion MCP	own-app	
-notra	Notra	key	Ai content generation
+notra	Notra	key	AI content generation
 usenotra_mcp	Notra MCP	own-app	
 novu_mcp	Novu MCP	own-app	
 nozbe_teams	Nozbe Teams	key	Task management
@@ -1707,7 +1707,7 @@ nylas_mcp	Nylas MCP	key
 obm_mcp	OBM - Open Brazil Market MCP	own-app	
 oboard	Oboard	key	Productivity
 ocean_io	Ocean.io	key	Sales & crm
-ocr_web_service	OCR Web Service	key	Ai document extraction
+ocr_web_service	OCR Web Service	key	AI document extraction
 ocrspace	OCR.space	key	Documents & ocr
 octagon_mcp	Octagon MCP	own-app	
 octen	Octen	key	Artificial intelligence
@@ -1716,10 +1716,10 @@ odoo	Odoo	key	CRM
 ohdear_mcp	Oh Dear MCP	own-app	
 oksign	Oksign	key	Signatures
 okzest	OKZest	key	Images & design
-ollama	Ollama	key	Ai models
+ollama	Ollama	key	AI models
 olostep	Olostep	key	Web scraping & browser
-omilia	Omilia	key	Ai assistants
-omnara	Omnara	key	Ai agents
+omilia	Omilia	key	AI assistants
+omnara	Omnara	key	AI agents
 omnisend	Omnisend	sign-in	Marketing automation
 onedesk	Onedesk	key	Customer support
 onepage_mcp	Onepage MCP	own-app	
@@ -1741,21 +1741,21 @@ openbnb_mcp	OpenBnB MCP	own-app	Lifestyle & entertainment
 opencage	Opencage	key	Developer tools
 opendocs_cc_mcp	OpenDocs.cc MCP	own-app	
 open_fda	openFDA	key	Analytics
-openfunnel_agent_primitives	OpenFunnel Agent Primitives	key	Ai sales tools
-opengraph_io	OpenGraph.io	key	Ai web scraping
+openfunnel_agent_primitives	OpenFunnel Agent Primitives	key	AI sales tools
+opengraph_io	OpenGraph.io	key	AI web scraping
 openlayer	Openlayer	key	Artificial intelligence
 openlayer_mcp	Openlayer MCP	own-app	Artificial intelligence
 openperplex	Openperplex	key	Web search & research
 open_register	OpenRegister	key	Business intelligence
 openrouter	OpenRouter	key	Artificial intelligence
 openrouter_mcp	OpenRouter MCP	own-app	
-openseo_mcp	OpenSEO MCP	own-app	Seo & ai visibility
+openseo_mcp	OpenSEO MCP	own-app	SEO & AI visibility
 open_subtitles	OpenSubtitles	key	Lifestyle & entertainment
 open_table	OpenTable	own-app	Scheduling & booking
 documentum	OpenText Documentum REST Services	own-app	Documents
-openui	OpenUI Cloud	key	Ai content generation
+openui	OpenUI Cloud	key	AI content generation
 openweather_api	OpenWeather API	key	Places & weather
-openweb_ninja	OpenWeb Ninja	key	Ai web scraping
+openweb_ninja	OpenWeb Ninja	key	AI web scraping
 opik	Opik by Comet	key	Developer tools
 opik_mcp	Opik MCP	own-app	
 opn_form	OPNForm	key	Forms & surveys
@@ -1766,17 +1766,17 @@ orcid	ORCID	own-app	Education
 order_desk	Order Desk	key	Ecommerce
 ordinal	Ordinal	key	Social media marketing
 ordinal_mcp	Ordinal MCP	own-app	Social media marketing
-orgo	Orgo	key	Ai agents
-orgx	OrgX	key	Ai agents
+orgo	Orgo	key	AI agents
+orgx	OrgX	key	AI agents
 orgx_mcp	OrgX MCP	own-app	
 orisu_mcp	Orisu MCP	own-app	
-orshot	Orshot	key	Ai content generation
+orshot	Orshot	key	AI content generation
 orshot_mcp	Orshot MCP	own-app	
 osv	OSV	none	Developer tools
 otter_ai_mcp	Otter.ai MCP	own-app	
 otterly_mcp	Otterly MCP	own-app	
-outbound_dev	Outbound	key	Ai sales tools
-outbound_dev_mcp	Outbound MCP	own-app	Ai sales tools
+outbound_dev	Outbound	key	AI sales tools
+outbound_dev_mcp	Outbound MCP	own-app	AI sales tools
 outline	Outline	key	Productivity
 owl_protocol	Owl Protocol	key	Developer tools
 ownerrez	OwnerRez	own-app	Scheduling & booking
@@ -1795,16 +1795,16 @@ parceled_mcp	Parceled MCP	own-app	Web search & research
 park_graph_mcp	Park Graph MCP	own-app	
 parma	Parma	key	CRM
 parrotnotes_mcp	ParrotNotes MCP	own-app	
-parse_bot	Parse.bot	key	Ai web scraping
-parsehub	Parsehub	key	Ai web scraping
-parsera	Parsera	key	Ai web scraping
-parseur	Parseur	key	Ai document extraction
-parsio	Parsio	key	Ai document extraction
-parsio_io	Parsio.io	key	Ai document extraction
+parse_bot	Parse.bot	key	AI web scraping
+parsehub	Parsehub	key	AI web scraping
+parsera	Parsera	key	AI web scraping
+parseur	Parseur	key	AI document extraction
+parsio	Parsio	key	AI document extraction
+parsio_io	Parsio.io	key	AI document extraction
 particl_mcp	Particl MCP	own-app	
 passcreator	Passcreator	key	Event management
 passslot	Passslot	key	Event management
-past_dev	Past.dev	key	Ai agents
+past_dev	Past.dev	key	AI agents
 patentassist_mcp	PatentAssist MCP	own-app	
 pathhub_ai_mcp	PathHub AI MCP	own-app	
 paved	Paved	key	Email newsletters
@@ -1818,7 +1818,7 @@ zettle	PayPal Zettle	own-app	Commerce
 paystack	Paystack	key	Payment processing
 pdf_blocks	PDF Blocks	key	Documents
 pdf_munk	PDF Munk	key	Documents
-pdf_vector	PDF Vector	key	Ai document extraction
+pdf_vector	PDF Vector	key	AI document extraction
 pdf_api_io	PDF-API.io	key	Documents
 pdf_co	PDF.co	key	Documents
 pdf4me	Pdf4me	key	Documents
@@ -1844,7 +1844,7 @@ phrase	Phrase	key	Developer tools
 picnie	Picnie	key	Images & design
 picsart_mcp	Picsart MCP	own-app	Images & design
 pigment	Pigment	key	Business intelligence
-piloterr	Piloterr	key	Ai web scraping
+piloterr	Piloterr	key	AI web scraping
 pilvio	Pilvio	key	Developer tools
 pinata	Pinata	key	Content & files
 pinata_mcp	Pinata MCP	own-app	
@@ -1862,7 +1862,7 @@ pivot_mcp	Pivot MCP	own-app	Team collaboration
 pixeldojo_mcp	Pixel Dojo MCP	own-app	
 pixel_engine_mcp	Pixel Engine MCP	own-app	Images & design
 pixelbin_mcp	Pixelbin MCP	own-app	
-pixverse	PixVerse	key	Ai content generation
+pixverse	PixVerse	key	AI content generation
 placid	Placid	key	Images & design
 plaid	Plaid	key	Commerce
 plaid_mcp	Plaid MCP	own-app	
@@ -1876,7 +1876,7 @@ platerecognizer	Plate Recognizer	key	Artificial intelligence
 plausible_analytics	Plausible Analytics	key	Analytics
 plisio	Plisio	key	Payment processing
 plivo	Plivo	key	Communication
-ploid	Ploid	key	Ai agents
+ploid	Ploid	key	AI agents
 plurality_mcp	Plurality MCP	own-app	
 pneumatic	Pneumatic	key	Project management
 pocketsmith	PocketSmith	key	Accounting
@@ -1885,13 +1885,13 @@ podstow_mcp	Podstow MCP	own-app
 pointagram	Pointagram	key	Productivity
 polar	Polar	key	Payment processing
 polar_signals_mcp	Polar Signals MCP	key	
-polyai	PolyAI	key	Ai agents
+polyai	PolyAI	key	AI agents
 polygon	Polygon	key	Market data
 polygon_io	Polygon.io	key	Analytics
 polymarket	Polymarket US	key	Commerce
 polymarket_us	Polymarket US	key	Commerce
-polymer_co	Polymer.co	key	Hr talent & recruitment
-poma_grill	POMA Grill	key	Ai agents
+polymer_co	Polymer.co	key	HR talent & recruitment
+poma_grill	POMA Grill	key	AI agents
 poof	Poof	key	Payment processing
 pophive_mcp	PopHIVE MCP	none	Analytics
 popupsmart	Popupsmart	key	Marketing automation
@@ -1912,8 +1912,8 @@ postwire	PostWire	key	Social media marketing
 predicthq	PredictHQ	key	Analytics
 predict_leads	PredictLeads	key	Company data
 predictleads_mcp	PredictLeads MCP	own-app	
-prerender	Prerender	key	Seo & ai visibility
-presenton	Presenton	key	Ai content generation
+prerender	Prerender	key	SEO & AI visibility
+presenton	Presenton	key	AI content generation
 preuve_ai_market_research_mcp	Preuve AI Market Research MCP	own-app	
 pricemend	Pricemend	key	Commerce
 printautopilot	Printautopilot	key	Developer tools
@@ -1959,16 +1959,16 @@ pylon_mcp	Pylon MCP	own-app
 qr_manager_mcp	QR Manager MCP	own-app	
 qrx_mcp	QRX MCP	own-app	
 quaderno	Quaderno	key	Taxes
-quickbooks	QuickBooks	sign-in	Accounting
-quickenrich	QuickEnrich	key	Ai sales tools
+quickbooks	QuickBooks	sign-in	Your invoices and accounts	ours
+quickenrich	QuickEnrich	key	AI sales tools
 quicknode_mcp	QuickNode MCP	own-app	
 quiltt	Quiltt	key	Developer tools
 quintadb	QuintaDB	key	Databases
 quire	Quire	own-app	Project management
 quire_mcp	Quire MCP	own-app	
-quiverai	QuiverAI	key	Ai models
-quiverai_mcp	QuiverAI MCP	own-app	Ai models
-quo	Quo	key	Phone & sms
+quiverai	QuiverAI	key	AI models
+quiverai_mcp	QuiverAI MCP	own-app	AI models
+quo	Quo	key	Phone & SMS
 quo_mcp	Quo MCP	own-app	
 qwilr	Qwilr	key	Proposal & invoice management
 radar	Radar	key	Places & weather
@@ -1983,7 +1983,7 @@ rake_mcp	Rake MCP	own-app
 rallyprop__sbir__ota_mcp	RallyProp: SBIR, OTA & Federal Innovation Funding	own-app	
 ramp	Ramp	own-app	Accounting
 ramp_mcp	Ramp MCP	own-app	
-rankcycle_mcp	RankCycle MCP	own-app	Seo & ai visibility
+rankcycle_mcp	RankCycle MCP	own-app	SEO & AI visibility
 rawg_video_games_database	RAWG Video Games Database	key	Gaming
 razorpay	Razorpay	key	Payment processing
 rd_station_marketing	RD Station Marketing	own-app	Marketing automation
@@ -1991,12 +1991,12 @@ re_amaze	Re:amaze	key	Customer support
 reachlee_mcp	Reachlee MCP	own-app	
 read_ai_mcp	Read AI MCP	own-app	
 readwise_reader	Readwise Reader	key	Bookmark managers
-realphonevalidation	Realphonevalidation	key	Phone & sms
+realphonevalidation	Realphonevalidation	key	Phone & SMS
 rebrandly	Rebrandly	own-app	Url shortener
 rebrandly_mcp	Rebrandly MCP	own-app	
-recraft	Recraft	key	Ai content generation
+recraft	Recraft	key	AI content generation
 recraft_mcp	Recraft MCP	own-app	
-recruitee	Recruitee	key	Hr talent & recruitment
+recruitee	Recruitee	key	HR talent & recruitment
 recurly	Recurly	key	Payment processing
 redcircle_api	RedCircle API	key	Developer tools
 reddit_ads	Reddit Ads	sign-in	Marketing
@@ -2007,7 +2007,7 @@ relay_mcp	Relay MCP	own-app
 reloadly	Reloadly	own-app	Commerce
 remarkety	Remarkety	key	Marketing automation
 remote	Remote	key	Human resources
-remote_retrieval	Remote Retrieval	key	It operations
+remote_retrieval	Remote Retrieval	key	IT operations
 remove_bg	Remove.bg	key	Images & design
 render	Render	key	Developer tools
 renderform	Renderform	key	Images & design
@@ -2055,7 +2055,7 @@ roic_ai_financial_data_mcp	ROIC.AI Financial Data MCP	own-app
 rolev_ai_job_search_mcp	Rolev.ai Job Search MCP	own-app	
 rollbar	Rollbar	key	Developer tools
 roller	ROLLER	key	Scheduling & booking
-rootly	Rootly	key	It operations
+rootly	Rootly	key	IT operations
 rootly_mcp	Rootly MCP	own-app	
 rosette_text_analytics	Rosette Text Analytics	key	Artificial intelligence
 route4me	Route4me	key	Project management
@@ -2070,18 +2070,18 @@ sagbot_mcp	SagBot MCP	own-app
 sage_intacct	Sage Intacct	own-app	Accounting
 salescadia_mcp	Salescadia MCP	own-app	
 salesflare	Salesflare	key	CRM
-salesforce_agentforce	Salesforce Agentforce	own-app	Ai agents
+salesforce_agentforce	Salesforce Agentforce	own-app	AI agents
 salesforce_data_360	Salesforce Data 360	own-app	Business intelligence
 salesforce_service_cloud	Salesforce Service Cloud	own-app	CRM
 salesmate	Salesmate	key	CRM
 salespeak_mcp	Salespeak MCP	own-app	
-salesrobot	SalesRobot	key	Ai sales tools
+salesrobot	SalesRobot	key	AI sales tools
 sanity	Sanity	key	Developer tools
 sanity_mcp	Sanity MCP	own-app	
 sap_ariba	SAP Ariba	own-app	Commerce
 sap_s4hana	SAP S/4HANA Cloud Public Edition	key	Accounting
 sap_successfactors	SAP SuccessFactors	own-app	Human resources
-saperly	Saperly	key	Phone & sms
+saperly	Saperly	key	Phone & SMS
 saperly_mcp	Saperly MCP	key	Communication
 saply_mcp	Saply MCP	own-app	Scheduling & booking
 satismeter	Satismeter	key	Forms & surveys
@@ -2099,7 +2099,7 @@ scrape_do	Scrape Do	key	Web scraping & browser
 scrapecreators	ScrapeCreators	key	Social & creator data
 scrapegraph_ai	ScrapeGraphAI	key	Web scraping & browser
 scrapfly	Scrapfly	key	Web scraping & browser
-scrapingant	Scrapingant	key	Ai web scraping
+scrapingant	Scrapingant	key	AI web scraping
 scrapingbee	Scrapingbee	key	Web scraping & browser
 scrapingdog	Scrapingdog	key	Web scraping & browser
 screenies_mcp	Screenies MCP	own-app	
@@ -2107,13 +2107,13 @@ screenshot_api	Screenshot API	key	Images & design
 screenshot_fyi	Screenshot.fyi	key	Developer tools
 screenshotbase	Screenshotbase	key	Images & design
 screenshotone_mcp	ScreenshotOne MCP	own-app	
-screwtape	Screwtape	key	Ai safety compliance detection
+screwtape	Screwtape	key	AI safety compliance detection
 scrubby	Scrubby	key	Email
 se_ranking	SE Ranking	key	Marketing
 seam	Seam	key	Internet of things
 search_api	Search api	key	Web search & research
-searchatlas_mcp	Search Atlas MCP	own-app	Seo & ai visibility
-search1api	Search1API	key	Ai web scraping
+searchatlas_mcp	Search Atlas MCP	own-app	SEO & AI visibility
+search1api	Search1API	key	AI web scraping
 search1api_mcp	Search1API MCP	own-app	
 searchapi_mcp	SearchAPI MCP	own-app	
 seat_geek	Seat Geek	none	Event management
@@ -2122,13 +2122,13 @@ sec_api	SEC API	key	Business intelligence
 sec	SEC EDGAR	key	Business intelligence
 securitytrails	Securitytrails	key	Security & identity tools
 seek_table	SeekTable	key	Business intelligence
-segment	Segment	key	Analytics
+segment	Segment	key	Events from your site and app	ours
 segmetrics	Segmetrics	key	Analytics
 sellfy_mcp	Sellfy MCP	own-app	
-seltz	Seltz	key	Ai web scraping
+seltz	Seltz	key	AI web scraping
 semrush_mcp	Semrush MCP	own-app	Analytics
 sendbird	Sendbird	key	Communication
-sendbird_ai_chabot	Sendbird AI Chatbot	key	Ai chatbots
+sendbird_ai_chabot	Sendbird AI Chatbot	key	AI chatbots
 sendcove_mcp	Sendcove MCP	own-app	
 sender	Sender	key	Email newsletters
 sendfox	Sendfox	key	Email newsletters
@@ -2151,7 +2151,7 @@ serveravatar	Serveravatar	key	Developer tools
 servicem8_mcp	ServiceM8 MCP	own-app	
 servicetitan	ServiceTitan	own-app	Scheduling & booking
 sevdesk	Sevdesk	key	Accounting
-seven_io	Seven.io	key	Phone & sms
+seven_io	Seven.io	key	Phone & SMS
 sharepoint_graph	SharePoint Graph	own-app	Documents
 shipday	Shipday	key	Ecommerce
 shipeasy_mcp	Shipeasy MCP	own-app	
@@ -2164,7 +2164,7 @@ short_io	Short Io	key	Url shortener
 short_menu	Short Menu	key	Url shortener
 shorten_rest	Shorten.REST	key	Url shortener
 shortpixel	Shortpixel	key	Images & design
-shotlane	Shotlane	key	Ai web scraping
+shotlane	Shotlane	key	AI web scraping
 shotlane_mcp	Shotlane MCP	own-app	
 shotstack	Shotstack	key	Video & audio
 shutterstock	Shutterstock	key	Images & design
@@ -2197,28 +2197,28 @@ sipwire_mcp	Sipwire MCP	own-app	Communication
 site24x7	Site24x7	own-app	Server monitoring
 sitejar_mcp	Sitejar MCP	own-app	
 siteleaf	Siteleaf	key	Developer tools
-sitespeakai	Sitespeakai	key	Ai chatbots
-sixtyfour	Sixtyfour	key	Ai sales tools
+sitespeakai	Sitespeakai	key	AI chatbots
+sixtyfour	Sixtyfour	key	AI sales tools
 skilder_mcp	skilder MCP	own-app	
-skyfire	Skyfire	key	Ai agents
+skyfire	Skyfire	key	AI agents
 skyvern	Skyvern	key	Web scraping & browser
 slashml_mcp	SlashML MCP	own-app	
 slazzer	Slazzer	key	Images & design
-slidesgpt_mcp	SlidesGPT MCP	none	Ai content generation
+slidesgpt_mcp	SlidesGPT MCP	none	AI content generation
 slite	Slite	key	Documents
 slite_mcp	Slite MCP	own-app	
 smarthr	SmartHR	key	Human resources
-smartlead	Smartlead	key	Ai sales tools
+smartlead	Smartlead	key	Your cold email campaigns and replies	ours
 smartproxy	Smartproxy	key	Web scraping & browser
 smartsheet	Smartsheet	key	Project management
 smb_listings_mcp	SMB Listings MCP	own-app	
 smokeball	Smokeball	own-app	Project management
 smol_machines	Smol Machines	key	Developer tools
-sms_alert	SMS Alert	key	Phone & sms
+sms_alert	SMS Alert	key	Phone & SMS
 smtp2go	Smtp2go	key	Transactional email
 smtping	SMTPing	key	Email
 snapchat	Snapchat	own-app	Marketing
-snaprender	SnapRender	key	Ai web scraping
+snaprender	SnapRender	key	AI web scraping
 snaprender_mcp	SnapRender MCP	own-app	
 sncf	SNCF	key	Developer tools
 snitcher_mcp	Snitcher MCP	own-app	
@@ -2230,7 +2230,7 @@ sophos_central	Sophos Central	own-app	Security & identity tools
 soundcloud	Soundcloud	own-app	Video & audio
 sourcegraph	Sourcegraph	key	Developer tools
 space_context_mcp	Space Context MCP	own-app	
-specific	Specific	key	Ai sales tools
+specific	Specific	key	AI sales tools
 specstream	SpecStream	key	Artificial intelligence
 speechmatics	Speechmatics	key	Audio & speech
 spider	Spider	key	Web scraping & browser
@@ -2251,7 +2251,7 @@ sslmate_cert_spotter_api	SSLMate Cert Spotter API	key	Security & identity tools
 stack_ai	Stack Ai	key	Artificial intelligence
 stackby	Stackby	key	Spreadsheets
 stannp	Stannp	key	Marketing automation
-starcovery	Starcovery	key	Ai sales tools
+starcovery	Starcovery	key	AI sales tools
 starcovery_mcp	Starcovery MCP	own-app	
 getstarhunt_mcp	StarHunt MCP	own-app	
 starshipit	Starshipit	key	Ecommerce
@@ -2272,12 +2272,12 @@ strale	Strale	key	Developer tools
 strawpoll_mcp	StrawPoll MCP	own-app	
 streamtime	Streamtime	key	Project management
 stripe_mcp	Stripe MCP	own-app	Payment processing
-studio_by_ai21_labs	Studio By Ai21 Labs	key	Ai models
+studio_by_ai21_labs	Studio By Ai21 Labs	key	AI models
 stytch_mcp	Stytch MCP	own-app	
 sublime_mcp	Sublime MCP	own-app	
 submagic_mcp	Submagic MCP	own-app	
 suitedash	Suitedash	key	Productivity
-sumble	Sumble	key	Ai sales tools
+sumble	Sumble	key	AI sales tools
 suno_mcp	Suno MCP	own-app	
 supabase_mcp	Supabase MCP	own-app	Databases
 supabase_read_mcp	Supabase Read MCP	own-app	
@@ -2294,7 +2294,7 @@ supportbee	Supportbee	key	Customer support
 supportivekoala	Supportivekoala	key	Images & design
 surecontact	SureContact	key	Marketing automation
 surf	Surf	key	Artificial intelligence
-surge	Surge	key	Phone & sms
+surge	Surge	key	Phone & SMS
 surveyflip_mcp	SurveyFlip MCP	own-app	
 survicate_mcp	Survicate MCP	own-app	
 svg_me_mcp	SVG Me MCP	own-app	Images & design
@@ -2306,16 +2306,16 @@ sympla	Sympla	key	Event management
 synapse	Synapse.org	key	Content & files
 synthesia	Synthesia	key	Video & audio
 synthesize_bio_mcp	Synthesize Bio MCP	own-app	
-synthflow_ai	Synthflow AI	key	Ai agents
+synthflow_ai	Synthflow AI	key	AI agents
 t0ggles_mcp	t0ggles MCP	own-app	
 tableau	Tableau	key	Analytics
 tactiq_mcp	Tactiq MCP	own-app	
-taggun	Taggun	key	Ai document extraction
-tailscale	Tailscale	key	It operations
+taggun	Taggun	key	AI document extraction
+tailscale	Tailscale	key	IT operations
 tako	Tako	key	Artificial intelligence
 talenthr	Talenthr	key	Human resources
 talkdesk	Talkdesk	own-app	Communication
-tally	Tally	key	Forms & surveys
+tally	Tally	key	Answers to your forms	ours
 tally_mcp	Tally MCP	own-app	
 tamloot_mcp	Tamloot MCP	own-app	
 tapfiliate	Tapfiliate	key	Marketing automation
@@ -2331,28 +2331,28 @@ teamleader	Teamleader Focus	own-app	CRM
 teamwork	Teamwork	key	Project management
 telegram	Telegram	key	Team chat
 telltale_mcp	Telltale MCP	own-app	
-telnyx	Telnyx	key	Phone & sms
-teltel	Teltel	key	Phone & sms
+telnyx	Telnyx	key	Phone & SMS
+teltel	Teltel	key	Phone & SMS
 templated	Templated	key	Images & design
 templated_mcp	Templated MCP	own-app	
 templatefox	TemplateFox	key	Documents
 temporal	Temporal	key	Developer tools
-tenderlead	TenderLead	key	Ai sales tools
+tenderlead	TenderLead	key	AI sales tools
 textcortex	Textcortex	key	Artificial intelligence
-textit	Textit	key	Ai chatbots
+textit	Textit	key	AI chatbots
 thanks_io	Thanks.io	key	Marketing automation
 thanks_io_mcp	Thanks.io MCP	own-app	Marketing automation
 thecompaniesapi	The Companies API	key	Company data
 the_drive_ai_mcp	The Drive AI MCP	own-app	
 the_odds_api	The Odds API	key	Gaming
 the_org	The Org	key	Sales & crm
-theirstack	TheirStack	key	Ai sales tools
+theirstack	TheirStack	key	AI sales tools
 theirstack_mcp	TheirStack MCP	own-app	
 thinkui_mcp	ThinkUI MCP	own-app	
 thoughtspot_spotter_mcp	ThoughtSpot Spotter MCP	own-app	
 thrave_mcp	Thrave MCP	own-app	
 threads	Threads	own-app	Social media accounts
-thunderphone_mcp	ThunderPhone MCP	own-app	Phone & sms
+thunderphone_mcp	ThunderPhone MCP	own-app	Phone & SMS
 thunders_mcp	Thunders MCP	own-app	
 ticket_tailor_mcp	Ticket Tailor MCP	own-app	
 ticketdesk_mcp	Ticketdesk AI MCP	own-app	
@@ -2365,13 +2365,13 @@ tidy	Tidy	key	Scheduling & booking
 tidycal	TidyCal	key	Scheduling & booking
 tiingo	Tiingo	key	Market data
 tik_hub	TikHub	key	Social & creator data
-tiktok	Tiktok	sign-in	Social media accounts
+tiktok	Tiktok	sign-in	Your videos and how they do	ours
 tiktok_ads	TikTok Ads	sign-in	Marketing
 tiltify	Tiltify	own-app	Fundraising
 timelinesai	TimelinesAI	key	Communication
 timelink	Timelink	key	Time tracking software
 timetopost	TimeToPost	key	Social media marketing
-tinyfish	TinyFish	key	Ai agents
+tinyfish	TinyFish	key	AI agents
 tinyfish_mcp	TinyFish MCP	own-app	
 tipalti	Tipalti	own-app	Accounting
 tldv	Tldv	key	Productivity
@@ -2416,17 +2416,17 @@ twelve_data	Twelve Data	key	Market data
 twelve_data_mcp	Twelve Data MCP	own-app	
 twenty	Twenty	key	CRM
 twilio	Twilio	key	Communication
-twistly_mcp	Twistly MCP	own-app	Ai content generation
+twistly_mcp	Twistly MCP	own-app	AI content generation
 twittershots	TwitterShots	key	Images & design
 twocaptcha	Twocaptcha	key	Developer tools
 typecast	Typecast	key	Audio & speech
-typeform	Typeform	sign-in	Forms & surveys
+typeform	Typeform	sign-in	Answers to your forms	ours
 typeform_mcp	Typeform MCP	own-app	
 typefully_mcp	Typefully MCP	own-app	
-typless	Typless	key	Ai document extraction
+typless	Typless	key	AI document extraction
 u301	U301	key	Url shortener
 uber_direct	Uber Direct	own-app	Commerce
-uipath_orchestrator	UiPath Automation Cloud (Orchestrator)	own-app	It operations
+uipath_orchestrator	UiPath Automation Cloud (Orchestrator)	own-app	IT operations
 uku	Uku	key	Accounting
 uku_mcp	Uku MCP	own-app	
 unbounce_mcp	Unbounce MCP	own-app	
@@ -2443,7 +2443,7 @@ unkey_mcp	Unkey MCP	own-app
 unleash	Unleash	key	Developer tools
 unsplash	Unsplash	key	Images & design
 unstoppabledomains_mcp	Unstoppable Domains MCP	own-app	
-unstructured	Unstructured	key	Ai document extraction
+unstructured	Unstructured	key	AI document extraction
 updown_io	Updown.io	key	Server monitoring
 uplisting	Uplisting	key	Scheduling & booking
 upload_to_url	Upload to URL	key	File management & storage
@@ -2458,7 +2458,7 @@ useful_work_mcp	Useful Work MCP	own-app	Website builders
 userflow	Userflow	key	Marketing automation
 userjot_mcp	UserJot MCP	own-app	
 userlist	Userlist	key	Marketing automation
-uthana	Uthana	key	Ai content generation
+uthana	Uthana	key	AI content generation
 v0	V0	key	Artificial intelligence
 valyu	Valyu	key	Artificial intelligence
 vamotalent_mcp	Vamo Talent MCP	own-app	
@@ -2475,7 +2475,7 @@ veltake_studio_mcp	Veltake Studio MCP	own-app
 venngage_mcp	Venngage MCP	own-app	Images & design
 veo	Veo	key	Artificial intelligence
 vercel	Vercel	key	Developer tools
-vercel_ai_gateway	Vercel AI Gateway	key	Ai models
+vercel_ai_gateway	Vercel AI Gateway	key	AI models
 vercel_mcp	Vercel MCP	own-app	Developer tools
 veriacta_mcp	VeriActa MCP	own-app	
 verifi_email	Verifi.Email	key	Email
@@ -2484,7 +2484,7 @@ veriphone	Veriphone	key	Developer tools
 veriphone_mcp	Veriphone MCP	key	
 verli_mcp	Verli MCP	own-app	
 vertical_ai_mcp	Vertical AI MCP	own-app	
-veryfi	Veryfi OCR	key	Ai document extraction
+veryfi	Veryfi OCR	key	AI document extraction
 vestaboard	Vestaboard	key	Notifications
 viator_mcp	Viator MCP	none	Scheduling & booking
 vibe	Vibe	own-app	Ads & conversion
@@ -2501,10 +2501,10 @@ virkly	Virkly	key	Business intelligence
 virustotal	VirusTotal	key	Security & identity tools
 virustotal_mcp	VirusTotal MCP	own-app	
 visualping	Visualping	key	Productivity
-zipir	VitrinAI Digital Studio (Zipir)	key	Ai content generation
-vlm_run	VLM Run	key	Ai document extraction
+zipir	VitrinAI Digital Studio (Zipir)	key	AI content generation
+vlm_run	VLM Run	key	AI document extraction
 voicefinder_mcp	VoiceFinder MCP	own-app	
-voiceflow	Voiceflow	key	Ai agents
+voiceflow	Voiceflow	key	AI agents
 voicenotes_mcp	Voicenotes MCP	own-app	
 vonage_business_communications	Vonage Business Communications	own-app	Communication
 vtiger	Vtiger	key	Sales & crm
@@ -2517,29 +2517,29 @@ api_waterr_ai_mcp	WaterrAI MCP	own-app
 wati	Wati	key	Marketing automation
 wealthnow	Wealthnow	key	Analytics
 weaviate_mcp	Weaviate MCP	key	
-web3_career	Web3 Career	key	Hr talent & recruitment
+web3_career	Web3 Career	key	HR talent & recruitment
 webcite_mcp	Webcite MCP	own-app	
-webcrawlerapi	WebCrawlerAPI	key	Ai web scraping
-webex_calling	Webex Calling	own-app	Phone & sms
+webcrawlerapi	WebCrawlerAPI	key	AI web scraping
+webex_calling	Webex Calling	own-app	Phone & SMS
 webex_contact_center	Webex Contact Center	own-app	Customer support
 webflow_mcp	Webflow MCP	own-app	
 webpushr	Webpushr	key	Notifications
 webscraper_io	Webscraper io	key	Developer tools
-webscraping_ai	WebScraping.AI	key	Ai web scraping
+webscraping_ai	WebScraping.AI	key	AI web scraping
 webscraping_ai_mcp	WebScraping.AI MCP	own-app	
 webshare_mcp	Webshare MCP	own-app	
 webvizio	Webvizio	key	Project management
 weights_and_biases	Weights & Biases	key	Developer tools
 wellness_project_mcp	Wellness Project MCP	own-app	Fitness
 whatconverts	WhatConverts	key	Call tracking
-whautomate	Whautomate	key	Ai chatbots
+whautomate	Whautomate	key	AI chatbots
 whimsical_mcp	Whimsical MCP	own-app	
 whoisfreaks	Whoisfreaks	key	Developer tools
 whooshly_mcp	Whooshly MCP	own-app	
 whop	Whop	key	Ecommerce
 wild_apricot	WildApricot	own-app	CRM
 windsor_ai	Windsor.ai	key	Analytics
-winston_ai	Winston AI	key	Ai safety compliance detection
+winston_ai	Winston AI	key	AI safety compliance detection
 wise	Wise	key	Payment processing
 wisepops	Wisepops	key	Marketing
 wispr_flow_mcp	Wispr Flow MCP	own-app	
@@ -2551,13 +2551,13 @@ wix_mcp	Wix MCP	own-app	Ecommerce
 wiza	Wiza	key	Sales & crm
 wolfram_alpha_api	Wolfram|Alpha API	key	Developer tools
 wonder_mcp	Wonder MCP	own-app	Images & design
-wonderchat	Wonderchat	key	Ai chatbots
+wonderchat	Wonderchat	key	AI chatbots
 wonderchat_mcp	Wonderchat MCP	own-app	
 woodpecker_co	Woodpecker Co	key	Drip emails
 woop_social	WoopSocial	key	Social media marketing
 woopsocial_mcp	WoopSocial MCP	own-app	
 wordpress_com	WordPress.com	own-app	Content & files
-words_into_music	Words into Music (Savuko)	key	Ai content generation
+words_into_music	Words into Music (Savuko)	key	AI content generation
 workable	Workable	key	Human resources
 workday	Workday	own-app	Human resources
 workday_adaptive_planning	Workday Adaptive Planning	own-app	Accounting
@@ -2576,7 +2576,7 @@ xata	Xata	key	Databases
 xentropy_mcp	Xentropy MCP	own-app	
 y_gy	Y gy	key	Url shortener
 ybug	Ybug	key	Customer support
-yellow_ai	Yellow.ai	key	Ai chatbots
+yellow_ai	Yellow.ai	key	AI chatbots
 yelp	Yelp	key	Reviews
 youtube_analytics	YouTube Analytics	own-app	Analytics
 youtube_transcript	YouTube Transcript	key	Audio & speech
@@ -2591,7 +2591,7 @@ zerobounce	ZeroBounce	key	People & contact data
 zigpoll	Zigpoll	key	Forms & surveys
 zillow_mcp	Zillow MCP	none	Lifestyle & entertainment
 zip	Zip	key	Accounting
-ziprecruiter_mcp	ZipRecruiter MCP	none	Hr talent & recruitment
+ziprecruiter_mcp	ZipRecruiter MCP	none	HR talent & recruitment
 zixflow	Zixflow	key	CRM
 zoho_analytics	Zoho Analytics	sign-in	Analytics
 zoho_billing	Zoho Billing	sign-in	Accounting
@@ -2607,16 +2607,16 @@ zoho_fsm	Zoho FSM	own-app	CRM
 zoho_meeting	Zoho Meeting	sign-in	Video conferencing
 zoho_people	Zoho People	sign-in	Human resources
 zoho_projects	Zoho Projects	sign-in	Project management
-zoho_recruit	Zoho Recruit	sign-in	Hr talent & recruitment
+zoho_recruit	Zoho Recruit	sign-in	HR talent & recruitment
 zoho_salesiq	Zoho SalesIQ	sign-in	Customer support
 zoho_sheet	Zoho Sheet	sign-in	Spreadsheets
 zoho_sign	Zoho Sign	sign-in	Signatures
 zoho_survey	Zoho Survey	sign-in	Forms & surveys
 zoho_work_drive	Zoho WorkDrive	sign-in	File management & storage
 zoom_contact_center	Zoom Contact Center	own-app	Customer support
-zoom_phone	Zoom Phone	own-app	Phone & sms
+zoom_phone	Zoom Phone	own-app	Phone & SMS
 zoom_chat	Zoom Team Chat	own-app	Team chat
 zotero	Zotero	key	Education
 zulip	Zulip	key	Team chat
 zylvie	Zylvie	key	Ecommerce
-zyte_api	Zyte Api	key	Ai web scraping
+zyte_api	Zyte Api	key	AI web scraping

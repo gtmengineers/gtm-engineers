@@ -83,11 +83,6 @@ export function Needs247({ title }: { title?: string }) {
   return title === undefined ? row : <Group title={title}>{row}</Group>;
 }
 
-/** Settings › Connections, everywhere: a tool that isn't listed is connected for them. */
-export function MissingToolRow() {
-  return <Row label={t("Don't see your tool?")} sub={t("Tell us which one: hello@gtmengineers.si")}><Primary label={t("Email us")} variant="secondary" href="mailto:hello@gtmengineers.si?subject=Connect%20a%20tool" /></Row>;
-}
-
 /** Settings › Team on the desktop: a join link to this laptop can't be opened by a teammate. */
 export function TeamOnServer() {
   return <Group><Row label={t("Work with your team")} sub={t("We set up a shared space for your team and move your data there")}><BookCall topic="Work with my team (shared space)" /></Row></Group>;

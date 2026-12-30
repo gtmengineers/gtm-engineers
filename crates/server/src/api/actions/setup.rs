@@ -556,6 +556,7 @@ async fn save_key(cx: &Cx<'_>, b: &Value) -> AR {
         "treg",
         "firecrawl",
         "composio",
+        "hubspot",
         "cloudflare",
         "dataforseo",
         "elevenlabs",
@@ -585,7 +586,23 @@ async fn save_key(cx: &Cx<'_>, b: &Value) -> AR {
             }));
         }
     }
+    if lower == "hubspot" {
+        use gtm_connections::hubspot_key as hk;
+        hk::check(&hk::base_from_env(), &key)
+            .await
+            .map_err(|e| bad(e.as_str()))?;
+    }
     put_secret(cx, &format!("key:{lower}"), Some(&key)).await?;
+    if lower == "hubspot" {
+        // All of it comes in now, whatever was chosen for the copy through Composio.
+        sqlx::query(
+            "update wh.sources set older = null where company_id::text = $1 and source = 'hubspot'",
+        )
+        .bind(cx.co())
+        .execute(cx.db())
+        .await?;
+        hubspot_changed(cx).await;
+    }
     let units: Vec<u16> = key.encode_utf16().collect();
     let masked = format!(
         "••••{}",
@@ -681,5 +698,26 @@ async fn remove_key(cx: &Cx<'_>, b: &Value) -> AR {
     }
     put_secret(cx, &format!("key:{tool}"), None).await?;
     delete_rec(cx, "frame.KEYS", &tool).await?;
+    if tool == "hubspot" {
+        hubspot_changed(cx).await;
+    }
     Ok(json!({ "ok": true }))
+}
+/// Its key came or went: the warehouse starts, goes on through the sign-in, or stops.
+async fn hubspot_changed(cx: &Cx<'_>) {
+    let (db, co) = (cx.db(), cx.co());
+    if let Err(e) = gtm_areas::wh::link::sync_warehouse(db, co).await {
+        eprintln!("[hubspot key] {co}: {e}");
+    }
+    let on: Result<Option<i32>, _> = sqlx::query_scalar(
+        "select 1 from wh.sources where company_id::text = $1 and source = 'hubspot' and enabled",
+    )
+    .bind(co)
+    .fetch_optional(db)
+    .await;
+    if matches!(on, Ok(Some(_)))
+        && let Err(e) = gtm_areas::wh::sync::book(db, co, "hubspot", chrono::Utc::now()).await
+    {
+        eprintln!("[hubspot key] {co}: {e}");
+    }
 }

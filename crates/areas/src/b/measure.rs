@@ -931,7 +931,8 @@ async fn guests(
     Ok(())
 }
 
-/// Read the signed-in calendars whose turn it is (`every`: not again before that). The last 90 days each time, so a call
+/// Read the signed-in calendars whose turn it is (`every`: not again before that; for every company at once, each
+/// one's own choice on the Data page, once a day when it made none). The last 90 days each time, so a call
 /// cancelled later stops counting.
 pub async fn read_calendars(
     db: &PgPool,
@@ -942,8 +943,9 @@ pub async fn read_calendars(
 ) -> R<usize> {
     let due: Vec<(String, String)> = sqlx::query_as(
         "insert into calendar_reads (company_id, source, last_at)
-         select c.company_id, c.tool_key, $3 from connections c where c.tool_key in ('calendly', 'cal-com') and c.status = 'active' and ($1::text is null or c.company_id::text = $1)
-         on conflict (company_id, source) do update set last_at = excluded.last_at where calendar_reads.last_at <= $2
+         select c.company_id, c.tool_key, $3::timestamptz from connections c where c.tool_key in ('calendly', 'cal-com') and c.status = 'active' and ($1::text is null or c.company_id::text = $1)
+         on conflict (company_id, source) do update set last_at = excluded.last_at
+           where calendar_reads.last_at <= case when $1::text is null then $3::timestamptz - make_interval(mins => coalesce(calendar_reads.every_minutes, 1440) - 5) else $2::timestamptz end
          returning company_id::text, source",
     )
     .bind(company)

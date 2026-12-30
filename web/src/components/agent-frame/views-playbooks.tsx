@@ -54,7 +54,7 @@ export function PlaybooksPage() { const router = useRouter(); useEffect(() => { 
 export const NewPlaybookPage = () => inFrame(<Writer />);
 export const PlaybookIdPage = ({ id }: { id: string }) => inFrame(id.startsWith("plan-") ? <PlanPage id={id.slice(5)} /> : <PlaybookPage id={id} />);
 /** /agent/data: where the numbers come from and what is inside; /agent/posts opens it on their own posts. */
-export const DataPage = () => inFrame(<Main wide title={t("Data")} back={{ href: "/agent", label: t("Chief of staff") }}><DataView /></Main>);
+export const DataPage = () => inFrame(<Main wide title={t("Data warehouse")} back={{ href: "/agent", label: t("Chief of staff") }}><DataView /></Main>);
 export const PostsPage = () => inFrame(<Main wide title={t("Your posts")} back={{ href: "/agent", label: t("Chief of staff") }}><DataView start="posts" /></Main>);
 export const TriggerIdPage = ({ id }: { id: string }) => inFrame(<TriggerPage id={id} />);
 

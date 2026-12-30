@@ -79,9 +79,9 @@ async fn wh_schedule_route() {
         ),
         (
             &json!("linkedin_ads"),
-            &json!(60),
+            &json!(1440),
             &json!(true),
-            &json!(60),
+            &json!(1440),
             &json!(true),
             &json!("new")
         ),
@@ -114,7 +114,7 @@ async fn wh_schedule_route() {
         .await,
         (
             StatusCode::BAD_REQUEST,
-            json!({ "error": "Pick every hour, 6 hours, day, 2 days or week" })
+            json!({ "error": "Pick every hour, 6 hours, 12 hours, day, 2 days or week" })
         )
     );
     assert_eq!(
@@ -136,7 +136,7 @@ async fn wh_schedule_route() {
             &v["sources"][0]["everyMinutes"],
             &v["sources"][0]["isDefault"]
         ),
-        (StatusCode::OK, &json!(60), &json!(true))
+        (StatusCode::OK, &json!(1440), &json!(true))
     );
     let (st, v) = call(
         &app,

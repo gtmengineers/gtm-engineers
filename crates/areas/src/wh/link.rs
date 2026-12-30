@@ -25,13 +25,18 @@ pub async fn sync_warehouse(db: &PgPool, company: &str) -> Result<(), super::syn
         .map(|(k, v)| ((*k).to_owned(), serde_json::Value::from(*v)))
         .collect();
     let rows: Vec<(String, String, Option<bool>)> = sqlx::query_as(
-        "select c.tool_key, c.status, s.enabled from connections c
-           left join wh.sources s on s.company_id::text = c.company_id::text and s.source = (($2::jsonb) ->> c.tool_key)
-         where c.company_id::text = $1 and c.tool_key = any($3)",
+        // HubSpot is on with its own key too, whatever the sign-in says.
+        "select c.tool_key, c.status, s.enabled from (
+             select tool_key, status from connections where company_id::text = $1 and tool_key = any($3) and not (tool_key = 'hubspot' and exists (select 1 from client_secrets where workspace_id::text = $1 and name = $4))
+             union all select 'hubspot', 'active' from client_secrets where workspace_id::text = $1 and name = $4
+             union all select 'hubspot', 'revoked' from wh.sources x where x.company_id::text = $1 and x.source = 'hubspot'
+                and not exists (select 1 from connections where company_id::text = $1 and tool_key = 'hubspot') and not exists (select 1 from client_secrets where workspace_id::text = $1 and name = $4)) c
+           left join wh.sources s on s.company_id::text = $1 and s.source = (($2::jsonb) ->> c.tool_key)",
     )
     .bind(company)
     .bind(serde_json::Value::Object(map))
     .bind(&keys)
+    .bind(gtm_connections::hubspot_key::SECRET)
     .fetch_all(db)
     .await
     .unwrap_or_default();
@@ -68,6 +73,23 @@ pub async fn sync_warehouse(db: &PgPool, company: &str) -> Result<(), super::syn
     .await
     .ok()
     .flatten();
+    // Any other tool signed in to from the directory: on while it's there.
+    let apps: Vec<(String, bool, bool)> = sqlx::query_as(
+        "select coalesce(a.source, s.source), a.source is not null, coalesce(s.enabled, false)
+           from (select distinct 'app:' || (args->>0) as source from added_tools where company_id::text = $1 and transport = 'app' and status = 'ok') a
+           full join (select source, enabled from wh.sources where company_id::text = $1 and source like 'app:%') s on s.source = a.source",
+    )
+    .bind(company)
+    .fetch_all(db)
+    .await
+    .unwrap_or_default();
+    for (source, on, enabled) in apps {
+        if on && !enabled {
+            enable_source(db, BUILTIN, company, &source, None).await?;
+        } else if !on && enabled {
+            disable_source(db, company, &source).await?;
+        }
+    }
     if rows.is_empty() && li.is_none() && ga.is_none() && cl.is_none() {
         return Ok(());
     }
@@ -102,7 +124,8 @@ pub async fn sync_warehouse(db: &PgPool, company: &str) -> Result<(), super::syn
 pub async fn sync_all(db: &PgPool) -> Result<(), sqlx::Error> {
     let companies: Vec<String> = sqlx::query_scalar(
         "select distinct company_id::text from connections where status = 'active'
-         union select company_id::text from added_tools where preset = 'clarity' and status = 'ok'",
+         union select workspace_id::text from client_secrets where name = 'key:hubspot'
+         union select company_id::text from added_tools where (preset = 'clarity' or transport = 'app') and status = 'ok'",
     )
     .fetch_all(db)
     .await?;

@@ -3,6 +3,7 @@
 // the server; only names come back) or, in the Mac app, a command that runs on this computer. Test connection lists its tools, each labelled Read (agents use it freely) or Changes things (asks
 // first in chat). Per-agent switches, a label can be flipped, remove. Presets are one click (Instantly reuses the saved
 // Instantly key). Also the chat card for a change an agent wants to make through an added tool (Approve / Not now).
+import { EveryOf, Mark, OnDot } from "./tool-tile";
 import { useEffect, useState } from "react";
 import { RiCheckLine } from "@remixicon/react";
 import { runAction } from "@/components/agent-ui/kit";
@@ -146,8 +147,9 @@ function ToolRow({ x, reload }: { x: AddedTool; reload: () => void }) {
     : t("{tools} · {read} read, {change} change things · {agents}", { tools: tn(x.tools.length, "{count} tool", "{count} tools"), read: String(reads), change: String(x.tools.length - reads), agents: x.agents.length ? x.agents.map(agentName).join(", ") : t("no agents yet") });
   return (
     <>
-      <Row label={x.name} sub={sub}>
+      <Row label={<span className="flex items-center gap-2"><Mark name={x.name} size={24} />{x.name}</span>} sub={x.status === "failed" ? sub : <><OnDot />{sub}</>}>
         <div className="flex flex-wrap items-center gap-1">
+          {x.transport === "app" && <EveryOf name={x.name} />}
           <Primary compact variant="ghost" label={open ? t("Hide tools") : t("Show tools")} onClick={() => setOpen(!open)} />
           <Primary compact variant="ghost" label={t("Test connection")} busy={busy} disabled={busy} onClick={() => void act(async () => { const r = await runAction("tools.test", { id: x.id }); if (!r.ok) throw new Error(r.error); }, t("Connected"))} />
           <ConfirmButton label={t("Remove tool")} question={t("Remove {name}?", { name: x.name })} yes={t("Remove")} disabled={busy} onConfirm={() => void act(() => runAction("tools.remove", { id: x.id }), t("Removed"))} />

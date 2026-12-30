@@ -24,6 +24,9 @@ mod articles;
 // Approve cards answered between a backup and its restore, with this file's world.
 #[path = "tests_restored.rs"]
 mod restored;
+// Answered from saved numbers, updated behind, with this file's world.
+#[path = "tests_answer_first.rs"]
+mod answer_first;
 
 async fn post(app: &Router, name: &str, b: Value, cookie: &str) -> (StatusCode, Value) {
     let r = app

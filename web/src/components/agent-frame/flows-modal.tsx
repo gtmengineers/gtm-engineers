@@ -27,8 +27,7 @@ import { runAction } from "@/lib/data/hooks";
 import { OPEN_SIGNINS, useConnect } from "./live-jobs";
 import { toast } from "@/components/agent-ui/base/toast/toast";
 import { Logo } from "@/components/agent-ui/kit/logo";
-import { AllTools } from "./all-tools";
-import { ClarityRow } from "./clarity-row";
+import { ToolGallery } from "./tool-gallery";
 
 // "Plays": nearly full screen, every section in a left
 // rail (a side nav, not a tab strip), dense rows three to a line. Addresses stay flows:* so old links keep working.
@@ -156,10 +155,9 @@ export function ComposioKey({ start = false }: { start?: boolean } = {}) {
 
 /** Connections without the Plays window around it: the Composio key and every tool with Connect (Settings › Get set up). */
 export function ConnectionsInline() {
-  const rows = useView("frame.connections").data?.rows ?? [];
   // Sign-ins first while they're off: it's the step every Connect needs.
   const on = useSignInsOn();
-  return <>{!on && <div className="pb-4"><ComposioKey /></div>}{!desktopApp() && <div className="pb-4"><SlackChat /></div>}<ClarityRow /><ConnectionRows rows={rows} oneColumn /><AllTools />{on && <div className="pt-4"><ComposioKey /></div>}</>;
+  return <>{!on && <div className="pb-4"><ComposioKey /></div>}{!desktopApp() && <div className="pb-4"><SlackChat /></div>}<ToolGallery />{on && <div className="pt-4"><ComposioKey /></div>}</>;
 }
 /** The company's tool sign-ins (its own Composio key) are on. */
 export const useSignInsOn = () => (useView("frame.keys").data?.rows ?? []).some((k) => String(k.tool).toLowerCase() === "composio");
@@ -170,8 +168,8 @@ function ConnectionRows({ rows, oneColumn = false }: { rows: { id: string; tool:
   const [which, setWhich] = useState<string | null>(null);
   const off = async (id: string) => { if (sure !== id) { setSure(id); return; } setSure(null); await runAction("frame.removeConnection", { id }).catch((e: Error) => toast(t("Couldn't disconnect: {value1}", { value1: e.message || "try again" }))); };
   return <div className={cx("grid grid-cols-1 gap-x-2 gap-y-0.5", !oneColumn && "sm:grid-cols-2 xl:grid-cols-3")}>{rows.map((c) => (
-    <Row key={c.id} icon={<ToolLogo name={c.tool} size={24} />} title={c.tool} sub={c.state === "on" ? t("Connected") : c.state === "failing" || c.state === "signedout" ? t("Needs a new sign-in") : c.state === "soon" ? t("Coming soon") : t("Not connected")}
-      line={which === c.id && say ? say : t("Used by {value1}", { value1: c.used })}
+    <Row key={c.id} icon={<ToolLogo name={c.tool} size={24} />} title={c.tool} sub={c.state === "on" ? t("Connected") : c.state === "failing" || c.state === "signedout" ? t("Needs a new sign-in") : c.state === "soon" ? t("Coming soon") : tx(c.used)}
+      line={which === c.id && say ? say : undefined}
       action={c.state === "on" ? (sure === c.id ? t("Click again to disconnect") : t("Disconnect")) : c.state === "soon" ? undefined : busy && which === c.id ? t("Connecting…") : c.state === "off" ? t("Connect") : t("Reconnect")}
       onOpen={() => { if (c.state === "soon") return; if (c.state === "on") { void off(c.id); return; } setWhich(c.id); void go(c.id); }} />
   ))}</div>;
@@ -328,7 +326,7 @@ export function FlowsModal({ id, current, onNav, onClose }: { id: string; curren
       {TRIGGERS.map((t) => <TriggerRow key={t.id} t={t} />)}
     </div></Section>
   </>;
-  else if (tab === "connections") body = <>{liveCompany() && !desktopApp() && <div className="pb-4"><SlackChat /></div>}{liveCompany() && <div className="pb-4"><AllTools /></div>}{liveCompany() && <ClarityRow />}<ConnectionRows rows={CONNECTIONS} />{liveCompany() && <div className="pt-4"><ComposioKey /></div>}</>;
+  else if (tab === "connections") body = <>{liveCompany() && !desktopApp() && <div className="pb-4"><SlackChat /></div>}{liveCompany() ? <ToolGallery /> : <ConnectionRows rows={CONNECTIONS} />}{liveCompany() && <div className="pt-4"><ComposioKey /></div>}</>;
   else body = <>
     <Section title={t("Suggested this week")} onAll={() => onNav("flows:all")}>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{suggested.map((f) => <TeammateBox key={f.id} f={f} onOpen={() => open(f)} />)}</div>

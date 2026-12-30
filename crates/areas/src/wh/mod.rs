@@ -35,58 +35,59 @@ pub struct Meta {
     pub every_ms: i64,
 }
 
-const HOUR: i64 = 3_600_000;
-/// Every source Node registers (`connectors/index.ts`), with its own rhythm.
+/// Every tool is read once a day unless the company picks another time for it (`sync::EVERY_CHOICES`): most are read
+/// through the company's own Composio account, whose free plan has 10,000 calls a month.
+const DAY: i64 = 86_400_000;
 pub const BUILTIN: &[Meta] = &[
     Meta {
         source: "search_console",
         history_months: 16,
-        every_ms: 24 * HOUR,
+        every_ms: DAY,
     },
     Meta {
         source: "linkedin_ads",
         history_months: 24,
-        every_ms: HOUR,
+        every_ms: DAY,
     },
     Meta {
         source: "hubspot",
         history_months: 0,
-        every_ms: HOUR,
+        every_ms: DAY,
     },
     Meta {
         source: "zoho_crm",
         history_months: 0,
-        every_ms: HOUR,
+        every_ms: DAY,
     },
     Meta {
         source: "google_analytics",
         history_months: 16,
-        every_ms: 24 * HOUR,
+        every_ms: DAY,
     },
     Meta {
         source: "meta_ads",
         history_months: 24,
-        every_ms: HOUR,
+        every_ms: DAY,
     },
     Meta {
         source: "bing_webmaster",
         history_months: 6,
-        every_ms: 24 * HOUR,
+        every_ms: DAY,
     },
     Meta {
         source: "google_ads",
         history_months: 24,
-        every_ms: HOUR,
+        every_ms: DAY,
     },
     Meta {
         source: "salesforce",
         history_months: 0,
-        every_ms: HOUR,
+        every_ms: DAY,
     },
     Meta {
         source: "clarity",
         history_months: 1,
-        every_ms: 24 * HOUR,
+        every_ms: DAY,
     },
 ];
 
@@ -94,11 +95,17 @@ pub const BUILTIN: &[Meta] = &[
 #[derive(Debug, Clone)]
 pub struct RunCtx {
     pub company: String,
+    /// The source this run is for (`app:<tool>` for a tool from the directory).
+    pub source: String,
     pub cursor: Map<String, Value>,
     /// YYYY-MM-DD.
     pub history_from: String,
     pub connection: Option<String>,
     pub now: DateTime<Utc>,
+    /// A first copy may go on this month (Composio's free calls aren't half used).
+    pub room: bool,
+    /// What the person chose for a large CRM's older records: "all", "recent" (leave them), or nothing yet.
+    pub older: Option<String>,
 }
 
 /// What one run did.
@@ -140,6 +147,8 @@ pub struct Wh {
     pub search: Search,
     /// Composio's address, for Google Analytics, Meta Ads, HubSpot and Zoho CRM through the company's connection.
     pub composio_base: String,
+    /// HubSpot itself, for a company with its own service key.
+    pub hubspot_base: String,
     /// Our own Google Ads sign-in.
     pub gads: GoogleAds,
     /// Our own LinkedIn Ads sign-in (ABM's connection).
@@ -158,6 +167,7 @@ impl Wh {
         Wh {
             search: Search::from_env(db.clone()),
             composio_base: gtm_connections::composio::Client::base_from_env(),
+            hubspot_base: gtm_connections::hubspot_key::base_from_env(),
             gads: GoogleAds::from_env(db.clone()),
             li: Li::from_env(db.clone()),
             graph: format!("https://graph.facebook.com/{v}"),
@@ -169,6 +179,9 @@ impl Wh {
         self.connectors.iter().map(|c| c.meta()).collect()
     }
     pub fn connector(&self, source: &str) -> Option<Arc<dyn Connector>> {
+        if connectors::apps::is_app(source) {
+            return Some(Arc::new(connectors::apps::Apps));
+        }
         self.connectors
             .iter()
             .find(|c| c.meta().source == source)

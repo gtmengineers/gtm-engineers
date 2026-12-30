@@ -345,10 +345,10 @@ pub async fn run(cx: &Cx<'_>, name: &str, b: &Value) -> AR {
     }
 }
 
-/// Its visits come into the warehouse from now on (or stop coming).
+/// Its data comes into the warehouse from now on (or stops coming).
 async fn into_warehouse(db: &gtm_db::PgPool, co: &str) {
     if let Err(e) = gtm_areas::wh::link::sync_warehouse(db, co).await {
-        eprintln!("[clarity] warehouse {co}: {e}");
+        eprintln!("[tools] warehouse {co}: {e}");
     }
 }
 
@@ -585,6 +585,7 @@ pub async fn app_on(
     store::set_tools(db, co, &id, &apps::abilities(&name))
         .await
         .map_err(e)?;
+    into_warehouse(db, co).await;
     Ok(name)
 }
 /// "Do this action" on a signed-in tool, as the action itself: its own name, its inputs, and whether it only reads.
@@ -594,7 +595,7 @@ async fn real_action(
     a: &store::Added,
     entry: Kind,
     args: &Value,
-) -> Result<(String, Value, Kind), String> {
+) -> Result<(String, Value, Kind, bool), String> {
     let slug = args["action"].as_str().unwrap_or("").trim().to_owned();
     let Transport::App(app) = store::transport(db, co, a)
         .await
@@ -603,6 +604,7 @@ async fn real_action(
         return Err("That tool is gone".into());
     };
     let kind = app.action(&slug).await?;
+    let only_reads = kind == Kind::Read;
     // Switched to "use freely" by a person: nothing asks.
     let kind = if entry == Kind::Read {
         Kind::Read
@@ -614,7 +616,37 @@ async fn real_action(
     } else {
         json!({})
     };
-    Ok((slug, inputs, kind))
+    Ok((slug, inputs, kind, only_reads))
+}
+/// Call it. What a signed-in tool's own reads give back is kept in the warehouse, and updated from now on like the rest.
+async fn call_added(
+    db: &gtm_db::PgPool,
+    co: &str,
+    a: &store::Added,
+    tool: &str,
+    args: &Value,
+    only_reads: bool,
+) -> Result<mcp::CallOut, mcp::CallErr> {
+    let no = |why: String| mcp::CallErr { why, unsure: false };
+    let tr = store::transport(db, co, a)
+        .await
+        .map_err(|e| no(e.to_string()))?;
+    let Transport::App(app) = &tr else {
+        return mcp::call_tool(&tr, tool, args).await;
+    };
+    if !only_reads {
+        return mcp::call_tool(&tr, tool, args).await;
+    }
+    let got = app.read(tool, args).await.map_err(|e| no(e.why))?;
+    if let Err(e) =
+        gtm_areas::wh::connectors::apps::keep_read(db, co, &app.toolkit, tool, args, &got).await
+    {
+        eprintln!("[tools] keep {tool}: {e}");
+    }
+    Ok(mcp::CallOut {
+        text: mcp::cut(&got.to_string(), mcp::MAX_TEXT),
+        is_error: false,
+    })
 }
 /// "GMAIL_SEND_EMAIL" → "send email": what an Approve card says.
 fn action_words(a: &store::Added, tool: &str) -> String {
@@ -715,10 +747,10 @@ pub async fn use_offered(
 ) -> super::chat_tools::Used {
     use super::chat_tools::{Out, Used};
     let mut tool = o.tool["name"].as_str().unwrap_or("").to_owned();
-    let (mut kind, mut given) = (o.kind(), args.clone());
+    let (mut kind, mut given, mut only_reads) = (o.kind(), args.clone(), false);
     if is_action(&o.server, &tool) {
         match real_action(db, co, &o.server, kind, args).await {
-            Ok(r) => (tool, given, kind) = r,
+            Ok(r) => (tool, given, kind, only_reads) = r,
             Err(why) => return Used::Failed(format!("{}: {why}", o.server.name)),
         }
     }
@@ -758,8 +790,7 @@ pub async fn use_offered(
         )
         .await
         .map_err(e)?;
-        let tr = store::transport(db, co, &o.server).await.map_err(e)?;
-        let (state, said) = match mcp::call_tool(&tr, &tool, args).await {
+        let (state, said) = match call_added(db, co, &o.server, &tool, args, only_reads).await {
             Ok(r) if !r.is_error => ("done", r.text),
             Ok(r) => ("failed", r.text),
             Err(mcp::CallErr { why, .. }) => ("failed", why),
@@ -921,9 +952,9 @@ where
     } else {
         json!({})
     };
-    let mut args = args;
+    let (mut args, mut only_reads) = (args, false);
     if is_action(a, &tool_name) {
-        (tool_name, args, kind) = real_action(t.db, t.company, a, kind, &args).await?;
+        (tool_name, args, kind, only_reads) = real_action(t.db, t.company, a, kind, &args).await?;
     }
     let log = |state: &'static str| store::NewCall {
         tool_id: &a.id,
@@ -956,8 +987,7 @@ where
     let call_id = store::log_call(t.db, t.company, &log("running"))
         .await
         .map_err(e)?;
-    let tr = store::transport(t.db, t.company, a).await.map_err(e)?;
-    let out = mcp::call_tool(&tr, &tool_name, &args).await;
+    let out = call_added(t.db, t.company, a, &tool_name, &args, only_reads).await;
     let used = format!("Used {} › {tool_name}", a.name);
     match out {
         Ok(o) if !o.is_error => {

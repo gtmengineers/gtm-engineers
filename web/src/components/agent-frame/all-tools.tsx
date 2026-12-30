@@ -8,7 +8,8 @@ import type { DirectoryTool } from "@/contracts/frame";
 import { t, tx } from "@/lib/i18n";
 import { toast } from "@/components/agent-ui/base/toast/toast";
 import { OPEN_SIGNINS } from "./live-jobs";
-import { Group, Primary, Row, Warn } from "./ui";
+import { InGallery, ToolTile } from "./tool-tile";
+import { Primary, Skeleton, Warn } from "./ui";
 
 const errOf = (e: unknown) => (e instanceof Error && e.message ? tx(e.message) : t("That didn't work. Try again."));
 
@@ -21,24 +22,20 @@ export async function connectTool(x: Pick<DirectoryTool, "slug" | "name" | "row"
   return false;
 }
 
-function Mark({ x }: { x: DirectoryTool }) {
-  const [bad, setBad] = useState(false);
-  return x.logo && !bad ? <img src={x.logo} alt="" width={24} height={24} loading="lazy" referrerPolicy="no-referrer" onError={() => setBad(true)} className="size-6 shrink-0 rounded-md bg-white object-contain p-0.5 ring-1 ring-border-button-default" />
-    : <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-md bg-background-tertiary-default text-body-2-medium text-text-secondary">{x.name.slice(0, 1)}</span>;
-}
-
-/** `mine`: the app's own rows (HubSpot, Clarity…) that match what's typed; `onFind` tells the screen, so its list steps aside. */
-export function AllTools({ onChange, mine, onFind }: { onChange?: () => void; mine?: ReactNode[]; onFind?: (q: string) => void }) {
+/** `own`: the app's own tools (HubSpot, Clarity…), `first` of them before Show more; then every other one. */
+export function AllTools({ own, first, onChange, action }: { own: { id: string; name: string; node: ReactNode }[]; first: number; onChange?: () => void; action?: ReactNode }) {
   const signIns = (useView("frame.keys").data?.rows ?? []).some((k) => String(k.tool).toLowerCase() === "composio");
   const [q, setQ] = useState("");
   const [d, setD] = useState<{ rows: DirectoryTool[]; next?: string | null; total: number; for?: string } | null>(null);
   const [err, setErr] = useState(""); const [busy, setBusy] = useState(""); const [more, setMore] = useState(false);
-  // Browsing all of them is a click; finding one is just typing.
+  // The first few, then every one of them with Show more; finding one is just typing.
   const [browse, setBrowse] = useState(false);
-  // A tool with a row of its own on this screen shows once, as that row.
-  // While a search is on its way, only what already matches stays: never a tool that wasn't asked for.
+  const find = q.trim().toLowerCase();
+  const mine = own.filter((o) => o.name.toLowerCase().includes(find));
+  // A tool with a card of its own here shows once, as that card. While a search is on its way, only what already matches
+  // stays: never a tool that wasn't asked for.
   const looking = !!d && (d.for ?? "") !== q;
-  const rows = (q || browse ? (d?.rows ?? []) : []).filter((x) => !(q && mine?.length && x.row) && (!looking || x.name.toLowerCase().includes(q.trim().toLowerCase())));
+  const rows = (find || browse ? (d?.rows ?? []) : []).filter((x) => !mine.some((o) => o.id === x.row) && (!looking || x.name.toLowerCase().includes(find)));
   const [again, setAgain] = useState(0); const seq = useRef(0);
   // Typing waits a moment; an older answer never replaces a newer one.
   useEffect(() => {
@@ -58,29 +55,28 @@ export function AllTools({ onChange, mine, onFind }: { onChange?: () => void; mi
   const goRef = useRef(go); goRef.current = go;
   useEffect(() => { const x = want.current; if (!signIns || !x) return; want.current = null; void goRef.current(x); }, [signIns]);
   const load = async () => { if (!d?.next) return; const n = seq.current; setMore(true); try { const r = await runAction("tools.directory", { q, cursor: d.next }); if (n === seq.current) setD({ ...r, for: q, rows: [...d.rows, ...r.rows.filter((x) => !d.rows.some((y) => y.slug === x.slug))] }); } catch (e) { setErr(errOf(e)); } setMore(false); };
+  const none = !!find && !mine.length && !rows.length;
   return (
-    <div data-all-tools="">
-      <Group title={d && !q ? t("All tools · {count}", { count: d.total.toLocaleString("en-US") }) : t("All tools")}>
-        <div className="py-2 pe-3">
-          <label className="flex h-11 items-center gap-2 rounded-full bg-background-primary-default px-3 ring-1 ring-border-button-default focus-within:ring-2 focus-within:ring-border-focus-ring">
-            <RiSearchLine className="size-4 shrink-0 text-foreground-icon-tertiary" aria-hidden />
-            <input type="search" aria-label={t("Find a tool")} placeholder={t("Find a tool, like Gmail or Notion")} value={q} onChange={(e) => { setQ(e.target.value); onFind?.(e.target.value.trim()); }} className="min-w-0 flex-1 bg-transparent text-body-regular text-text-primary outline-none placeholder:text-text-tertiary" />
-          </label>
-        </div>
-        {err && <div className="pb-2 pe-3"><Warn>{err}</Warn></div>}
-        {q.trim() && mine}
-        {(!d || (looking && !rows.length)) && !err && q && <Row label={t("Loading…")} />}
-        {d && !q && <div className="pb-2"><Primary label={browse ? t("Hide the list") : t("Browse all")} variant="ghost" onClick={() => setBrowse(!browse)} /></div>}
-        {rows.map((x) => (
-          <Row key={x.slug} label={<span className="flex items-center gap-2"><Mark x={x} /><span>{x.name}</span></span>} sub={x.about}>
-            {x.on ? <span className="text-body-2-regular text-text-tertiary">{t("Connected")}</span>
-              : x.how === "own-app" ? <span className="text-body-2-regular text-text-tertiary">{t("Needs your own developer app")}</span>
-              : <Primary label={t("Connect")} variant="ghost" busy={busy === x.slug} disabled={!!busy} onClick={() => void go(x)} />}
-          </Row>
-        ))}
-        {d && !looking && !d.rows.length && !err && !(q && mine?.length) && <Row label={t("No tool matches.")} sub={t("If it speaks MCP, add it by address with Add a tool.")} />}
-        {d?.next && !looking && rows.length > 0 && <div className="py-2"><Primary label={t("Show more")} variant="ghost" busy={more} disabled={more} onClick={() => void load()} /></div>}
-      </Group>
+    <div data-all-tools="" className="flex min-w-0 flex-col gap-3">
+      <div className="flex flex-wrap items-center gap-2">
+      <label className="flex h-11 min-w-0 flex-1 basis-56 items-center gap-2 rounded-full bg-background-primary-default px-3.5 ring-1 ring-border-button-default focus-within:ring-2 focus-within:ring-border-focus-ring">
+        <RiSearchLine className="size-4 shrink-0 text-foreground-icon-tertiary" aria-hidden />
+        <input type="search" aria-label={t("Find a tool")} placeholder={d && !q ? t("Search {count} tools", { count: d.total.toLocaleString("en-US") }) : t("Search tools")} value={q} onChange={(e) => setQ(e.target.value)} className="min-w-0 flex-1 bg-transparent text-body-regular text-text-primary outline-none placeholder:text-text-tertiary" />
+      </label>
+      {action}
+      </div>
+      {err && <Warn>{err}</Warn>}
+      <div className="grid grid-flow-row-dense grid-cols-[repeat(auto-fill,minmax(min(100%,230px),1fr))] gap-2.5">
+        {own.map((o, i) => mine.includes(o) && <InGallery key={o.id} late={!find && !browse && i >= first}>{o.node}</InGallery>)}
+        <InGallery>{rows.map((x) => (
+          <ToolTile key={x.slug} name={x.name} src={x.logo} line={x.on ? undefined : x.how === "own-app" ? t("Needs your own developer app") : x.about} on={x.on}>
+            {x.on || x.how === "own-app" ? null : <Primary compact label={t("Connect")} variant="secondary" busy={busy === x.slug} disabled={!!busy} onClick={() => void go(x)} />}
+          </ToolTile>
+        ))}</InGallery>
+      </div>
+      {none && !err && (!d || looking ? <Skeleton rows={2} /> : <p className="px-1 text-body-regular text-text-secondary">{t("No tool matches.")} {t("If it speaks MCP, add it by address with Add a tool.")}</p>)}
+      {!find && !browse ? <span className="self-center"><Primary compact label={t("Show more")} variant="secondary" onClick={() => setBrowse(true)} /></span>
+        : d?.next && !looking && rows.length > 0 && <span className="self-center"><Primary compact label={t("Show more")} variant="secondary" busy={more} disabled={more} onClick={() => void load()} /></span>}
     </div>
   );
 }

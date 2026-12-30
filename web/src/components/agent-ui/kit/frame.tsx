@@ -774,7 +774,7 @@ function typeNext() {
     if (!(e.target as HTMLElement).matches("button[aria-haspopup], button[aria-expanded]")) return;
     stop(); window.setTimeout(() => document.querySelector<HTMLElement>("#agent-composer-input")?.focus({ preventScroll: true }), 0); // ui-timer: after the menu's own focus
   };
-  const end = window.setTimeout(stop, 1000); // ui-timer: a menu closes well within this
+  const end = window.setTimeout(stop, 3000); // ui-timer: a menu closes well within this, on a slow machine too
   document.addEventListener("focusin", back); document.addEventListener("pointerdown", stop, true);
 }
 
@@ -804,7 +804,7 @@ function withLibrary(links: FrameLink[], open: () => void, connect: () => void):
   const plug: FrameLink = { icon: RiPlugLine, id: "connections", label: msg("Connections"), onClick: connect };
   const at = links.findIndex((l) => l.id === "work" || /^Work\b/.test(l.label));
   const lib: FrameLink = { icon: RiBookShelfLine, label: msg("Library"), onClick: open };
-  const data: FrameLink = { icon: RiDatabase2Line, label: msg("Data"), href: "/agent/data" };
+  const data: FrameLink = { icon: RiDatabase2Line, label: msg("Data warehouse"), href: "/agent/data" };
   return at < 0 ? [lib, data, plug, ...links] : [...links.slice(0, at + 1), lib, data, plug, ...links.slice(at + 1)];
 }
 

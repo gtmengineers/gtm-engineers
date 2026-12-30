@@ -220,7 +220,10 @@ async fn another_hubspot_never_mixes_with_the_last_one() {
     let have = || async {
         sqlx::query_scalar::<_, String>("select external_id from wh.raw where company_id::text = $1 and object = 'company' order by 1").bind(&co).fetch_all(&db).await.expect("have")
     };
-    w.run_sync(&co, "hubspot").await.expect("run");
+    // Deals first, then the companies.
+    for _ in 0..2 {
+        w.run_sync(&co, "hubspot").await.expect("run");
+    }
     assert_eq!(have().await, ["c1"]);
     sqlx::query("update connections set account_id = 'ca_2' where company_id::text = $1")
         .bind(&co)

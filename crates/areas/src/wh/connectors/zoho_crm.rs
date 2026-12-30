@@ -8,7 +8,7 @@
 use super::super::store::put_raw;
 use super::super::{Connector, Meta, RunCtx, RunResult, SR, SyncError, Wh};
 use super::domain_of;
-use super::hubspot::{account_of, retry_after_ms, save_company, save_deal};
+use super::hubspot::{account_of, link_deals, retry_after_ms, save_company, save_deal};
 use crate::toolkit::js;
 use chrono::{DateTime, Utc};
 use futures::future::BoxFuture;
@@ -20,7 +20,7 @@ use std::sync::LazyLock;
 pub const PAGES_PER_RUN: usize = 10;
 pub const KEEP_CREDITS: f64 = 2_000.;
 pub const TOOL: &str = "zoho-crm";
-const MODULES: [&str; 4] = ["Accounts", "Deals", "Contacts", "Leads"];
+const MODULES: [&str; 4] = ["Deals", "Accounts", "Contacts", "Leads"];
 fn fields(m: &str) -> &'static [&'static str] {
     match m {
         "Accounts" => &[
@@ -295,81 +295,20 @@ fn next_token(j: &Value) -> Option<String> {
     }
 }
 
-async fn run_inner(w: &Wh, ctx: &RunCtx) -> Result<RunResult, Stop> {
-    let co = &ctx.company;
-    let mut c: Map<String, Value> = ctx.cursor.clone();
+/// The account a deal names, in the deal as kept.
+const ACCOUNT: &str = "r.data->'Account_Name'->>'id'";
+
+/// What changed in these modules since each was last read.
+async fn changes(
+    w: &Wh,
+    co: &str,
+    heard: Option<&str>,
+    since: &mut Map<String, Value>,
+    modules: &[&str],
+) -> Result<(i64, bool), Stop> {
     let mut rows = 0;
-    if !c.contains_key("heard") {
-        c.insert(
-            "heard".into(),
-            find_heard(w, co).await.map_or(Value::Null, Value::String),
-        );
-    }
-    let heard = c["heard"].as_str().map(str::to_owned);
-    if c.get("stage").and_then(Value::as_str) != Some("changes") {
-        let m = c
-            .get("stage")
-            .and_then(Value::as_str)
-            .filter(|s| !s.is_empty())
-            .unwrap_or("Accounts")
-            .to_owned();
-        if !c.get("started").is_some_and(js::truthy) {
-            c.insert("started".into(), json!(super::now_iso(ctx.now)));
-        }
-        let mut token = c.get("token").and_then(Value::as_str).map(str::to_owned);
-        for _ in 0..PAGES_PER_RUN {
-            let j = call(
-                w,
-                co,
-                &list_path(&m, heard.as_deref(), token.as_deref()),
-                vec![],
-            )
-            .await?;
-            let data = j["data"].as_array().cloned().unwrap_or_default();
-            rows += save(w, co, &m, &data, heard.as_deref()).await?;
-            token = next_token(&j);
-            if token.is_none() {
-                break;
-            }
-        }
-        if let Some(t) = token {
-            c.insert("stage".into(), json!(m));
-            c.insert("token".into(), json!(t));
-            return Ok(RunResult {
-                rows,
-                cursor: Value::Object(c),
-                more: true,
-            });
-        }
-        let i = MODULES.iter().position(|x| *x == m).map_or(0, |i| i + 1);
-        let Some(next) = MODULES.get(i) else {
-            let started = js::parse_date(&js::tpl(&c["started"])).unwrap_or(f64::NAN);
-            let since = js::iso(started - 60_000.).map_or(Value::Null, Value::String);
-            let since: Map<String, Value> = MODULES
-                .iter()
-                .map(|x| ((*x).to_owned(), since.clone()))
-                .collect();
-            return Ok(RunResult {
-                rows,
-                cursor: json!({ "heard": heard, "stage": "changes", "since": since }),
-                more: false,
-            });
-        };
-        c.insert("stage".into(), json!(next));
-        c.remove("token");
-        return Ok(RunResult {
-            rows,
-            cursor: Value::Object(c),
-            more: true,
-        });
-    }
-    let mut since = c
-        .get("since")
-        .and_then(Value::as_object)
-        .cloned()
-        .unwrap_or_default();
     let mut more = false;
-    for m in MODULES {
+    for m in modules.iter().copied() {
         let (mut token, mut pages): (Option<String>, usize) = (None, 0);
         let mut last = since.get(m).and_then(opt_text);
         let since_m = since
@@ -380,12 +319,12 @@ async fn run_inner(w: &Wh, ctx: &RunCtx) -> Result<RunResult, Stop> {
             let j = call(
                 w,
                 co,
-                &list_path(m, heard.as_deref(), token.as_deref()),
+                &list_path(m, heard, token.as_deref()),
                 vec![("If-Modified-Since".into(), since_m.clone())],
             )
             .await?;
             let data = j["data"].as_array().cloned().unwrap_or_default();
-            rows += save(w, co, m, &data, heard.as_deref()).await?;
+            rows += save(w, co, m, &data, heard).await?;
             for r in &data {
                 if !js::truthy(&r["Modified_Time"]) {
                     continue;
@@ -411,6 +350,151 @@ async fn run_inner(w: &Wh, ctx: &RunCtx) -> Result<RunResult, Stop> {
             since.insert(m.into(), json!(l));
         }
     }
+    Ok((rows, more))
+}
+
+async fn run_inner(w: &Wh, ctx: &RunCtx) -> Result<RunResult, Stop> {
+    let co = &ctx.company;
+    let mut c: Map<String, Value> = ctx.cursor.clone();
+    let mut rows = 0;
+    if !c.contains_key("heard") {
+        c.insert(
+            "heard".into(),
+            find_heard(w, co).await.map_or(Value::Null, Value::String),
+        );
+    }
+    let heard = c["heard"].as_str().map(str::to_owned);
+    if c.get("stage").and_then(Value::as_str) != Some("changes") {
+        let m = c
+            .get("stage")
+            .and_then(Value::as_str)
+            .filter(|s| !s.is_empty())
+            .unwrap_or("Deals")
+            .to_owned();
+        if !c.get("started").is_some_and(js::truthy) {
+            c.insert("started".into(), json!(super::now_iso(ctx.now)));
+        }
+        // Half of the month's free calls are used by a first load this large: it goes on next month.
+        if !ctx.room {
+            c.insert("paused".into(), json!(true));
+            // What is in already (the deals first of all) is still kept up to date.
+            let done = MODULES.iter().position(|x| *x == m).unwrap_or(0);
+            let started = js::parse_date(&js::tpl(&c["started"])).unwrap_or(f64::NAN);
+            let first = js::iso(started - 60_000.).map_or(Value::Null, Value::String);
+            let mut since = c
+                .get("since")
+                .and_then(Value::as_object)
+                .cloned()
+                .unwrap_or_default();
+            for x in &MODULES[..done] {
+                since.entry(*x).or_insert_with(|| first.clone());
+            }
+            let (rows, _) = changes(w, co, heard.as_deref(), &mut since, &MODULES[..done]).await?;
+            c.insert("since".into(), Value::Object(since));
+            return Ok(RunResult {
+                rows,
+                cursor: Value::Object(c),
+                more: false,
+            });
+        }
+        let mut token = c.get("token").and_then(Value::as_str).map(str::to_owned);
+        // A page token lasts a day and 100,000 records: before either ends, the list goes on from the last change seen.
+        let mut read = c.get("read").and_then(Value::as_i64).unwrap_or(0);
+        let begun = c.get("token_at").and_then(Value::as_i64).unwrap_or(0);
+        if token.is_none() {
+            c.insert("token_at".into(), json!(ctx.now.timestamp_millis()));
+        } else if (read >= 90_000 || ctx.now.timestamp_millis() - begun > 20 * 3_600_000)
+            && let Some(seen) = c.get("seen").filter(|s| Some(*s) != c.get("from")).cloned()
+        {
+            c.insert("from".into(), seen);
+            c.insert("token_at".into(), json!(ctx.now.timestamp_millis()));
+            (token, read) = (None, 0);
+        }
+        let from: Vec<(String, String)> = c
+            .get("from")
+            .and_then(Value::as_str)
+            .map(|f| ("If-Modified-Since".to_owned(), f.to_owned()))
+            .into_iter()
+            .collect();
+        for _ in 0..PAGES_PER_RUN {
+            let j = call(
+                w,
+                co,
+                &list_path(&m, heard.as_deref(), token.as_deref()),
+                from.clone(),
+            )
+            .await?;
+            let data = j["data"].as_array().cloned().unwrap_or_default();
+            read += data.len() as i64;
+            if let Some(t) = data
+                .iter()
+                .rev()
+                .find_map(|r| js::parse_date(&js::tpl(&r["Modified_Time"])))
+                && let Some(t) = js::iso(t)
+            {
+                c.insert("seen".into(), json!(t));
+            }
+            rows += save(w, co, &m, &data, heard.as_deref()).await?;
+            token = next_token(&j);
+            if token.is_none() {
+                break;
+            }
+        }
+        c.insert("read".into(), json!(read));
+        if m == "Accounts" {
+            link_deals(w, co, "zoho_crm", ACCOUNT).await?;
+        }
+        if let Some(t) = token {
+            c.insert("stage".into(), json!(m));
+            c.insert("token".into(), json!(t));
+            return Ok(RunResult {
+                rows,
+                cursor: Value::Object(c),
+                more: true,
+            });
+        }
+        let i = MODULES.iter().position(|x| *x == m).map_or(0, |i| i + 1);
+        let Some(next) = MODULES.get(i) else {
+            let started = js::parse_date(&js::tpl(&c["started"])).unwrap_or(f64::NAN);
+            let since = js::iso(started - 60_000.).map_or(Value::Null, Value::String);
+            let had = c
+                .get("since")
+                .and_then(Value::as_object)
+                .cloned()
+                .unwrap_or_default();
+            let since: Map<String, Value> = MODULES
+                .iter()
+                .map(|x| {
+                    (
+                        (*x).to_owned(),
+                        had.get(*x).cloned().unwrap_or(since.clone()),
+                    )
+                })
+                .collect();
+            return Ok(RunResult {
+                rows,
+                cursor: json!({ "heard": heard, "stage": "changes", "since": since }),
+                more: false,
+            });
+        };
+        c.insert("stage".into(), json!(next));
+        for k in ["token", "token_at", "read", "seen", "from"] {
+            c.remove(k);
+        }
+        return Ok(RunResult {
+            rows,
+            cursor: Value::Object(c),
+            more: true,
+        });
+    }
+    let mut since = c
+        .get("since")
+        .and_then(Value::as_object)
+        .cloned()
+        .unwrap_or_default();
+    let (n, more) = changes(w, co, heard.as_deref(), &mut since, &MODULES).await?;
+    rows += n;
+    link_deals(w, co, "zoho_crm", ACCOUNT).await?;
     Ok(RunResult {
         rows,
         cursor: json!({ "heard": heard, "stage": "changes", "since": since }),

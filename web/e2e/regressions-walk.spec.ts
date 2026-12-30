@@ -487,11 +487,12 @@ test("Settings › Connections with no keys: no open key form, no empty box, fir
   const dlg = page.getByRole("dialog", { name: "Settings" });
   await expect(dlg.getByText("HubSpot", { exact: true }).first()).toBeVisible({ timeout: 20_000 });
   // No key field open until its own button is clicked.
+  await dlg.getByRole("button", { name: "Show more" }).click();
   await expect(dlg.getByText("Bing Webmaster Tools")).toBeVisible({ timeout: 20_000 });
-  await expect(dlg.getByText("Meta Ads")).toBeVisible();
+  await expect(dlg.getByText("Meta Ads", { exact: true })).toBeVisible();
   expect(await dlg.locator('input[type="password"], input[placeholder*="key" i], textarea[placeholder*="key" i]').count(), "an open key form").toBe(0);
-  // The first tool row sits fully below the panel's header line ("0 of 7 on") and inside the visible panel.
-  const head = await dlg.getByText(/^\d+ of \d+ on$/).boundingBox();
+  // The first tool row sits fully below the search box and inside the visible panel.
+  const head = await dlg.getByLabel("Find a tool").boundingBox();
   const first = await dlg.getByText("HubSpot", { exact: true }).first().boundingBox();
   const panel = await dlg.boundingBox();
   expect(head, "the header line").not.toBeNull();
@@ -523,6 +524,7 @@ test("Settings › Connections lists every tool the Chief's connections read nam
   await page.goto(`${app.base}/agent?settings=connections`);
   const dlg = page.getByRole("dialog", { name: "Settings" });
   await expect(dlg.getByText("HubSpot", { exact: true }).first()).toBeVisible({ timeout: 20_000 });
+  await dlg.getByRole("button", { name: "Show more" }).click();
   const shown = await dlg.innerText();
   const missing = names.filter((n) => !shown.toLowerCase().includes(n.toLowerCase()));
   expect(missing, "tools the Chief names that Settings › Connections doesn't list").toEqual([]);
@@ -539,8 +541,14 @@ test("Settings › Connections finds any tool and connects it", async ({ page })
   await page.route("**/api/a/tools.connectApp", (r) => { asked = r.request().postDataJSON()?.slug; void r.fulfill({ json: { state: "on" } }); });
   await page.goto(`${app.base}/agent?settings=connections`);
   const all = page.locator("[data-all-tools]");
-  await expect(all.getByText("All tools · 1,512")).toBeVisible({ timeout: 30_000 });
-  await all.getByRole("button", { name: "Browse all" }).click();
+  await expect(all.getByPlaceholder("Search 1,512 tools")).toBeVisible({ timeout: 30_000 });
+  // Cards, not a list of "Not connected": the first few, then the rest with Show more; one that's on comes first, in green.
+  await expect(all.getByText("Not connected")).toHaveCount(0);
+  await expect(page.getByText("Don't see your tool?")).toHaveCount(0);
+  const first = await all.locator("[data-tile]:visible").count(); expect(first).toBeLessThan(11);
+  await all.getByRole("button", { name: "Show more" }).click();
+  await expect(all.locator('[data-tile="Webflow"]')).toBeVisible();
+  await expect(all.locator('[data-tile="Gmail"][data-on]')).toContainText("Connected");
   await expect(all.getByText("Gmail", { exact: true })).toBeVisible();
   await expect(all.getByText("Needs your own developer app")).toBeVisible();
   await all.getByRole("button", { name: "Show more" }).click();
@@ -551,6 +559,26 @@ test("Settings › Connections finds any tool and connects it", async ({ page })
   await expect.poll(() => asked).toBe("notion");
   await expect(page.getByText("Notion is connected")).toBeVisible();
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/all-tools.png` });
+});
+
+// "How can I change the duration of the sync, per tool?": on the connected tool's own card too, and it comes first.
+test("Settings › Connections: a connected tool comes first and its updates are changed right there", async ({ page }) => {
+  await openApp(page, app);
+  const fresh = (r: { request: () => { url: () => string } }) => ({ url: r.request().url().replace(/[?&]since=[^&]*/, "") });
+  await page.route(/\/api\/v\/frame\.connections(\?|$)/, async (r) => { const res = await r.fetch(fresh(r)); const j = await res.json(); await r.fulfill({ response: res, json: { ...j, rows: j.rows.map((x: { id: string }) => (x.id === "hubspot" ? { ...x, state: "on" } : x)) } }); });
+  await page.route(/\/api\/v\/frame\.data(\?|$)/, async (r) => { const res = await r.fetch(fresh(r)); const j = await res.json(); await r.fulfill({ response: res, json: { ...j, rows: [{ id: "hubspot", name: "HubSpot", state: "ok", updatedAt: new Date().toISOString(), records: 5, canUpdate: true, every: 1440 }] } }); });
+  let sent: unknown; await page.route("**/api/a/frame.dataEvery", (r) => { sent = r.request().postDataJSON(); void r.fulfill({ json: { ok: true } }); });
+  await page.goto(`${app.base}/agent?settings=connections`);
+  const all = page.locator("[data-all-tools]"), hub = all.locator('[data-tile="HubSpot"]');
+  await expect(hub).toContainText("Connected", { timeout: 30_000 });
+  const at = async (n: string) => (await all.locator(`[data-tile="${n}"]`).boundingBox())!;
+  const h = await at("HubSpot"), c = await at("Microsoft Clarity");
+  expect(h.y < c.y || (h.y === c.y && h.x < c.x), "the connected one is first").toBe(true);
+  await hub.getByLabel("How often HubSpot is updated").selectOption("360");
+  await expect.poll(() => sent).toEqual({ id: "hubspot", minutes: 360 });
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/tile-on.png` });
+  await hub.getByRole("button", { name: "Manage" }).click();
+  await expect(hub.getByRole("button", { name: "Disconnect" })).toBeVisible();
 });
 
 // Microsoft Clarity: Connect waits for the sign-in in the browser, asks which project is this company's, then says it's on.
@@ -613,7 +641,7 @@ test("Settings › Connections can be searched before tool sign-ins are on", asy
   await page.goto(`${app.base}/agent?settings=connections`);
   const find = page.getByLabel("Find a tool");
   await expect(find).toBeVisible({ timeout: 30_000 });
-  await expect(page.locator("[data-clarity]")).toBeInViewport();
+  await expect(page.locator("[data-clarity] [data-tile]")).toBeInViewport();
   await expect(page.getByText("HubSpot", { exact: true })).toBeVisible();
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/find-0.png` });
   await find.fill("clar");
@@ -649,10 +677,11 @@ test("Google Ads just says Connect, and opens Google once Composio is connected"
   await page.goto(`${app.base}/agent?settings=connections`);
   await page.getByLabel("Find a tool").fill("google ads");
   const all = page.locator("[data-all-tools]");
-  await expect(all.getByRole("button")).toHaveCount(1, { timeout: 30_000 });
-  await expect(all.getByText(/your own|app/i)).toHaveCount(0);
+  const ads = all.locator('[data-tile="Google Ads"]');
+  await expect(ads.getByRole("button")).toHaveCount(1, { timeout: 30_000 });
+  await expect(ads.getByText(/your own|app/i)).toHaveCount(0);
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/google.png` });
-  await all.getByRole("button", { name: "Connect", exact: true }).click();
+  await ads.getByRole("button", { name: "Connect", exact: true }).click();
   await page.getByPlaceholder("Paste your key").fill("ak_made_up_for_a_test");
   await page.getByRole("button", { name: "Save key" }).click();
   await expect.poll(() => asked).toBe("gads");
@@ -1271,7 +1300,8 @@ test("New chat from the menu: you can type straight away, in every agent", async
     await page.waitForTimeout(800);
     await page.locator('button[aria-label="More"]').first().click();
     await page.getByRole("menuitem", { name: "New chat", exact: true }).or(page.getByRole("button", { name: "New chat", exact: true })).last().click();
-    await page.waitForTimeout(400);
+    // The menu closes first (longer on a slow machine), then the cursor is in the box: nobody clicked it there.
+    await expect(box, `${path}: the cursor is in the box`).toBeFocused({ timeout: 5000 });
     await page.keyboard.type("typed at once");
     await expect(box, `${path}: the words are in the box`).toHaveValue("typed at once", { timeout: 5000 });
     await box.fill("");
@@ -2289,12 +2319,12 @@ test("Your posts: given numbers show, what's read and its price are on the page"
   await openApp(page, app);
   await page.goto(`${app.base}/agent`);
   // Its own item beside Work and Library, in line with them (it sat under Playbooks, a few pixels off).
-  const link = page.getByRole("link", { name: "Data", exact: true }).first(), work = page.getByRole("button", { name: /^Work/ }).first();
+  const link = page.getByRole("link", { name: "Data warehouse", exact: true }).first(), work = page.getByRole("button", { name: /^Work/ }).first();
   await expect(link).toBeVisible({ timeout: 30_000 });
   const left = async (l: typeof link) => (await l.locator("span").last().boundingBox())!.x;
   expect(Math.abs((await left(link)) - (await left(work)))).toBeLessThanOrEqual(1);
   await link.click();
-  await expect(page.getByRole("heading", { name: "Data", exact: true })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: "Data warehouse", exact: true })).toBeVisible({ timeout: 30_000 });
   await page.getByRole("tab", { name: "Your posts" }).click();
   await expect(page.getByText("Substack issue 6")).toBeVisible();
   await expect(page.getByText("9.0× usual")).toBeVisible();
@@ -2366,7 +2396,7 @@ test("New playbook: every starting point says what it does, and fills the box", 
 test("Data shows where the numbers come from, what is inside, and the rows", async ({ page }) => {
   await openApp(page, app);
   await page.goto(`${app.base}/agent/data`);
-  await expect(page.getByRole("heading", { name: "Data", exact: true })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: "Data warehouse", exact: true })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText("No tools connected yet")).toBeVisible();
   await page.getByRole("button", { name: "Connect your tools" }).click();
   const dlg = page.getByRole("dialog", { name: "Settings" });
@@ -2398,4 +2428,56 @@ test("Data shows where the numbers come from, what is inside, and the rows", asy
   await expect(page.getByRole("cell", { name: "The oldest" })).toBeVisible();
   await page.getByRole("button", { name: "Back", exact: true }).click();
   await expect(google).toBeVisible();
+});
+
+// 0.1.6: every tool kept, how often is the person's choice, and the free Composio calls never run out unseen.
+test("Data: how often each tool is updated, the calls it uses, and tools read only when asked", async ({ page }) => {
+  await openApp(page, app);
+  let every = 1440; const sent: unknown[] = [];
+  await page.route(/\/api\/v\/frame\.data(\?|$)/, (r) => r.fulfill({ json: { version: every, updatedAt: new Date().toISOString(), nextCursor: null,
+    summary: { tools: 1, failing: 0, live: [], asked: ["Ahrefs"], inside: [], calls: { sent: 312, month: every === 60 ? 14_400 : 600, free: 10_000 } },
+    rows: [{ id: "app:pipedrive", name: "Pipedrive", state: "ok", updatedAt: new Date().toISOString(), records: 249, canUpdate: true, every }] } }));
+  await page.route("**/api/a/frame.dataEvery", async (r) => { const b = r.request().postDataJSON(); sent.push(b); every = b.minutes ?? b.body?.minutes ?? 60; await r.fulfill({ json: { ok: true } }); });
+  await page.goto(app.base + "/agent/data");
+  const pick = page.getByLabel("How often Pipedrive is updated");
+  await expect(pick).toHaveValue("1440", { timeout: 20_000 });
+  await expect(pick.locator("option")).toHaveText(["Updates every hour", "Updates every 6 hours", "Updates every 12 hours", "Updates every 24 hours"]);
+  await expect(page.locator("[data-calls]")).toContainText("312 this month");
+  await expect(page.locator("[data-asked]")).toContainText("Ahrefs");
+  await pick.selectOption("60");
+  await expect.poll(() => JSON.stringify(sent)).toContain('"minutes":60');
+  expect(JSON.stringify(sent)).toContain("app:pipedrive");
+  await page.reload();
+  await expect(page.locator("[data-calls]")).toContainText("14,400", { timeout: 20_000 });
+  await expect(page.locator("[data-calls]")).toContainText("free plan stops at 10,000");
+});
+
+test("Data: a large CRM says what is in, what the rest takes, and lets the person choose", async ({ page }) => {
+  await openApp(page, app);
+  const sent: string[] = []; let state = "ask";
+  await page.route(/\/api\/v\/frame\.data(\?|$)/, (r) => r.fulfill({ json: { version: state, updatedAt: new Date().toISOString(), nextCursor: null,
+    summary: { tools: 1, failing: 0, live: [], asked: [], inside: [], calls: { sent: 704, month: 300, free: 10_000 } },
+    rows: [{ id: "hubspot", name: "HubSpot", state: "ok", updatedAt: new Date().toISOString(), records: 122_000, canUpdate: true, every: 1440, coming: [{ what: "contacts", have: 120_000, total: 1_000_000, state, calls: 10_000 }] }] } }));
+  await page.route("**/api/a/frame.dataAll", async (r) => { sent.push(r.request().postData() ?? ""); await r.fulfill({ json: { ok: true } }); });
+  await page.goto(app.base + "/agent/data");
+  await expect(page.locator("[data-coming]")).toHaveText("120,000 of 1,000,000 contacts are in, the latest first", { timeout: 20_000 });
+  await expect(page.locator("[data-older=ask]")).toContainText("about 10,000 Composio calls and 11 hours with the app open");
+  await page.getByRole("button", { name: "Keep the last 3 months" }).click();
+  await expect.poll(() => sent.join()).toContain('"keep":true');
+  await page.getByRole("button", { name: "Copy through Composio" }).click();
+  await expect.poll(() => sent.length).toBe(2);
+  expect(sent[1]).not.toContain("keep");
+  state = "paused"; await page.reload();
+  await expect(page.locator("[data-older=paused]")).toContainText("your other tools keep working", { timeout: 20_000 });
+  // Its own key: free, and none of the Composio calls. A key that can't read says what to change.
+  let keys = 0;
+  await page.route("**/api/a/frame.saveKey", async (r) => { keys++; expect(r.request().postDataJSON()).toMatchObject({ tool: "HubSpot" });
+    await (keys === 1 ? r.fulfill({ status: 400, json: { error: "This key can't read deals yet. In HubSpot, edit the key and add crm.objects.deals.read, then save it here again" } }) : r.fulfill({ json: { ok: true, masked: "••••0000" } })); });
+  await page.getByRole("button", { name: "Copy with a HubSpot key" }).click();
+  await expect(page.locator("[data-hubspot-key]")).toContainText("crm.objects.contacts.read");
+  await page.getByLabel("HubSpot key", { exact: true }).fill("not-a-real-key-0000");
+  await page.getByRole("button", { name: "Save key" }).click();
+  await expect(page.getByText("This key can't read deals yet", { exact: false })).toBeVisible();
+  await page.getByRole("button", { name: "Save key" }).click();
+  await expect(page.locator("[data-hubspot-key]")).toHaveCount(0);
 });

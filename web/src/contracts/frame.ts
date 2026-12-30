@@ -232,10 +232,12 @@ export type PostAccount = { id: string; platform: PostPlatform; handle: string; 
 export type OwnPost = { key: string; platform: PostPlatform; url?: string | null; text: string; at?: string | null; numbers: Record<string, number>; source: "public" | "connected" | "given"; score?: number | null; /** The platform's middle result. */ usual?: number | null };
 export type Lesson = { id: string; platform: PostPlatform; rule: string; why: string; posts: string[]; with: number; without: number; metric: string; state: "suggested" | "on" | "off"; outcome?: { at: string; posts: number; after: number; before: number } | null };
 /** One place the company's numbers come from. */
-export type DataTool = { id: string; name: string; state: "ok" | "loading" | "failing" | "off"; updatedAt?: string | null; records: number; canUpdate: boolean; daily?: boolean; error?: string | null };
+export type DataTool = { id: string; name: string; state: "ok" | "loading" | "failing" | "off"; updatedAt?: string | null; records: number; canUpdate: boolean; daily?: boolean; /** Minutes between updates; none when it can't be picked. */ every?: number | null; error?: string | null;
+  /** A large CRM whose older records aren't in: being copied, waiting for next month's free calls, left out, or for the person to choose; and the calls the rest needs. */ coming?: { what: "companies" | "contacts"; have: number; total: number; state: "copying" | "paused" | "recent" | "ask"; calls: number }[]; /** Waits for next month's free Composio calls. */ paused?: boolean };
 /** One table of what is inside. */
 export type DataInside = { table: string; name: string; what: string; rows: number; from?: string | null; to?: string | null };
-export type FrameDataView = Page<{ tools: number; failing: number; live: string[]; inside: DataInside[] }, DataTool>;
+export type FrameDataView = Page<{ tools: number; failing: number; live: string[]; /** Read only when somebody asks: nothing of theirs is copied by itself. */ asked?: string[]; inside: DataInside[];
+  /** Composio calls: sent this month, what the updates use in a month as set now, and the free plan's limit. */ calls?: { sent: number; month: number; free: number } | null }, DataTool>;
 export type FrameDataRowsView = Page<{ table: string; name: string; what: string; columns: string[]; more: boolean; offset: number }, Record<string, unknown>>;
 export type ChiefPostsView = Page<{ accounts: PostAccount[]; lessons: Lesson[]; review?: { said: string; posts: number; found: number; at: string } | null;
   platforms: { key: PostPlatform; name: string; add: boolean; monthUsd: number; connect?: string | null }[]; enough: number; igConnected: boolean; newsletter: boolean }, OwnPost>;
@@ -505,6 +507,8 @@ declare module "./shape" {
     "chief.postAccountSet": Action<{ id: string; on: boolean }, { ok: true }>;
     "chief.postAccountRemove": Action<{ id: string }, { ok: true }>;
     "frame.dataUpdate": Action<{ id: string }, { ok: true; upToDate: boolean; note?: string | null }>;
+    "frame.dataEvery": Action<{ id: string; minutes: number }, { ok: true }>;
+    "frame.dataAll": Action<{ id: string; /** Keep the last 3 months only. */ keep?: boolean }, { ok: true }>;
     "chief.postsRead": Action<Record<string, never>, { ok: true; read: number }>;
     "chief.postsReview": Action<Record<string, never>, { ok: true; said: string; found: number }>;
     "chief.postResults": Action<{ platform: PostPlatform; posts: Record<string, string | number>[] }, { ok: true; saved: number; leftOut: number; where: string }>;
@@ -687,6 +691,8 @@ export const frameContracts: AreaContracts = {
     "chief.postAccountSet": { note: "Daily reads of an account on or off" },
     "chief.postAccountRemove": { note: "Remove an account and the posts read from it" },
     "frame.dataUpdate": { note: "Read a connected tool again now", sample: { id: "google_ads" } },
+    "frame.dataAll": { note: "Copy the rest of a large CRM now, past half of Composio's free calls", sample: { id: "hubspot" } },
+    "frame.dataEvery": { note: "How often a connected tool is read", sample: { id: "google_ads", minutes: 1440 } },
     "chief.postsRead": { note: "Read the accounts now (not again within 10 minutes)" },
     "chief.postsReview": { note: "Look at the results now and suggest what to do differently" },
     "chief.postResults": { note: "Save numbers the person typed, pasted or uploaded for their posts" },

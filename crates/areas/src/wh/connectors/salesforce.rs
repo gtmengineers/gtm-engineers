@@ -7,7 +7,7 @@
 use super::super::store::{put_raw, sign_in_of, start_over};
 use super::super::{Connector, Meta, RunCtx, RunResult, SR, SyncError, Wh};
 use super::domain_of;
-use super::hubspot::{account_of, retry_after_ms, save_company, save_deal};
+use super::hubspot::{account_of, link_deals, retry_after_ms, save_company, save_deal};
 use futures::future::BoxFuture;
 use gtm_connections::proxy::{self, Req};
 use serde_json::{Map, Value, json};
@@ -22,14 +22,14 @@ const EPOCH: &str = "1970-01-01T00:00:00Z";
 /// (Salesforce's name, what it's kept as, its columns).
 const OBJECTS: [(&str, &str, &str); 4] = [
     (
-        "Account",
-        "account",
-        "Id, Name, Website, Industry, NumberOfEmployees, AnnualRevenue, BillingCountry, Type, CreatedDate, SystemModstamp, IsDeleted",
-    ),
-    (
         "Opportunity",
         "deal",
         "Id, Name, AccountId, StageName, Amount, IsClosed, IsWon, CloseDate, Type, LeadSource, CreatedDate, SystemModstamp, IsDeleted",
+    ),
+    (
+        "Account",
+        "account",
+        "Id, Name, Website, Industry, NumberOfEmployees, AnnualRevenue, BillingCountry, Type, CreatedDate, SystemModstamp, IsDeleted",
     ),
     (
         "Contact",
@@ -200,6 +200,15 @@ impl Connector for Salesforce {
                 .cloned()
                 .unwrap_or_default();
             let mut currencies = c.get("currencies") != Some(&json!(false));
+            // Half of the month's free calls are used by a first load this large: it goes on next month.
+            if !ctx.room && c.get("whole") != Some(&json!(true)) {
+                c.insert("paused".into(), json!(true));
+                return Ok(RunResult {
+                    rows: 0,
+                    cursor: Value::Object(c),
+                    more: false,
+                });
+            }
             let (mut rows, mut pages, mut more) = (0, 0, false);
             for (object, kept_as, columns) in OBJECTS {
                 loop {
@@ -252,7 +261,13 @@ impl Connector for Salesforce {
                     }
                 }
             }
+            if rows > 0 {
+                link_deals(w, co, SOURCE, "r.data->>'AccountId'").await?;
+            }
             c.insert("at".into(), Value::Object(at));
+            if !more {
+                c.insert("whole".into(), json!(true));
+            }
             c.insert("currencies".into(), json!(currencies));
             Ok(RunResult {
                 rows,

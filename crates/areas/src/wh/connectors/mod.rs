@@ -2,6 +2,8 @@
 //! Console, Google Analytics, Meta Ads, HubSpot and Zoho CRM on the company's Composio connection; Google Ads and
 //! LinkedIn Ads on our own sign-ins; Bing on the pasted key.
 
+pub mod app_pick;
+pub mod apps;
 pub mod bing;
 pub mod clarity;
 pub mod google_ads;

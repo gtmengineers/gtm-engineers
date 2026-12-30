@@ -198,6 +198,7 @@ async fn raw_once(
         .map_err(|e| err(500, e.to_string()))?
         .ok_or_else(|| err(409, "Connections aren't set up yet"))?;
     let c = Client::new(base, &key.value);
+    crate::usage::add(company);
     let (_, http, j) = c
         .request(
             "POST",
@@ -284,6 +285,7 @@ async fn send(
         .ok_or_else(|| err(409, "Connections aren't set up yet"))?;
     let body = body_of(company, account, r);
     let c = Client::new(base, &key.value);
+    crate::usage::add(company);
     let (ok, http, j) = c
         .request(
             "POST",

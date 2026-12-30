@@ -13,6 +13,7 @@ const NOT_MAPPED: &[(&str, &str)] = &[
     ("SLACK_CLIENT_SECRET", "setting"),
     ("SLACK_SIGNING_SECRET", "setting"),
     ("INSTANTLY_API_KEY", "setting"),
+    ("HUBSPOT_BASE_URL", "setting"),
     ("INSTANTLY_BASE_URL", "setting"),
     ("SMARTLEAD_API_KEY", "setting"),
     ("SMARTLEAD_BASE_URL", "setting"),

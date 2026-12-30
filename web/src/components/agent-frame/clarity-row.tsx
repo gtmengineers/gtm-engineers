@@ -1,12 +1,13 @@
 "use client";
 // Connections › Microsoft Clarity: visitor recordings and clicks, kept with the company's other data. Connect
 // opens its sign-in in the browser; several projects ask which one is this company's; then every agent can look.
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { runAction } from "@/components/agent-ui/kit";
 import type { ClarityState } from "@/contracts/frame";
 import { t, tx } from "@/lib/i18n";
 import { everyVisible } from "@/lib/poll";
-import { Primary, Row, ToolLogo, Warn } from "./ui";
+import { EveryOf, ToolTile } from "./tool-tile";
+import { Primary, Warn } from "./ui";
 
 const NAME = "Microsoft Clarity";
 type Ask = { start?: boolean; other?: boolean; stop?: boolean; project?: string };
@@ -36,24 +37,23 @@ export function ClarityRow({ onChange }: { onChange?: () => void }) {
     : d.state === "waiting" ? t("Sign in with Microsoft Clarity in the page that opened")
     : d.state === "pick" ? ((d.projects ?? []).length === 1 && d.current ? t("This is the only project in the account you signed in with") : t("Which project is this company's?"))
     : t("Visitor recordings: where people get stuck on your pages");
+  const below = [d.state === "pick" && <Fragment key="pick">{d.state === "pick" && (
+        <div className="flex flex-wrap gap-2" role="group" aria-label={t("Which project is this company's?")}>
+          {(d.projects ?? []).map((p) => <Primary key={p.id} label={p.id.toLowerCase() === d.current?.toLowerCase() ? t("{project} · in use", { project: p.name }) : p.name} variant="secondary" busy={busy === p.id} disabled={!!busy} onClick={() => void go(p.id, { project: p.id })} />)}
+          <Primary label={t("Use another account")} variant="ghost" busy={busy === "other"} disabled={!!busy} onClick={() => void go("other", { start: true, other: true })} />
+        </div>
+      )}</Fragment>, !!(err || (d.state === "failed" && d.error)) && <Fragment key="err">{(err || (d.state === "failed" && d.error)) && <div><Warn>{tx(err || d.error || "")}</Warn></div>}</Fragment>].filter(Boolean);
   return (
-    <div className="flex flex-col border-b border-separator-border last:border-b-0" data-clarity={d.state}>
-      <Row className="border-b-0" label={<span className="flex items-center gap-2"><ToolLogo name={NAME} size={24} />{NAME}</span>} sub={sub}>
+    <div className="contents" data-clarity={d.state}>
+      <ToolTile name={NAME} line={sub} on={on} busy={going || d.state === "pick"} foot={on ? <EveryOf name={NAME} /> : undefined} below={below.length ? <>{below}</> : undefined}>
         {going ? (
           <div className="flex flex-wrap gap-1">
             {d.url && <Primary label={t("Open the page again")} variant="ghost" onClick={() => window.open(d.url ?? "", "_blank", "noopener")} />}
             <Primary label={t("Cancel")} variant="ghost" onClick={() => void go("stop", { stop: true })} />
           </div>
         ) : d.state === "pick" ? <Primary label={t("Cancel")} variant="ghost" disabled={!!busy} onClick={() => void go("stop", { stop: true })} />
-          : <Primary label={on ? t("Change project") : t("Connect")} variant="ghost" busy={busy === "start"} disabled={!!busy} onClick={() => void go("start", { start: true })} />}
-      </Row>
-      {d.state === "pick" && (
-        <div className="flex flex-wrap gap-2 pb-3 pe-3" role="group" aria-label={t("Which project is this company's?")}>
-          {(d.projects ?? []).map((p) => <Primary key={p.id} label={p.id.toLowerCase() === d.current?.toLowerCase() ? t("{project} · in use", { project: p.name }) : p.name} variant="secondary" busy={busy === p.id} disabled={!!busy} onClick={() => void go(p.id, { project: p.id })} />)}
-          <Primary label={t("Use another account")} variant="ghost" busy={busy === "other"} disabled={!!busy} onClick={() => void go("other", { start: true, other: true })} />
-        </div>
-      )}
-      {(err || (d.state === "failed" && d.error)) && <div className="pb-3 pe-3"><Warn>{tx(err || d.error || "")}</Warn></div>}
+          : <Primary label={on ? t("Change project") : t("Connect")} variant={on ? "ghost" : "secondary"} busy={busy === "start"} disabled={!!busy} onClick={() => void go("start", { start: true })} />}
+      </ToolTile>
     </div>
   );
 }

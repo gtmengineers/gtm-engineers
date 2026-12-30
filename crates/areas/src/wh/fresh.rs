@@ -1,6 +1,7 @@
-//! Update first, then answer. A question about the numbers names its tables; the tools behind them are read again when
-//! they were last read a while ago, for a short time, and the answer says when each was last updated. A tool that
-//! can't be read now doesn't stop the answer: it's given with the date the numbers are from.
+//! Answer first, update behind. A question about the numbers names its tables; what is saved answers at once, with when
+//! each tool was last updated, and the tools last read a while ago are read again behind it ([`answer_first`]). Only a
+//! tool with nothing saved yet is waited for, a short time. Where nobody could be told of a change afterwards, old tools
+//! are read again before the answer instead ([`update`]). A tool that can't be read never stops the answer.
 
 use super::{Wh, sync};
 use chrono::{DateTime, Duration, Utc};
@@ -56,11 +57,41 @@ pub fn sources_of(sql: &str) -> Vec<&'static str> {
     if named.is_empty() { out } else { named }
 }
 
+/// The other tools a query on their records is about: the ones it names, or all of them when they are few.
+pub async fn app_sources(db: &PgPool, co: &str, sql: &str) -> Vec<String> {
+    if !words(sql).contains("fct_tool_record") {
+        return vec![];
+    }
+    let all: Vec<(String, String)> = sqlx::query_as(
+        "select s.source, d.source_name from wh.sources s join wh_mart.dim_source d on d.company_id = s.company_id and d.source = s.source
+          where s.company_id::text = $1 and s.enabled and (s.source like 'app:%' or s.source in ('hubspot', 'zoho_crm', 'salesforce')) order by 1",
+    )
+    .bind(co)
+    .fetch_all(db)
+    .await
+    .unwrap_or_else(|e| {
+        eprintln!("[warehouse] other tools {co}: {e}");
+        vec![]
+    });
+    let q = sql.to_lowercase();
+    let named: Vec<String> = all
+        .iter()
+        .filter(|(s, n)| q.contains(&n.to_lowercase()) || q.contains(s.as_str()))
+        .map(|x| x.0.clone())
+        .collect();
+    // Each update uses the company's calls: a question about none in particular reads three at most.
+    if named.is_empty() && all.len() <= 3 {
+        return all.into_iter().map(|x| x.0).collect();
+    }
+    named
+}
+
 /// Read again after this long: tools with today's numbers sooner than those that count a day at a time.
 fn stale_after(source: &str) -> Duration {
-    match super::BUILTIN.iter().find(|m| m.source == source) {
-        Some(m) if m.every_ms <= super::HOUR => Duration::minutes(10),
-        _ => Duration::minutes(60),
+    if ADS.contains(&source) || CRM.contains(&source) {
+        Duration::minutes(10)
+    } else {
+        Duration::minutes(60)
     }
 }
 
@@ -71,11 +102,14 @@ type Row = (
     Option<DateTime<Utc>>,
     Option<DateTime<Utc>>,
     Option<String>,
+    bool,
 );
+/// Source, name, status, last updated, last tried, last error, whether it is being read now.
 async fn read(db: &PgPool, co: &str, sources: &[&str]) -> Vec<Row> {
     sqlx::query_as(
         "select s.source, d.source_name, s.status, s.last_sync_at,
-                (select max(r.started_at) from wh.sync_runs r where r.company_id = s.company_id and r.source = s.source), s.last_error
+                (select max(r.started_at) from wh.sync_runs r where r.company_id = s.company_id and r.source = s.source), s.last_error,
+                coalesce(s.lease_until > now(), false)
            from wh.sources s join wh_mart.dim_source d on d.company_id = s.company_id and d.source = s.source
           where s.company_id::text = $1 and s.source = any($2) and s.enabled order by s.source",
     )
@@ -90,27 +124,66 @@ async fn read(db: &PgPool, co: &str, sources: &[&str]) -> Vec<Row> {
 }
 
 /// Read again what is old, then say when each tool was last updated (`tz`: the company's own time zone).
-pub async fn update(wh: &Wh, co: &str, tz: &str, sources: &[&'static str]) -> Vec<Value> {
+pub async fn update(wh: &Wh, co: &str, tz: &str, sources: &[&str]) -> Vec<Value> {
+    go(wh, co, tz, sources, false).await.0
+}
+
+/// Say when each tool was last updated, from what is saved, and read the old ones again behind the answer: those come
+/// back too, for [`since`] to tell when they're done.
+pub async fn answer_first(
+    wh: &Wh,
+    co: &str,
+    tz: &str,
+    sources: &[&str],
+) -> (Vec<Value>, Vec<String>) {
+    go(wh, co, tz, sources, true).await
+}
+
+async fn go(
+    wh: &Wh,
+    co: &str,
+    tz: &str,
+    sources: &[&str],
+    behind_it: bool,
+) -> (Vec<Value>, Vec<String>) {
     if sources.is_empty() {
-        return vec![];
+        return (vec![], vec![]);
     }
     let now = Utc::now();
     let was = read(&wh.db, co, sources).await;
     let mut runs = tokio::task::JoinSet::new();
-    for (source, _, status, synced, tried, _) in &was {
+    let mut behind = vec![];
+    for (source, _, status, synced, tried, _, running) in &was {
         let old = synced.is_none_or(|t| now - t > stale_after(source));
         // Just tried and failed: not again for a few minutes, or every question would wait for it.
         let tried_now = tried.is_some_and(|t| now - t < Duration::minutes(5));
-        if old && !tried_now && !matches!(status.as_str(), "loading_history" | "paused") {
-            let (wh, co, source) = (wh.clone(), co.to_owned(), source.clone());
-            // Its own task: it finishes, and is there for the next question, when this one stops waiting.
-            runs.spawn(async move {
-                let r = tokio::spawn(async move { wh.run_sync(&co, &source).await }).await;
-                if let Ok(Err(e)) = r {
-                    eprintln!("[warehouse] update: {e}");
-                }
-            });
+        let start = old
+            && !tried_now
+            && !running
+            && !matches!(status.as_str(), "loading_history" | "paused");
+        if !start && !(old && *running) {
+            continue;
         }
+        if behind_it && synced.is_some() {
+            // The source's own booked job, now: it carries on whatever happens to this answer.
+            if start && let Err(e) = sync::book(&wh.db, co, source, now).await {
+                eprintln!("[warehouse] update {source}: {e}");
+                continue;
+            }
+            behind.push(source.clone());
+            continue;
+        }
+        let (wh, co, source, running) = (wh.clone(), co.to_owned(), source.clone(), *running);
+        // Its own task: it finishes, and is there for the next question, when this one stops waiting.
+        runs.spawn(async move {
+            if running {
+                return ended(&wh.db, &co, &source).await;
+            }
+            let r = tokio::spawn(async move { wh.run_sync(&co, &source).await }).await;
+            if let Ok(Err(e)) = r {
+                eprintln!("[warehouse] update: {e}");
+            }
+        });
     }
     let waited = !runs.is_empty();
     if waited {
@@ -122,19 +195,129 @@ pub async fn update(wh: &Wh, co: &str, tz: &str, sources: &[&'static str]) -> Ve
     } else {
         was
     };
-    say(is, tz)
+    let mut said = say(is, tz, &behind);
+    for l in still_coming(&wh.db, co).await {
+        for v in said.iter_mut().filter(|v| v["tool"] == l["tool"]) {
+            v["notAllIn"] = l["say"].clone();
+        }
+    }
+    (said, behind)
 }
 
-fn say(rows: Vec<Row>, tz: &str) -> Vec<Value> {
+/// Large CRMs whose older records aren't in: how many of how many are, whether the rest is being copied, waits for next
+/// month's free calls, was left out, or waits for the person to choose; and the calls it needs.
+pub async fn still_coming(db: &PgPool, co: &str) -> Vec<Value> {
+    type Large = (String, Value, Option<String>, bool, i64, i64, bool);
+    let rows: Result<Vec<Large>, _> = sqlx::query_as(
+        "select s.source, s.cursor->'rest', s.older, coalesce((s.cursor->>'paused')::boolean, false),
+                (select count(*) from wh.raw r where r.company_id = s.company_id and r.source = s.source and r.object = 'company'),
+                (select count(*) from wh.raw r where r.company_id = s.company_id and r.source = s.source and r.object = 'contact'),
+                coalesce((s.cursor->>'direct')::boolean, false)
+           from wh.sources s where s.company_id::text = $1 and s.enabled and s.cursor ? 'rest'",
+    )
+    .bind(co)
+    .fetch_all(db)
+    .await;
+    let rows = rows.unwrap_or_else(|e| {
+        eprintln!("[warehouse] still coming {co}: {e}");
+        vec![]
+    });
+    let mut out = vec![];
+    for (source, rest, chose, paused, companies, contacts, direct) in rows {
+        let Some(rest) = rest.as_object() else {
+            continue;
+        };
+        let calls = super::connectors::hubspot::calls_left(rest);
+        let few = calls + rest.get("pages").and_then(Value::as_i64).unwrap_or(0)
+            <= super::connectors::hubspot::OLDER_CALLS;
+        let state = match chose.as_deref() {
+            Some("recent") => "recent",
+            None if direct => "copying",
+            None if !few => "ask",
+            _ if paused => "paused",
+            _ => "copying",
+        };
+        for what in rest["list"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(Value::as_str)
+        {
+            let have = if what == "companies" {
+                companies
+            } else {
+                contacts
+            };
+            let total = rest["totals"][what].as_i64().unwrap_or(have).max(have);
+            let older = match state {
+                "copying" => "The older ones are being copied now.",
+                "paused" => {
+                    "The older ones go on next month: half of this month's free Composio calls are used."
+                }
+                _ => {
+                    "The older ones aren't copied: Data in the app shows what that takes and has the choice."
+                }
+            };
+            out.push(json!({ "source": source, "tool": "HubSpot", "what": what, "have": have, "total": total, "state": state, "calls": calls,
+                "say": format!("HubSpot has {total} {what}; {have} are in, those active in the last 3 months first. {older} Never give {have} as how many {what} there are, and say an answer about {what} is based on the ones that are in") }));
+        }
+    }
+    out
+}
+
+/// Waits until a source another run is reading now has been read.
+async fn ended(db: &PgPool, co: &str, source: &str) {
+    while read(db, co, &[source]).await.iter().any(|r| r.6) {
+        tokio::time::sleep(std::time::Duration::from_millis(500)).await;
+    }
+}
+
+/// What came of a source's update behind an answer.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Since {
+    /// Updated: its name and when.
+    Updated(String, DateTime<Utc>),
+    /// Still on its way.
+    Going,
+    /// It couldn't be read, or isn't connected any more.
+    Not,
+}
+/// What came of `source`'s update since `at`.
+pub async fn since(db: &PgPool, co: &str, source: &str, at: DateTime<Utc>) -> Since {
+    let Some((_, name, _, synced, ..)) = read(db, co, &[source]).await.into_iter().next() else {
+        return Since::Not;
+    };
+    if let Some(t) = synced.filter(|t| *t > at) {
+        return Since::Updated(name, t);
+    }
+    let failed: bool = sqlx::query_scalar(
+        "select exists (select 1 from wh.sync_runs where company_id::text = $1 and source = $2 and status = 'failed' and finished_at >= $3)",
+    )
+    .bind(co)
+    .bind(source)
+    .bind(at)
+    .fetch_one(db)
+    .await
+    .unwrap_or(false);
+    if failed { Since::Not } else { Since::Going }
+}
+
+/// Said with a tool being read again behind the answer.
+const UPDATING: &str = "An update is running now: these are the numbers from lastUpdated. If they change, the person is told here by itself";
+
+fn say(rows: Vec<Row>, tz: &str, behind: &[String]) -> Vec<Value> {
     rows.into_iter()
-        .map(|(source, name, status, synced, _, error)| {
+        .map(|(source, name, status, synced, _, error, _)| {
             let up = synced.is_some_and(|t| Utc::now() - t <= stale_after(&source));
             let mut v = json!({
                 "tool": name,
                 "lastUpdated": synced.and_then(|t| local(t, tz)),
                 "upToDate": up,
             });
-            if status == "loading_history" || synced.is_none() {
+            if behind.contains(&source) {
+                v["updating"] = json!(true);
+                v["note"] = json!(UPDATING);
+            } else if status == "loading_history" || (synced.is_none() && error.is_none()) {
                 v["note"] = json!("Its history is still coming in: earlier days can be missing");
             } else if !up {
                 v["note"] = json!(match error {
@@ -148,7 +331,7 @@ fn say(rows: Vec<Row>, tz: &str) -> Vec<Value> {
 }
 
 /// "29 Dec 2026, 6:10 PM", where the company is.
-fn local(t: DateTime<Utc>, tz: &str) -> Option<String> {
+pub fn local(t: DateTime<Utc>, tz: &str) -> Option<String> {
     let ts = jiff::Timestamp::from_millisecond(t.timestamp_millis()).ok()?;
     let off = jiff::tz::TimeZone::get(tz)
         .map(|z| i64::from(z.to_offset(ts).seconds()))
@@ -169,7 +352,60 @@ pub async fn now(wh: &Wh, co: &str, tz: &str, source: &str) -> Option<Value> {
         let _ = tokio::time::timeout(WAIT, run).await;
     }
     let row = read(&wh.db, co, &[source]).await;
-    say(row, tz).into_iter().next()
+    say(row, tz, &[]).into_iter().next()
+}
+
+/// The signed-in calendars and what is known of each: its source, name, when it was last read, and whether it has been
+/// read at all. (`last_at` is set as a read starts.)
+async fn calendars(db: &PgPool, co: &str) -> Vec<(String, Option<DateTime<Utc>>, bool, bool)> {
+    sqlx::query_as(
+        "select c.tool_key, r.last_at, r.covers_from is not null, r.last_error is not null
+           from connections c left join calendar_reads r on r.company_id = c.company_id and r.source = c.tool_key
+          where c.company_id::text = $1 and c.tool_key in ('calendly', 'cal-com') and c.status = 'active' order by 1",
+    )
+    .bind(co)
+    .fetch_all(db)
+    .await
+    .unwrap_or_else(|e| {
+        eprintln!("[warehouse] calendars {co}: {e}");
+        vec![]
+    })
+}
+/// The calendars to read again behind an answer, last read longer ago than `old`; None when one has nothing saved yet,
+/// so they're read before it.
+pub async fn calendars_behind(db: &PgPool, co: &str, old: Duration) -> Option<Vec<String>> {
+    let all = calendars(db, co).await;
+    let due = |at: &Option<DateTime<Utc>>| at.is_none_or(|t| Utc::now() - t >= old);
+    if all.iter().any(|(_, at, saved, _)| !saved && due(at)) {
+        return None;
+    }
+    Some(all.into_iter().filter(|c| due(&c.1)).map(|c| c.0).collect())
+}
+/// What came of a calendar's read since `at` (asked once the read is over).
+pub async fn calendar_since(db: &PgPool, co: &str, source: &str, at: DateTime<Utc>) -> Since {
+    match calendars(db, co).await.into_iter().find(|c| c.0 == source) {
+        Some((_, Some(t), _, false)) if t > at => Since::Updated(calendar_name(source).into(), t),
+        _ => Since::Not,
+    }
+}
+pub fn is_calendar(source: &str) -> bool {
+    matches!(source, "calendly" | "cal-com")
+}
+fn calendar_name(source: &str) -> &'static str {
+    if source == "calendly" {
+        "Calendly"
+    } else {
+        "Cal.com"
+    }
+}
+/// The calendars among `said` that are being read again behind the answer say so.
+pub fn mark_calendars(said: &mut [Value], behind: &[String]) {
+    for v in said {
+        if behind.iter().any(|b| v["tool"] == calendar_name(b)) {
+            v["updating"] = json!(true);
+            v["note"] = json!(UPDATING);
+        }
+    }
 }
 
 /// Bookings and posts are kept by their own readers: when each was last read. A post's numbers are read once a day
@@ -188,7 +424,8 @@ pub async fn calendars_and_posts(db: &PgPool, co: &str, tz: &str, sql: &str) -> 
         .unwrap_or_default();
         for (s, at, error) in rows {
             let up = error.is_none() && Utc::now() - at < Duration::hours(1);
-            let mut v = json!({ "tool": if s == "calendly" { "Calendly" } else { "Cal.com" }, "lastUpdated": local(at, tz), "upToDate": up });
+            let mut v =
+                json!({ "tool": calendar_name(&s), "lastUpdated": local(at, tz), "upToDate": up });
             if let Some(e) = error {
                 v["note"] = json!(e);
             }

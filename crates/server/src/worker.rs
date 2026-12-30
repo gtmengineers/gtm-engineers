@@ -428,6 +428,13 @@ fn tasks(db: &gtm_db::PgPool) -> Tasks {
         }
     });
     let d = db.clone();
+    tokio::spawn(async move {
+        loop {
+            tokio::time::sleep(Duration::from_secs(60)).await;
+            gtm_connections::usage::flush(&d).await;
+        }
+    });
+    let d = db.clone();
     t.add("wh_daily", Duration::from_secs(1800), move |_: Job| {
         let d = d.clone();
         async move {
@@ -564,6 +571,16 @@ fn chief_tasks(t: &mut Tasks, db: &gtm_db::PgPool) {
                 let id = j.payload["id"].as_str().unwrap_or("").to_owned();
                 crate::api::actions::runner::run_job(&api, &id).await
             }
+        },
+    );
+    // An answer given from saved numbers while its tools were read again: a line in its chat when they changed.
+    let api = api_for_search.clone();
+    t.add(
+        crate::api::actions::follow_up::TASK,
+        Duration::from_secs(300),
+        move |j: Job| {
+            let api = api.clone();
+            async move { crate::api::actions::follow_up::run(&api, &j.payload).await }
         },
     );
     let d = db.clone();

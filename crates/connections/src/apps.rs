@@ -8,6 +8,13 @@ use crate::{ConnectError, tools};
 use serde_json::{Value, json};
 use std::time::Duration;
 
+/// Why a read didn't work: the status that came back (0: none did) and the tool's own words.
+#[derive(Debug, Clone)]
+pub struct Refused {
+    pub status: u16,
+    pub why: String,
+}
+
 /// The two abilities (`added_tools.tools`).
 pub const FIND: &str = "find_actions";
 pub const USE: &str = "do_action";
@@ -70,7 +77,7 @@ pub async fn directory(
             let slug = t["slug"].as_str().filter(|s| !s.is_empty())?;
             Some(json!({
                 "slug": slug, "name": t["name"].as_str().unwrap_or(slug),
-                "about": cut(t["meta"]["description"].as_str().unwrap_or(""), 140),
+                "about": known_about(slug).map_or_else(|| cut(t["meta"]["description"].as_str().unwrap_or(""), 140), str::to_owned),
                 "logo": t["meta"]["logo"].as_str().filter(|u| u.starts_with("https://")),
                 "actions": t["meta"]["tools_count"].as_i64(),
                 "how": how(t), "key": tools::key_for_toolkit(slug),
@@ -91,6 +98,15 @@ pub async fn directory(
 /// signs in, what it's for. Most used first. The live list takes over once there is one.
 const KNOWN: &str = include_str!("tools_list.tsv");
 const PAGE: usize = 30;
+/// What a well-known tool brings, in our words ("Read, draft and send your email", marked `ours` in the list); the rest
+/// keep the directory's own line.
+fn known_about(slug: &str) -> Option<&'static str> {
+    KNOWN
+        .lines()
+        .map(|l| l.split('\t').collect::<Vec<_>>())
+        .find(|f| f[0] == slug && f.last() == Some(&"ours"))
+        .map(|f| f[3])
+}
 /// The same page as [`directory`], from the list the app comes with.
 pub fn known(q: &str, cursor: &str) -> (Vec<Value>, Option<String>, i64) {
     let q = q.trim().to_lowercase();
@@ -315,6 +331,106 @@ impl App {
         Ok(kind_of(&t))
     }
 
+    /// One action as the tool describes it.
+    pub async fn definition(&self, slug: &str) -> Result<Value, Refused> {
+        self.client()
+            .api(
+                "GET",
+                "v3.1",
+                &format!("/tools/{}?include_pricing=true", enc(slug)),
+                None,
+            )
+            .await
+            .map_err(|e| Refused {
+                status: 0,
+                why: said(&e),
+            })
+    }
+
+    /// Everything the tool can do, whole: what each action takes, and whether it only reads.
+    pub async fn actions(&self) -> Result<Vec<Value>, Refused> {
+        let (mut all, mut cursor) = (vec![], String::new());
+        for _ in 0..10 {
+            let mut path = format!(
+                "/tools?toolkit_slug={}&limit=500&include_pricing=true",
+                enc(&self.toolkit)
+            );
+            if !cursor.is_empty() {
+                path.push_str(&format!("&cursor={}", enc(&cursor)));
+            }
+            let (ok, status, j) = self
+                .client()
+                .request("GET", "v3.1", &path, None, Duration::from_secs(30))
+                .await
+                .map_err(|e| Refused {
+                    status: 0,
+                    why: said(&e),
+                })?;
+            if !ok {
+                let e = ConnectError::Refused(format!("Connection service {status}:"));
+                return Err(Refused {
+                    status,
+                    why: said(&e),
+                });
+            }
+            all.extend(j["items"].as_array().into_iter().flatten().cloned());
+            match j["next_cursor"]
+                .as_str()
+                .filter(|s| !s.is_empty() && *s != cursor)
+            {
+                Some(n) => cursor = n.to_owned(),
+                None => break,
+            }
+        }
+        Ok(all)
+    }
+
+    /// The whole answer of an action that only reads (the caller made sure of that).
+    pub async fn read(&self, action: &str, args: &Value) -> Result<Value, Refused> {
+        let mut body = json!({ "user_id": self.company, "arguments": args });
+        if let Some(a) = &self.account {
+            body["connected_account_id"] = json!(a);
+        }
+        crate::usage::add(&self.company);
+        let (ok, status, mut j) = self
+            .client()
+            .request(
+                "POST",
+                "v3.1",
+                &format!("/tools/execute/{}", enc(action)),
+                Some(&body),
+                Duration::from_secs(60),
+            )
+            .await
+            .map_err(|e| Refused {
+                status: 0,
+                why: said(&e),
+            })?;
+        let why = j["error"]
+            .as_str()
+            .or_else(|| j["error"]["message"].as_str())
+            .or_else(|| j["message"].as_str())
+            .unwrap_or("")
+            .to_owned();
+        if ok && j["successful"] == json!(true) {
+            return Ok(j["data"].take());
+        }
+        // The tool's own "slow down" comes back inside an answer that worked.
+        let low = why.to_lowercase();
+        let slow = status == 429
+            || low.contains("rate limit")
+            || low.contains("too many requests")
+            || low.contains(" 429");
+        Err(Refused {
+            status: if slow { 429 } else { status },
+            why: if why.is_empty() {
+                format!("It didn't work (error {status}).")
+            } else {
+                cut(&why, 300)
+            },
+        })
+    }
+
     async fn find(&self, query: &str) -> Result<CallOut, CallErr> {
         let no = |why: String| CallErr { why, unsure: false };
         let j = self
@@ -374,6 +490,7 @@ impl App {
         if let Some(a) = &self.account {
             body["connected_account_id"] = json!(a);
         }
+        crate::usage::add(&self.company);
         let (ok, status, j) = self
             .client()
             .request(

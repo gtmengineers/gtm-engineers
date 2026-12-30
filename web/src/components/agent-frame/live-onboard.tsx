@@ -3,6 +3,7 @@
 // Settings › Data providers (treg recommended, Composio Instant, Firecrawl Alexandria; more choices per kind of
 // data) and Settings › Always on (run on a small server while the laptop sleeps). Same Group/Row/Primary kit as the rest
 // of Settings.
+import { EveryOf, ToolTile, useInGallery } from "./tool-tile";
 import { liveCompany } from "./frame-api";
 import { RiArrowRightUpLine, RiCheckLine } from "@remixicon/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -277,38 +278,25 @@ export function AdApps({ only }: { only?: "google-ads" | "linkedin" } = {}) {
   useEffect(() => { if (signIns && wantGoogle.current) { wantGoogle.current = false; void connectRef.current("gads"); } }, [signIns]);
   const google = () => { if (signIns) { void connect("gads"); return; } wantGoogle.current = true; window.dispatchEvent(new Event(OPEN_SIGNINS)); };
   // Get set up has no Composio box of its own: it opens right here, above the accounts, when one of them needs it.
-  const [ask, setAsk] = useState(false);
+  const [ask, setAsk] = useState(false); const gallery = useInGallery();
   useEffect(() => { if (only) return; const f = () => setAsk(true); window.addEventListener(OPEN_SIGNINS, f); return () => window.removeEventListener(OPEN_SIGNINS, f); }, [only]);
   return (
-    <div className="flex flex-col">
+    <div className={gallery ? "contents" : "flex flex-col"}>
       {!only && ask && !signIns && <div className="py-3 pe-3"><ComposioKey start /></div>}
-      {back && <Row label={tx(back.say)}><Primary label={t("Close")} variant="ghost" onClick={() => setBack(null)} /></Row>}
+      {back && !gallery && <Row label={tx(back.say)}><Primary label={t("Close")} variant="ghost" onClick={() => setBack(null)} /></Row>}
       {apps.map((a) => { const sa = a.id === "google-ads" ? st[a.id]?.serviceAccount : null;
         const own = keys.some((k) => k.tool.toLowerCase() === ({ "google-ads": "google ads app", linkedin: "linkedin app" } as const)[a.id]);
         // Our own sign-in app, only where this server has one; else the person's own app is the only way.
         const builtIn = !own && !sa && !!st[a.id]?.configured;
         const saved = !!sa || own || builtIn || (st[a.id]?.state ?? "not_connected") !== "not_connected"; const isOpen = open === a.id;
         const noAccounts = !!sa && st[a.id]?.state === "pick_account" && !st[a.id]?.accounts?.length; return (
-        <div key={a.id} className="flex flex-col border-b border-separator-border last:border-b-0">
-          <Row label={<span className="flex items-center gap-2"><ToolLogo name={a.logo} size={24} />{a.name}</span>}
-            sub={!saved ? (a.id === "google-ads" ? t("Your campaigns, spend and results") : a.sub) : noAccounts ? <span className="flex flex-wrap items-center gap-1">{t("Add {sa} as a user in Google Ads › Admin › Access and security ", { sa })}<CopyButton text={sa!} /></span> : st[a.id]?.state === "ready" ? t("Connected · {value1}", { value1: st[a.id]!.name || "account picked" }) : st[a.id]?.state === "pick_account" ? t("Signed in · pick the ad account") : st[a.id]?.state === "reconnect" ? (st[a.id]!.error || t("Signed out · connect again")) : builtIn ? t("Your campaigns, spend and results") : t("Your app is saved · connect to sign in")}>
-            <span className="flex items-center gap-1">
-              {noAccounts && <Primary label={t("Check")} variant="secondary" onClick={() => void read(a.id)} />}
-              {saved && a.connect && st[a.id]?.state === "pick_account" && !noAccounts && (
-                <select aria-label={t("{value1} account", { value1: a.name })} defaultValue="" onChange={(e) => e.target.value && void pick(a.id, e.target.value)} className={cx(inputCls, "w-52")}>
-                  <option value="" disabled>{st[a.id]!.accounts?.length ? t("Pick an account") : t("No ad accounts found")}</option>
-                  {st[a.id]!.accounts?.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
-                </select>
-              )}
-              {saved && !sa && a.connect && (st[a.id]?.state === "not_connected" || st[a.id]?.state === "reconnect" || !st[a.id]) && <Primary label={st[a.id]?.state === "reconnect" ? t("Connect again") : t("Connect")} onClick={() => void connect(a.connect!)} />}
-              {!saved && !isOpen && a.id === "google-ads" && <Primary label={t("Connect")} variant="ghost" onClick={google} />}
-              {/* Google Ads just says Connect. Its own-app set-up shows only to whoever already has one, and
-                  LinkedIn Ads has no other way in, so there it opens from Connect. */}
-              {(isOpen || sa || own || (a.id === "linkedin" && !saved)) && <Primary label={isOpen ? t("Close") : sa ? t("Change key") : own ? t("Change app") : t("Connect")} title={t("Your own {name} app: its client ID and secret, kept sealed on this computer", { name: a.name })} variant="ghost" onClick={() => { setOpen(isOpen ? null : a.id); setSay(""); setVals({}); }} />}
-            </span>
-          </Row>
+        <div key={a.id} className={gallery ? "contents" : "flex flex-col border-b border-separator-border last:border-b-0"}>
+          <ToolTile name={a.name} logo={a.logo} on={st[a.id]?.state === "ready"} busy={saved && st[a.id]?.state !== "ready" && st[a.id]?.state !== "not_connected" && !!st[a.id]}
+            line={!saved ? (a.id === "google-ads" ? t("Your campaigns, spend and results") : a.sub) : noAccounts ? <span className="flex flex-wrap items-center gap-1">{t("Add {sa} as a user in Google Ads › Admin › Access and security ", { sa })}<CopyButton text={sa!} /></span> : st[a.id]?.state === "ready" ? t("Connected · {value1}", { value1: st[a.id]!.name || "account picked" }) : st[a.id]?.state === "pick_account" ? t("Signed in · pick the ad account") : st[a.id]?.state === "reconnect" ? (st[a.id]!.error || t("Signed out · connect again")) : builtIn ? t("Your campaigns, spend and results") : t("Your app is saved · connect to sign in")}
+            foot={gallery && st[a.id]?.state === "ready" ? <EveryOf name={a.name} /> : undefined}
+            below={isOpen || (gallery && (say || back)) ? <>
           {isOpen && (
-            <div className="flex flex-col gap-2.5 pb-4 ps-3 pe-3">
+            <div className="flex flex-col gap-2.5 pb-1">
               {a.id === "google-ads" && gMode === "key" ? (<>
                 <StepList steps={a.steps} />
                 <textarea aria-label={t("Service account key file")} placeholder={"{ \"type\": \"service_account\", … }"} autoComplete="off" spellCheck={false} rows={4} value={saFile} onChange={(e) => setSaFile(e.target.value)}
@@ -334,10 +322,28 @@ export function AdApps({ only }: { only?: "google-ads" | "linkedin" } = {}) {
               </>)}
             </div>
           )}
+              {gallery && back && <span className="flex flex-wrap items-center gap-2 text-body-2-regular text-text-secondary">{tx(back.say)}<Primary compact label={t("Close")} variant="ghost" onClick={() => setBack(null)} /></span>}
+              {gallery && say && <Status className="text-body-2-regular text-text-secondary">{tx(say)}</Status>}
+            </> : undefined}>
+            <span className="flex items-center gap-1">
+              {noAccounts && <Primary label={t("Check")} variant="secondary" onClick={() => void read(a.id)} />}
+              {saved && a.connect && st[a.id]?.state === "pick_account" && !noAccounts && (
+                <select aria-label={t("{value1} account", { value1: a.name })} defaultValue="" onChange={(e) => e.target.value && void pick(a.id, e.target.value)} className={cx(inputCls, "w-52")}>
+                  <option value="" disabled>{st[a.id]!.accounts?.length ? t("Pick an account") : t("No ad accounts found")}</option>
+                  {st[a.id]!.accounts?.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+                </select>
+              )}
+              {saved && !sa && a.connect && (st[a.id]?.state === "not_connected" || st[a.id]?.state === "reconnect" || !st[a.id]) && <Primary label={st[a.id]?.state === "reconnect" ? t("Connect again") : t("Connect")} onClick={() => void connect(a.connect!)} />}
+              {!saved && !isOpen && a.id === "google-ads" && <Primary compact label={t("Connect")} variant={gallery ? "secondary" : "ghost"} onClick={google} />}
+              {/* Google Ads just says Connect. Its own-app set-up shows only to whoever already has one, and
+                  LinkedIn Ads has no other way in, so there it opens from Connect. */}
+              {(isOpen || sa || own || (a.id === "linkedin" && !saved)) && <Primary label={isOpen ? t("Close") : sa ? t("Change key") : own ? t("Change app") : t("Connect")} title={t("Your own {name} app: its client ID and secret, kept sealed on this computer", { name: a.name })} compact variant={gallery && !isOpen && !sa && !own ? "secondary" : "ghost"} onClick={() => { setOpen(isOpen ? null : a.id); setSay(""); setVals({}); }} />}
+            </span>
+          </ToolTile>
         </div>
       ); })}
       {!only && <MetaRow />}
-      <Status className="px-3 pt-2 text-body-2-regular text-text-tertiary">{tx(say)}</Status>
+      {!gallery && <Status className="px-3 pt-2 text-body-2-regular text-text-tertiary">{tx(say)}</Status>}
     </div>
   );
 }
@@ -365,18 +371,14 @@ export function MetaRow() {
     if (!r.ok) { setSay(j.error ?? t("That didn't work")); return false; }
     return true;
   };
-  const picking = !!v?.connected && !v.adAccount;
+  const picking = !!v?.connected && !v.adAccount; const gallery = useInGallery();
   const sub = !v?.connected ? t("Reads your results and uploads ads, paused") : v.status === "expired" || v.lastError ? (v.lastError ?? t("Meta signed us out · paste a new key"))
     : v.adAccount ? t("Connected · {value1}{value2}", { value1: v.adAccount.name ?? v.adAccount.id, value2: v.page?.name ? ` · ${v.page.name}` : "" }) : t("Key saved · pick the ad account and Page");
   return (
-    <div className="flex flex-col border-b border-separator-border last:border-b-0">
-      <Row label={<span className="flex items-center gap-2"><ToolLogo name="Meta Ads" size={24} />{t("Meta Ads")}</span>} sub={tx(sub)}>
-        {v?.connected && v.adAccount
-          ? <ConfirmButton label={t("Disconnect")} question={t("Disconnect Meta Ads?")} onConfirm={() => void act({ action: "disconnect" }).then((ok) => { if (ok) void load(); })} />
-          : !picking && <ConnectButton id="meta-ads" />}
-      </Row>
+    <div className={gallery ? "contents" : "flex flex-col border-b border-separator-border last:border-b-0"}>
+      <ToolTile name={t("Meta Ads")} line={tx(sub)} on={!!v?.connected && !!v.adAccount && v.status !== "expired" && !v.lastError} busy={!!v?.connected} foot={gallery && v?.connected ? <EveryOf name="Meta Ads" /> : undefined} below={picking || say ? <>
       {picking && (
-        <div className="flex flex-wrap items-center gap-2 pb-4 ps-3 pe-3">
+        <div className="flex flex-wrap items-center gap-2 pb-1">
           <select aria-label={t("Meta ad account")} value={acc} onChange={(e) => { setAcc(e.target.value); setPage(""); setPages([]); if (e.target.value) void opts(e.target.value); }} className={cx(inputCls, "flex-1 basis-44")}>
             <option value="" disabled>{accounts.length ? t("Ad account") : t("No ad accounts on this key")}</option>
             {accounts.map((a) => <option key={a.id} value={a.id}>{a.name ?? a.id}</option>)}
@@ -388,7 +390,12 @@ export function MetaRow() {
           <Primary label={t("Use this account and Page")} busy={busy} disabled={busy || !acc || !page} onClick={async () => { if (await act({ action: "choose", adAccountId: acc, pageId: page })) void load(); }} />
         </div>
       )}
-      <Status className="ps-3 pb-3 text-body-2-regular text-text-tertiary">{tx(say)}</Status>
+        {say && <Status className="text-body-2-regular text-text-tertiary">{tx(say)}</Status>}
+      </> : undefined}>
+        {v?.connected && v.adAccount
+          ? <ConfirmButton label={t("Disconnect")} question={t("Disconnect Meta Ads?")} onConfirm={() => void act({ action: "disconnect" }).then((ok) => { if (ok) void load(); })} />
+          : !picking && <ConnectButton id="meta-ads" variant={gallery ? "secondary" : "ghost"} />}
+      </ToolTile>
     </div>
   );
 }

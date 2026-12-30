@@ -5,4 +5,4 @@ chief.memory,chief.memoryEdit,chief.memoryForget,chief.memoryAdd,chief.memoryPin
 chief.runCall,chief.prepareAgain,chief.declineCall,chief.startPlan,chief.skipChoice,chief.plans,chief.planAutoSpend,chief.raisePlanLimit,chief.planGoalSet,chief.goalNumber
 effects.*
 chief.firstNote,frame.addCompany
-chief.playbookList,chief.playbookOrder,chief.posts,frame.data,frame.dataRows,frame.dataUpdate,chief.postsRead,chief.postsReview,chief.postAccountAdd,chief.postAccountSet,chief.postAccountRemove,chief.postResults,chief.lessonDecide
+chief.playbookList,chief.playbookOrder,chief.posts,frame.data,frame.dataRows,frame.dataUpdate,frame.dataEvery,frame.dataAll,chief.postsRead,chief.postsReview,chief.postAccountAdd,chief.postAccountSet,chief.postAccountRemove,chief.postResults,chief.lessonDecide

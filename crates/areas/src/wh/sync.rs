@@ -13,8 +13,8 @@ use std::sync::LazyLock;
 
 /// Minutes: 15, 60, 4 h, 12 h.
 const FAIL_BACKOFF: [i64; 4] = [15, 60, 240, 720];
-/// Every hour, 6 hours, day, 2 days, week.
-pub const EVERY_CHOICES: [i64; 5] = [60, 360, 1440, 2880, 10080];
+/// Every hour, 6 hours, 12 hours, day, 2 days, week.
+pub const EVERY_CHOICES: [i64; 6] = [60, 360, 720, 1440, 2880, 10080];
 
 /// A refusal in the words the screen shows, or the database failing.
 #[derive(Debug)]
@@ -41,6 +41,9 @@ fn say<T>(s: impl Into<String>) -> Result<T, Error> {
 }
 
 fn meta_of(metas: &[Meta], source: &str) -> Option<Meta> {
+    if super::connectors::apps::is_app(source) {
+        return Some(super::connectors::apps::META);
+    }
     metas.iter().find(|m| m.source == source).copied()
 }
 
@@ -175,7 +178,7 @@ pub async fn set_every(
     if let Some(m) = minutes
         && !EVERY_CHOICES.iter().any(|c| *c as f64 == m)
     {
-        return say("Pick every hour, 6 hours, day, 2 days or week");
+        return say("Pick every hour, 6 hours, 12 hours, day, 2 days or week");
     }
     let minutes = minutes.map(|m| m as i64);
     let Some(c) = meta_of(metas, source) else {
@@ -345,18 +348,47 @@ impl Wh {
         .fetch_one(db)
         .await?;
         let now = Utc::now();
+        let room = gtm_connections::usage::room(db, company, source).await;
+        let older: Option<String> = sqlx::query_scalar(
+            "select older from wh.sources where company_id::text = $1 and source = $2",
+        )
+        .bind(company)
+        .bind(source)
+        .fetch_optional(db)
+        .await?
+        .flatten();
         let ctx = RunCtx {
+            room,
+            older,
             company: company.into(),
+            source: source.into(),
             cursor: match cursor {
-                Value::Object(m) => m,
+                Value::Object(mut m) => {
+                    m.remove("paused");
+                    m
+                }
                 _ => Map::new(),
             },
             history_from: hist.unwrap_or_else(|| super::iso(now.date_naive())),
             connection,
             now,
         };
-        match c.run(self, ctx).await {
+        let (ran, calls) = gtm_connections::usage::counted(c.run(self, ctx)).await;
+        sqlx::query("update wh.sync_runs set calls = $2 where id = $1")
+            .bind(run)
+            .bind(calls as i32)
+            .execute(db)
+            .await?;
+        match ran {
             Ok(r) => {
+                // More of a first load to come. A tool that has been read whole once is only being updated.
+                let paused = r.cursor["paused"] == true;
+                // The older part of a large CRM, behind what is already in and kept up to date.
+                let older = r.cursor.get("rest").is_some();
+                let history = (r.more || paused)
+                    && !older
+                    && !(super::connectors::apps::is_app(source)
+                        && r.cursor.get("last").is_some_and(|x| !x.is_null()));
                 sqlx::query(
                     "update wh.sources set cursor = $3::jsonb, status = $4, last_sync_at = now(), last_rows = $5, last_error = null
                       where company_id::text = $1 and source = $2",
@@ -364,7 +396,7 @@ impl Wh {
                 .bind(company)
                 .bind(source)
                 .bind(&r.cursor)
-                .bind(if r.more { "loading_history" } else { "ok" })
+                .bind(if history { "loading_history" } else { "ok" })
                 .bind(r.rows as i32)
                 .execute(db)
                 .await?;
@@ -372,7 +404,7 @@ impl Wh {
                 sqlx::query("update wh.sync_runs set finished_at = now(), rows_in = $2, status = 'done', full_load = full_load or $3 where id = $1")
                     .bind(run)
                     .bind(r.rows as i32)
-                    .bind(r.more)
+                    .bind(history || (older && r.more))
                     .execute(db)
                     .await?;
                 // New data: the agents look at it soon (proactive suggestions; database reads only).
@@ -382,7 +414,9 @@ impl Wh {
                     eprintln!("[suggest] queue {company}: {e}");
                 }
                 // History: a short pause between chunks. After that: the company's own choice, or the default.
-                let wait = if r.more {
+                let wait = if r.more && r.cursor["direct"] == true {
+                    1_000
+                } else if r.more {
                     30_000
                 } else {
                     every_ms_for(meta, every.map(i64::from))

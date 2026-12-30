@@ -98,6 +98,12 @@ pub const INSIDE: &[(&str, &str, &str, &str)] = &[
         "Sites AI cites",
         "one page an AI answer links to",
     ),
+    (
+        "fct_tool_record",
+        "created_at",
+        "From your other tools",
+        "one record",
+    ),
     ("dim_account", "", "Companies", "one company"),
     ("dim_person", "", "People", "one person"),
     (
@@ -119,6 +125,24 @@ fn answer(q: &ViewQuery, summary: Value, rows: Vec<Value>) -> Value {
     page(v, summary, rows, &now_iso())
 }
 
+/// Composio calls: sent this month, and what the updates use in a month as they're set now (what each tool's updates
+/// took since its first load; a guess for one that hasn't had any yet). None when no tool comes through it.
+async fn calls(db: &PgPool, co: &str) -> R<Option<Value>> {
+    gtm_connections::usage::flush(db).await;
+    let (sent, month): (i64, Option<f64>) = sqlx::query_as(
+        "select (select coalesce(sum(calls), 0)::int8 from composio_calls where company_id = $1::uuid and day >= date_trunc('month', now() at time zone 'UTC')::date),
+                (select sum(coalesce(r.n, case when s.source like 'app:%' then 12 else 5 end) * 43200.0 / coalesce(s.every_minutes, 1440))::float8 from wh.sources s
+                   left join lateral (select sum(x.calls)::float8 / nullif(count(*) filter (where x.status = 'done' and not coalesce(x.full_load, false)), 0) as n from wh.sync_runs x
+                        where x.company_id = s.company_id and x.source = s.source and x.calls is not null and x.started_at > now() - interval '30 days'
+                          and x.started_at > (select min(f.finished_at) from wh.sync_runs f where f.company_id = s.company_id and f.source = s.source and f.status = 'done' and not coalesce(f.full_load, false))) r on true
+                  where s.company_id = $1::uuid and s.enabled and s.source not in ('linkedin_ads', 'bing_webmaster', 'clarity'))",
+    )
+    .bind(co)
+    .fetch_one(db)
+    .await?;
+    Ok(month.or((sent > 0).then_some(0.)).map(|m| json!({ "sent": sent, "month": m.round() as i64, "free": gtm_connections::usage::FREE })))
+}
+
 /// GET frame.data: the tools, and what is inside.
 pub async fn view(db: &PgPool, co: &str, q: &ViewQuery) -> R<Value> {
     type Tool = (
@@ -129,25 +153,43 @@ pub async fn view(db: &PgPool, co: &str, q: &ViewQuery) -> R<Value> {
         Option<DateTime<Utc>>,
         Option<String>,
         i64,
+        Option<i32>,
+        bool,
     );
     let tools: Vec<Tool> = sqlx::query_as(
         "select s.source, d.source_name, s.status, s.enabled, s.last_sync_at, s.last_error,
                 (select count(*) from wh.metrics_daily m where m.company_id = s.company_id and m.source = s.source)
-                + (select count(*) from wh.raw r where r.company_id = s.company_id and r.source = s.source)
+                + (select count(*) from wh.raw r where r.company_id = s.company_id and r.source = s.source), s.every_minutes,
+                s.source like 'app:%' and s.cursor->'lists' = '[]'::jsonb
            from wh.sources s join lateral (select case s.source when 'search_console' then 'Google Search Console' when 'bing_webmaster' then 'Bing Webmaster Tools'
                 when 'google_analytics' then 'Google Analytics' when 'google_ads' then 'Google Ads' when 'linkedin_ads' then 'LinkedIn Ads' when 'meta_ads' then 'Meta Ads'
                 when 'hubspot' then 'HubSpot' when 'zoho_crm' then 'Zoho CRM' when 'salesforce' then 'Salesforce' when 'clarity' then 'Microsoft Clarity'
-                else initcap(replace(s.source, '_', ' ')) end as source_name) d on true
+                else coalesce((select a.name from added_tools a where a.company_id = s.company_id and a.transport = 'app' and 'app:' || (a.args->>0) = s.source limit 1),
+                              initcap(replace(regexp_replace(s.source, '^app:', ''), '_', ' '))) end as source_name) d on true
           where s.company_id = $1::uuid order by s.enabled desc, 2",
+    )
+    .bind(co)
+    .fetch_all(db)
+    .await?;
+    // Nothing of these is copied by itself (it has no list of the company's own, or each lookup can cost): said plainly.
+    let asked: Vec<String> = tools
+        .iter()
+        .filter(|t| t.8 && t.3 && t.6 == 0 && t.2 == "ok")
+        .map(|t| t.1.clone())
+        .collect();
+    let coming = crate::wh::fresh::still_coming(db, co).await;
+    let paused: Vec<String> = sqlx::query_scalar(
+        "select source from wh.sources where company_id = $1::uuid and enabled and cursor->'paused' = 'true'::jsonb",
     )
     .bind(co)
     .fetch_all(db)
     .await?;
     let mut rows: Vec<Value> = tools
         .into_iter()
+        .filter(|t| !asked.contains(&t.1))
         // Turned off and nothing kept: it was never really here.
         .filter(|t| t.3 || t.6 > 0)
-        .map(|(id, name, status, on, at, error, n)| {
+        .map(|(id, name, status, on, at, error, n, every, _)| {
             let state = match status.as_str() {
                 _ if !on || status == "paused" => "off",
                 "failing" => "failing",
@@ -155,20 +197,24 @@ pub async fn view(db: &PgPool, co: &str, q: &ViewQuery) -> R<Value> {
                 _ => "loading",
             };
             json!({ "id": id, "name": name, "state": state, "updatedAt": at, "records": n, "canUpdate": on && state != "loading",
+                    "every": if on { Some(every.map_or(1440, i64::from)) } else { None },
+                    "coming": coming.iter().filter(|l| l["source"] == id.as_str()).map(|l| json!({ "what": l["what"], "have": l["have"], "total": l["total"], "state": l["state"], "calls": l["calls"] })).collect::<Vec<_>>(),
+                    "paused": paused.contains(&id),
                     "error": if state == "failing" { error.map(|e| crate::wh::sync::plain(&e)) } else { None } })
         })
         .collect();
-    let calendars: Vec<(String, DateTime<Utc>, Option<String>, i64)> = sqlx::query_as(
-        "select r.source, r.last_at, r.last_error, (select count(*) from calendar_bookings b where b.company_id = r.company_id and b.source = r.source)
+    type Calendar = (String, DateTime<Utc>, Option<String>, i64, Option<i32>);
+    let calendars: Vec<Calendar> = sqlx::query_as(
+        "select r.source, r.last_at, r.last_error, (select count(*) from calendar_bookings b where b.company_id = r.company_id and b.source = r.source), r.every_minutes
            from calendar_reads r join connections c on c.company_id = r.company_id and c.tool_key = r.source and c.status = 'active'
           where r.company_id = $1::uuid order by 1",
     )
     .bind(co)
     .fetch_all(db)
     .await?;
-    for (id, at, error, n) in calendars {
+    for (id, at, error, n, every) in calendars {
         rows.push(json!({ "id": id, "name": if id == "calendly" { "Calendly" } else { "Cal.com" }, "state": if error.is_some() { "failing" } else { "ok" },
-                          "updatedAt": at, "records": n, "canUpdate": true, "error": error }));
+                          "updatedAt": at, "records": n, "canUpdate": true, "every": every.map_or(1440, i64::from), "error": error }));
     }
     type Read = (String, Option<DateTime<Utc>>, Option<String>, i64);
     let posts: Vec<Read> = sqlx::query_as(
@@ -192,7 +238,7 @@ pub async fn view(db: &PgPool, co: &str, q: &ViewQuery) -> R<Value> {
     }
     // Tools an agent asks directly: said plainly, since nothing of theirs is kept here.
     let live: Vec<String> = sqlx::query_scalar(
-        "select name from added_tools where company_id = $1::uuid and status = 'ok' and preset is distinct from 'clarity' order by name",
+        "select name from added_tools where company_id = $1::uuid and status = 'ok' and transport <> 'app' and preset is distinct from 'clarity' order by name",
     )
     .bind(co)
     .fetch_all(db)
@@ -203,7 +249,7 @@ pub async fn view(db: &PgPool, co: &str, q: &ViewQuery) -> R<Value> {
     let failing = rows.iter().filter(|r| r["state"] == "failing").count();
     Ok(answer(
         q,
-        json!({ "tools": rows.len(), "failing": failing, "live": live, "inside": inside }),
+        json!({ "tools": rows.len(), "failing": failing, "live": live, "asked": asked, "inside": inside, "calls": calls(db, co).await? }),
         rows,
     ))
 }

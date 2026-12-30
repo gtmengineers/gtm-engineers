@@ -169,6 +169,11 @@ pub const MART: &[(&str, Option<&str>, &str)] = &[
         None,
         "one connected tool: is_connected, and data_through = the last day it has numbers for",
     ),
+    (
+        "fct_tool_record",
+        None,
+        "one record of any other tool, by tool_name and record_type; all it holds is in fields (jsonb). is_partial: the tool has more, so a count is no total",
+    ),
 ];
 
 /// How to ask well: said with the tables.
@@ -414,6 +419,15 @@ pub async fn tables(db: &PgPool, co: &str) -> Result<Value, String> {
     )
     .await
     .map_err(|e| shown(&e))?;
+    // Other tools' records: which kinds there are, and the names each kind goes by inside `fields`.
+    let records = rows(
+        &mut tx,
+        "with k as (select tool_name, source, record_type, count(*)::int as n, bool_or(is_partial) as is_partial from wh_mart.fct_tool_record group by 1, 2, 3 order by 1, 3 limit 60)
+         select k.tool_name, k.record_type, k.n, k.is_partial, (select string_agg(y.x, ', ') from (select jsonb_object_keys(f.fields) as x from (select t.fields from wh_mart.fct_tool_record t
+                        where t.source = k.source and t.record_type = k.record_type limit 1) f limit 40) y) as fields from k",
+    )
+    .await
+    .map_err(|e| shown(&e))?;
     let _ = tx.rollback().await;
     let (mut full, mut empty) = (vec![], vec![]);
     for (n, _, about) in &list {
@@ -429,7 +443,9 @@ pub async fn tables(db: &PgPool, co: &str) -> Result<Value, String> {
         };
         full.push(json!({ "table": n, "what": about, "rows": format!("{}{days}", c.1), "columns": cols.get(n) }));
     }
-    Ok(json!({ "rules": RULES, "tableList": full, "emptyTables": empty, "connected": sources }))
+    Ok(
+        json!({ "rules": RULES, "tableList": full, "emptyTables": empty, "connected": sources, "tool_records": records, "stillComing": super::fresh::still_coming(db, co).await }),
+    )
 }
 
 /// Deals are read from the CRM table itself, the rest from the final tables.

@@ -3,7 +3,7 @@
 //! with JSON, sees what it gave back, and answers when it has what it needs. Reads run freely. Work starts through the
 //! app's own actions, with the same role checks as a click. Anything that sends, posts, publishes, spends money or
 //! changes ads stops at an Approve card and runs only after a yes (`chief.runCall`).
-use super::{AErr, AR, Cx, bad, g, sv};
+use super::{AErr, AR, Cx, bad, follow_up, g, sv};
 use crate::api::Api;
 use axum::http::HeaderMap;
 use gtm_areas::b::records;
@@ -87,14 +87,14 @@ pub const TOOLS: &[Tool] = &[
         name: "company_data",
         agents: AREA_ALL,
         kind: Kind::Read,
-        about: "Every table of the company's own numbers you can ask with ask_data: ads, search, website visits, where people get stuck on the site (Microsoft Clarity visits and recordings), posts, newsletters, booked calls and who booked them, deals, cold email and replies, buying signals and company scores, rankings, AI answers and the sites they cite, playbooks. Says the columns, the days each covers and how to ask. Call it before your first ask_data",
+        about: "Every table of the company's own numbers you can ask with ask_data: ads, search, website visits, where people get stuck on the site (Microsoft Clarity visits and recordings), posts, newsletters, booked calls and who booked them, deals, cold email and replies, buying signals and company scores, rankings, AI answers and the sites they cite, playbooks. Says the columns with their types, the days each covers, how to ask, and which tables are empty. The ones that hold something are listed for you already: call it only when that list isn't enough",
         args: "{}",
     },
     Tool {
         name: "ask_data",
         agents: AREA_ALL,
         kind: Kind::Read,
-        about: "Answer any question about the company's numbers, across all of its tools, with one read-only SQL query on the tables company_data lists. Use it for how much, how many, which did best, what changed, compared with when, and anything joining two tools. If a query fails, fix it and ask again. Tell the person the answer, the dates and where it was counted, never the SQL or table names. The tools are read again first when their numbers are old; `updated` says when each was last updated: always say it once in a few words, such as \"Clarity, updated today at 11:00 AM\"; for any with upToDate false, also say it couldn't be updated now",
+        about: "Answer any question about the company's numbers, across all of its tools, with one read-only SQL query on the tables company_data lists. Use it for how much, how many, which did best, what changed, compared with when, and anything joining two tools. If a query fails, fix it and ask again. Name each column in the person's words (\"leads\", not \"count\"). Tell the person the answer, the dates and where it was counted, never the SQL or table names. Answers come from what is saved; `updated` says when each tool was last updated: always say it once in a few words, such as \"Clarity, updated today at 11:00 AM\". One with updating true is being read again right now: say an update is running, don't wait or ask again (the person is told here if the numbers change). One with upToDate false and no updating: say it couldn't be updated now",
         args: "{\"sql\": \"select …\"}",
     },
     Tool {
@@ -1518,15 +1518,6 @@ async fn view(cx: &Cx<'_>, id: &str) -> Value {
     }
 }
 
-/// The tools behind an answer, read again when they're old, with when each was last updated.
-async fn updated(cx: &Cx<'_>, sources: &[&'static str]) -> Vec<Value> {
-    if sources.is_empty() {
-        return vec![];
-    }
-    let wh = super::data::wh_of(cx.api);
-    let tz = gtm_areas::b::schedules::company_tz(cx.db(), cx.co()).await;
-    gtm_areas::wh::fresh::update(&wh, cx.co(), &tz, sources).await
-}
 /// The warehouse, behind the company wall.
 async fn wh(cx: &Cx<'_>, sql: &str) -> Value {
     match gtm_areas::wh::ask::query(cx.db(), cx.co(), sql).await {
@@ -1623,6 +1614,8 @@ fn page_of(a: &Value, usual: usize) -> (usize, usize) {
         n("offset").unwrap_or(0),
     )
 }
+
+const FIX_QUERY: &str = "Fix the query and ask again (company_data has the tables and columns)";
 
 pub async fn read(at: &At<'_>, cx: &Cx<'_>, name: &str, a: &Value) -> Value {
     let (db, co) = (cx.db(), cx.co());
@@ -1791,16 +1784,20 @@ pub async fn read(at: &At<'_>, cx: &Cx<'_>, name: &str, a: &Value) -> Value {
                 Err(m) => return json!({ "failed": m }),
             };
             let (n, skip) = page_of(a, 20);
-            let updated = updated(cx, &["search_console"]).await;
-            json!({ "connected": true, "updated": updated, "by": by, "period": p.json(), "offset": skip,
+            let looked = follow_up::look(at, cx, &["search_console"], false).await;
+            let sql = format!(
+                "select dims->>'{by}' as {by}, sum(value) filter (where metric = 'clicks') as clicks, sum(value) filter (where metric = 'impressions') as impressions \
+                 from wh.metrics_daily where source = 'search_console' and {} group by 1 order by 2 desc nulls last, 1 limit {n} offset {skip}",
+                p.days()
+            );
+            let found = wh(cx, &sql).await;
+            looked.keep(cx, &[(&sql, &found)]).await;
+            json!({ "connected": true, "updated": looked.tools, "by": by, "period": p.json(), "offset": skip,
             "dataHeld": wh(cx, "select min(day)::text as first_day, max(day)::text as last_day from wh.metrics_daily where source = 'search_console'").await[0],
             "rowsInAll": wh(cx, &format!(
                 "select count(distinct dims->>'{by}') as n from wh.metrics_daily where source = 'search_console' and {}", p.days()
             )).await[0]["n"],
-            "rows": wh(cx, &format!(
-                "select dims->>'{by}' as {by}, sum(value) filter (where metric = 'clicks') as clicks, sum(value) filter (where metric = 'impressions') as impressions \
-                 from wh.metrics_daily where source = 'search_console' and {} group by 1 order by 2 desc nulls last, 1 limit {n} offset {skip}", p.days()
-            )).await })
+            "rows": found })
         }
         "outbound_data" => {
             let home = gtm_areas::outbound::views::summary(db, co)
@@ -1871,7 +1868,8 @@ pub async fn read(at: &At<'_>, cx: &Cx<'_>, name: &str, a: &Value) -> Value {
             };
             let (n, skip) = page_of(a, 30);
             let days = p.days();
-            let updated = updated(cx, &["google_ads", "linkedin_ads", "meta_ads"]).await;
+            let looked =
+                follow_up::look(at, cx, &["google_ads", "linkedin_ads", "meta_ads"], false).await;
             let others = wh(cx, "select source from wh.sources where source like '%ads%' and status <> 'disconnected'").await;
             let others: Vec<String> = others
                 .as_array()
@@ -1890,23 +1888,29 @@ pub async fn read(at: &At<'_>, cx: &Cx<'_>, name: &str, a: &Value) -> Value {
             if google["state"] != "ready" && others.is_empty() {
                 return json!({ "connected": false, "say": "No ad account is connected, so no ad's numbers can be seen: say so, and that connecting LinkedIn Ads, Google Ads or Meta Ads in Settings › Connections lets you compare ads. Don't ask the person to paste numbers" });
             }
+            let campaigns = format!(
+                "select source, dims->>'campaign' as campaign, round(sum(value) filter (where metric = 'spend')::numeric, 2) as spend, sum(value) filter (where metric = 'clicks') as clicks, \
+                 sum(value) filter (where metric = 'impressions') as impressions, sum(value) filter (where metric in ('leads', 'conversions')) as leads \
+                 from wh.metrics_daily where source like '%ads%' and dims ? 'campaign' and {days} group by 1, 2 order by 3 desc nulls last, 1, 2 limit {n} offset {skip}"
+            );
+            let channels = format!(
+                "select source, metric, round(sum(value)::numeric, 2) as total from wh.metrics_daily where source like '%ads%' and {days} \
+                 and metric in ('spend', 'clicks', 'impressions', 'leads', 'conversions') group by 1, 2 order by 1, 2"
+            );
+            let (by_campaign, by_channel) = (wh(cx, &campaigns).await, wh(cx, &channels).await);
+            looked
+                .keep(cx, &[(&campaigns, &by_campaign), (&channels, &by_channel)])
+                .await;
             json!({
                 "period": p.json(),
-                "updated": updated,
+                "updated": looked.tools,
                 "dataHeld": wh(cx, "select min(day)::text as first_day, max(day)::text as last_day from wh.metrics_daily where source like '%ads%'").await[0],
                 "campaignsInAll": wh(cx, &format!("select count(*) as n from (select distinct source, dims->>'campaign' from wh.metrics_daily where source like '%ads%' and dims ? 'campaign' and {days}) x")).await[0]["n"],
                 "offset": skip,
                 "connected": others,
                 "googleAds": cut_to(&google, 3500),
-                "byCampaign": wh(cx, &format!(
-                    "select source, dims->>'campaign' as campaign, round(sum(value) filter (where metric = 'spend')::numeric, 2) as spend, sum(value) filter (where metric = 'clicks') as clicks, \
-                     sum(value) filter (where metric = 'impressions') as impressions, sum(value) filter (where metric in ('leads', 'conversions')) as leads \
-                     from wh.metrics_daily where source like '%ads%' and dims ? 'campaign' and {days} group by 1, 2 order by 3 desc nulls last, 1, 2 limit {n} offset {skip}"
-                )).await,
-                "byChannel": wh(cx, &format!(
-                    "select source, metric, round(sum(value)::numeric, 2) as total from wh.metrics_daily where source like '%ads%' and {days} \
-                     and metric in ('spend', 'clicks', 'impressions', 'leads', 'conversions') group by 1, 2 order by 1, 2"
-                )).await,
+                "byCampaign": by_campaign,
+                "byChannel": by_channel,
             })
         }
         "company_data" => match gtm_areas::wh::ask::tables(db, co).await {
@@ -1918,34 +1922,33 @@ pub async fn read(at: &At<'_>, cx: &Cx<'_>, name: &str, a: &Value) -> Value {
         },
         "ask_data" => match a["sql"].as_str() {
             Some(sql) => {
-                // A query that can't run isn't worth waiting for the tools.
-                let updated = match gtm_areas::wh::ask::refuse(sql) {
-                    None => {
-                        if sql.contains("fct_booking") {
-                            super::posts::calendars(cx.api, co, chrono::Duration::minutes(15))
-                                .await;
-                        }
-                        let tz = gtm_areas::b::schedules::company_tz(db, co).await;
-                        let mut u = updated(cx, &gtm_areas::wh::fresh::sources_of(sql)).await;
-                        u.extend(gtm_areas::wh::fresh::calendars_and_posts(db, co, &tz, sql).await);
-                        u
-                    }
-                    Some(_) => vec![],
-                };
+                // A query that can't run isn't worth reading the tools for.
+                if let Some(why) = gtm_areas::wh::ask::refuse(sql) {
+                    return json!({ "failed": why, "say": FIX_QUERY });
+                }
+                let others = gtm_areas::wh::fresh::app_sources(db, co, sql).await;
+                let mut sources = gtm_areas::wh::fresh::sources_of(sql);
+                sources.extend(others.iter().map(String::as_str));
+                let mut looked =
+                    follow_up::look(at, cx, &sources, sql.contains("fct_booking")).await;
+                looked.add_calendars_and_posts(cx, sql).await;
                 match gtm_areas::wh::ask::query(cx.db(), cx.co(), sql).await {
                     Ok(v) => {
-                        json!({ "columns": v["columns"], "foundRows": v["rows"], "updated": updated,
+                        looked.keep(cx, &[(sql, &v["rows"])]).await;
+                        json!({ "columns": v["columns"], "foundRows": v["rows"], "updated": looked.tools,
                     "note": if v["truncated"] == true { json!("There are more rows than these: add up or sort in the query") } else { Value::Null } })
                     }
-                    Err(e) => {
-                        json!({ "failed": e, "say": "Fix the query and ask again (company_data has the tables and columns)" })
-                    }
+                    Err(e) => json!({ "failed": e, "say": FIX_QUERY }),
                 }
             }
             None => json!({ "failed": "Write the question as \"sql\"" }),
         },
         "crm_data" => {
             if !wh_has(cx, &["hubspot", "zoho_crm", "salesforce", "pipedrive"]).await {
+                let other = wh(cx, "select tool_name, record_type, count(*) as records from wh_mart.fct_tool_record where record_type ~ '(deal|opportunit)' group by 1, 2 order by 3 desc limit 6").await;
+                if other.as_array().is_some_and(|o| !o.is_empty()) {
+                    return json!({ "connected": true, "dealsAreIn": other, "say": "This CRM's deals are in wh_mart.fct_tool_record: ask with ask_data (where tool_name = … and record_type = …), its own field names are in fields" });
+                }
                 return json!({ "connected": false, "deals": "unknown", "say": "No CRM is connected, so no deals can be seen: say you can't tell which deals went quiet (never that none did) and that connecting HubSpot, Salesforce or Zoho in Settings › Connections lets you" });
             }
             // Money is never added, or ranked, across currencies: a row (and a turn in the quiet list) for each.
@@ -1954,13 +1957,24 @@ pub async fn read(at: &At<'_>, cx: &Cx<'_>, name: &str, a: &Value) -> Value {
                 "coalesce(nullif({}, ''), 'not given')",
                 gtm_areas::wh::facts::CUR
             );
-            let updated = updated(cx, &["hubspot", "zoho_crm", "salesforce"]).await;
+            let looked =
+                follow_up::look(at, cx, &["hubspot", "zoho_crm", "salesforce"], false).await;
+            let open = format!(
+                "select stage, {cur} as currency, count(*) as deals, round(sum(amount)::numeric, 0) as amount from wh.deals where closed_at is null group by 1, 2 order by 3 desc, 1, 2"
+            );
+            let won = format!(
+                "select {cur} as currency, count(*) as deals, round(sum(amount)::numeric, 0) as amount from wh.deals where won and closed_at > now() - interval '90 days' group by 1 order by 2 desc, 1"
+            );
+            let (by_stage, lately) = (wh(cx, &open).await, wh(cx, &won).await);
+            looked
+                .keep(cx, &[(&open, &by_stage), (&won, &lately)])
+                .await;
             json!({
                 "connected": true,
-                "updated": updated,
+                "updated": looked.tools,
                 "amounts": "Each row is one currency: never add amounts in different currencies together, and say the currency with the amount",
-                "byStage": wh(cx, &format!("select stage, {cur} as currency, count(*) as deals, round(sum(amount)::numeric, 0) as amount from wh.deals where closed_at is null group by 1, 2 order by 3 desc, 1, 2")).await,
-                "wonLast90Days": wh(cx, &format!("select {cur} as currency, count(*) as deals, round(sum(amount)::numeric, 0) as amount from wh.deals where won and closed_at > now() - interval '90 days' group by 1 order by 2 desc, 1")).await,
+                "byStage": by_stage,
+                "wonLast90Days": lately,
                 "quiet": wh(cx, &format!(
                     "select name, stage, amount, currency, last_activity from ( \
                        select q.*, row_number() over (partition by currency order by amount desc nulls last, name) as nth from ( \
@@ -4073,6 +4087,25 @@ pub async fn since_last(db: &gtm_db::PgPool, co: &str, chat: &str, job: &str) ->
                 _ => "your last request".to_owned(),
             };
         said.extend(card_since(&state, &title));
+    }
+    // A follow-up put in the chat after the answer: a resumed session never saw it.
+    let told: Option<String> = sqlx::query_scalar(
+        "select m.text from chat_message m where m.company_id = $1::uuid and m.chat_id = $2 and m.client_key = 'again:' || (
+           select p.id from jobs p where p.company_id = $1::uuid and p.chat_id = $2 and p.kind = 'chief.ask' and p.id::text <> $3
+              and p.created_at < coalesce((select created_at from jobs where id::text = $3), now())
+            order by p.created_at desc limit 1)",
+    )
+    .bind(co)
+    .bind(chat)
+    .bind(job)
+    .fetch_optional(db)
+    .await
+    .ok()
+    .flatten();
+    if let Some(t) = told {
+        said.push(format!(
+            "Since your last answer the numbers behind it were updated, and the person was told: “{t}”"
+        ));
     }
     said.join("\n")
 }

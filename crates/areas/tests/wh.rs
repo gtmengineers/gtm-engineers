@@ -16,7 +16,7 @@ use std::sync::{
 };
 use wiremock::{
     Mock, MockServer, Request, Respond, ResponseTemplate,
-    matchers::{method, path, path_regex},
+    matchers::{any, method, path, path_regex},
 };
 
 async fn db() -> Option<(gtm_db::testing::TempPg, PgPool)> {
@@ -484,7 +484,7 @@ async fn engine_and_rhythm() {
         .expect_err("odd");
     assert_eq!(
         e.to_string(),
-        "Pick every hour, 6 hours, day, 2 days or week"
+        "Pick every hour, 6 hours, 12 hours, day, 2 days or week"
     );
     assert_eq!(
         sync::set_every(&db, &metas, &a, "nope", Some(60.))
@@ -1053,6 +1053,7 @@ async fn crms() {
     let ph = phase.clone();
     let zh = Arc::new(Mutex::new(Vec::<Value>::new()));
     let zh2 = zh.clone();
+    static BASE: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
     // An hour from now: changes are read from when the first load started, so a fixed date goes stale once it passes.
     let changed = (chrono::Utc::now() + chrono::Duration::hours(1))
         .format("%Y-%m-%dT%H:%M:%S%.3fZ")
@@ -1081,8 +1082,42 @@ async fn crms() {
                 return ok(json!({ "results": [{ "id": "d1", "properties": { "dealname": "Acme pilot", "hs_is_closed": "true", "hs_is_closed_won": "true", "how_did_you_hear": "Podcast", "amount": "5000", "createdate": "2026-11-01T00:00:00.000Z", "closedate": "2026-12-01T00:00:00.000Z" },
                     "associations": { "companies": { "results": [{ "id": "c0", "type": "deal_to_company" }] } } }] }));
             }
+            let co = |i: usize| json!({ "id": format!("c{i}"), "properties": { "name": format!("Co {i}"), "domain": if i == 0 { "acme.com".to_owned() } else { format!("co{i}.com") } } });
+            let person = |i: usize| json!({ "id": format!("p{i}"), "properties": { "email": format!("p{i}@acme.com"), "firstname": "Ann", "lastname": format!("No {i}") } });
+            let many = if p == "hs_large" { 300_000 } else { 1 };
             if rest.starts_with("/crm/v3/objects/contacts?") {
-                return ok(json!({ "results": [{ "id": "p1", "properties": { "email": "a@acme.com" } }] }));
+                let after: usize = rest.split("&after=").nth(1).and_then(|a| a.parse().ok()).unwrap_or(0);
+                let next = if after + 100 < many { json!({ "next": { "after": (after + 100).to_string() } }) } else { json!({}) };
+                return ok(json!({ "results": (after..(after + 100).min(many)).map(person).collect::<Vec<_>>(), "paging": next }));
+            }
+            if rest == "/crm/v3/objects/companies/batch/read" {
+                assert_eq!(b["body"]["inputs"], json!([{ "id": "c0" }]));
+                return ok(json!({ "results": [co(0)] }));
+            }
+            // How many in all.
+            if rest.ends_with("/search") && b["body"]["limit"] == 1 {
+                return ok(json!({ "total": if rest.contains("companies") { 1150 } else { many }, "results": [] }));
+            }
+            // Newest first, one a second, 10,000 a search at most; 12,000 people changed in the last 3 months.
+            if rest.ends_with("/search") && b["body"]["sorts"][0]["direction"] == "DESCENDING" {
+                let people = !rest.contains("companies");
+                let n = if people { many.min(12_000) } else { 1150 };
+                let f = &b["body"]["filterGroups"][0]["filters"];
+                let bound = |i: usize| f[i]["value"].as_str().and_then(|v| v.parse::<i64>().ok());
+                let (now, from) = (chrono::Utc::now().timestamp(), bound(0).expect("from") / 1000);
+                assert!((now - from - 92 * 86_400).abs() < 600, "the last 3 months");
+                let top = now + 86_400;
+                let skip = bound(1).map_or(0, |u| (BASE.get_or_init(|| top) - u / 1000).max(0) as usize);
+                let base = *BASE.get_or_init(|| top);
+                let after: usize = b["body"]["after"].as_str().and_then(|a| a.parse().ok()).unwrap_or(0);
+                assert!(after + 200 <= 10_000);
+                let next = if skip + after + 200 < n { json!({ "next": { "after": (after + 200).to_string() } }) } else { json!({}) };
+                let res: Vec<Value> = (skip + after..(skip + after + 200).min(n)).map(|i| {
+                    let mut r = if people { person(i) } else { co(i) };
+                    r["properties"][if people { "lastmodifieddate" } else { "hs_lastmodifieddate" }] = json!(chrono::DateTime::from_timestamp(base - i as i64, 0).expect("t").to_rfc3339());
+                    r
+                }).collect();
+                return ok(json!({ "total": n - skip, "results": res, "paging": next }));
             }
             if rest == "/crm/v3/objects/deals/search" {
                 assert_eq!(b["body"]["filterGroups"][0]["filters"][0]["propertyName"], "hs_lastmodifieddate");
@@ -1127,12 +1162,12 @@ async fn crms() {
     }).await;
     let w = wh_on(&db, &fake.uri());
 
-    // HubSpot: first load in 4 runs (1,150 companies, deals, contacts); deal → Acme's account, heard about: Podcast.
+    // HubSpot: first load in 3 runs (deals with their company, the companies, the people); deal → Acme's account, heard about: Podcast.
     let d4 = company(&db, "D Co", "d.com").await;
     connect(&db, &d4, "hubspot").await;
     link::sync_warehouse(&db, &d4).await.expect("link");
     let hruns = run_until_ok(&w, &d4, "hubspot", 6).await;
-    assert_eq!(hruns, 4);
+    assert_eq!(hruns, 3);
     let acme: Vec<(String, Option<bool>, Option<String>, String)> = sqlx::query_as("select d.name, d.won, d.heard_about, e.key from wh.deals d join entities e on e.id = d.account_id where d.company_id::text = $1")
         .bind(&d4).fetch_all(&db).await.expect("deals");
     assert_eq!(
@@ -1170,7 +1205,209 @@ async fn crms() {
     assert_eq!(source_row(&db, &d4, "hubspot").await.0, "ok");
     *phase.lock().expect("p") = "load";
 
-    // Zoho CRM: first load over page tokens (450 accounts), deals, contacts, leads; deal → Corvane's account, won.
+    // A large HubSpot (300,000 people): the deals are in after the first run, then the 12,000 people changed in the last 3
+    // months (past search's 10,000), and it can be asked about. The rest needs 3,000 calls: nothing more until the person says.
+    *phase.lock().expect("p") = "hs_large";
+    let big = company(&db, "Big Co", "big.com").await;
+    connect(&db, &big, "hubspot").await;
+    link::sync_warehouse(&db, &big).await.expect("link");
+    w.run_sync(&big, "hubspot").await.expect("deals");
+    assert_eq!(
+        count(
+            &db,
+            "select count(*) from wh.deals where company_id::text = $1 and account_id is not null",
+            &big
+        )
+        .await,
+        1,
+        "deals first, linked"
+    );
+    run_until_ok(&w, &big, "hubspot", 12).await;
+    let people = "select count(*) from wh.raw where company_id::text = $1 and source = 'hubspot' and object = 'contact'";
+    assert_eq!(count(&db, people, &big).await, 12_000);
+    let t = gtm_areas::wh::ask::tables(&db, &big).await.expect("tables");
+    let l = &t["stillComing"][0];
+    assert_eq!(
+        (&l["have"], &l["total"], &l["state"], &l["calls"]),
+        (
+            &json!(12_000),
+            &json!(300_000),
+            &json!("ask"),
+            &json!(3_000)
+        )
+    );
+    let kinds = t["tool_records"].as_array().expect("kinds");
+    assert!(
+        kinds.iter().any(|k| k["tool_name"] == "HubSpot"
+            && k["record_type"] == "contact"
+            && k["is_partial"] == true
+            && k["fields"].as_str().is_some_and(|f| f.contains("email"))),
+        "{kinds:?}"
+    );
+    w.run_sync(&big, "hubspot").await.expect("changes");
+    assert!(
+        count(&db, people, &big).await == 12_000 && booked(&db, &big, "hubspot").await > 3000.,
+        "it waits for the person"
+    );
+    let lost: Option<bool> =
+        sqlx::query_scalar("select won from wh.deals where company_id::text = $1")
+            .bind(&big)
+            .fetch_one(&db)
+            .await
+            .expect("deal");
+    assert_eq!(
+        lost,
+        Some(false),
+        "a deal that changed is still updated while it waits"
+    );
+    // A question about its people says they aren't all in.
+    let named = gtm_areas::wh::fresh::app_sources(
+        &db,
+        &big,
+        "select count(*) from wh_mart.fct_tool_record where tool_name = 'HubSpot'",
+    )
+    .await;
+    assert_eq!(named, ["hubspot"]);
+    let (said, _) =
+        gtm_areas::wh::fresh::answer_first(&w, &big, "America/New_York", &["hubspot"]).await;
+    assert!(
+        said[0]["notAllIn"]
+            .as_str()
+            .is_some_and(|n| n.contains("300000 contacts; 12000 are in")),
+        "{said:?}"
+    );
+    // The last 3 months are enough: the same, and it isn't asked again.
+    let choose = |v: &'static str| {
+        sqlx::query("update wh.sources set older = $2 where company_id::text = $1")
+            .bind(big.clone())
+            .bind(v)
+            .execute(&db)
+    };
+    choose("recent").await.expect("keep");
+    w.run_sync(&big, "hubspot").await.expect("changes");
+    assert_eq!(
+        gtm_areas::wh::fresh::still_coming(&db, &big).await[0]["state"],
+        "recent"
+    );
+    assert_eq!(count(&db, people, &big).await, 12_000);
+    // Everything: chunk after chunk, half a minute apart, also with half of the month's free calls used.
+    sqlx::query("insert into composio_calls (company_id, day, calls) values ($1::uuid, (now() at time zone 'UTC')::date, 5000) on conflict (company_id, day) do update set calls = 5000").bind(&big).execute(&db).await.expect("used");
+    sqlx::query("insert into wh.sync_runs (company_id, source, status, calls) values ($1::uuid, 'hubspot', 'done', 1000)").bind(&big).execute(&db).await.expect("used");
+    choose("all").await.expect("all");
+    for _ in 0..14 {
+        w.run_sync(&big, "hubspot").await.expect("older");
+    }
+    assert_eq!(count(&db, people, &big).await, 14_000);
+    assert!(booked(&db, &big, "hubspot").await < 40.);
+    let l = gtm_areas::wh::fresh::still_coming(&db, &big).await[0].clone();
+    assert_eq!(
+        (&l["state"], &l["calls"]),
+        (&json!("copying"), &json!(2_860))
+    );
+    // Few enough to come by itself, with half of the free calls used: it waits for next month, and changes are still read.
+    sqlx::query("update wh.sources set older = null, cursor = jsonb_set(cursor, '{rest,totals,contacts}', '200000') where company_id::text = $1").bind(&big).execute(&db).await.expect("fewer");
+    w.run_sync(&big, "hubspot").await.expect("paused");
+    let r = source_row(&db, &big, "hubspot").await;
+    assert!(
+        r.0 == "ok"
+            && r.2["paused"] == true
+            && count(&db, people, &big).await == 14_000
+            && booked(&db, &big, "hubspot").await > 3000.,
+        "{}",
+        r.2
+    );
+    // Its own HubSpot key: straight from HubSpot, none of it through Composio, and all of it, with the calls used up.
+    let direct = MockServer::start().await;
+    let asked = Arc::new(Mutex::new((0usize, false)));
+    let a2 = asked.clone();
+    Mock::given(any()).respond_with(move |r: &wiremock::Request| {
+        let mut a = a2.lock().expect("asked");
+        assert_eq!(r.headers.get("authorization").and_then(|v| v.to_str().ok()), Some("Bearer not-a-real-hubspot-key"));
+        a.0 += 1;
+        // Once "slow down": it waits and goes on.
+        if a.0 == 5 && !a.1 {
+            a.1 = true;
+            return ResponseTemplate::new(429).set_body_json(json!({ "policyName": "TEN_SECONDLY_ROLLING" }));
+        }
+        let path = r.url.path();
+        let q = |k: &str| r.url.query_pairs().find(|(n, _)| n == k).map(|(_, v)| v.to_string());
+        let ok = |v: Value| ResponseTemplate::new(200).set_body_json(v);
+        if path == "/account-info/v3/details" {
+            return ResponseTemplate::new(403).set_body_json(json!({ "category": "MISSING_SCOPES" }));
+        }
+        if path == "/crm/v3/objects/contacts" {
+            let after: usize = q("after").and_then(|a| a.parse().ok()).unwrap_or(0);
+            let next = if after + 100 < 30_000 { json!({ "next": { "after": (after + 100).to_string() } }) } else { json!({}) };
+            return ok(json!({ "results": (after..after + 100).map(|i| json!({ "id": format!("k{i}"), "properties": { "email": format!("k{i}@acme.com") } })).collect::<Vec<_>>(), "paging": next }));
+        }
+        if path.ends_with("/contacts/search") {
+            return ok(json!({ "total": 30_000, "results": [] }));
+        }
+        ok(json!({ "total": 0, "results": [] }))
+    }).mount(&direct).await;
+    let mut wk = w.clone();
+    wk.hubspot_base = direct.uri();
+    let used =
+        "select coalesce(sum(calls), 0)::int8 from composio_calls where company_id::text = $1";
+    gtm_connections::usage::flush(&db).await;
+    let before = count(&db, used, &big).await;
+    gtm_connections::keys::secrets::put(
+        &db,
+        &big,
+        gtm_connections::hubspot_key::SECRET,
+        Some("not-a-real-hubspot-key"),
+    )
+    .await
+    .expect("key");
+    for _ in 0..14 {
+        wk.run_sync(&big, "hubspot").await.expect("direct");
+    }
+    assert_eq!(
+        count(&db, people, &big).await,
+        30_000,
+        "all of it, and nothing of the other sign-in's"
+    );
+    assert_eq!(count(&db, "select count(*) from wh.raw where company_id::text = $1 and external_id like 'p%' and object = 'contact'", &big).await, 0);
+    assert!(
+        gtm_areas::wh::fresh::still_coming(&db, &big)
+            .await
+            .is_empty()
+    );
+    gtm_connections::usage::flush(&db).await;
+    assert_eq!(count(&db, used, &big).await, before, "no Composio call");
+    // Only the key, no sign-in: on. Both gone: off, what came in stays.
+    sqlx::query("delete from connections where company_id::text = $1 and tool_key = 'hubspot'")
+        .bind(&big)
+        .execute(&db)
+        .await
+        .expect("off");
+    link::sync_warehouse(&db, &big).await.expect("link");
+    assert!(source_row(&db, &big, "hubspot").await.3);
+    gtm_connections::keys::secrets::put(&db, &big, gtm_connections::hubspot_key::SECRET, None)
+        .await
+        .expect("no key");
+    link::sync_warehouse(&db, &big).await.expect("link");
+    assert!(!source_row(&db, &big, "hubspot").await.3 && count(&db, people, &big).await == 30_000);
+    // Checked before it's saved.
+    let bad = MockServer::start().await;
+    Mock::given(any())
+        .respond_with(|r: &wiremock::Request| {
+            ResponseTemplate::new(if r.url.path().ends_with("contacts") {
+                403
+            } else {
+                200
+            })
+            .set_body_json(json!({ "results": [] }))
+        })
+        .mount(&bad)
+        .await;
+    let said = gtm_connections::hubspot_key::check(&bad.uri(), "not-a-real-hubspot-key")
+        .await
+        .expect_err("no scope");
+    assert!(said.contains("crm.objects.contacts.read"), "{said}");
+    *phase.lock().expect("p") = "load";
+
+    // Zoho CRM: first load over page tokens, deals, then 450 accounts, contacts, leads; deal → Corvane's account, won.
     let f6 = company(&db, "F Co", "f.com").await;
     connect(&db, &f6, "zoho-crm").await;
     link::sync_warehouse(&db, &f6).await.expect("link");

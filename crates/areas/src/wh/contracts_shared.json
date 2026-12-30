@@ -1359,5 +1359,88 @@
     "type": "numeric"
    }
   ]
+ },
+ {
+  "table": "fct_tool_record",
+  "schema": "wh_mart",
+  "kind": "fct",
+  "grain": "one record of a connected tool that has no table of its own",
+  "key": [
+   "source",
+   "record_type",
+   "record_id"
+  ],
+  "tenant": true,
+  "readBy": [
+   "agents",
+   "Data page"
+  ],
+  "columns": [
+   {
+    "name": "company_id",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "source",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "tool_name",
+    "type": "text"
+   },
+   {
+    "name": "record_type",
+    "type": "text",
+    "required": true,
+    "desc": "What kind it is: deals, contacts, campaigns…"
+   },
+   {
+    "name": "record_id",
+    "type": "text",
+    "required": true
+   },
+   {
+    "name": "record_name",
+    "type": "text",
+    "pii": true
+   },
+   {
+    "name": "url",
+    "type": "text"
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "desc": "The tool's own date"
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "desc": "The tool's own date"
+   },
+   {
+    "name": "fields",
+    "type": "jsonb",
+    "pii": true,
+    "desc": "Everything the tool gave, with the tool's own field names"
+   },
+   {
+    "name": "is_partial",
+    "type": "boolean",
+    "desc": "The tool holds more of these than are kept"
+   },
+   {
+    "name": "read_at",
+    "type": "timestamptz",
+    "desc": "When it was last read from the tool"
+   },
+   {
+    "name": "_loaded_at",
+    "type": "timestamptz"
+   }
+  ],
+  "freshness": "1 day"
  }
 ]

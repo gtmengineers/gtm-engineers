@@ -16,14 +16,10 @@ import { PanelTitle } from "@/app/agent/linkedin/_shared/panels";
 import { flowById } from "./registry";
 import { runFlowAnywhere } from "./flows-library";
 import { ConnectButton } from "./live-jobs";
-import { AdApps, MetaRow } from "./live-onboard";
-import { BingRow } from "./bing-row";
 import { VisitorTools } from "./visitor-tools";
 import { AddedTools } from "./added-tools";
 import { MemoryPanel } from "./memory";
-import { MissingToolRow } from "./always-on";
-import { AllTools } from "./all-tools";
-import { ClarityRow } from "./clarity-row";
+import { ToolGallery } from "./tool-gallery";
 import { knownTopics, useCompanyProfile, type CompanyProfile } from "./suggest";
 import { LANG_CODES, LANGS, t, type Lang, tn, tx, msg } from "@/lib/i18n";
 
@@ -328,64 +324,18 @@ function BrainParts({ d }: { d: NonNullable<ReturnType<typeof useView<"frame.com
 
 /* ------------------------------------------------------------------ Connections and keys */
 
-const AI_ROW = /^(claude|chatgpt|codex|openai)\b/i;
-/** Settings › Connections: one list of tools (logo, name, status, one button); keys and added tools open only when asked. */
+/** Settings › Connections: the tools as cards (tool-gallery.tsx); keys and added tools open only when asked. */
 export function LiveConnections() {
   const { openSettings } = useFrame();
   const signIns = useSignInsOn();
   const q = useView("frame.connections"); const d = q.data;
-  const keys = useView("frame.keys").data?.rows ?? [];
-  const [busy, setBusy] = useState<string | null>(null);
-  const [manage, setManage] = useState<string | null>(null);
   const [changed, setChanged] = useState(0);
   const [addTool, setAddTool] = useState(false);
-  const [find, setFind] = useState("");
   if (!d) return q.error ? <LoadFailed what={t("connections")} onRetry={q.refetch} /> : <Skeleton rows={4} />;
-  const off = async (id: string) => { setBusy(id); await runAction("frame.removeConnection", { id }).catch((e: Error) => toast(t("Couldn't disconnect: {value1}", { value1: e.message || "try again" }))); setBusy(null); setManage(null); };
-  const status = (c: (typeof d.rows)[number]) => {
-    if (AI_ROW.test(c.tool)) return t("Set up in Your AI");
-    const st = c.state === "on" ? t("Connected") : c.state === "soon" ? t("Coming soon") : c.state === "failing" || c.state === "signedout" ? t("Needs a new sign-in") : t("Not connected");
-    return [st, c.used ? tx(c.used) : "", keys.some((k) => k.tool === c.tool) ? t("key saved") : ""].filter(Boolean).join(" · ");
-  };
-  // The app's own rows, the ones whose name has what's typed. Clarity first: it needs nothing turned on.
-  const mine = (find: string) => {
-    const has = (name: string) => name.toLowerCase().includes(find.toLowerCase());
-    return [
-      has("Microsoft Clarity") && <ClarityRow key="clarity" onChange={() => setChanged((n) => n + 1)} />,
-      ...d.rows.filter((c) => has(c.tool)).map((c) => (c.id === "gads" || c.id === "lads") ? (
-            // Google Ads and LinkedIn Ads: the company's own app (how-to, sign-in address, scopes), never a broken consent page.
-            <div key={c.id} className="border-b border-separator-border last:border-b-0"><AdApps only={c.id === "gads" ? "google-ads" : "linkedin"} /></div>
-          ) : c.id === "meta-ads" ? <MetaRow key={c.id} /> : (
-            <div key={c.id} className="flex flex-col border-b border-separator-border last:border-b-0">
-              <Row className="border-b-0" label={<span className="flex items-center gap-2"><ToolLogo name={c.tool} size={24} />{c.tool}</span>} sub={status(c)}>
-                {AI_ROW.test(c.tool) ? <Primary label={t("Open Your AI")} variant="ghost" onClick={() => openSettings("ai")} />
-                  : c.state === "on" ? <Primary label={manage === c.id ? t("Close") : t("Manage")} variant="ghost" onClick={() => setManage(manage === c.id ? null : c.id)} />
-                  : c.state !== "soon" ? <ConnectButton id={c.id} /> : null}
-              </Row>
-              {manage === c.id && c.state === "on" && (
-                <div className="flex flex-wrap gap-2 pb-3 pe-3">
-                  <ConfirmButton label={t("Disconnect")} question={t("Disconnect {value1}?", { value1: c.tool })} disabled={busy === c.id} onConfirm={() => void off(c.id)} />
-                </div>
-              )}
-            </div>
-          )),
-      has("Bing Webmaster Tools") && <BingRow key="bing" />,
-    ].filter((x) => x !== false);
-  };
   return (
     <div className="flex flex-col gap-4">
-      <PanelTitle title={t("Connections")} sub={t("{value1} of {value2} on", { value1: d.summary.on, value2: d.summary.total })}
-        right={<span className="flex flex-wrap gap-1">
-          <Primary compact label={t("Add a tool")} variant="ghost" onClick={() => setAddTool(!addTool)} />
-        </span>} />
       {!signIns && <ComposioKey />}
-      <AllTools mine={mine(find)} onFind={setFind} onChange={() => { setChanged((n) => n + 1); q.refetch(); }} />
-      {!find && <Group>
-        {mine("")}
-        {!d.rows.length && <Row label={t("No tools to connect yet")} />}
-        {/* Everywhere, desktop and server: a tool we don't list, we connect on a call. */}
-        {!signIns && <MissingToolRow />}
-      </Group>}
+      <ToolGallery action={<Primary compact label={t("Add a tool")} variant="ghost" onClick={() => setAddTool(!addTool)} />} onChange={() => { setChanged((n) => n + 1); q.refetch(); }} />
       {signIns && <ComposioKey />}
       <LiveKeys inConnections />
       <AddedTools key={changed} adding={addTool} onAdding={setAddTool} />
