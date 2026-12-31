@@ -39,17 +39,15 @@ export function ReadLines({ domain, lines, reading, engine }: { domain: string; 
 
 /** Page kinds as the progress card groups them (posts go with the blog), in this order. */
 const KINDS: [string, string][] = [["home", msg("Home")], ["product", msg("Product")], ["solutions", msg("Solutions")], ["pricing", msg("Pricing")],
-  ["customers", msg("Customers")], ["compare", msg("Comparisons")], ["integrations", msg("Integrations")], ["about", msg("About")], ["blog", msg("Blog")], ["other", msg("Other pages")]];
+  ["customers", msg("Customers")], ["compare", msg("Comparisons")], ["integrations", msg("Integrations")], ["about", msg("About")], ["blog", msg("Blog")], ["jobs", msg("Jobs")], ["other", msg("Other pages")]];
 /** What it's reading now, by the kind of the page it just opened. */
-const READING: Record<string, string> = { product: msg("Reading your product pages"), solutions: msg("Reading who you make it for"), pricing: msg("Reading your pricing"), customers: msg("Reading your customer stories"), compare: msg("Reading how you compare"), integrations: msg("Reading your integrations"), about: msg("Reading about your company"), blog: msg("Reading your blog") };
+const READING: Record<string, string> = { product: msg("Reading your product pages"), solutions: msg("Reading who you make it for"), pricing: msg("Reading your pricing"), customers: msg("Reading your customer stories"), compare: msg("Reading how you compare"), integrations: msg("Reading your integrations"), about: msg("Reading about your company"), blog: msg("Reading your blog"), jobs: msg("Reading who you're hiring") };
 const groupOf = (kind: string) => (kind === "post" ? "blog" : KINDS.some(([k]) => k === kind) ? kind : "other");
 
-/** Why a site that lists 3,000 pages shows fewer: its other languages and job ads aren't read. */
+/** Why a site that lists 3,000 pages shows fewer: the same pages in other languages aren't read. */
 function skippedLine(p: SiteReadProgress): string {
-  const tr = p.skipped?.translations ?? 0, jobs = p.skipped?.jobs ?? 0;
-  const n = (x: number) => x.toLocaleString();
-  return tr && jobs ? t("Skipped {translations} translated pages and {jobs} job pages.", { translations: n(tr), jobs: n(jobs) })
-    : tr ? t("Skipped {count} translated pages.", { count: n(tr) }) : jobs ? t("Skipped {count} job pages.", { count: n(jobs) }) : "";
+  const n = p.skipped?.translations ?? 0;
+  return n ? t("Not read: {count} translated pages. They repeat your main pages in other languages.", { count: n.toLocaleString() }) : "";
 }
 
 /** Seconds since a time, ticking once a second while shown (and the tab is visible). */

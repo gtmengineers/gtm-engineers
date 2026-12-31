@@ -1737,12 +1737,12 @@
   },
   "{agent} is locked for your workspace.": {
     "refs": [
-      "web/src/components/agent-frame/app.tsx:241"
+      "web/src/components/agent-frame/app.tsx:243"
     ]
   },
   "{agent} screens": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:844"
+      "web/src/components/agent-ui/kit/frame.tsx:846"
     ]
   },
   "{agent} suggests when": {
@@ -1757,7 +1757,7 @@
   },
   "{agent}'s own chat is being built next. Flows here are previews on demo data.": {
     "refs": [
-      "web/src/components/agent-frame/app.tsx:249"
+      "web/src/components/agent-frame/app.tsx:251"
     ]
   },
   "{agreed} accounts · {value}": {
@@ -1900,7 +1900,7 @@
   },
   "{company}'s workspace is paused.": {
     "refs": [
-      "web/src/components/agent-frame/app.tsx:184"
+      "web/src/components/agent-frame/app.tsx:186"
     ]
   },
   "{completed} of {total} weeks": {
@@ -2473,7 +2473,7 @@
   },
   "{count} listed": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:82"
+      "web/src/components/agent-frame/first-run/read-back.tsx:80"
     ]
   },
   "{count} live": {
@@ -2506,7 +2506,7 @@
     "plural": "{count} mentions",
     "refs": [
       "web/src/app/agent/pr/_ui/views.tsx:116",
-      "web/src/components/agent-ui/kit/frame.tsx:302"
+      "web/src/components/agent-ui/kit/frame.tsx:303"
     ]
   },
   "{count} message": {
@@ -2956,7 +2956,7 @@
   },
   "{count} s": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:108"
+      "web/src/components/agent-frame/first-run/read-back.tsx:106"
     ]
   },
   "{count} save": {
@@ -3319,7 +3319,7 @@
   },
   "{doing} · {read} of {planned}": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:73"
+      "web/src/components/agent-frame/first-run/read-back.tsx:71"
     ]
   },
   "{dom}, personalized by the website tag · same address, your normal page for everyone else": {
@@ -7990,7 +7990,7 @@
   },
   "+{count} more": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:155"
+      "web/src/components/agent-frame/first-run/read-back.tsx:153"
     ]
   },
   "+{d}": {
@@ -11048,7 +11048,7 @@
       "web/src/components/agent-abm/views.tsx:65",
       "web/src/components/agent-frame/settings.tsx:38",
       "web/src/components/agent-outbound/live-records.tsx:72",
-      "web/src/components/agent-ui/kit/frame.tsx:146"
+      "web/src/components/agent-ui/kit/frame.tsx:147"
     ]
   },
   "Account › Industry › Everyone": {
@@ -11605,7 +11605,7 @@
       "web/src/app/agent/pr/_ui/profile.tsx:59",
       "web/src/app/agent/pr/_ui/profile.tsx:65",
       "web/src/components/abm-flow/account.tsx:246",
-      "web/src/components/agent-frame/first-run/read-back.tsx:176",
+      "web/src/components/agent-frame/first-run/read-back.tsx:174",
       "web/src/components/agent-frame/posts-view.tsx:53",
       "web/src/components/agent-frame/team-chat.tsx:283",
       "web/src/components/agent-frame/team-chat.tsx:285",
@@ -12237,8 +12237,8 @@
       "web/src/components/agent-frame/app.tsx:64",
       "web/src/components/agent-frame/flows-modal.tsx:308",
       "web/src/components/agent-frame/views-more.tsx:204",
-      "web/src/components/agent-ui/kit/frame.tsx:239",
-      "web/src/components/agent-ui/kit/frame.tsx:262"
+      "web/src/components/agent-ui/kit/frame.tsx:240",
+      "web/src/components/agent-ui/kit/frame.tsx:263"
     ]
   },
   "Add an agent from a skill": {
@@ -12621,7 +12621,7 @@
   },
   "Add one, then Enter": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:225"
+      "web/src/components/agent-frame/first-run/read-back.tsx:223"
     ]
   },
   "Add or update a row there": {
@@ -14054,7 +14054,7 @@
   },
   "Agent profile": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:674"
+      "web/src/components/agent-ui/kit/frame.tsx:676"
     ]
   },
   "Agents": {
@@ -14066,8 +14066,8 @@
       "web/src/components/agent-search/start.tsx:43",
       "web/src/components/agent-search/start.tsx:70",
       "web/src/components/agent-search/start.tsx:313",
-      "web/src/components/agent-ui/kit/frame.tsx:227",
-      "web/src/components/agent-ui/kit/frame.tsx:271"
+      "web/src/components/agent-ui/kit/frame.tsx:228",
+      "web/src/components/agent-ui/kit/frame.tsx:272"
     ]
   },
   "Agents · {value1}": {
@@ -14562,7 +14562,7 @@
       "web/src/components/agent-frame/chief-views.tsx:37",
       "web/src/components/agent-frame/views-work.tsx:46",
       "web/src/components/agent-frame/watch.tsx:61",
-      "web/src/components/agent-ui/kit/frame.tsx:731"
+      "web/src/components/agent-ui/kit/frame.tsx:733"
     ]
   },
   "all answered": {
@@ -14867,9 +14867,9 @@
   "Already decided: {state}": {
     "refs": [
       "crates/server/src/api/actions/added_tools.rs:1118",
-      "crates/server/src/api/actions/chat_tools.rs:3800",
-      "crates/server/src/api/actions/chat_tools.rs:3821",
-      "crates/server/src/api/actions/chat_tools.rs:3854"
+      "crates/server/src/api/actions/chat_tools.rs:3812",
+      "crates/server/src/api/actions/chat_tools.rs:3833",
+      "crates/server/src/api/actions/chat_tools.rs:3866"
     ]
   },
   "Already done": {
@@ -16654,7 +16654,7 @@
   },
   "Archive": {
     "refs": [
-      "web/src/components/agent-frame/past-chats.tsx:102",
+      "web/src/components/agent-frame/past-chats.tsx:113",
       "web/src/components/agent-ui/kit/table/table.tsx:297",
       "web/src/components/agent-ui/kit/table/table.tsx:392"
     ]
@@ -16671,7 +16671,7 @@
   },
   "Archived": {
     "refs": [
-      "web/src/components/agent-frame/past-chats.tsx:143",
+      "web/src/components/agent-frame/past-chats.tsx:154",
       "web/src/components/agent-outbound/live-settings.tsx:85",
       "web/src/components/agent-outbound/live-settings.tsx:90"
     ]
@@ -17075,7 +17075,7 @@
   },
   "Ask anything and the right agents answer here together.": {
     "refs": [
-      "web/src/components/agent-frame/app.tsx:199"
+      "web/src/components/agent-frame/app.tsx:201"
     ]
   },
   "Ask before naming a competitor": {
@@ -17132,7 +17132,7 @@
   "Ask for access": {
     "refs": [
       "web/src/app/agent/pr/_ui/profile.tsx:42",
-      "web/src/components/agent-frame/app.tsx:241",
+      "web/src/components/agent-frame/app.tsx:243",
       "web/src/components/agent-frame/views-more.tsx:182",
       "web/src/components/agent-frame/views-more.tsx:208"
     ]
@@ -17381,7 +17381,7 @@
   },
   "Asked. Your GTM Engineers team will reply.": {
     "refs": [
-      "web/src/components/agent-frame/app.tsx:241",
+      "web/src/components/agent-frame/app.tsx:243",
       "web/src/components/agent-frame/views-more.tsx:182"
     ]
   },
@@ -17941,7 +17941,7 @@
   },
   "Back to chat": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:730"
+      "web/src/components/agent-ui/kit/frame.tsx:732"
     ]
   },
   "Back to draft": {
@@ -18571,7 +18571,8 @@
     "refs": [
       "web/src/components/agent-frame/always-on.tsx:35",
       "web/src/components/agent-frame/always-on.tsx:52",
-      "web/src/components/agent-frame/always-on.tsx:61"
+      "web/src/components/agent-frame/always-on.tsx:61",
+      "web/src/components/agent-frame/always-on.tsx:90"
     ]
   },
   "Book a call with our team": {
@@ -19773,7 +19774,7 @@
       "web/src/components/agent-frame/live-wallet.tsx:109",
       "web/src/components/agent-frame/live-wallet.tsx:151",
       "web/src/components/agent-frame/memory.tsx:38",
-      "web/src/components/agent-frame/past-chats.tsx:92",
+      "web/src/components/agent-frame/past-chats.tsx:103",
       "web/src/components/agent-frame/posts-view.tsx:53",
       "web/src/components/agent-frame/proof-panels.tsx:340",
       "web/src/components/agent-frame/settings.tsx:278",
@@ -20067,7 +20068,7 @@
       "web/src/components/abm-flow/campaign.tsx:258",
       "web/src/components/agent-abm/live-icp-chat.tsx:34",
       "web/src/components/agent-frame/backups.tsx:60",
-      "web/src/components/agent-frame/first-run/read-back.tsx:179",
+      "web/src/components/agent-frame/first-run/read-back.tsx:177",
       "web/src/components/agent-frame/live-onboard.tsx:84",
       "web/src/components/agent-frame/live-onboard.tsx:88",
       "web/src/components/agent-frame/plan-card.tsx:160",
@@ -20093,7 +20094,7 @@
   },
   "Change {what}": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:173"
+      "web/src/components/agent-frame/first-run/read-back.tsx:171"
     ]
   },
   "Change %": {
@@ -20538,9 +20539,9 @@
   },
   "Chat": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:146",
-      "web/src/components/agent-ui/kit/frame.tsx:666",
-      "web/src/components/agent-ui/kit/frame.tsx:829"
+      "web/src/components/agent-ui/kit/frame.tsx:147",
+      "web/src/components/agent-ui/kit/frame.tsx:668",
+      "web/src/components/agent-ui/kit/frame.tsx:831"
     ]
   },
   "Chat and asks": {
@@ -20555,7 +20556,7 @@
   },
   "Chat name": {
     "refs": [
-      "web/src/components/agent-frame/past-chats.tsx:89"
+      "web/src/components/agent-frame/past-chats.tsx:100"
     ]
   },
   "Chat name (optional)": {
@@ -20570,12 +20571,12 @@
   },
   "chats": {
     "refs": [
-      "web/src/components/agent-frame/past-chats.tsx:140"
+      "web/src/components/agent-frame/past-chats.tsx:151"
     ]
   },
   "Chats": {
     "refs": [
-      "web/src/components/agent-frame/past-chats.tsx:143"
+      "web/src/components/agent-frame/past-chats.tsx:154"
     ]
   },
   "Chats here run on your own Claude account, not ours.": {
@@ -22095,7 +22096,7 @@
       "web/src/components/agent-search/page-view.tsx:425",
       "web/src/components/agent-search/scenes/views-doc.tsx:159",
       "web/src/components/agent-ui/base/modal/modal.tsx:241",
-      "web/src/components/agent-ui/kit/frame.tsx:579",
+      "web/src/components/agent-ui/kit/frame.tsx:581",
       "web/src/components/agent-ui/kit/patterns/help.tsx:46",
       "web/src/components/agent-ui/kit/sent-files.tsx:48",
       "web/src/components/agent-ui/kit/table/bits.tsx:30"
@@ -22108,7 +22109,7 @@
   },
   "Close {name}": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:596"
+      "web/src/components/agent-ui/kit/frame.tsx:598"
     ]
   },
   "Close all": {
@@ -22144,8 +22145,8 @@
   },
   "Close the panel": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:497",
-      "web/src/components/agent-ui/kit/frame.tsx:607"
+      "web/src/components/agent-ui/kit/frame.tsx:499",
+      "web/src/components/agent-ui/kit/frame.tsx:609"
     ]
   },
   "Close the side panel": {
@@ -22654,7 +22655,7 @@
       "web/src/components/agent-search/start.tsx:43",
       "web/src/components/agent-search/start.tsx:67",
       "web/src/components/agent-search/start.tsx:188",
-      "web/src/components/agent-ui/kit/frame.tsx:343"
+      "web/src/components/agent-ui/kit/frame.tsx:345"
     ]
   },
   "Company › ICPs": {
@@ -22859,7 +22860,7 @@
       "web/src/components/agent-search/live-competitors.tsx:729",
       "web/src/components/agent-search/patterns.tsx:470",
       "web/src/components/agent-search/patterns.tsx:472",
-      "web/src/components/agent-ui/kit/frame.tsx:146"
+      "web/src/components/agent-ui/kit/frame.tsx:147"
     ]
   },
   "Competitor bids": {
@@ -22953,7 +22954,7 @@
       "web/src/app/agent/pr/_ui/settings.tsx:129",
       "web/src/components/agent-abm/live-settings.tsx:241",
       "web/src/components/agent-frame/app.tsx:58",
-      "web/src/components/agent-frame/first-run/read-back.tsx:154",
+      "web/src/components/agent-frame/first-run/read-back.tsx:152",
       "web/src/components/agent-frame/live-gate.tsx:130",
       "web/src/components/agent-frame/live-setup.tsx:313",
       "web/src/components/agent-frame/settings.tsx:52",
@@ -23974,7 +23975,7 @@
       "web/src/components/agent-frame/settings.tsx:52",
       "web/src/components/agent-frame/views-more.tsx:54",
       "web/src/components/agent-search/more-views.tsx:80",
-      "web/src/components/agent-ui/kit/frame.tsx:806"
+      "web/src/components/agent-ui/kit/frame.tsx:808"
     ]
   },
   "Connections it uses": {
@@ -24018,7 +24019,7 @@
   },
   "Contact your GTM Engineers team": {
     "refs": [
-      "web/src/components/agent-frame/app.tsx:184"
+      "web/src/components/agent-frame/app.tsx:186"
     ]
   },
   "contains": {
@@ -24912,7 +24913,7 @@
   },
   "Couldn't load more chats": {
     "refs": [
-      "web/src/components/agent-frame/past-chats.tsx:145"
+      "web/src/components/agent-frame/past-chats.tsx:156"
     ]
   },
   "Couldn't load the keyword plan": {
@@ -25151,7 +25152,7 @@
   },
   "Couldn't refresh the list": {
     "refs": [
-      "web/src/components/agent-frame/past-chats.tsx:146"
+      "web/src/components/agent-frame/past-chats.tsx:157"
     ]
   },
   "Couldn't remove it": {
@@ -25222,7 +25223,7 @@
     "refs": [
       "web/src/components/agent-frame/views-work.tsx:151",
       "web/src/components/agent-frame/views-work.tsx:423",
-      "web/src/components/agent-ui/kit/frame.tsx:89"
+      "web/src/components/agent-ui/kit/frame.tsx:90"
     ]
   },
   "Couldn't start": {
@@ -25441,8 +25442,8 @@
   "Country": {
     "refs": [
       "web/src/app/agent/ads/_ui/live-planner.tsx:127",
-      "web/src/components/agent-frame/first-run/read-back.tsx:151",
-      "web/src/components/agent-frame/first-run/read-back.tsx:152",
+      "web/src/components/agent-frame/first-run/read-back.tsx:149",
+      "web/src/components/agent-frame/first-run/read-back.tsx:150",
       "web/src/components/agent-outbound/patterns.ts:43",
       "web/src/components/agent-search/patterns.tsx:238"
     ]
@@ -26161,7 +26162,7 @@
       "web/src/components/agent-frame/data-view.tsx:165",
       "web/src/components/agent-frame/data-view.tsx:168",
       "web/src/components/agent-frame/views-playbooks.tsx:58",
-      "web/src/components/agent-ui/kit/frame.tsx:809"
+      "web/src/components/agent-ui/kit/frame.tsx:811"
     ]
   },
   "Database": {
@@ -26465,7 +26466,7 @@
       "web/src/app/agent/linkedin/_ui/live-pictures.tsx:188",
       "web/src/app/agent/linkedin/_ui/live.tsx:276",
       "web/src/app/agent/pr/_ui/journalist.tsx:67",
-      "web/src/components/agent-frame/past-chats.tsx:103",
+      "web/src/components/agent-frame/past-chats.tsx:114",
       "web/src/components/agent-frame/team-chat.tsx:125",
       "web/src/components/agent-outbound/live-lists.tsx:220",
       "web/src/components/agent-outbound/live-lists.tsx:229",
@@ -26534,7 +26535,7 @@
   },
   "Delete for good?": {
     "refs": [
-      "web/src/components/agent-frame/past-chats.tsx:103"
+      "web/src/components/agent-frame/past-chats.tsx:114"
     ]
   },
   "Delete forever": {
@@ -26759,7 +26760,7 @@
   },
   "Describe it and we'll build it.": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:261"
+      "web/src/components/agent-ui/kit/frame.tsx:262"
     ]
   },
   "Describe it, or start from {value1} real pages": {
@@ -26946,7 +26947,7 @@
       "web/src/components/agent-frame/views-work.tsx:149",
       "web/src/components/agent-frame/views-work.tsx:402",
       "web/src/components/agent-frame/views-work.tsx:404",
-      "web/src/components/agent-ui/kit/frame.tsx:87"
+      "web/src/components/agent-ui/kit/frame.tsx:88"
     ]
   },
   "Didn't save the idea": {
@@ -26978,7 +26979,7 @@
       "web/src/components/agent-frame/plan-card.tsx:231",
       "web/src/components/agent-frame/views-work.tsx:150",
       "web/src/components/agent-frame/views-work.tsx:407",
-      "web/src/components/agent-ui/kit/frame.tsx:88"
+      "web/src/components/agent-ui/kit/frame.tsx:89"
     ]
   },
   "Didn't stop": {
@@ -27199,7 +27200,7 @@
       "web/src/app/agent/pr/_ui/live.tsx:94",
       "web/src/app/agent/pr/_ui/views.tsx:46",
       "web/src/components/agent-abm/cards.tsx:130",
-      "web/src/components/agent-frame/always-on.tsx:107",
+      "web/src/components/agent-frame/always-on.tsx:124",
       "web/src/components/agent-frame/cards.tsx:149",
       "web/src/components/agent-frame/cards.tsx:271",
       "web/src/components/agent-frame/views-playbooks.tsx:429",
@@ -27305,7 +27306,7 @@
   },
   "Docs": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:694"
+      "web/src/components/agent-ui/kit/frame.tsx:696"
     ]
   },
   "Documents": {
@@ -27861,7 +27862,7 @@
       "web/src/components/agent-frame/sidebar-playbooks.tsx:26",
       "web/src/components/agent-outbound/live-records.tsx:85",
       "web/src/components/agent-search/scenes/resolve.tsx:50",
-      "web/src/components/agent-ui/kit/frame.tsx:146"
+      "web/src/components/agent-ui/kit/frame.tsx:147"
     ]
   },
   "Draft ·": {
@@ -29902,7 +29903,7 @@
   },
   "Every chat stays here until you delete it": {
     "refs": [
-      "web/src/components/agent-frame/past-chats.tsx:135"
+      "web/src/components/agent-frame/past-chats.tsx:146"
     ]
   },
   "Every cluster with its numbers": {
@@ -30932,7 +30933,7 @@
       "web/src/components/agent-search/flows.tsx:44",
       "web/src/components/agent-search/flows.tsx:47",
       "web/src/components/agent-search/flows.tsx:60",
-      "web/src/components/agent-ui/kit/frame.tsx:208",
+      "web/src/components/agent-ui/kit/frame.tsx:209",
       "web/src/components/agent-ui/kit/table/table.tsx:225"
     ]
   },
@@ -30943,7 +30944,7 @@
   },
   "Find (⌘K)": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:205"
+      "web/src/components/agent-ui/kit/frame.tsx:206"
     ]
   },
   "Find {count} email": {
@@ -30998,7 +30999,7 @@
   },
   "Find a chat, a draft, an agent or something to do": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:208"
+      "web/src/components/agent-ui/kit/frame.tsx:209"
     ]
   },
   "Find a column": {
@@ -31066,7 +31067,7 @@
   },
   "Find an agent or chat": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:205"
+      "web/src/components/agent-ui/kit/frame.tsx:206"
     ]
   },
   "Find best-of lists": {
@@ -31528,7 +31529,7 @@
   },
   "Finding the pages on {site}…": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:72"
+      "web/src/components/agent-frame/first-run/read-back.tsx:70"
     ]
   },
   "Finding their accounts is free · {value1}": {
@@ -32863,7 +32864,7 @@
   },
   "from {page}": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:177",
+      "web/src/components/agent-frame/first-run/read-back.tsx:175",
       "web/src/components/agent-frame/suggest.tsx:57"
     ]
   },
@@ -32979,7 +32980,7 @@
   },
   "From a skill, or describe it.": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:262"
+      "web/src/components/agent-ui/kit/frame.tsx:263"
     ]
   },
   "From a table": {
@@ -33558,7 +33559,7 @@
   },
   "Full width": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:606"
+      "web/src/components/agent-ui/kit/frame.tsx:608"
     ]
   },
   "Full: new ones queue": {
@@ -34483,7 +34484,7 @@
   },
   "Group chat. Who should we bring in?": {
     "refs": [
-      "web/src/components/agent-frame/app.tsx:199"
+      "web/src/components/agent-frame/app.tsx:201"
     ]
   },
   "Group into topics and buying stage": {
@@ -37387,7 +37388,7 @@
   },
   "It asks for your account when you push a first draft. Nothing spends without your yes.": {
     "refs": [
-      "web/src/components/agent-frame/app.tsx:243"
+      "web/src/components/agent-frame/app.tsx:245"
     ]
   },
   "It checks this competitor": {
@@ -37474,7 +37475,7 @@
   "It may have been deleted.": {
     "refs": [
       "web/src/app/agent/newsletter/_ui/live-issue.tsx:76",
-      "web/src/components/agent-ui/kit/frame.tsx:81"
+      "web/src/components/agent-ui/kit/frame.tsx:82"
     ]
   },
   "It may have left the list.": {
@@ -37847,6 +37848,11 @@
     "refs": [
       "web/src/components/agent-frame/live-setup.tsx:34",
       "web/src/components/agent-frame/live-setup.tsx:44"
+    ]
+  },
+  "Jobs": {
+    "refs": [
+      "web/src/components/agent-frame/first-run/read-back.tsx:42"
     ]
   },
   "Join {value1} on GTM Engineers": {
@@ -38743,7 +38749,7 @@
       "web/src/components/agent-frame/landing.tsx:334",
       "web/src/components/agent-search/live-competitors.tsx:650",
       "web/src/components/agent-search/more-views.tsx:229",
-      "web/src/components/agent-ui/kit/frame.tsx:483"
+      "web/src/components/agent-ui/kit/frame.tsx:485"
     ]
   },
   "Landing page · try.fernway.io/brightwell": {
@@ -38771,7 +38777,7 @@
       "web/src/components/agent-frame/live-gate.tsx:105",
       "web/src/components/agent-search/live-competitors.tsx:574",
       "web/src/components/agent-search/live-competitors.tsx:747",
-      "web/src/components/agent-ui/kit/frame.tsx:484"
+      "web/src/components/agent-ui/kit/frame.tsx:486"
     ]
   },
   "Landing pages. Ask ABM or Ads for a landing page and it shows up here.": {
@@ -39551,8 +39557,8 @@
       "web/src/components/agent-frame/chief-views.tsx:87",
       "web/src/components/agent-frame/chief-views.tsx:96",
       "web/src/components/agent-frame/live-gate.tsx:121",
-      "web/src/components/agent-ui/kit/frame.tsx:476",
-      "web/src/components/agent-ui/kit/frame.tsx:808"
+      "web/src/components/agent-ui/kit/frame.tsx:478",
+      "web/src/components/agent-ui/kit/frame.tsx:810"
     ]
   },
   "Library ·": {
@@ -40222,7 +40228,7 @@
   },
   "LinkedIn signed out · 2 posts held.": {
     "refs": [
-      "web/src/components/agent-frame/app.tsx:245"
+      "web/src/components/agent-frame/app.tsx:247"
     ]
   },
   "LinkedIn signed us out": {
@@ -40834,7 +40840,7 @@
       "web/src/components/abm-flow/oneads.tsx:53",
       "web/src/components/abm-flow/who-fits.tsx:73",
       "web/src/components/abm-flow/who-fits.tsx:90",
-      "web/src/components/agent-ui/kit/frame.tsx:81"
+      "web/src/components/agent-ui/kit/frame.tsx:82"
     ]
   },
   "Local businesses": {
@@ -41117,7 +41123,7 @@
       "web/src/app/agent/pr/_ui/live-more.tsx:96",
       "web/src/app/agent/pr/_ui/live-more.tsx:266",
       "web/src/components/agent-search/live-competitors.tsx:279",
-      "web/src/components/agent-ui/kit/frame.tsx:212"
+      "web/src/components/agent-ui/kit/frame.tsx:213"
     ]
   },
   "Looks at the page now (free) and says what changed": {
@@ -41143,7 +41149,7 @@
       "web/src/app/agent/newsletter/_ui/spec.tsx:76",
       "web/src/app/agent/newsletter/_ui/views.tsx:243",
       "web/src/components/agent-frame/cards.tsx:93",
-      "web/src/components/agent-frame/first-run/read-back.tsx:196",
+      "web/src/components/agent-frame/first-run/read-back.tsx:194",
       "web/src/components/agent-frame/setup.tsx:66",
       "web/src/components/agent-frame/setup.tsx:67",
       "web/src/components/agent-frame/setup.tsx:68",
@@ -43130,9 +43136,9 @@
       "web/src/components/agent-outbound/ui.tsx:141",
       "web/src/components/agent-search/scenes/views-results.tsx:38",
       "web/src/components/agent-search/ui.tsx:177",
-      "web/src/components/agent-ui/kit/frame.tsx:754",
-      "web/src/components/agent-ui/kit/frame.tsx:757",
-      "web/src/components/agent-ui/kit/frame.tsx:852",
+      "web/src/components/agent-ui/kit/frame.tsx:756",
+      "web/src/components/agent-ui/kit/frame.tsx:759",
+      "web/src/components/agent-ui/kit/frame.tsx:854",
       "web/src/components/agent-ui/kit/patterns/library.tsx:81",
       "web/src/components/agent-ui/kit/patterns/library.tsx:82",
       "web/src/components/agent-ui/kit/table/table.tsx:279"
@@ -43187,7 +43193,7 @@
   },
   "More of {agent}": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:854"
+      "web/src/components/agent-ui/kit/frame.tsx:856"
     ]
   },
   "More opportunities than accounts ({accounts}): lower it or add accounts": {
@@ -43641,7 +43647,7 @@
   },
   "my guess": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:155"
+      "web/src/components/agent-frame/first-run/read-back.tsx:153"
     ]
   },
   "My guess": {
@@ -44026,7 +44032,7 @@
   },
   "Narrow view": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:606"
+      "web/src/components/agent-ui/kit/frame.tsx:608"
     ]
   },
   "Natural": {
@@ -44182,12 +44188,12 @@
   },
   "Needs you: {what}": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:404"
+      "web/src/components/agent-ui/kit/frame.tsx:406"
     ]
   },
   "Needs your agents running 24/7": {
     "refs": [
-      "web/src/components/agent-frame/always-on.tsx:82"
+      "web/src/components/agent-frame/always-on.tsx:99"
     ]
   },
   "Needs your AI": {
@@ -44317,8 +44323,8 @@
       "web/src/components/abm-flow/account.tsx:144",
       "web/src/components/agent-outbound/live-settings.tsx:246",
       "web/src/components/agent-search/scenes/views-report.tsx:160",
-      "web/src/components/agent-ui/kit/frame.tsx:256",
-      "web/src/components/agent-ui/kit/frame.tsx:259"
+      "web/src/components/agent-ui/kit/frame.tsx:257",
+      "web/src/components/agent-ui/kit/frame.tsx:260"
     ]
   },
   "New {noun}": {
@@ -44414,14 +44420,14 @@
     "refs": [
       "web/src/app/agent/linkedin/_shared/app.tsx:108",
       "web/src/components/agent-abm/app.tsx:144",
-      "web/src/components/agent-frame/app.tsx:221",
+      "web/src/components/agent-frame/app.tsx:223",
       "web/src/components/agent-outbound/app.tsx:135",
       "web/src/components/agent-search/app.tsx:165",
       "web/src/components/agent-ui/application/agent-chat/agent-composer.tsx:274",
-      "web/src/components/agent-ui/kit/frame.tsx:236",
-      "web/src/components/agent-ui/kit/frame.tsx:260",
-      "web/src/components/agent-ui/kit/frame.tsx:266",
-      "web/src/components/agent-ui/kit/frame.tsx:763",
+      "web/src/components/agent-ui/kit/frame.tsx:237",
+      "web/src/components/agent-ui/kit/frame.tsx:261",
+      "web/src/components/agent-ui/kit/frame.tsx:267",
+      "web/src/components/agent-ui/kit/frame.tsx:765",
       "desktop/src-tauri/src/menu.rs:17"
     ]
   },
@@ -44513,7 +44519,7 @@
   "New landing page": {
     "refs": [
       "web/src/components/agent-abm/live-resolve.tsx:86",
-      "web/src/components/agent-ui/kit/frame.tsx:482"
+      "web/src/components/agent-ui/kit/frame.tsx:484"
     ]
   },
   "New linking sites": {
@@ -44594,8 +44600,8 @@
       "web/src/components/agent-frame/flows-modal.tsx:314",
       "web/src/components/agent-frame/sidebar-playbooks.tsx:79",
       "web/src/components/agent-frame/views-playbooks.tsx:115",
-      "web/src/components/agent-ui/kit/frame.tsx:237",
-      "web/src/components/agent-ui/kit/frame.tsx:261"
+      "web/src/components/agent-ui/kit/frame.tsx:238",
+      "web/src/components/agent-ui/kit/frame.tsx:262"
     ]
   },
   "New post": {
@@ -44713,7 +44719,7 @@
     "refs": [
       "web/src/components/agent-frame/team-chat-modal.tsx:31",
       "web/src/components/agent-frame/team-chat-modal.tsx:33",
-      "web/src/components/agent-ui/kit/frame.tsx:238"
+      "web/src/components/agent-ui/kit/frame.tsx:239"
     ]
   },
   "new this week": {
@@ -45284,7 +45290,7 @@
   },
   "No agent called that": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:309"
+      "web/src/components/agent-ui/kit/frame.tsx:310"
     ]
   },
   "No agent called that.": {
@@ -45479,12 +45485,12 @@
   },
   "No chat says that.": {
     "refs": [
-      "web/src/components/agent-frame/past-chats.tsx:142"
+      "web/src/components/agent-frame/past-chats.tsx:153"
     ]
   },
   "No chats yet. Ask anything and it's kept here.": {
     "refs": [
-      "web/src/components/agent-frame/past-chats.tsx:142"
+      "web/src/components/agent-frame/past-chats.tsx:153"
     ]
   },
   "No check": {
@@ -45921,7 +45927,7 @@
   "No longer current: this step was started again, so this card won't run. Approve the newer one.": {
     "refs": [
       "crates/server/src/api/actions/added_tools.rs:1103",
-      "crates/server/src/api/actions/chat_tools.rs:3761"
+      "crates/server/src/api/actions/chat_tools.rs:3773"
     ]
   },
   "no mailboxes": {
@@ -46932,7 +46938,7 @@
       "web/src/app/agent/pr/_ui/settings.tsx:130",
       "web/src/components/agent-abm/live-abm.tsx:335",
       "web/src/components/agent-abm/live-settings.tsx:124",
-      "web/src/components/agent-frame/first-run/read-back.tsx:134",
+      "web/src/components/agent-frame/first-run/read-back.tsx:132",
       "web/src/components/agent-frame/live-setup.tsx:309",
       "web/src/components/agent-frame/live-setup.tsx:311",
       "web/src/components/agent-frame/live-setup.tsx:312",
@@ -47199,7 +47205,7 @@
     "refs": [
       "web/src/components/agent-outbound/live-lists.tsx:110",
       "web/src/components/agent-search/live-competitors.tsx:471",
-      "web/src/components/agent-ui/kit/frame.tsx:495",
+      "web/src/components/agent-ui/kit/frame.tsx:497",
       "web/src/components/agent-ui/kit/table/types.ts:10"
     ]
   },
@@ -47543,6 +47549,11 @@
       "web/src/components/agent-search/more-views.tsx:136"
     ]
   },
+  "Not read: {count} translated pages. They repeat your main pages in other languages.": {
+    "refs": [
+      "web/src/components/agent-frame/first-run/read-back.tsx:50"
+    ]
+  },
   "Not ready to connect yet": {
     "refs": [
       "web/src/components/agent-abm/live-settings.tsx:312",
@@ -47861,7 +47872,7 @@
       "web/src/components/agent-frame/memory.tsx:34",
       "web/src/components/agent-outbound/views.tsx:120",
       "web/src/components/agent-search/scenes/views-doc.tsx:204",
-      "web/src/components/agent-ui/kit/frame.tsx:146"
+      "web/src/components/agent-ui/kit/frame.tsx:147"
     ]
   },
   "Note (optional)": {
@@ -47964,7 +47975,7 @@
   },
   "Nothing archived.": {
     "refs": [
-      "web/src/components/agent-frame/past-chats.tsx:142"
+      "web/src/components/agent-frame/past-chats.tsx:153"
     ]
   },
   "Nothing big moved this week": {
@@ -47979,7 +47990,7 @@
   },
   "Nothing called that in your chats, drafts or work.": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:212"
+      "web/src/components/agent-ui/kit/frame.tsx:213"
     ]
   },
   "Nothing came back from this source": {
@@ -48457,7 +48468,7 @@
   },
   "Nothing runs. Contact your GTM Engineers team.": {
     "refs": [
-      "web/src/components/agent-frame/app.tsx:184"
+      "web/src/components/agent-frame/app.tsx:186"
     ]
   },
   "Nothing saved here yet. When an agent saves one, it shows up here.": {
@@ -48566,8 +48577,8 @@
     "refs": [
       "crates/server/src/api/actions/added_tools.rs:1119",
       "crates/server/src/api/actions/added_tools.rs:1220",
-      "crates/server/src/api/actions/chat_tools.rs:3801",
-      "crates/server/src/api/actions/chat_tools.rs:4044"
+      "crates/server/src/api/actions/chat_tools.rs:3813",
+      "crates/server/src/api/actions/chat_tools.rs:4056"
     ]
   },
   "Nothing to change right now": {
@@ -50205,7 +50216,7 @@
       "web/src/components/agent-frame/flows-modal.tsx:310",
       "web/src/components/agent-frame/flows-modal.tsx:318",
       "web/src/components/agent-frame/live-onboard.tsx:90",
-      "web/src/components/agent-frame/past-chats.tsx:100",
+      "web/src/components/agent-frame/past-chats.tsx:111",
       "web/src/components/agent-frame/team-chat.tsx:299",
       "web/src/components/agent-frame/team-chat.tsx:300",
       "web/src/components/agent-frame/views-work.tsx:185",
@@ -50816,7 +50827,7 @@
   },
   "Open now": {
     "refs": [
-      "web/src/components/agent-frame/past-chats.tsx:100"
+      "web/src/components/agent-frame/past-chats.tsx:111"
     ]
   },
   "Open OAuth clients": {
@@ -50919,7 +50930,7 @@
   },
   "Open Plays": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:240"
+      "web/src/components/agent-ui/kit/frame.tsx:241"
     ]
   },
   "Open Plays (the grid button), then Tools": {
@@ -51429,8 +51440,8 @@
   },
   "Open work": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:674",
-      "web/src/components/agent-ui/kit/frame.tsx:795"
+      "web/src/components/agent-ui/kit/frame.tsx:676",
+      "web/src/components/agent-ui/kit/frame.tsx:797"
     ]
   },
   "Open Your AI": {
@@ -52038,7 +52049,7 @@
     "refs": [
       "web/src/components/agent-abm/rep.tsx:29",
       "web/src/components/agent-frame/cards.tsx:282",
-      "web/src/components/agent-frame/first-run/read-back.tsx:134",
+      "web/src/components/agent-frame/first-run/read-back.tsx:132",
       "web/src/components/agent-frame/views-results.tsx:44"
     ]
   },
@@ -52153,7 +52164,7 @@
   },
   "our guess": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:151",
+      "web/src/components/agent-frame/first-run/read-back.tsx:149",
       "web/src/components/agent-search/chat.tsx:834",
       "web/src/components/agent-search/more-views.tsx:61",
       "web/src/components/agent-search/start.tsx:208"
@@ -52823,7 +52834,7 @@
   },
   "Pages your site lists; all are read in full": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:82"
+      "web/src/components/agent-frame/first-run/read-back.tsx:80"
     ]
   },
   "Pages, ads and anything to check, in one list. About 10 minutes a day.": {
@@ -52925,7 +52936,7 @@
   },
   "Panel not found": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:496"
+      "web/src/components/agent-ui/kit/frame.tsx:498"
     ]
   },
   "Part": {
@@ -53023,8 +53034,8 @@
       "web/src/components/agent-abm/app.tsx:81",
       "web/src/components/agent-abm/app.tsx:144",
       "web/src/components/agent-frame/app.tsx:66",
-      "web/src/components/agent-frame/app.tsx:221",
-      "web/src/components/agent-frame/past-chats.tsx:135",
+      "web/src/components/agent-frame/app.tsx:223",
+      "web/src/components/agent-frame/past-chats.tsx:146",
       "web/src/components/agent-outbound/app.tsx:40",
       "web/src/components/agent-outbound/app.tsx:135",
       "web/src/components/agent-search/app.tsx:165",
@@ -55278,13 +55289,13 @@
   },
   "Pin to the menu": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:891"
+      "web/src/components/agent-ui/kit/frame.tsx:893"
     ]
   },
   "Pinned": {
     "refs": [
       "web/src/components/agent-frame/views-company.tsx:144",
-      "web/src/components/agent-ui/kit/frame.tsx:862"
+      "web/src/components/agent-ui/kit/frame.tsx:864"
     ]
   },
   "Pinned · in every chat": {
@@ -55299,7 +55310,7 @@
   },
   "Pinned to the menu": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:891"
+      "web/src/components/agent-ui/kit/frame.tsx:893"
     ]
   },
   "Pipeline": {
@@ -56016,8 +56027,8 @@
       "web/src/components/agent-search/artifacts.tsx:62",
       "web/src/components/agent-search/flows.tsx:185",
       "web/src/components/agent-search/ui.tsx:120",
-      "web/src/components/agent-ui/kit/frame.tsx:245",
-      "web/src/components/agent-ui/kit/frame.tsx:251"
+      "web/src/components/agent-ui/kit/frame.tsx:246",
+      "web/src/components/agent-ui/kit/frame.tsx:252"
     ]
   },
   "Plays and lists with written emails land here before anything is sent.": {
@@ -56068,7 +56079,7 @@
   },
   "Plays, playbooks, tools and connections": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:246"
+      "web/src/components/agent-ui/kit/frame.tsx:247"
     ]
   },
   "Plugins › Add new › “Header scripts” › paste": {
@@ -57147,7 +57158,7 @@
       "web/src/app/agent/creatives/_ui/live-more.tsx:224",
       "web/src/components/abm-flow/account.tsx:155",
       "web/src/components/abm-flow/ads.tsx:160",
-      "web/src/components/agent-frame/first-run/read-back.tsx:153",
+      "web/src/components/agent-frame/first-run/read-back.tsx:151",
       "web/src/components/agent-frame/live-setup.tsx:42",
       "web/src/components/agent-frame/proof-panels.tsx:123",
       "web/src/components/agent-frame/views-company.tsx:124",
@@ -58248,12 +58259,12 @@
   },
   "Read {read} of {found} pages · reading the rest in the background": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:74"
+      "web/src/components/agent-frame/first-run/read-back.tsx:72"
     ]
   },
   "Read {read} pages of {site}": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:75"
+      "web/src/components/agent-frame/first-run/read-back.tsx:73"
     ]
   },
   "Read {site}": {
@@ -58432,7 +58443,7 @@
   },
   "Read in the background": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:95"
+      "web/src/components/agent-frame/first-run/read-back.tsx:93"
     ]
   },
   "Read it": {
@@ -58925,7 +58936,7 @@
   },
   "Reading signals · 41 of 60…": {
     "refs": [
-      "web/src/components/agent-frame/app.tsx:247"
+      "web/src/components/agent-frame/app.tsx:249"
     ]
   },
   "Reading the file you attached…": {
@@ -59022,6 +59033,11 @@
     ]
   },
   "Reading who you make it for": {
+    "refs": [
+      "web/src/components/agent-frame/first-run/read-back.tsx:44"
+    ]
+  },
+  "Reading who you're hiring": {
     "refs": [
       "web/src/components/agent-frame/first-run/read-back.tsx:44"
     ]
@@ -59138,7 +59154,7 @@
   },
   "Reading your site": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:73"
+      "web/src/components/agent-frame/first-run/read-back.tsx:71"
     ]
   },
   "Reading your site costs $0.03; your wallet has $0.00.": {
@@ -59493,7 +59509,7 @@
       "web/src/components/abm-flow/setup.tsx:221",
       "web/src/components/agent-abm/live-settings.tsx:315",
       "web/src/components/agent-abm/live-setup.tsx:424",
-      "web/src/components/agent-frame/app.tsx:245"
+      "web/src/components/agent-frame/app.tsx:247"
     ]
   },
   "Reconnect Meta": {
@@ -59774,7 +59790,7 @@
   },
   "Remind Jordan": {
     "refs": [
-      "web/src/components/agent-frame/app.tsx:248",
+      "web/src/components/agent-frame/app.tsx:250",
       "web/src/components/agent-search/scenes/views-plan.tsx:233"
     ]
   },
@@ -59807,7 +59823,7 @@
   },
   "Reminded Jordan": {
     "refs": [
-      "web/src/components/agent-frame/app.tsx:248"
+      "web/src/components/agent-frame/app.tsx:250"
     ]
   },
   "Reminded Jordan · next reminder in an hour at the earliest": {
@@ -59903,7 +59919,7 @@
   },
   "Remove {item}": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:220"
+      "web/src/components/agent-frame/first-run/read-back.tsx:218"
     ]
   },
   "Remove {label}": {
@@ -60254,7 +60270,7 @@
       "web/src/app/agent/ads/_ui/live-planner.tsx:198",
       "web/src/app/agent/ads/_ui/live-planner.tsx:362",
       "web/src/app/agent/ads/_ui/planner.tsx:195",
-      "web/src/components/agent-frame/past-chats.tsx:101",
+      "web/src/components/agent-frame/past-chats.tsx:112",
       "web/src/components/agent-outbound/live-lists.tsx:57",
       "web/src/components/agent-outbound/live-lists.tsx:219",
       "web/src/components/agent-search/page-view.tsx:215",
@@ -60917,7 +60933,7 @@
     "refs": [
       "web/src/components/agent-frame/backups.tsx:81",
       "web/src/components/agent-frame/backups.tsx:88",
-      "web/src/components/agent-frame/past-chats.tsx:102",
+      "web/src/components/agent-frame/past-chats.tsx:113",
       "web/src/components/agent-outbound/live-lists.tsx:71",
       "web/src/components/agent-outbound/live-settings.tsx:91",
       "web/src/components/agent-outbound/views-list.tsx:197",
@@ -61828,6 +61844,11 @@
   "Run again": {
     "refs": [
       "web/src/components/agent-frame/flows-modal.tsx:455"
+    ]
+  },
+  "Run agents 24/7": {
+    "refs": [
+      "web/src/components/agent-frame/always-on.tsx:89"
     ]
   },
   "Run all {value1}": {
@@ -62743,8 +62764,8 @@
       "web/src/components/abm-flow/oneads.tsx:164",
       "web/src/components/abm-flow/who-fits.tsx:58",
       "web/src/components/agent-abm/views-reach.tsx:159",
-      "web/src/components/agent-frame/first-run/read-back.tsx:206",
-      "web/src/components/agent-frame/first-run/read-back.tsx:226",
+      "web/src/components/agent-frame/first-run/read-back.tsx:204",
+      "web/src/components/agent-frame/first-run/read-back.tsx:224",
       "web/src/components/agent-frame/live-setup.tsx:274",
       "web/src/components/agent-frame/plan-goal.tsx:109",
       "web/src/components/agent-ui/kit/table/panels.tsx:122",
@@ -63028,7 +63049,7 @@
       "web/src/app/agent/ads/_ui/live-planner.tsx:360",
       "web/src/app/agent/ads/_ui/planner.tsx:192",
       "web/src/components/agent-frame/live-onboard.tsx:631",
-      "web/src/components/agent-frame/past-chats.tsx:91",
+      "web/src/components/agent-frame/past-chats.tsx:102",
       "web/src/components/agent-outbound/live-lists.tsx:50",
       "web/src/components/agent-outbound/live-lists.tsx:208"
     ]
@@ -63615,7 +63636,7 @@
       "web/src/app/agent/ads/_ui/profile.tsx:52",
       "web/src/components/abm-flow/canvas.tsx:245",
       "web/src/components/agent-abm/live-plays.tsx:109",
-      "web/src/components/agent-ui/kit/frame.tsx:491"
+      "web/src/components/agent-ui/kit/frame.tsx:493"
     ]
   },
   "Schedule {value}": {
@@ -63637,7 +63658,7 @@
   },
   "Schedule not found": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:81"
+      "web/src/components/agent-ui/kit/frame.tsx:82"
     ]
   },
   "Schedule saved": {
@@ -63712,7 +63733,7 @@
       "web/src/components/agent-outbound/views-more.tsx:133",
       "web/src/components/agent-search/patterns.tsx:450",
       "web/src/components/agent-search/profile.tsx:84",
-      "web/src/components/agent-ui/kit/frame.tsx:487",
+      "web/src/components/agent-ui/kit/frame.tsx:489",
       "web/src/components/agent-ui/kit/profile.tsx:123"
     ]
   },
@@ -64017,7 +64038,7 @@
   },
   "Search chats": {
     "refs": [
-      "web/src/components/agent-frame/past-chats.tsx:137"
+      "web/src/components/agent-frame/past-chats.tsx:148"
     ]
   },
   "Search columns": {
@@ -65743,7 +65764,7 @@
   },
   "Sent to Jordan to approve: Legal-ops sequence": {
     "refs": [
-      "web/src/components/agent-frame/app.tsx:248"
+      "web/src/components/agent-frame/app.tsx:250"
     ]
   },
   "Sent to LinkedIn drafts · Dec 6 10:51": {
@@ -66032,7 +66053,7 @@
   },
   "Set up · first draft next": {
     "refs": [
-      "web/src/components/agent-frame/app.tsx:243"
+      "web/src/components/agent-frame/app.tsx:245"
     ]
   },
   "Set up · GTM Engineers": {
@@ -66042,7 +66063,7 @@
   },
   "Set up {agent}": {
     "refs": [
-      "web/src/components/agent-frame/app.tsx:243"
+      "web/src/components/agent-frame/app.tsx:245"
     ]
   },
   "Set up {value1}": {
@@ -66288,14 +66309,14 @@
       "web/src/components/agent-abm/views-reach.tsx:325",
       "web/src/components/agent-abm/views-reach.tsx:332",
       "web/src/components/agent-abm/views-track.tsx:263",
-      "web/src/components/agent-frame/app.tsx:190",
+      "web/src/components/agent-frame/app.tsx:192",
       "web/src/components/agent-frame/custom-app.tsx:80",
       "web/src/components/agent-frame/frame-api.ts:59",
       "web/src/components/agent-frame/settings.tsx:76",
       "web/src/components/agent-frame/team-chat.tsx:352",
       "web/src/components/agent-outbound/app.tsx:112",
       "web/src/components/agent-outbound/live-columns.tsx:201",
-      "web/src/components/agent-ui/kit/frame.tsx:409",
+      "web/src/components/agent-ui/kit/frame.tsx:411",
       "web/src/components/agent-ui/kit/profile.tsx:130",
       "web/src/components/agent-ui/kit/table/table.tsx:260"
     ]
@@ -66781,7 +66802,7 @@
   },
   "Show archived": {
     "refs": [
-      "web/src/components/agent-frame/past-chats.tsx:138"
+      "web/src/components/agent-frame/past-chats.tsx:149"
     ]
   },
   "Show as cards": {
@@ -66806,7 +66827,7 @@
   },
   "Show chats": {
     "refs": [
-      "web/src/components/agent-frame/past-chats.tsx:138"
+      "web/src/components/agent-frame/past-chats.tsx:149"
     ]
   },
   "show comments": {
@@ -66896,7 +66917,7 @@
   },
   "Show more chats": {
     "refs": [
-      "web/src/components/agent-frame/past-chats.tsx:144"
+      "web/src/components/agent-frame/past-chats.tsx:155"
     ]
   },
   "Show my lists": {
@@ -67474,7 +67495,7 @@
   },
   "Signed in as Marcus (sales rep · edits LinkedIn and Outbound · Jordan approves)": {
     "refs": [
-      "web/src/components/agent-frame/app.tsx:227"
+      "web/src/components/agent-frame/app.tsx:229"
     ]
   },
   "Signed in as Priya (view only on Search)": {
@@ -67485,7 +67506,7 @@
   "Signed in as Priya (view only)": {
     "refs": [
       "web/src/app/agent/linkedin/_shared/app.tsx:115",
-      "web/src/components/agent-frame/app.tsx:227"
+      "web/src/components/agent-frame/app.tsx:229"
     ]
   },
   "Signed in to GitHub as fernway-dev · approved pages go in as pull requests": {
@@ -67952,21 +67973,6 @@
   "Skipped · undo": {
     "refs": [
       "web/src/components/agent-frame/views-playbooks.tsx:847"
-    ]
-  },
-  "Skipped {count} job pages.": {
-    "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:52"
-    ]
-  },
-  "Skipped {count} translated pages.": {
-    "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:52"
-    ]
-  },
-  "Skipped {translations} translated pages and {jobs} job pages.": {
-    "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:51"
     ]
   },
   "Skipped {value1}": {
@@ -68845,7 +68851,7 @@
       "web/src/components/agent-search/scenes/outside.tsx:22",
       "web/src/components/agent-search/start.tsx:43",
       "web/src/components/agent-search/start.tsx:348",
-      "web/src/components/agent-ui/kit/frame.tsx:235"
+      "web/src/components/agent-ui/kit/frame.tsx:236"
     ]
   },
   "Start · Mondays 8:00": {
@@ -68966,7 +68972,7 @@
   },
   "Start fresh with this agent.": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:260"
+      "web/src/components/agent-ui/kit/frame.tsx:261"
     ]
   },
   "Start from": {
@@ -69037,7 +69043,7 @@
       "web/src/components/abm-flow/engine-ui.tsx:73",
       "web/src/components/abm-flow/engine-ui.tsx:74",
       "web/src/components/agent-frame/app.tsx:110",
-      "web/src/components/agent-frame/app.tsx:244"
+      "web/src/components/agent-frame/app.tsx:246"
     ]
   },
   "Start the checks": {
@@ -69990,7 +69996,7 @@
   },
   "Subjects you cover": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:158"
+      "web/src/components/agent-frame/first-run/read-back.tsx:156"
     ]
   },
   "Subline": {
@@ -70436,7 +70442,7 @@
   "Take it back": {
     "refs": [
       "web/src/app/agent/linkedin/_shared/cards.tsx:125",
-      "web/src/components/agent-frame/app.tsx:248"
+      "web/src/components/agent-frame/app.tsx:250"
     ]
   },
   "Take me there": {
@@ -70687,7 +70693,7 @@
   },
   "Team chats": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:231"
+      "web/src/components/agent-ui/kit/frame.tsx:232"
     ]
   },
   "Teammate": {
@@ -71167,7 +71173,7 @@
       "web/src/components/agent-frame/live-slack.tsx:15",
       "web/src/components/agent-frame/live-wallet.tsx:22",
       "web/src/components/agent-frame/memory.tsx:30",
-      "web/src/components/agent-frame/past-chats.tsx:84",
+      "web/src/components/agent-frame/past-chats.tsx:95",
       "web/src/components/agent-frame/visitor-tools.tsx:29",
       "web/src/components/agent-search/add-money.tsx:55"
     ]
@@ -73182,7 +73188,7 @@
   },
   "This card doesn't say what it costs, so it can't run. Ask for it again to get a priced card.": {
     "refs": [
-      "crates/server/src/api/actions/chat_tools.rs:3729"
+      "crates/server/src/api/actions/chat_tools.rs:3741"
     ]
   },
   "This card was updated: look at it once more, then approve": {
@@ -73329,7 +73335,7 @@
   },
   "This link doesn't open anything.": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:496"
+      "web/src/components/agent-ui/kit/frame.tsx:498"
     ]
   },
   "This link is older than 14 days": {
@@ -74478,7 +74484,7 @@
   },
   "Tools…": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:880"
+      "web/src/components/agent-ui/kit/frame.tsx:882"
     ]
   },
   "Top (headline, button)": {
@@ -75728,12 +75734,12 @@
   "Unpin": {
     "refs": [
       "web/src/components/agent-frame/memory.tsx:45",
-      "web/src/components/agent-ui/kit/frame.tsx:867"
+      "web/src/components/agent-ui/kit/frame.tsx:869"
     ]
   },
   "Unpin {name}": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:875"
+      "web/src/components/agent-ui/kit/frame.tsx:877"
     ]
   },
   "Unproven": {
@@ -75761,7 +75767,7 @@
   "Unread": {
     "refs": [
       "web/src/components/agent-ui/application/notification-center/notification-center.tsx:255",
-      "web/src/components/agent-ui/kit/frame.tsx:303"
+      "web/src/components/agent-ui/kit/frame.tsx:304"
     ]
   },
   "Unrelated": {
@@ -75856,7 +75862,7 @@
   },
   "Untitled chat": {
     "refs": [
-      "web/src/components/agent-frame/past-chats.tsx:97"
+      "web/src/components/agent-frame/past-chats.tsx:108"
     ]
   },
   "up": {
@@ -78186,12 +78192,12 @@
   "We set it up with you": {
     "refs": [
       "web/src/components/agent-frame/ai-host.tsx:36",
-      "web/src/components/agent-frame/always-on.tsx:82"
+      "web/src/components/agent-frame/always-on.tsx:99"
     ]
   },
   "We set up a shared space for your team and move your data there": {
     "refs": [
-      "web/src/components/agent-frame/always-on.tsx:88"
+      "web/src/components/agent-frame/always-on.tsx:105"
     ]
   },
   "We set up a small server for you and move your data there": {
@@ -78889,7 +78895,7 @@
   "What I watch": {
     "refs": [
       "web/src/components/agent-frame/settings.tsx:38",
-      "web/src/components/agent-ui/kit/frame.tsx:722"
+      "web/src/components/agent-ui/kit/frame.tsx:724"
     ]
   },
   "What is a data provider?": {
@@ -80067,8 +80073,8 @@
   },
   "Which CRM do you use?": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:187",
-      "web/src/components/agent-frame/first-run/read-back.tsx:188"
+      "web/src/components/agent-frame/first-run/read-back.tsx:185",
+      "web/src/components/agent-frame/first-run/read-back.tsx:186"
     ]
   },
   "Which job titles should I reach?": {
@@ -80900,7 +80906,7 @@
       "web/src/components/agent-abm/live-resolve.tsx:90",
       "web/src/components/agent-abm/views-track.tsx:285",
       "web/src/components/agent-frame/app.tsx:49",
-      "web/src/components/agent-frame/app.tsx:189",
+      "web/src/components/agent-frame/app.tsx:191",
       "web/src/components/agent-frame/chief-views.tsx:86",
       "web/src/components/agent-frame/chief-views.tsx:94",
       "web/src/components/agent-frame/frame-api.ts:73",
@@ -80913,18 +80919,18 @@
       "web/src/components/agent-search/chat.tsx:627",
       "web/src/components/agent-search/scenes/resolve.tsx:49",
       "web/src/components/agent-search/ui.tsx:120",
-      "web/src/components/agent-ui/kit/frame.tsx:146",
-      "web/src/components/agent-ui/kit/frame.tsx:758"
+      "web/src/components/agent-ui/kit/frame.tsx:147",
+      "web/src/components/agent-ui/kit/frame.tsx:760"
     ]
   },
   "Work · {count}": {
     "refs": [
-      "web/src/components/agent-frame/app.tsx:189"
+      "web/src/components/agent-frame/app.tsx:191"
     ]
   },
   "Work · {count} need you": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:758"
+      "web/src/components/agent-ui/kit/frame.tsx:760"
     ]
   },
   "Work · Outbound": {
@@ -80977,7 +80983,7 @@
   },
   "Work with your team": {
     "refs": [
-      "web/src/components/agent-frame/always-on.tsx:88"
+      "web/src/components/agent-frame/always-on.tsx:105"
     ]
   },
   "Work your agents repeat. A plan you approve in a chat becomes one too.": {
@@ -81019,7 +81025,7 @@
   },
   "Working out what you sell, who buys it and who you compete with": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:107"
+      "web/src/components/agent-frame/first-run/read-back.tsx:105"
     ]
   },
   "Working through your comments": {
@@ -81114,7 +81120,7 @@
   },
   "Wouldn't open: {pages}": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:101"
+      "web/src/components/agent-frame/first-run/read-back.tsx:99"
     ]
   },
   "Write": {
@@ -82346,12 +82352,12 @@
   },
   "You sell": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:148"
+      "web/src/components/agent-frame/first-run/read-back.tsx:146"
     ]
   },
   "You sell to": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:149"
+      "web/src/components/agent-frame/first-run/read-back.tsx:147"
     ]
   },
   "You send it": {
@@ -82571,7 +82577,7 @@
   },
   "Your agents paused while your laptop slept ({from} to {to})": {
     "refs": [
-      "web/src/components/agent-frame/always-on.tsx:105"
+      "web/src/components/agent-frame/always-on.tsx:122"
     ]
   },
   "Your agents wait until then.": {
@@ -84450,7 +84456,7 @@
   },
   "Your tone": {
     "refs": [
-      "web/src/components/agent-frame/first-run/read-back.tsx:157"
+      "web/src/components/agent-frame/first-run/read-back.tsx:155"
     ]
   },
   "your tool": {
@@ -84607,7 +84613,7 @@
   },
   "Your work": {
     "refs": [
-      "web/src/components/agent-ui/kit/frame.tsx:217"
+      "web/src/components/agent-ui/kit/frame.tsx:218"
     ]
   },
   "yourcompany.com": {

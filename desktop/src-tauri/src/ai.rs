@@ -189,9 +189,91 @@ fn is_agy(bin: &Path) -> bool {
     bin.file_stem().is_some_and(|s| s == "agy")
 }
 
+/// The person's own folders. macOS asks "GTM Engineers would like to access files in your Documents folder" when
+/// anything we start looks in one, once per folder, and no job here needs them (a file they add to a chat is copied to
+/// the app's own folder first).
+#[cfg(target_os = "macos")]
+const PERSONAL: [&str; 8] = [
+    "Documents",
+    "Desktop",
+    "Downloads",
+    "Music",
+    "Pictures",
+    "Movies",
+    "Library/Mobile Documents",
+    "Library/CloudStorage",
+];
+
+/// The CLI, kept out of [`PERSONAL`] by macOS's own sandbox: a look there is refused at once, with no question on
+/// screen. Not when the CLI or its settings live in one of them (it couldn't start or find its sign-in).
+#[cfg(target_os = "macos")]
+fn away_from_personal_folders(bin: &Path) -> tokio::process::Command {
+    match std::env::var_os("HOME").and_then(|h| std::fs::canonicalize(h).ok()) {
+        Some(home) => away_from_folders_in(&home, bin),
+        None => tokio::process::Command::new(bin),
+    }
+}
+
+#[cfg(target_os = "macos")]
+fn away_from_folders_in(home: &Path, bin: &Path) -> tokio::process::Command {
+    let plain = || tokio::process::Command::new(bin);
+    let inside = |p: &Path| PERSONAL.iter().any(|d| p.starts_with(home.join(d)));
+    // Where a link points, without looking there (looking would ask).
+    let lives = |p: PathBuf| match std::fs::read_link(&p) {
+        Ok(to) => p.parent().unwrap_or(home).join(to),
+        Err(_) => p,
+    };
+    let settings = [".claude", ".claude.json", ".codex", ".gemini", ".config"];
+    let named = ["CLAUDE_CONFIG_DIR", "CODEX_HOME", "XDG_CONFIG_HOME"];
+    if inside(&lives(bin.to_owned()))
+        || settings.iter().any(|s| inside(&lives(home.join(s))))
+        || named
+            .iter()
+            .filter_map(std::env::var_os)
+            .any(|d| inside(Path::new(&d)))
+    {
+        return plain();
+    }
+    let folders: String = PERSONAL
+        .iter()
+        .map(|d| format!("(subpath (string-append (param \"HOME\") \"/{d}\"))"))
+        .collect();
+    let mut set = std::ffi::OsString::from("HOME=");
+    set.push(home);
+    let rule = format!("(version 1)(allow default)(deny file-read* file-write* {folders})");
+    let kept_out = |bin: &Path| {
+        let mut c = tokio::process::Command::new(SANDBOX);
+        c.arg("-D").arg(&set).arg("-p").arg(&rule).arg(bin);
+        c
+    };
+    // Tried once with a program that does nothing: on a Mac where this doesn't work, the CLI starts without it.
+    static WORKS: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    if *WORKS.get_or_init(|| starts(kept_out(Path::new("/usr/bin/true")))) {
+        kept_out(bin)
+    } else {
+        plain()
+    }
+}
+#[cfg(target_os = "macos")]
+const SANDBOX: &str = "/usr/bin/sandbox-exec";
+#[cfg(target_os = "macos")]
+fn starts(c: tokio::process::Command) -> bool {
+    let ok = c.into_std().output().is_ok_and(|o| o.status.success());
+    if !ok {
+        eprintln!(
+            "gtm desktop: folders can't be closed to AI tools on this Mac; they start without that"
+        );
+    }
+    ok
+}
+#[cfg(not(target_os = "macos"))]
+fn away_from_personal_folders(bin: &Path) -> tokio::process::Command {
+    tokio::process::Command::new(bin)
+}
+
 /// The person's basics only: the app's settings and secrets never reach the CLI.
 fn command(bin: &Path, cwd: &Path) -> tokio::process::Command {
-    let mut c = tokio::process::Command::new(bin);
+    let mut c = away_from_personal_folders(bin);
     c.env_clear().current_dir(cwd).kill_on_drop(true);
     let keep: &[&str] = if cfg!(windows) {
         &[
@@ -223,6 +305,7 @@ fn command(bin: &Path, cwd: &Path) -> tokio::process::Command {
             c.env(k, v);
         }
     }
+    gtm_areas::video::cli::own_project(cwd);
     // The person's proxy, certificates, Bedrock / Vertex and the CLIs' own settings: without
     // them a CLI behind a company proxy or on Bedrock can't answer. Only these names; never the app's own (GTM_*,
     // DATABASE_URL, AI_API_KEY …).
@@ -4239,6 +4322,83 @@ mod run_tests {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A home folder kept in git: nothing we start in our own folder is told it's in that project (git would go
+    /// through every folder in it, and macOS ask about each).
+    #[tokio::test]
+    async fn a_home_folder_in_git_is_left_alone() {
+        let home = std::env::temp_dir().join(format!("gtm-git-home-{}", std::process::id()));
+        let ours = home.join("Library/Application Support/app/claude");
+        std::fs::create_dir_all(&ours).expect("folder");
+        let _ = command(Path::new("/bin/ls"), &ours);
+        assert!(
+            !ours.join(".git").exists(),
+            "an ordinary home: nothing added"
+        );
+        let git = |dir: &Path, a: &[&str]| {
+            let o = std::process::Command::new("/usr/bin/git")
+                .current_dir(dir)
+                .args(a)
+                .output();
+            o.ok()
+                .filter(|o| o.status.success())
+                .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_owned())
+        };
+        if !Path::new("/usr/bin/git").is_file() || git(&home, &["init", "-q"]).is_none() {
+            eprintln!("skipped: no git");
+            return;
+        }
+        let top = ["rev-parse", "--show-toplevel"];
+        let real = |p: &Path| {
+            std::fs::canonicalize(p)
+                .expect("path")
+                .display()
+                .to_string()
+        };
+        assert_eq!(git(&ours, &top), Some(real(&home)), "it is in the project");
+        let _ = command(Path::new("/bin/ls"), &ours);
+        assert_eq!(git(&ours, &top), Some(real(&ours)));
+        assert_eq!(git(&ours, &["status", "--porcelain"]).as_deref(), Some(""));
+        let _ = std::fs::remove_dir_all(&home);
+    }
+
+    /// macOS asks the person about each folder a tool looks in, in our name. Ours can't look: refused at once.
+    #[cfg(target_os = "macos")]
+    #[tokio::test]
+    async fn a_tool_we_start_cannot_look_in_personal_folders() {
+        let home = std::env::temp_dir().join(format!("gtm-home-{}", std::process::id()));
+        for d in PERSONAL.iter().chain(&["Library/Application Support/x"]) {
+            std::fs::create_dir_all(home.join(d)).expect("folder");
+            std::fs::write(home.join(d).join("a.txt"), "hi").expect("file");
+        }
+        let home = std::fs::canonicalize(home).expect("home");
+        let cat = |d: &str| {
+            let mut c = away_from_folders_in(&home, Path::new("/bin/cat"));
+            c.arg(home.join(d).join("a.txt"));
+            async move { c.output().await.expect("runs").status.success() }
+        };
+        for d in PERSONAL {
+            assert!(!cat(d).await, "{d} could be read");
+        }
+        assert!(cat("Library/Application Support/x").await, "the rest works");
+        // A Mac where the rule can't be applied is noticed.
+        let mut broken = tokio::process::Command::new(SANDBOX);
+        broken.args(["-p", "(version 1)(no such rule)", "/usr/bin/true"]);
+        assert!(!starts(broken) && !starts(tokio::process::Command::new("/no/such/tool")));
+        // A CLI kept in Documents, or settings linked there, still starts.
+        let own = home.join("Documents/claude");
+        assert_eq!(
+            away_from_folders_in(&home, &own).as_std().get_program(),
+            own.as_os_str()
+        );
+        std::os::unix::fs::symlink("Documents/dotfiles", home.join(".claude")).expect("link");
+        let bin = Path::new("/bin/cat");
+        assert_eq!(
+            away_from_folders_in(&home, bin).as_std().get_program(),
+            bin.as_os_str()
+        );
+        let _ = std::fs::remove_dir_all(&home);
+    }
 
     #[test]
     fn flattens_a_tool_conversation() {

@@ -61,7 +61,13 @@ fn fetcher(pages: HashMap<String, String>, count: Arc<AtomicUsize>) -> FetchFn {
     Arc::new(move |url: String| {
         count.fetch_add(1, Ordering::SeqCst);
         let hit = pages.get(&url).cloned();
-        Box::pin(async move { hit.map(|html| Fetched { url, html }) })
+        Box::pin(async move {
+            hit.map(|html| Fetched {
+                url,
+                html,
+                refused: false,
+            })
+        })
     })
 }
 
@@ -449,4 +455,43 @@ async fn first_run_read_confirm_and_fallbacks() {
     assert_eq!(icp.1["titles"], json!(["Owner", "General Manager"]));
     assert_eq!(icp.1["industries"], json!(["Restaurants"]));
     assert_eq!(icp.1["offer"], "Payroll for restaurants");
+}
+
+/// A site that is up but blocks apps: said so, never "check the address".
+#[tokio::test]
+async fn a_site_that_turns_us_away_is_said_so() {
+    let Some(pg) = TempPg::start().await else {
+        eprintln!("skipped: no Postgres binaries");
+        return;
+    };
+    let db = gtm_db::connect(&pg.url, 4).await.expect("connect");
+    sqlx::query("insert into workspaces (id, name) values ($1::uuid, 'Fernway')")
+        .bind(CO)
+        .execute(&db)
+        .await
+        .expect("workspace");
+    let fetch: FetchFn = Arc::new(|url: String| {
+        Box::pin(async move {
+            Some(Fetched {
+                url,
+                html: String::new(),
+                refused: true,
+            })
+        })
+    });
+    let none = Arc::new(AtomicUsize::new(0));
+    let deps = Deps {
+        fetch,
+        ai: Some(ai(String::new(), false, none.clone(), Arc::default())),
+    };
+    let id = sf::start(db.clone(), CO, "fernway.com", deps)
+        .await
+        .expect("start");
+    let v = wait(&db, CO, &id).await;
+    let e = v["error"].as_str().unwrap_or("").to_owned();
+    assert!(
+        e.contains("bot protection") && !e.contains("check the address"),
+        "{v}"
+    );
+    assert_eq!(none.load(Ordering::SeqCst), 0, "no AI asked about nothing");
 }

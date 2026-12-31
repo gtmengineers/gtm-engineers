@@ -40,7 +40,11 @@ fn site(n: usize, delay: Duration) -> FetchFn {
             if !delay.is_zero() && !url.ends_with(".xml") && !url.ends_with(".txt") {
                 tokio::time::sleep(delay).await;
             }
-            hit.map(|html| Fetched { url, html })
+            hit.map(|html| Fetched {
+                url,
+                html,
+                refused: false,
+            })
         })
     })
 }

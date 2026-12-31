@@ -43,7 +43,8 @@ const FrameSettings = dynamic(() => import("@/components/agent-frame/settings").
 // The one Flows library for the whole workspace (the store button beside search), on every agent page: BoardUI's
 // Marketplace modal. Its address is ?open=flows (or flows:all, flows:scheduled, flows:connections, flows:flow:<id>).
 const FlowsModal = dynamic(() => import("@/components/agent-frame/flows-modal").then((m) => m.FlowsModal), { ssr: false });
-// The desktop app's "Make your agents work 24/7" line at the bottom of the sidebar; nothing on a server.
+// The Mac app's "Run agents 24/7" button at the bottom of the sidebar; nothing on a server.
+const SidebarAlwaysOn = dynamic(() => import("@/components/agent-frame/always-on").then((m) => m.SidebarAlwaysOn), { ssr: false });
 // Add an agent (from a skill or described), on every page: ?open=add-agent | add-agent:<step>.
 // "Chat with your team" (BoardUI's "Chat with your agents" modal + people): ?open=team-chat.
 const TeamChatModal = dynamic(() => import("@/components/agent-frame/team-chat-modal").then((m) => m.TeamChatModal), { ssr: false });
@@ -307,16 +308,16 @@ function AgentList({
         {shown.length === 0 && <p className="px-2 py-3 text-body-2-regular text-text-tertiary">{t("No agent called that")}</p>}
         {extras.below}
       </nav>
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-1 lg:gap-0">
         {links.map(({ icon: Icon, label, href, menu, onClick, settings, on }) => onClick || settings ? (
-          <button key={label} type="button" aria-current={on ? "page" : undefined} onClick={onClick ?? (() => openSettings(settings!))} className={cx("flex min-h-11 w-full cursor-pointer items-center gap-0.5 rounded-[10px] p-2 text-start text-[14px] leading-5 font-medium outline-none hover:bg-background-tertiary-default focus-visible:ring-2 focus-visible:ring-border-focus-ring lg:h-9 lg:min-h-0", on ? "bg-background-tertiary-default text-text-primary" : "text-text-secondary")}>
-            <Icon className="size-5 shrink-0 text-foreground-icon-secondary" aria-hidden />
+          <button key={label} type="button" aria-current={on ? "page" : undefined} onClick={onClick ?? (() => openSettings(settings!))} className={cx("flex min-h-11 w-full cursor-pointer items-center gap-0.5 rounded-[10px] p-2 text-start text-[14px] leading-5 lg:text-[13px] font-medium outline-none hover:bg-background-tertiary-default focus-visible:ring-2 focus-visible:ring-border-focus-ring lg:h-7 lg:py-1 lg:min-h-0", on ? "bg-background-tertiary-default text-text-primary" : "text-text-secondary")}>
+            <Icon className="size-5 shrink-0 lg:size-4 text-foreground-icon-secondary" aria-hidden />
             <span className="px-1">{typeof label === "string" ? tx(label) : label}</span>
           </button>
         ) : menu ? (
           <Dropdown key={label}>
-            <DropdownTrigger className="flex min-h-11 w-full cursor-pointer items-center gap-0.5 rounded-[10px] p-2 text-start text-[14px] leading-5 font-medium text-text-secondary outline-none hover:bg-background-tertiary-default focus-visible:ring-2 focus-visible:ring-border-focus-ring lg:h-9 lg:min-h-0">
-              <Icon className="size-5 shrink-0 text-foreground-icon-secondary" aria-hidden />
+            <DropdownTrigger className="flex min-h-11 w-full cursor-pointer items-center gap-0.5 rounded-[10px] p-2 text-start text-[14px] leading-5 lg:text-[13px] font-medium text-text-secondary outline-none hover:bg-background-tertiary-default focus-visible:ring-2 focus-visible:ring-border-focus-ring lg:h-7 lg:py-1 lg:min-h-0">
+              <Icon className="size-5 shrink-0 lg:size-4 text-foreground-icon-secondary" aria-hidden />
               <span className="px-1">{typeof label === "string" ? tx(label) : label}</span>
             </DropdownTrigger>
             <DropdownPopover aria-label={typeof label === "string" ? tx(label) : label} placement="top start" className="w-60">
@@ -326,12 +327,13 @@ function AgentList({
             </DropdownPopover>
           </Dropdown>
         ) : (
-          <a key={label} href={href} className="flex min-h-11 items-center gap-0.5 rounded-[10px] p-2 text-[14px] leading-5 font-medium text-text-secondary hover:bg-background-tertiary-default lg:h-9 lg:min-h-0">
-            <Icon className="size-5 shrink-0 text-foreground-icon-secondary" aria-hidden />
+          <a key={label} href={href} className="flex min-h-11 items-center gap-0.5 rounded-[10px] p-2 text-[14px] leading-5 lg:text-[13px] font-medium text-text-secondary hover:bg-background-tertiary-default lg:h-7 lg:py-1 lg:min-h-0">
+            <Icon className="size-5 shrink-0 lg:size-4 text-foreground-icon-secondary" aria-hidden />
             <span className="px-1">{typeof label === "string" ? tx(label) : label}</span>
           </a>
         ))}
       </div>
+      <SidebarAlwaysOn />
       {team && (team.menu ? (
         <Dropdown>
           <DropdownTrigger className="flex h-14 w-full cursor-pointer items-center gap-2 rounded-xl bg-background-tertiary-default py-1.5 ps-2 pe-3.5 text-start outline-none hover:bg-background-tertiary-hover focus-visible:ring-2 focus-visible:ring-border-focus-ring">

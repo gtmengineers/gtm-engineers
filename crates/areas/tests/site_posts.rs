@@ -23,6 +23,7 @@ fn fake() -> FetchFn {
             Some(Fetched {
                 url: url.clone(),
                 html: html.to_owned(),
+                refused: false,
             })
         })
     })

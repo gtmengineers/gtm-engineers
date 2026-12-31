@@ -341,8 +341,8 @@ export type SiteReadProgress = {
   failed: string[]; pages: { path: string; kind: string; title?: string }[]; facts: string[]; thinkingSince?: string;
   /** Pages past the first 1,000 (or cut off by the time limit), read in the background: how many, and how it's going. */
   rest?: number; restState?: "queued" | "reading" | "done"; restFailed?: boolean;
-  /** Pages the sitemap lists that aren't read: the same pages in other languages, and job ads. */
-  skipped?: { translations: number; jobs: number };
+  /** Pages the sitemap lists that aren't read: the same pages in other languages (`jobs`: reads saved before 0.1.8, when job pages were left out). */
+  skipped?: { translations: number; jobs?: number };
 };
 /** The set-up parts a company can save, by agent (frame.saveSetup). */
 export type SetupPart = { agent: "outbound" | "abm" | "linkedin" | "newsletter" | "creatives" | "pr" | "ads" | "search" | "chief"; part: string };

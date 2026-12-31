@@ -80,10 +80,32 @@ pub fn find(e: Engine) -> Option<PathBuf> {
     candidates(e.id()).into_iter().find(|p| p.is_file())
 }
 
+/// Some people keep their home folder in git (dotfiles). The CLIs ask git about the folder they start in, and git then
+/// went through the whole home folder: macOS asked about Music, Downloads, Desktop and Documents in our name. There, our
+/// folder is an empty project of its own, so git stops at it. Only there: on a Mac without git, a project anywhere
+/// makes the CLIs call git, and macOS offers to install it.
+pub fn own_project(dir: &Path) {
+    let git = dir.join(".git");
+    let Ok(at) = std::fs::canonicalize(dir) else {
+        return;
+    };
+    if git.exists() || !at.ancestors().skip(1).any(|d| d.join(".git").exists()) {
+        return;
+    }
+    let made = ["objects", "refs"]
+        .iter()
+        .try_for_each(|d| std::fs::create_dir_all(git.join(d)))
+        .and_then(|()| std::fs::write(git.join("HEAD"), "ref: refs/heads/main\n"));
+    if let Err(e) = made {
+        eprintln!("gtm desktop: own project folder: {e}");
+    }
+}
+
 /// The person's basics only: the app's settings and secrets never reach the CLI.
 fn command(bin: &Path, cwd: &Path) -> tokio::process::Command {
     let mut c = tokio::process::Command::new(bin);
     c.env_clear().current_dir(cwd).kill_on_drop(true);
+    own_project(cwd);
     let keep: &[&str] = if cfg!(windows) {
         &[
             "USERPROFILE",

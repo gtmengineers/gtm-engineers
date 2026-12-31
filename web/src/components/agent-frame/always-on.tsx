@@ -1,9 +1,9 @@
 "use client";
 import { t } from "@/lib/i18n";
 // What only a server gives (running while the laptop sleeps, teammates, tools that reach the app from the internet)
-// is set up with our team: a row on that setting, never in the sidebar. GET /api/desktop/asleep says `{ desktop: true }`
+// is set up with our team: the blue button in the sidebar, and a row on each setting that needs it. GET /api/desktop/asleep says `{ desktop: true }`
 // (plus the last sleep, `from`/`to`) on the desktop and `{}` on a server, so on a server these disappear.
-import { RiCloseLine, RiMoonLine } from "@remixicon/react";
+import { RiCloseLine, RiFlashlightFill, RiMoonLine } from "@remixicon/react";
 import { useEffect, useState } from "react";
 import { Dialog } from "@/components/agent-ui/kit";
 import { liveCompany } from "./frame-api";
@@ -75,6 +75,23 @@ export function useDesktop(): Desktop {
   const [d, setD] = useState<Desktop>({ desktop: false });
   useEffect(() => { let on = true; void load().then((v) => on && setD(v)); return () => { on = false; }; }, []);
   return d;
+}
+
+/** The sidebar's way to a hosted set-up, on the Mac app only: one click opens the calendar. */
+export function SidebarAlwaysOn() {
+  const { desktop } = useDesktop();
+  const [open, setOpen] = useState(false);
+  if (!desktop) return null;
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)} className="flex min-h-11 w-full shrink-0 cursor-pointer items-center gap-2 rounded-xl bg-linear-to-b from-accent-500 to-accent-600 px-3 py-2 text-start text-white shadow-nav-selected outline-none hover:brightness-105 focus-visible:ring-2 focus-visible:ring-border-focus-ring">
+        <RiFlashlightFill className="size-4 shrink-0" aria-hidden />
+        <span className="min-w-0 flex-1 text-[14px] leading-5 font-medium">{t("Run agents 24/7")}</span>
+        <span className="shrink-0 text-[13px] leading-5">{t("Book a call")}</span>
+      </button>
+      {open && <BookDialog topic="Run agents 24/7" onClose={() => setOpen(false)} />}
+    </>
+  );
 }
 
 /** A tool that needs the app reachable from the internet, on the desktop: the call instead of set-up steps. */

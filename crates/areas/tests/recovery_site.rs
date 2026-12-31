@@ -47,7 +47,13 @@ fn fetcher(count: Arc<AtomicUsize>) -> FetchFn {
     Arc::new(move |url: String| {
         count.fetch_add(1, Ordering::SeqCst);
         let hit = pages.get(&url).cloned();
-        Box::pin(async move { hit.map(|html| Fetched { url, html }) })
+        Box::pin(async move {
+            hit.map(|html| Fetched {
+                url,
+                html,
+                refused: false,
+            })
+        })
     })
 }
 

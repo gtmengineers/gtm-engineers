@@ -148,7 +148,8 @@ const SCRIPT: &str = r#"(() => {
     const put = () => {
       if (document.getElementById("gtm-titlebar")) return;
       const st = document.createElement("style");
-      st.textContent = ".gtm-agent{padding-top:28px!important}";
+      // Once, on the outer box (the frame is one inside another), and not in full screen, where there are no buttons.
+      st.textContent = "html:not(.gtm-full) .gtm-agent{padding-top:28px!important}html:not(.gtm-full) .gtm-agent>.gtm-agent{padding-top:4px!important}html.gtm-full #gtm-titlebar{display:none}";
       const bar = document.createElement("div");
       bar.id = "gtm-titlebar";
       bar.setAttribute("data-tauri-drag-region", "");

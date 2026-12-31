@@ -85,9 +85,43 @@ fn show(app: &AppHandle, doing: Option<&str>, percent: Option<u64>) {
 
 /// How long one connection may take. It is shared between the addresses a name has: downloads come from four, and one
 /// that doesn't answer held an update for a minute and a half (the system's own limit).
-const CONNECT: Duration = Duration::from_secs(12);
+const CONNECT: Duration = Duration::from_secs(30);
 /// A download that sends nothing for this long is given up, and said so.
 const SILENCE: Duration = Duration::from_secs(45);
+/// How long to wait before trying a download again: a connection that drops for a moment (a phone's internet, a Mac
+/// that just woke up) shouldn't end an update the person said yes to.
+const AGAIN: [Duration; 4] = [
+    Duration::from_secs(3),
+    Duration::from_secs(10),
+    Duration::from_secs(20),
+    Duration::from_secs(40),
+];
+
+/// Only the connection is worth another try; a wrong signature or a file that isn't there stays wrong.
+fn connection(e: &tauri_plugin_updater::Error) -> bool {
+    matches!(e, tauri_plugin_updater::Error::Reqwest(_))
+}
+
+/// `go`, and again after each wait while `worth` says so.
+async fn tries<T, E: std::fmt::Display>(
+    waits: &[Duration],
+    worth: impl Fn(&E) -> bool,
+    mut go: impl AsyncFnMut() -> Result<T, E>,
+) -> Result<T, E> {
+    for w in waits {
+        match go().await {
+            Err(e) if worth(&e) => {
+                eprintln!(
+                    "gtm desktop: update download dropped ({e}); again in {} s",
+                    w.as_secs()
+                );
+                tokio::time::sleep(*w).await;
+            }
+            done => return done,
+        }
+    }
+    go().await
+}
 
 async fn check(app: &AppHandle, told: bool) -> Result<(), String> {
     let Some(_turn) = Turn::take() else {
@@ -154,9 +188,9 @@ async fn check_once(app: &AppHandle, told: bool) -> Result<(), String> {
     let t = std::time::Instant::now();
     let v = up.version.clone();
     show(app, Some(&format!("Downloading {v}…")), Some(0));
-    let (mut got, mut last) = (0u64, 0u64);
-    let done = up
-        .download_and_install(
+    let bytes = tries(&AGAIN, connection, async || {
+        let (mut got, mut last) = (0u64, 0u64);
+        up.download(
             |n, all| {
                 got += n as u64;
                 let p = all
@@ -167,9 +201,16 @@ async fn check_once(app: &AppHandle, told: bool) -> Result<(), String> {
                     show(app, Some(&format!("Downloading {v} · {p}%")), Some(p));
                 }
             },
-            || show(app, Some(&format!("Installing {v}…")), None),
+            || {},
         )
-        .await;
+        .await
+    })
+    .await;
+    let dropped = bytes.as_ref().is_err_and(connection);
+    let done = bytes.and_then(|b| {
+        show(app, Some(&format!("Installing {v}…")), None);
+        up.install(b)
+    });
     if let Err(e) = done {
         // They said yes, so they hear that it didn't work, whoever started the check.
         eprintln!("gtm desktop: update {v} failed: {e}");
@@ -177,9 +218,15 @@ async fn check_once(app: &AppHandle, told: bool) -> Result<(), String> {
         if !auto {
             say(
                 app,
-                &format!(
-                    "Version {v} couldn't be installed ({e}).\n\nCheck your internet and try again: Check for updates… in the menu bar."
-                ),
+                &if dropped {
+                    format!(
+                        "Version {v} couldn't be downloaded: the connection kept dropping. Nothing was changed, and your app works as before.\n\nTry again on another network (Check for updates… in the menu bar), or download it at gtmengineers.si/download."
+                    )
+                } else {
+                    format!(
+                        "Version {v} couldn't be installed ({e}). Your app works as before.\n\nTry again with Check for updates… in the menu bar, or download it at gtmengineers.si/download."
+                    )
+                },
                 true,
             );
         }
@@ -293,6 +340,29 @@ mod tests {
         assert!(super::Turn::take().is_none(), "two updates at once");
         drop(one);
         assert!(super::Turn::take().is_some(), "free again after");
+    }
+
+    #[tokio::test]
+    async fn a_dropped_download_is_tried_again() {
+        let wait = [std::time::Duration::from_millis(1); 2];
+        for (drops, worth, want, asked) in [
+            (0, true, Ok(7), 1),
+            (2, true, Ok(7), 3),
+            (9, true, Err("dropped"), 3),
+            (9, false, Err("dropped"), 1),
+        ] {
+            let mut n = 0;
+            let r = super::tries(
+                &wait,
+                |_: &&str| worth,
+                async || {
+                    n += 1;
+                    if n > drops { Ok(7) } else { Err("dropped") }
+                },
+            )
+            .await;
+            assert_eq!((r, n), (want, asked));
+        }
     }
 
     #[test]

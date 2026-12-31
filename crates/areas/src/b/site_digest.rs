@@ -55,6 +55,10 @@ pub fn word_cut(s: &str, max: usize) -> String {
 static KIND_OF: LazyLock<Vec<(&'static str, Regex)>> = LazyLock::new(|| {
     [
         (
+            "jobs",
+            r"^/((about|about-us|company|team)/)?(careers?|jobs?|open-roles|open-positions|vacancies|join-us|join-our-team|we-are-hiring)(/.*)?$",
+        ),
+        (
             "compare",
             r"(^|/|-)(compare|comparison|vs|versus|alternatives?)(-|/|$)",
         ),
@@ -102,7 +106,7 @@ pub fn kind_of(path: &str) -> &'static str {
 }
 
 /// The order pages are read in: these kinds first, the first few of each (the rest follow with the other pages).
-const PICK: [(&str, usize); 9] = [
+const PICK: [(&str, usize); 10] = [
     ("about", 4),
     ("pricing", 2),
     ("product", 15),
@@ -112,6 +116,7 @@ const PICK: [(&str, usize); 9] = [
     ("integrations", 2),
     ("blog", 1),
     ("post", 5),
+    ("jobs", 5),
 ];
 
 pub fn depth(p: &str) -> usize {
@@ -147,7 +152,8 @@ pub fn pick_pages(links: &[String]) -> Vec<(String, &'static str)> {
         .copied()
         .filter(|p| !taken.contains(p.as_str()))
         .collect();
-    rest.sort_by_key(|p| depth(p));
+    // The other job pages come last of all.
+    rest.sort_by_key(|p| (kind_of(p) == "jobs", depth(p)));
     out.extend(rest.into_iter().map(|p| (p.clone(), kind_of(p))));
     out
 }
@@ -164,6 +170,7 @@ pub fn kind_label(kind: &str) -> &'static str {
         "compare" => "Comparisons and alternatives",
         "integrations" => "Integrations",
         "blog" | "post" => "Blog",
+        "jobs" => "Careers and open jobs",
         _ => "Other pages",
     }
 }
@@ -739,7 +746,7 @@ pub fn findings(pages: &[Page], domain: &str) -> Vec<String> {
 // ---- the digest the AI reads ----------------------------------------------------------------------------------------
 
 /// The groups the digest is built in, with each one's share of the prompt (unused room passes to the next group).
-const GROUPS: [(&[&str], usize); 10] = [
+const GROUPS: [(&[&str], usize); 11] = [
     (&["home"], 14_000),
     (&["about"], 5_000),
     (&["product"], 20_000),
@@ -749,6 +756,7 @@ const GROUPS: [(&[&str], usize); 10] = [
     (&["compare"], 10_000),
     (&["integrations"], 3_000),
     (&["blog", "post"], 6_000),
+    (&["jobs"], 5_000),
     (&["other"], 8_000),
 ];
 
@@ -1003,6 +1011,21 @@ mod tests {
         assert_eq!(kind_of("/alternatives/clay"), "compare");
         assert_eq!(kind_of("/blog/clay-vs-apollo"), "compare");
         assert_eq!(kind_of("/blog/hello"), "post");
+        for p in [
+            "/careers",
+            "/jobs/backend-engineer",
+            "/company/careers/sales/42",
+            "/about/jobs",
+        ] {
+            assert_eq!(kind_of(p), "jobs", "{p}");
+        }
+        assert_eq!(kind_of("/blog/jobs-to-be-done"), "post");
+        // A few job pages are picked early, the long list only after every other page.
+        let mut many: Vec<String> = (0..300).map(|i| format!("/jobs/{i}")).collect();
+        many.extend(["/docs/a/b/c", "/pricing"].map(str::to_owned));
+        let picked = pick_pages(&many);
+        assert_eq!((picked.len(), picked[0].0.as_str()), (302, "/pricing"));
+        assert_eq!(picked[6].0, "/docs/a/b/c");
         assert_eq!(kind_of("/security"), "other");
     }
 }

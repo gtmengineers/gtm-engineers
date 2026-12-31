@@ -56,6 +56,8 @@ pub const FIELDS: [&str; 8] = [
 pub struct Fetched {
     pub url: String,
     pub html: String,
+    /// The site is up but turned us away (401, 403, 429): most often a bot check. `html` is empty.
+    pub refused: bool,
 }
 pub type FetchFn = Arc<dyn Fn(String) -> BoxFut<'static, Option<Fetched>> + Send + Sync>;
 /// One AI turn: (system, prompt) → the answer's text, or what to tell the person.
@@ -80,6 +82,12 @@ fn gunzip(b: &[u8]) -> Option<String> {
         .read_to_end(&mut out)
         .ok()?;
     Some(String::from_utf8_lossy(&out).into_owned())
+}
+
+/// A real browser on this computer, for a site that turns the plain fetch away (the Mac app sets it: its own window).
+static BROWSER: std::sync::OnceLock<FetchFn> = std::sync::OnceLock::new();
+pub fn use_browser(f: FetchFn) {
+    let _ = BROWSER.set(f);
 }
 
 // ---- live fetch and AI -----------------------------------------------------------------------------------------------
@@ -119,6 +127,20 @@ pub fn live_fetch() -> FetchFn {
                 return Some(Fetched {
                     url,
                     html: String::new(),
+                    refused: false,
+                });
+            }
+            if matches!(p.status, 401 | 403 | 429) {
+                if let Some(b) = BROWSER.get()
+                    && !gz
+                    && let Some(f) = b(url.clone()).await
+                {
+                    return Some(f);
+                }
+                return Some(Fetched {
+                    url,
+                    html: String::new(),
+                    refused: true,
                 });
             }
             if !(200..300).contains(&p.status) {
@@ -127,6 +149,7 @@ pub fn live_fetch() -> FetchFn {
             Some(Fetched {
                 url: if p.url.is_empty() { url } else { p.url },
                 html,
+                refused: false,
             })
         })
     })
@@ -746,6 +769,9 @@ async fn kept(db: &PgPool, company: &str, key: &str, me: &str) -> Option<Ready> 
         .flatten()
 }
 
+/// A site that is up but blocks us: said so, never "check the address" (the address is right).
+const TURNED_AWAY: &str = "the site is online, but its bot protection blocks apps like this one. Tell me about your company instead, or have whoever runs the site switch that protection off for a minute and try again";
+
 /// The home page, then every page the site lists (sitemap, robots' sitemaps, menus and footer), the useful ones read
 /// in full, a few at a time, within [`READ_TIME`]. Pages that won't open are skipped and named; only a home page with
 /// no text fails the read.
@@ -757,13 +783,15 @@ async fn fetch_all(
     deps: &Deps,
     job: &Shared,
 ) -> Result<Got, String> {
-    let started = Instant::now();
     say(job, format!("Opening {domain}"));
     let cant = || format!("Couldn't open {domain} from here · check the address and try again");
-    let home = (deps.fetch)(format!("{origin}/"))
-        .await
-        .filter(|f| !f.html.is_empty())
-        .ok_or_else(cant)?;
+    let home = (deps.fetch)(format!("{origin}/")).await;
+    if home.as_ref().is_some_and(|f| f.refused) {
+        return Err(TURNED_AWAY.to_owned());
+    }
+    let home = home.filter(|f| !f.html.is_empty()).ok_or_else(cant)?;
+    // Counted from here: a site's check may have waited for the person's click.
+    let started = Instant::now();
     // A redirect to another address (www., a new name) reads that site.
     let at = if home.url.is_empty() {
         format!("{origin}/")
@@ -864,7 +892,7 @@ async fn fetch_all(
         m.insert("read".into(), json!(1));
         m.insert(
             "skipped".into(),
-            json!({ "translations": skipped.translations, "jobs": skipped.jobs }),
+            json!({ "translations": skipped.translations }),
         );
         m.insert(
             "pages".into(),
@@ -894,9 +922,9 @@ async fn fetch_all(
             loading.insert(path.clone(), kind);
             running.push(async move {
                 // A page that didn't come is asked for once more: busy sites miss one now and then.
-                let got = match f(url.clone()).await {
+                let got = match f(url.clone()).await.filter(|x| !x.refused) {
                     Some(x) => Some(x),
-                    None => f(url).await,
+                    None => f(url).await.filter(|x| !x.refused),
                 };
                 (path, kind, got)
             });
@@ -1083,11 +1111,10 @@ pub(crate) fn thousands(n: usize) -> String {
     out
 }
 
-/// Pages the sitemaps list that aren't read, for the card to say so: the same pages in other languages, and job ads.
+/// Pages the sitemaps list that aren't read, for the card to say so: the same pages in other languages.
 #[derive(Debug, Default, PartialEq, Clone, Copy)]
 struct Skipped {
     translations: usize,
-    jobs: usize,
 }
 
 /// Sitemap files opened at most, a few at a time, within [`SITEMAP_TIME`].
@@ -1154,8 +1181,6 @@ async fn sitemap_paths(base: &str, at: &str, domain: &str, deps: &Deps) -> (Vec<
     for p in &unique {
         if locale_of(p).is_some_and(|l| Some(&l) != own.as_ref()) {
             skipped.translations += 1;
-        } else if JOBS_PAGE.is_match(p) {
-            skipped.jobs += 1;
         }
     }
     let html: String = pages
@@ -1329,7 +1354,7 @@ pub fn brand_colour(html: &str, css: &[String]) -> String {
 
 static SKIP: LazyLock<Regex> = LazyLock::new(|| {
     re(
-        r"(?i)\.(pdf|jpe?g|png|gif|svg|webp|mp4|zip|xml|json|css|js|ico|txt)$|/(privacy|terms|legal|cookies?|gdpr|imprint|login|log-in|signin|sign-in|signup|sign-up|register|cart|checkout|account|wp-admin|tag|tags|category|author|feed|cdn-cgi|careers|jobs|contact|demo|book-a-demo|get-started|page)(/|$)",
+        r"(?i)\.(pdf|jpe?g|png|gif|svg|webp|mp4|zip|xml|json|css|js|ico|txt)$|/(privacy|terms|legal|cookies?|gdpr|imprint|login|log-in|signin|sign-in|signup|sign-up|register|cart|checkout|account|wp-admin|tag|tags|category|author|feed|cdn-cgi|contact|demo|book-a-demo|get-started|page)(/|$)",
     )
 });
 static LOCALE: LazyLock<Regex> = LazyLock::new(|| {
@@ -1337,8 +1362,6 @@ static LOCALE: LazyLock<Regex> = LazyLock::new(|| {
         r"(?i)^/(de|fr|es|it|pt|nl|ja|jp|ko|zh|ru|pl|sv|da|fi|no|tr|ar|he|br|cn|tw|en-[a-z]{2}|[a-z]{2}-[a-z]{2})(/|$)",
     )
 });
-
-static JOBS_PAGE: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)/(careers|jobs)(/|$)"));
 
 /// The language folder a path is in ("/de/pricing" → "de").
 fn locale_of(path: &str) -> Option<String> {
@@ -1394,7 +1417,10 @@ pub fn title_of(html: &str) -> String {
     static TAGS: LazyLock<Regex> = LazyLock::new(|| re(r"(?s)<[^>]*>"));
     let pick = |r: &Regex| {
         r.captures(html)
-            .map(|c| clean_line(&json!(TAGS.replace_all(&c[1], " ")), 160))
+            .map(|c| {
+                let text = TAGS.replace_all(&c[1], " ");
+                clean_line(&json!(crate::ads::engine::unescape_html(&text)), 160)
+            })
             .filter(|t| !t.is_empty())
     };
     let t = pick(&H1).or_else(|| {
@@ -1607,7 +1633,7 @@ Answer with this JSON shape:
  "market": "the main country or region they sell in",
  "sources": {{"sell": "/path", "buyers": "/path", "proof": "/path", "competitors": "/path", "tone": "/path", "topics": "/path", "market": "/path"}}}}
 
-Rules: 1 to 3 buyers, from the solutions, industries and product pages as a whole. Competitors: every company or product the comparison and alternatives pages compare this one with ("guess": false), the closest first; no single comparison page makes one the main competitor. Others you know of have "guess": true. Proof only as the site states it: customer names, numbers and results about this company; never call a logo or a tool a customer unless the site says so. Made-up example companies on the site are not proof. Leave out what the site lacks and other companies' prices: only strong facts the company would put on a slide, at most 8. Competitors are company or product names only, never a heading or a feature. Leave a field empty rather than make it up. "sources" names the page each answer came from.
+Rules: 1 to 3 buyers, from the solutions, industries and product pages as a whole. Careers and job pages show who this company hires, where it is growing and which tools it uses: never take the roles it hires for as its buyers. Competitors: every company or product the comparison and alternatives pages compare this one with ("guess": false), the closest first; no single comparison page makes one the main competitor. Others you know of have "guess": true. Proof only as the site states it: customer names, numbers and results about this company; never call a logo or a tool a customer unless the site says so. Made-up example companies on the site are not proof. Leave out what the site lacks and other companies' prices: only strong facts the company would put on a slide, at most 8. Competitors are company or product names only, never a heading or a feature. Leave a field empty rather than make it up. "sources" names the page each answer came from.
 
 Pages:
 {body}"#
@@ -1909,6 +1935,14 @@ pub fn clean_facts(v: &Value) -> Value {
 mod tests {
     use super::*;
 
+    #[test]
+    fn titles_read_as_text() {
+        assert_eq!(
+            super::title_of("<h1>Who&#x27;s applying &amp; why?</h1>"),
+            "Who's applying & why?"
+        );
+    }
+
     /// A site with 3,168 pages listed and 223 read used to say nothing about the rest.
     #[tokio::test]
     async fn sitemaps_are_read_whole_and_what_is_left_out_is_counted() {
@@ -1934,20 +1968,20 @@ mod tests {
                         "<loc>https://acme.com/p{i}</loc><loc>https://acme.com/de/p{i}</loc><loc>https://acme.com/fr/p{i}</loc><loc>https://acme.com/jobs/j{i}</loc>"
                     )
                 };
-                Some(Fetched { url, html })
+                Some(Fetched {
+                    url,
+                    html,
+                    refused: false,
+                })
             })
         });
         let deps = Deps { fetch, ai: None };
         let (p, s) =
             sitemap_paths("https://acme.com", "https://acme.com/", "acme.com", &deps).await;
-        assert_eq!(p.len(), 9, "{p:?}");
-        assert_eq!(
-            s,
-            Skipped {
-                translations: 18,
-                jobs: 9
-            }
-        );
+        // Nine pages and nine job pages, each once; the German and French copies counted.
+        assert_eq!(p.len(), 18, "{p:?}");
+        assert!(p.contains(&"/jobs/j1".to_owned()), "{p:?}");
+        assert_eq!(s, Skipped { translations: 18 });
         // A German site's own pages are its site, not translations.
         let (p, s) = sitemap_paths(
             "https://acme.com",

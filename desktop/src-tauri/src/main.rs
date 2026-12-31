@@ -28,6 +28,7 @@ mod pg;
 mod pgtools;
 mod quick;
 mod quit;
+mod reader;
 mod recover;
 mod restored;
 mod tray;
@@ -694,6 +695,17 @@ fn bridge_only() -> ! {
     std::process::exit(0)
 }
 
+/// Tells the page whether the window is full screen: no window buttons there, so no room left for them (bridge.rs).
+#[cfg(target_os = "macos")]
+fn full_screen(app: &tauri::AppHandle) {
+    if let Some(w) = app.get_webview_window("main") {
+        let on = w.is_fullscreen().unwrap_or(false);
+        let _ = w.eval(format!(
+            "document.documentElement.classList.toggle('gtm-full', {on})"
+        ));
+    }
+}
+
 fn main() {
     if std::env::args().any(|a| a == "--bridge-only") {
         bridge_only();
@@ -987,6 +999,16 @@ fn main() {
                 }
                 return;
             }
+            // The site reader's window just closes.
+            if w.label() == reader::LABEL {
+                return;
+            }
+            #[cfg(target_os = "macos")]
+            if let tauri::WindowEvent::Resized(_) = e
+                && w.label() == "main"
+            {
+                full_screen(w.app_handle());
+            }
             if let tauri::WindowEvent::Focused(on) = e {
                 recover::focused(*on);
             }
@@ -1090,6 +1112,8 @@ fn main() {
                     // When the window was last signed back in by itself.
                     let paired: Arc<Mutex<Option<std::time::Instant>>> = Arc::new(Mutex::new(None));
                     move |w, p| {
+                        #[cfg(target_os = "macos")]
+                        full_screen(w.app_handle());
                         // The app on this Mac has one person and no email: a lost session is signed in again with this
                         // launch's code, never a sign-in form. Once in 10 seconds, so it can't go round in circles.
                         if own_page(p.url(), port) && p.url().scheme() == "http" && sign_in_page(p.url().path()) {
@@ -1282,6 +1306,7 @@ fn main() {
             let ai_bridge = bridge.as_ref().map(|b| b.1.clone());
             let tunnel_boot = tunnel.clone();
             let boot_secrets = s.clone();
+            let check_password = password.clone();
             let boot = Boot { pg_dir, data, pg_port, password, early, logs: log_dir, backup_folder, secrets: boot_secrets, listener,
                 bridge,
                 public, rx, rx_worker, keep: keep.clone(), base: base.clone(), t0 };
@@ -1302,8 +1327,6 @@ fn main() {
                         if walk_test() {
                             // No dialog over the person's screen: the code goes to the data folder only.
                             backups::code_to_file(&handle);
-                        } else if !smoke {
-                            backups::confirm_code_once(&handle);
                         }
                         if !walk_test() {
                             update::schedule(&handle);
@@ -1334,6 +1357,10 @@ fn main() {
                             });
                         }
                         backups::schedule(&handle);
+                        if !walk_test() {
+                            reader::start(&handle);
+                            reader::check(&handle, pg::url(pg_port, &check_password));
+                        }
                         if let Ok(u) = url.parse() {
                             let _ = window.navigate(u);
                         }

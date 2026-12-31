@@ -860,18 +860,29 @@ test("The small window offers something to start when nothing waits", async ({ p
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/quick-quiet.png` });
 });
 
-// No Help and no call booking in the sidebar of any agent. Where a server really is needed
+// No Help in the sidebar of any agent, and "Run agents 24/7" in all of them, in view, one click from the calendar. Where a server really is needed
 // (Settings › Always on) the row still opens the calendar, and that window has the app's own look: a dimmed page
 // behind it and a solid header (it was see-through with plain browser buttons).
-test("no Help or call booking in the sidebar; the booking window from Settings has the app's look", async ({ page }) => {
+test("no Help in the sidebar, Run agents 24/7 in view on every agent; the booking window from Settings has the app's look", async ({ page }) => {
   await page.route("**/api/desktop/asleep", (r) => r.fulfill({ json: { desktop: true } }));
   await openApp(page, app);
   for (const path of ["/agent", "/agent/abm", "/agent/outbound", "/agent/linkedin", "/agent/search"]) {
     await page.goto(`${app.base}${path}`);
     await expect(page.getByRole("button", { name: /^Settings/ }).or(page.getByRole("link", { name: /^Settings/ })).first(), path).toBeVisible({ timeout: 30_000 });
     await expect(page.getByRole("button", { name: "Help", exact: true }), `${path}: no Help`).toHaveCount(0);
-    await expect(page.getByText("Make your agents work 24/7"), `${path}: no 24/7 line`).toHaveCount(0);
+    await expect(page.locator("aside").getByRole("button", { name: /^Run agents 24\/7/ }), `${path}: the 24/7 button`).toBeInViewport({ ratio: 1 });
   }
+  await page.locator("aside").getByRole("button", { name: /^Run agents 24\/7/ }).click();
+  const booking = page.getByRole("dialog", { name: "Book a call" });
+  await expect(booking).toBeInViewport({ ratio: 1 });
+  if (process.env.SHOTS) await page.waitForTimeout(6000).then(() => page.screenshot({ path: `${process.env.SHOTS}/book.png` }));
+  await booking.getByRole("button", { name: "Close" }).click();
+  await expect(booking).toHaveCount(0);
+  // A small window: the agents scroll, the button doesn't.
+  await page.setViewportSize({ width: 1024, height: 620 });
+  await expect(page.locator("aside").getByRole("button", { name: /^Run agents 24\/7/ })).toBeInViewport({ ratio: 1 });
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/side.png` });
+  await page.setViewportSize({ width: 1456, height: 900 });
   await page.goto(`${app.base}/agent?settings=team`);
   await page.getByRole("dialog", { name: "Settings" }).getByRole("button", { name: "Book a call" }).first().click({ timeout: 30_000 });
   const dlg = page.getByRole("dialog", { name: "Book a call" });

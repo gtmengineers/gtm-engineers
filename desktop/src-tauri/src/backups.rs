@@ -194,46 +194,6 @@ pub fn stale(cfg: &Value) -> bool {
     }
 }
 
-/// The backup code, shown once after setup with "I saved it" (and Copy): backups made on this computer can't be
-/// opened anywhere else without it. Asked again at each start until confirmed (desktop.json "code_confirmed").
-pub fn confirm_code_once(app: &AppHandle) {
-    if tray::config(app)["code_confirmed"] == true {
-        return;
-    }
-    let app = app.clone();
-    std::thread::spawn(move || {
-        std::thread::sleep(Duration::from_secs(4));
-        let Some(data) = app.try_state::<Ctx>().map(|c| c.data.clone()) else {
-            return;
-        };
-        let code = match backup::code(&data) {
-            Ok(c) => c,
-            Err(e) => return eprintln!("gtm desktop: backup code: {e}"),
-        };
-        loop {
-            let saved = app
-                .dialog()
-                .message(format!(
-                    "Save your backup code\n\n{code}\n\nYou'll need it to restore your data on another computer or after a \
-                     reset. Keep it in a password manager or on paper, not only on this computer."
-                ))
-                .title("GTM Engineers")
-                .buttons(MessageDialogButtons::OkCancelCustom(
-                    "I saved it".into(),
-                    "Copy code".into(),
-                ))
-                .blocking_show();
-            if saved {
-                let mut c = tray::config(&app);
-                c["code_confirmed"] = json!(true);
-                tray::write_config(&app, &c);
-                return;
-            }
-            copy(&code);
-        }
-    });
-}
-
 /// Walk test builds (no dialogs): the backup code written to `backup-code.txt` in the data folder, owner-only.
 pub fn code_to_file(app: &AppHandle) {
     let Some(data) = app.try_state::<Ctx>().map(|c| c.data.clone()) else {

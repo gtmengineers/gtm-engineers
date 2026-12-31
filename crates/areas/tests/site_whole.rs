@@ -154,7 +154,13 @@ fn site() -> HashMap<String, String> {
 fn fetcher(pages: HashMap<String, String>) -> FetchFn {
     Arc::new(move |url: String| {
         let hit = pages.get(&url).cloned();
-        Box::pin(async move { hit.map(|html| Fetched { url, html }) })
+        Box::pin(async move {
+            hit.map(|html| Fetched {
+                url,
+                html,
+                refused: false,
+            })
+        })
     })
 }
 
